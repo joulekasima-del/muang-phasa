@@ -1,0 +1,520 @@
+// The town scene: map, players, movement, seats, and who-can-hear-whom.
+
+import Phaser from 'phaser';
+import { bus, type App } from './app';
+import { buildWorld, zoneAt, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc } from './map';
+import { generateArt, ensureChar, TS } from './art';
+import type { PlayerInfo } from '../../shared/protocol';
+
+const SPEED = 75; // px per second
+export const HEAR_ON = 80; // start hearing someone within 5 tiles
+const HEAR_OFF = 104; // stop hearing them beyond 6.5 tiles
+const FULL_VOL = 28;
+
+type Target =
+  | { kind: 'seat'; table: Table; seat: number; x: number; y: number }
+  | { kind: 'sign'; sign: Sign; x: number; y: number }
+  | { kind: 'npc'; npc: Npc; x: number; y: number };
+
+class Avatar {
+  sprite: Phaser.GameObjects.Sprite;
+  label: Phaser.GameObjects.Text;
+  icon: Phaser.GameObjects.Text;
+  key: string;
+  tx: number;
+  ty: number;
+  speaking = 0;
+
+  constructor(
+    scene: Phaser.Scene,
+    public info: PlayerInfo,
+    isMe: boolean,
+  ) {
+    this.key = ensureChar(scene, info.look);
+    this.sprite = scene.add.sprite(info.x, info.y, this.key, `${info.dir}_0`).setOrigin(0.5, 22 / 24);
+    this.label = scene.add
+      .text(info.x, info.y, `${info.name} · ${info.native.toUpperCase()}`, {
+        fontFamily: 'Mali, sans-serif',
+        fontSize: '6px',
+        color: isMe ? '#fff3b0' : '#ffffff',
+        stroke: '#3a2618',
+        strokeThickness: 2,
+        resolution: 6,
+      })
+      .setOrigin(0.5, 1);
+    this.icon = scene.add.text(info.x, info.y, '', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1);
+    this.tx = info.x;
+    this.ty = info.y;
+  }
+
+  refresh(showName: boolean, time: number) {
+    const i = this.info;
+    const s = this.sprite;
+    if (i.table) {
+      s.anims.stop();
+      s.setFrame(`${i.dir}_3`);
+    } else if (i.moving) {
+      s.anims.play(`${this.key}_w${i.dir}`, true);
+    } else {
+      s.anims.stop();
+      s.setFrame(`${i.dir}_0`);
+    }
+    const bounce = this.speaking > 0 ? Math.round(Math.sin(time / 90)) * 0.5 : 0;
+    s.setPosition(Math.round(i.x), Math.round(i.y + bounce));
+    s.setDepth(i.y + (i.table ? 4 : 0));
+    const top = i.y - 20 + (i.table ? 2 : 0);
+    this.label.setPosition(Math.round(i.x), Math.round(top)).setDepth(100000).setVisible(showName);
+    this.label.setAlpha(i.voice ? 1 : 0.75);
+    this.icon.setText(i.muted && i.voice ? '🔇' : this.speaking > 0 ? '💬' : '');
+    this.icon.setPosition(Math.round(i.x), Math.round(top - (showName ? 7 : 0))).setDepth(100001);
+  }
+
+  destroy() {
+    this.sprite.destroy();
+    this.label.destroy();
+    this.icon.destroy();
+  }
+}
+
+export class WorldScene extends Phaser.Scene {
+  private world!: World;
+  private me!: Avatar;
+  private others = new Map<string, Avatar>();
+  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
+  private target: Target | null = null;
+  private lastTargetKey = '';
+  private lastSent = 0;
+  private sentState = '';
+  private zone: ZoneId | null = null;
+  private voiceTimer = 0;
+  private ring!: Phaser.GameObjects.Graphics;
+  private bird!: Phaser.GameObjects.Image;
+  private locks = new Map<string, Phaser.GameObjects.Text>();
+  private hintedNear = 0;
+
+  constructor(private app: App) {
+    super('world');
+  }
+
+  create() {
+    generateArt(this);
+    this.world = buildWorld();
+    const w = this.world;
+
+    // Ground
+    const map = this.make.tilemap({ data: w.ground, tileWidth: TS, tileHeight: TS });
+    const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, 0, 0)!;
+    map.createLayer(0, tileset, 0, 0)!.setDepth(-10);
+
+    // Decorations
+    for (const d of w.decos) {
+      const img = this.add.image(d.x, d.y, d.key).setOrigin(0.5, 1).setDepth(d.depth ?? d.y);
+      if (d.flip) img.setFlipX(true);
+      if (d.key === 'lotus') img.setDepth(-5);
+      if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      if (d.glow) {
+        const g = this.add.image(d.x, d.y - 24, 'glow').setDepth(d.y + 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7);
+        this.tweens.add({ targets: g, alpha: 0.45, duration: 1800 + Math.random() * 800, yoyo: true, repeat: -1 });
+      }
+    }
+    // Tables and their seats
+    for (const t of w.tables) {
+      for (const s of t.seats) this.add.image(s.x, s.y + 3, 'stool').setOrigin(0.5, 0.5).setDepth(s.y - 2);
+      this.add.image(t.x, t.y + 8, t.kind === 'chess' ? 'chesstable' : 'table').setOrigin(0.5, 1).setDepth(t.y + 8);
+      const lock = this.add
+        .text(t.x, t.y - 10, '🔒', { fontSize: '7px', resolution: 6 })
+        .setOrigin(0.5, 1)
+        .setDepth(100000)
+        .setVisible(false);
+      this.locks.set(t.id, lock);
+    }
+    // Shopkeepers
+    for (const n of w.npcs) {
+      const key = ensureChar(this, n.look);
+      this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
+      const bubble = this.add.text(n.x, n.y - 22, '💬', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
+      this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+
+    // Me
+    const p = this.app.profile;
+    this.me = new Avatar(
+      this,
+      {
+        id: 'me',
+        name: p.name,
+        look: p.look,
+        native: p.native,
+        country: p.country,
+        x: w.spawn.x,
+        y: w.spawn.y,
+        dir: 0,
+        moving: false,
+        table: null,
+        seat: 0,
+        muted: false,
+        voice: false,
+      },
+      true,
+    );
+    this.ring = this.add.graphics().setDepth(-4);
+    this.bird = this.add.image(0, 0, 'bird').setOrigin(0.5, 1).setScale(0.6).setDepth(100002);
+
+    // Camera
+    const cam = this.cameras.main;
+    cam.setBounds(0, 0, MAP_W * TS, MAP_H * TS);
+    cam.startFollow(this.me.sprite, true, 0.15, 0.15);
+    cam.setRoundPixels(true);
+    this.fitZoom();
+    this.scale.on('resize', () => this.fitZoom());
+
+    // Keyboard
+    const kb = this.input.keyboard!;
+    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,M,G,V') as Record<string, Phaser.Input.Keyboard.Key>;
+    kb.on('keydown-E', () => this.action());
+    kb.on('keydown-SPACE', () => this.action());
+    kb.on('keydown-ENTER', () => this.action());
+    kb.on('keydown-M', () => !this.app.modalOpen && bus.emit('toggleMute'));
+    kb.on('keydown-G', () => !this.app.modalOpen && bus.emit('openGuide'));
+    kb.on('keydown-V', () => this.app.voice.setPttHeld(true));
+    kb.on('keyup-V', () => this.app.voice.setPttHeld(false));
+
+    bus.on('action', () => this.action());
+    bus.on('myStatus', () => {
+      this.me.info.voice = this.app.voice.enabled;
+      this.me.info.muted = this.app.voice.muted;
+      this.app.net.send({ t: 'status', muted: this.me.info.muted, voice: this.me.info.voice });
+    });
+    this.app.nameOf = (id) => (id === this.app.net.myId ? this.me.info.name : (this.others.get(id)?.info.name ?? '?'));
+
+    this.setupNet();
+  }
+
+  private fitZoom() {
+    const { width, height } = this.scale;
+    const z = Math.max(2, Math.min(4, Math.floor(Math.min(width, height) / (13 * TS))));
+    this.cameras.main.setZoom(z);
+  }
+
+  // ---------- Networking ----------
+
+  private setupNet() {
+    const net = this.app.net;
+    net.on('welcome', (m) => {
+      this.others.forEach((a) => a.destroy());
+      this.others.clear();
+      m.players.forEach((p) => this.addOther(p));
+      // Seat may have been lost on reconnect
+      if (this.me.info.table) this.app.net.send({ t: 'sit', table: this.me.info.table, seat: this.me.info.seat });
+      bus.emit('myStatus');
+      this.afterSeatsChanged();
+    });
+    net.on('add', (m) => {
+      this.addOther(m.p);
+      this.afterSeatsChanged();
+    });
+    net.on('remove', (m) => {
+      this.others.get(m.id)?.destroy();
+      this.others.delete(m.id);
+      this.afterSeatsChanged();
+    });
+    net.on('move', (m) => {
+      const a = this.others.get(m.id);
+      if (!a) return;
+      a.tx = m.x;
+      a.ty = m.y;
+      a.info.dir = m.dir;
+      a.info.moving = m.moving;
+    });
+    net.on('sit', (m) => {
+      if (m.id === net.myId) return; // I already sat locally
+      const a = this.others.get(m.id);
+      const seat = this.world.tableById.get(m.table)?.seats[m.seat];
+      if (!a || !seat) return;
+      a.info.table = m.table;
+      a.info.seat = m.seat;
+      a.info.dir = seat.face;
+      a.info.moving = false;
+      a.info.x = a.tx = seat.x;
+      a.info.y = a.ty = seat.y;
+      this.afterSeatsChanged();
+    });
+    net.on('sitDenied', () => {
+      this.standUp(false);
+      bus.emit('toast', 'seatTaken');
+    });
+    net.on('stand', (m) => {
+      const a = this.others.get(m.id);
+      if (a) a.info.table = null;
+      this.afterSeatsChanged();
+    });
+    net.on('status', (m) => {
+      const a = this.others.get(m.id);
+      if (a) {
+        a.info.muted = m.muted;
+        a.info.voice = m.voice;
+      }
+    });
+    net.onConn(() => bus.emit('count', this.others.size + 1));
+    net.connect(() => ({
+      t: 'join',
+      name: this.me.info.name,
+      look: this.me.info.look,
+      native: this.me.info.native,
+      country: this.me.info.country,
+      x: this.me.info.x,
+      y: this.me.info.y,
+      dir: this.me.info.dir,
+    }));
+  }
+
+  private addOther(p: PlayerInfo) {
+    this.others.get(p.id)?.destroy();
+    if (p.table) {
+      const seat = this.world.tableById.get(p.table)?.seats[p.seat];
+      if (seat) {
+        p.x = seat.x;
+        p.y = seat.y;
+        p.dir = seat.face;
+      }
+    }
+    this.others.set(p.id, new Avatar(this, p, false));
+  }
+
+  private afterSeatsChanged() {
+    const counts = new Map<string, number>();
+    for (const a of [this.me, ...this.others.values()]) if (a.info.table) counts.set(a.info.table, (counts.get(a.info.table) ?? 0) + 1);
+    this.locks.forEach((lock, id) => lock.setVisible((counts.get(id) ?? 0) > 0));
+    bus.emit('count', this.others.size + 1);
+  }
+
+  // ---------- Interaction ----------
+
+  private seatTaken(tableId: string, seat: number) {
+    for (const a of this.others.values()) if (a.info.table === tableId && a.info.seat === seat) return true;
+    return false;
+  }
+
+  private findTarget(): Target | null {
+    const { x, y } = this.me.info;
+    let best: Target | null = null;
+    let bestD = Infinity;
+    const consider = (t: Target, range: number) => {
+      const d = Math.hypot(t.x - x, t.y - y);
+      if (d < range && d < bestD) {
+        best = t;
+        bestD = d;
+      }
+    };
+    for (const table of this.world.tables)
+      table.seats.forEach((s, i) => {
+        if (!this.seatTaken(table.id, i)) consider({ kind: 'seat', table, seat: i, x: s.x, y: s.y }, 18);
+      });
+    for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
+    for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
+    return best;
+  }
+
+  private action() {
+    if (this.app.modalOpen) return;
+    this.app.voice.resumeAudio();
+    if (this.me.info.table) {
+      this.standUp(true);
+      return;
+    }
+    const t = this.target;
+    if (!t) return;
+    if (t.kind === 'seat') this.sitDown(t.table, t.seat);
+    else if (t.kind === 'sign') bus.emit('sign', t.sign.id);
+    else bus.emit('npc', t.npc.id);
+  }
+
+  private sitDown(table: Table, seat: number) {
+    const s = table.seats[seat];
+    const i = this.me.info;
+    i.table = table.id;
+    i.seat = seat;
+    i.x = s.x;
+    i.y = s.y;
+    i.dir = s.face;
+    i.moving = false;
+    this.app.net.send({ t: 'sit', table: table.id, seat });
+    bus.emit('seated', table);
+    this.afterSeatsChanged();
+  }
+
+  private standUp(send: boolean) {
+    const i = this.me.info;
+    if (!i.table) return;
+    const table = this.world.tableById.get(i.table);
+    i.table = null;
+    if (table) {
+      // step away from the table so we don't stand inside it
+      const s = table.seats[i.seat];
+      i.x = s.x + Math.sign(s.x - table.x) * 4;
+      i.y = s.y + Math.sign(s.y - table.y) * 4 + (s.y === table.y ? 4 : 0);
+    }
+    if (send) this.app.net.send({ t: 'stand' });
+    bus.emit('seated', null);
+    this.afterSeatsChanged();
+  }
+
+  // ---------- Movement ----------
+
+  private blockedAt(px: number, py: number) {
+    const tx = Math.floor(px / TS),
+      ty = Math.floor(py / TS);
+    if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
+    return this.world.blocked[ty][tx];
+  }
+  private collides(x: number, y: number) {
+    return this.blockedAt(x - 4, y - 3) || this.blockedAt(x + 3, y - 3) || this.blockedAt(x - 4, y) || this.blockedAt(x + 3, y);
+  }
+
+  update(time: number, dtMs: number) {
+    const dt = Math.min(dtMs, 50) / 1000;
+    const i = this.me.info;
+    const k = this.keys;
+
+    let vx = 0,
+      vy = 0;
+    if (!this.app.modalOpen) {
+      if (k.A.isDown || k.LEFT.isDown) vx -= 1;
+      if (k.D.isDown || k.RIGHT.isDown) vx += 1;
+      if (k.W.isDown || k.UP.isDown) vy -= 1;
+      if (k.S.isDown || k.DOWN.isDown) vy += 1;
+      if (vx === 0 && vy === 0) {
+        vx = this.app.joy.x;
+        vy = this.app.joy.y;
+      }
+    }
+    const mag = Math.hypot(vx, vy);
+    if (mag > 0.15) {
+      if (i.table) this.standUp(true);
+      const n = Math.min(1, mag);
+      vx = (vx / mag) * n * SPEED * dt;
+      vy = (vy / mag) * n * SPEED * dt;
+      if (!this.collides(i.x + vx, i.y)) i.x += vx;
+      if (!this.collides(i.x, i.y + vy)) i.y += vy;
+      i.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 1 : 2) : vy < 0 ? 3 : 0;
+      i.moving = true;
+    } else {
+      i.moving = false;
+    }
+
+    // Send my position ~10x per second while it changes
+    const st = `${Math.round(i.x)},${Math.round(i.y)},${i.dir},${i.moving}`;
+    if (st !== this.sentState && time - this.lastSent > 100) {
+      this.sentState = st;
+      this.lastSent = time;
+      this.app.net.send({ t: 'move', x: Math.round(i.x), y: Math.round(i.y), dir: i.dir, moving: i.moving });
+    }
+
+    // Smoothly move other players toward their latest position
+    for (const a of this.others.values()) {
+      if (a.info.table) continue;
+      const dx = a.tx - a.info.x,
+        dy = a.ty - a.info.y;
+      if (Math.hypot(dx, dy) > 80) {
+        a.info.x = a.tx;
+        a.info.y = a.ty;
+      } else {
+        const f = Math.min(1, dt * 10);
+        a.info.x += dx * f;
+        a.info.y += dy * f;
+      }
+    }
+
+    // What can I interact with?
+    this.target = i.table ? null : this.findTarget();
+    const tk = i.table ? 'stand' : (this.target?.kind ?? '');
+    const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
+    if (tid !== this.lastTargetKey) {
+      this.lastTargetKey = tid;
+      bus.emit('interact', tk === 'seat' ? 'sit' : tk === 'sign' ? 'read' : tk === 'npc' ? 'talk' : tk === 'stand' ? 'stand' : null);
+    }
+
+    // Zone changes → Khun Thong greets you
+    const z = zoneAt(i.x, i.y);
+    if (z !== this.zone) {
+      this.zone = z;
+      bus.emit('zone', z);
+    }
+
+    // Voice: decide who I can hear, ~5x per second
+    this.voiceTimer -= dtMs;
+    if (this.voiceTimer <= 0) {
+      this.voiceTimer = 200;
+      this.updateVoice();
+    }
+
+    // Draw
+    const showNames = this.app.settings.names;
+    this.me.speaking = Math.max(0, this.me.speaking - dtMs);
+    this.me.refresh(showNames, time);
+    for (const a of this.others.values()) {
+      a.speaking = Math.max(0, a.speaking - dtMs);
+      a.refresh(showNames, time);
+    }
+    const dirFlip = i.dir === 2;
+    this.bird
+      .setPosition(Math.round(i.x + (dirFlip ? -7 : 7)), Math.round(i.y - 11 + (i.table ? 2 : 0) + Math.sin(time / 300) * 1.2))
+      .setFlipX(i.dir === 1);
+
+    this.ring.clear();
+    if (this.app.voice.enabled && this.app.settings.range && !i.table) {
+      this.ring.lineStyle(1, 0xfff3b0, 0.55).strokeCircle(i.x, i.y - 4, HEAR_ON);
+      this.ring.fillStyle(0xfff3b0, 0.06).fillCircle(i.x, i.y - 4, HEAR_ON);
+    }
+  }
+
+  private updateVoice() {
+    const me = this.me.info;
+    const voice = this.app.voice;
+    const desired = new Map<string, number>();
+    let nearNoVoice: string | null = null;
+    let nearVoiced = false;
+    for (const [id, a] of this.others) {
+      const o = a.info;
+      let vol = 0;
+      if (me.table || o.table) {
+        // Tables are private bubbles: only people at the same table hear each other.
+        if (me.table && me.table === o.table) vol = 1;
+      } else {
+        const d = Math.hypot(o.x - me.x, o.y - me.y);
+        const limit = voice.isConnected(id) ? HEAR_OFF : HEAR_ON;
+        if (d < limit) vol = d <= FULL_VOL ? 1 : Math.max(0.12, 1 - (d - FULL_VOL) / (HEAR_OFF - FULL_VOL));
+      }
+      if (vol > 0) {
+        if (o.voice) {
+          desired.set(id, vol);
+          nearVoiced = true;
+        } else nearNoVoice = o.name;
+      }
+    }
+    voice.update(desired);
+
+    // Speaking bubbles
+    const lv = voice.levels();
+    for (const [id, l] of lv) {
+      if (l < 0.035) continue;
+      if (id === 'me') this.me.speaking = 350;
+      else {
+        const a = this.others.get(id);
+        if (a) a.speaking = 350;
+      }
+    }
+
+    // Gentle hints from Khun Thong (at most once a minute)
+    const now = Date.now();
+    if (now - this.hintedNear > 60000) {
+      if (!voice.enabled && nearVoiced) {
+        this.hintedNear = now;
+        bus.emit('toast', 'someoneNear');
+      } else if (voice.enabled && nearNoVoice) {
+        this.hintedNear = now;
+        bus.emit('hintNoVoice', nearNoVoice);
+      }
+    }
+  }
+}

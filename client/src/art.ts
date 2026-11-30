@@ -1,0 +1,662 @@
+// Placeholder pixel art, drawn in code so the prototype needs no image files.
+// Everything here can later be swapped for real art (asset packs or commissioned).
+
+import Phaser from 'phaser';
+import type { Look } from '../../shared/protocol';
+
+export const TS = 16;
+export const TILE = {
+  GRASS: 0,
+  GRASS2: 1,
+  FLOWERS: 2,
+  PATH: 3,
+  WATER: 4,
+  WATER_EDGE: 5,
+  WOOD: 6,
+  SAND: 7,
+  STONE: 8,
+  DIRT: 9,
+} as const;
+const TILE_COUNT = 10;
+
+type C = CanvasRenderingContext2D;
+
+const rect = (c: C, x: number, y: number, w: number, h: number, col: string) => {
+  c.fillStyle = col;
+  c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+};
+const oval = (c: C, cx: number, cy: number, rx: number, ry: number, col: string) => {
+  c.fillStyle = col;
+  for (let y = -ry; y <= ry; y++)
+    for (let x = -rx; x <= rx; x++)
+      if ((x * x) / (rx * rx + 0.5) + (y * y) / (ry * ry + 0.5) <= 1) c.fillRect(Math.floor(cx + x), Math.floor(cy + y), 1, 1);
+};
+const disc = (c: C, cx: number, cy: number, r: number, col: string) => oval(c, cx, cy, r, r, col);
+
+function rand(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function makeCanvas(w: number, h: number) {
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const c = cv.getContext('2d')!;
+  c.imageSmoothingEnabled = false;
+  return { cv, c };
+}
+
+export function shade(hex: string, amt: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(v * (1 + amt))));
+  return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f((n >> 8) & 255) << 8) + f(n & 255)).toString(16).slice(1);
+}
+
+// ---------- Tiles ----------
+
+function speckle(c: C, base: string, cols: string[], n: number, seed: number) {
+  rect(c, 0, 0, 16, 16, base);
+  const r = rand(seed);
+  for (let k = 0; k < n; k++) rect(c, Math.floor(r() * 16), Math.floor(r() * 16), 1, 1, cols[Math.floor(r() * cols.length)]);
+}
+
+function flower(c: C, x: number, y: number, col: string) {
+  rect(c, x - 1, y, 3, 1, col);
+  rect(c, x, y - 1, 1, 3, col);
+  rect(c, x, y, 1, 1, '#fff3b0');
+}
+
+function drawTile(c: C, i: number) {
+  switch (i) {
+    case TILE.GRASS:
+      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 18, 11);
+      break;
+    case TILE.GRASS2:
+      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 12, 22);
+      for (const [x, y] of [
+        [3, 9],
+        [10, 4],
+      ]) {
+        rect(c, x, y, 1, 2, '#5d9442');
+        rect(c, x + 1, y - 1, 1, 3, '#5d9442');
+        rect(c, x + 2, y, 1, 2, '#5d9442');
+      }
+      break;
+    case TILE.FLOWERS:
+      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 12, 33);
+      flower(c, 3, 4, '#f28fb0');
+      flower(c, 11, 6, '#ffd75e');
+      flower(c, 6, 12, '#ffffff');
+      flower(c, 13, 13, '#f28fb0');
+      break;
+    case TILE.PATH: {
+      rect(c, 0, 0, 16, 16, '#bfa982');
+      const rows = [0, 5, 10];
+      rows.forEach((y, ri) => {
+        for (let x = ri % 2 ? -4 : 0; x < 16; x += 8) {
+          rect(c, x + 1, y + 1, 6, 4, '#dcc8a2');
+          rect(c, x + 1, y + 1, 5, 1, '#eadbbd');
+          rect(c, x + 1, y + 4, 6, 1, '#cbb68f');
+        }
+      });
+      break;
+    }
+    case TILE.WATER:
+    case TILE.WATER_EDGE:
+      speckle(c, '#4fa3c7', ['#4697bc'], 10, 44);
+      rect(c, 2, 5, 4, 1, '#8fd0e6');
+      rect(c, 9, 11, 5, 1, '#8fd0e6');
+      rect(c, 12, 2, 2, 1, '#79c2dd');
+      if (i === TILE.WATER_EDGE) {
+        rect(c, 0, 0, 16, 3, '#3a7d98');
+        rect(c, 0, 0, 16, 1, '#c9b37a');
+      }
+      break;
+    case TILE.WOOD:
+      rect(c, 0, 0, 16, 16, '#b7794a');
+      for (let y = 0; y < 16; y += 4) {
+        rect(c, 0, y, 16, 1, '#c68956');
+        rect(c, 0, y + 3, 16, 1, '#97633b');
+        rect(c, (y * 5 + 3) % 16, y, 1, 3, '#97633b');
+      }
+      break;
+    case TILE.SAND:
+      speckle(c, '#e3cf98', ['#d4bd84', '#efe0b2'], 16, 55);
+      break;
+    case TILE.STONE:
+      speckle(c, '#e9e1cf', ['#f3ede0', '#ddd3bd'], 10, 66);
+      rect(c, 0, 7, 16, 1, '#d1c5ab');
+      rect(c, 0, 15, 16, 1, '#d1c5ab');
+      rect(c, 7, 0, 1, 7, '#d1c5ab');
+      rect(c, 15, 8, 1, 7, '#d1c5ab');
+      break;
+    case TILE.DIRT:
+      speckle(c, '#b08a62', ['#9c7753', '#c29c72'], 22, 77);
+      break;
+  }
+}
+
+function tilesCanvas() {
+  const { cv, c } = makeCanvas(TS * TILE_COUNT, TS);
+  for (let i = 0; i < TILE_COUNT; i++) {
+    c.save();
+    c.translate(i * TS, 0);
+    c.beginPath();
+    c.rect(0, 0, TS, TS);
+    c.clip();
+    drawTile(c, i);
+    c.restore();
+  }
+  return cv;
+}
+
+// ---------- Sprites ----------
+
+type Painter = (c: C) => void;
+const SPRITES: Record<string, [number, number, Painter]> = {
+  tree: [
+    32,
+    40,
+    (c) => {
+      oval(c, 16, 37, 10, 3, 'rgba(40,25,10,0.22)');
+      rect(c, 13, 26, 6, 12, '#7a4e2d');
+      rect(c, 13, 26, 2, 12, '#8e5e37');
+      disc(c, 16, 16, 13, '#4b873c');
+      disc(c, 14, 14, 11, '#5c9e46');
+      disc(c, 11, 10, 6, '#76b957');
+      disc(c, 21, 20, 4, '#4b873c');
+      rect(c, 9, 8, 2, 1, '#9bd77a');
+    },
+  ],
+  tree2: [
+    32,
+    40,
+    (c) => {
+      // frangipani (ลีลาวดี) tree
+      oval(c, 16, 37, 10, 3, 'rgba(40,25,10,0.22)');
+      rect(c, 14, 24, 4, 14, '#8a6a52');
+      rect(c, 10, 22, 4, 2, '#8a6a52');
+      rect(c, 18, 21, 5, 2, '#8a6a52');
+      disc(c, 16, 15, 12, '#4f8f44');
+      disc(c, 15, 13, 10, '#63a64d');
+      const r = rand(5);
+      for (let k = 0; k < 14; k++) {
+        const x = 6 + Math.floor(r() * 20),
+          y = 5 + Math.floor(r() * 18);
+        rect(c, x, y, 2, 2, '#fff7ea');
+        rect(c, x, y, 1, 1, '#ffd36b');
+      }
+    },
+  ],
+  spirit: [
+    72,
+    80,
+    (c) => {
+      // The Spirit Tree: a big sacred tree wrapped in colourful cloth, with floating lights
+      oval(c, 36, 76, 22, 4, 'rgba(40,25,10,0.25)');
+      rect(c, 28, 48, 16, 28, '#6b4428');
+      rect(c, 28, 48, 4, 28, '#7f5532');
+      rect(c, 24, 70, 6, 6, '#6b4428');
+      rect(c, 42, 70, 6, 6, '#6b4428');
+      const bands = ['#d9443a', '#f2c14e', '#3f9b57', '#d9443a'];
+      bands.forEach((col, i) => {
+        rect(c, 28, 54 + i * 4, 16, 2, col);
+        rect(c, 28, 54 + i * 4, 16, 1, shade(col, 0.25));
+      });
+      rect(c, 40, 58, 2, 8, '#f2c14e');
+      disc(c, 36, 28, 28, '#3f7a39');
+      disc(c, 33, 25, 24, '#4f9145');
+      disc(c, 26, 18, 12, '#66ad55');
+      disc(c, 48, 32, 10, '#3f7a39');
+      disc(c, 22, 34, 8, '#4f9145');
+      const r = rand(9);
+      for (let k = 0; k < 18; k++) {
+        const x = 10 + Math.floor(r() * 52),
+          y = 6 + Math.floor(r() * 40);
+        rect(c, x, y, 2, 2, '#fff3a6');
+        rect(c, x, y, 1, 1, '#ffffff');
+      }
+    },
+  ],
+  lantern: [
+    12,
+    30,
+    (c) => {
+      oval(c, 6, 28, 4, 1, 'rgba(40,25,10,0.25)');
+      rect(c, 5, 8, 2, 20, '#5b3a29');
+      rect(c, 3, 27, 6, 2, '#4a2f20');
+      rect(c, 1, 0, 10, 2, '#5b3a29');
+      rect(c, 2, 2, 8, 8, '#e8553e');
+      rect(c, 2, 2, 8, 1, '#f2c14e');
+      rect(c, 2, 9, 8, 1, '#f2c14e');
+      rect(c, 4, 4, 4, 4, '#ffb35c');
+      rect(c, 5, 5, 2, 2, '#fff1b0');
+    },
+  ],
+  glow: [
+    32,
+    32,
+    (c) => {
+      for (let r = 15; r > 0; r--) {
+        c.fillStyle = `rgba(255,200,110,${0.012 * (16 - r)})`;
+        c.beginPath();
+        c.arc(16, 16, r, 0, Math.PI * 2);
+        c.fill();
+      }
+    },
+  ],
+  table: [
+    26,
+    20,
+    (c) => {
+      oval(c, 13, 17, 11, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 11, 10, 4, 7, '#6e4528');
+      oval(c, 13, 8, 12, 6, '#8a5634');
+      oval(c, 13, 7, 11, 5, '#c08552');
+      rect(c, 7, 5, 6, 1, '#d79c68');
+      // teacups
+      rect(c, 8, 6, 3, 2, '#fdf6e3');
+      rect(c, 16, 8, 3, 2, '#fdf6e3');
+    },
+  ],
+  chesstable: [
+    22,
+    20,
+    (c) => {
+      oval(c, 11, 17, 9, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 4, 12, 2, 5, '#6e4528');
+      rect(c, 16, 12, 2, 5, '#6e4528');
+      rect(c, 1, 1, 20, 12, '#7a4e2d');
+      rect(c, 2, 2, 18, 10, '#5b3a29');
+      for (let y = 0; y < 5; y++)
+        for (let x = 0; x < 8; x++) rect(c, 3 + x * 2, 2 + y * 2, 2, 2, (x + y) % 2 ? '#6b4a2f' : '#f0e0c0');
+    },
+  ],
+  stool: [
+    12,
+    10,
+    (c) => {
+      oval(c, 6, 8, 5, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 3, 4, 6, 4, '#7a4e2d');
+      oval(c, 6, 3, 5, 3, '#e8834a');
+      rect(c, 3, 2, 4, 1, '#f4a46f');
+    },
+  ],
+  teacounter: [
+    64,
+    26,
+    (c) => {
+      rect(c, 0, 10, 64, 16, '#8a5a35');
+      rect(c, 0, 10, 64, 2, '#6e4528');
+      for (let x = 4; x < 64; x += 10) rect(c, x, 13, 1, 12, '#7a4e2d');
+      rect(c, 0, 6, 64, 5, '#c98b5a');
+      rect(c, 0, 6, 64, 1, '#ddaa7a');
+      // teapots and jars
+      disc(c, 10, 3, 3, '#3f9b8f');
+      rect(c, 13, 2, 3, 1, '#3f9b8f');
+      rect(c, 9, -1, 3, 2, '#2f7a70');
+      rect(c, 22, 1, 5, 5, '#f2c14e');
+      rect(c, 30, 2, 3, 4, '#fdf6e3');
+      rect(c, 35, 2, 3, 4, '#fdf6e3');
+      disc(c, 50, 3, 3, '#d65d4a');
+      rect(c, 53, 2, 3, 1, '#d65d4a');
+      rect(c, 58, 1, 4, 5, '#9ccf6a');
+    },
+  ],
+  ramencart: [
+    58,
+    46,
+    (c) => {
+      oval(c, 29, 43, 26, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 6, 8, 2, 18, '#5b3a29');
+      rect(c, 50, 8, 2, 18, '#5b3a29');
+      for (let x = 0; x < 58; x += 6) rect(c, x, 0, 3, 10, '#d9443a');
+      for (let x = 3; x < 58; x += 6) rect(c, x, 0, 3, 10, '#fdf6e3');
+      rect(c, 0, 9, 58, 2, '#a8322d');
+      rect(c, 2, 24, 54, 16, '#b7794a');
+      rect(c, 2, 24, 54, 2, '#d39563');
+      rect(c, 2, 38, 54, 2, '#8a5634');
+      rect(c, 18, 28, 22, 8, '#d9443a');
+      oval(c, 29, 32, 5, 2, '#fdf6e3');
+      rect(c, 26, 31, 6, 1, '#f2c14e');
+      // pot with steam
+      rect(c, 40, 18, 10, 6, '#8d8d94');
+      rect(c, 40, 18, 10, 1, '#b4b4bc');
+      rect(c, 42, 12, 1, 3, 'rgba(255,255,255,0.7)');
+      rect(c, 45, 10, 1, 4, 'rgba(255,255,255,0.7)');
+      rect(c, 48, 13, 1, 2, 'rgba(255,255,255,0.7)');
+      disc(c, 10, 41, 4, '#4a2f20');
+      disc(c, 48, 41, 4, '#4a2f20');
+      disc(c, 10, 41, 1, '#a07050');
+      disc(c, 48, 41, 1, '#a07050');
+    },
+  ],
+  pillar: [
+    10,
+    34,
+    (c) => {
+      oval(c, 5, 32, 4, 1, 'rgba(40,25,10,0.25)');
+      rect(c, 2, 2, 6, 31, '#a8322d');
+      rect(c, 2, 2, 2, 31, '#c0463e');
+      rect(c, 1, 0, 8, 3, '#f2c14e');
+      rect(c, 1, 30, 8, 3, '#f2c14e');
+    },
+  ],
+  roof: [
+    64,
+    30,
+    (c) => {
+      // Thai gable with golden chofa finials
+      const layers = ['#a8322d', '#d9443a', '#2f6f6a'];
+      layers.forEach((col, i) => {
+        for (let y = 0; y < 8; y++) {
+          const w = 18 + y * 5 - i * 6;
+          rect(c, 32 - w / 2, 6 + y + i * 7, w, 1, col);
+        }
+      });
+      rect(c, 31, 0, 2, 7, '#f2c14e');
+      rect(c, 29, 0, 6, 2, '#f2c14e');
+      rect(c, 4, 18, 3, 10, '#f2c14e');
+      rect(c, 2, 16, 3, 3, '#f2c14e');
+      rect(c, 57, 18, 3, 10, '#f2c14e');
+      rect(c, 59, 16, 3, 3, '#f2c14e');
+      rect(c, 6, 27, 52, 3, '#f2c14e');
+    },
+  ],
+  chedi: [
+    34,
+    60,
+    (c) => {
+      oval(c, 17, 57, 15, 3, 'rgba(40,25,10,0.22)');
+      rect(c, 2, 48, 30, 10, '#e8e2d6');
+      rect(c, 2, 48, 30, 2, '#fffaf0');
+      rect(c, 6, 40, 22, 8, '#efe9dd');
+      rect(c, 6, 40, 22, 1, '#fffaf0');
+      oval(c, 17, 32, 10, 9, '#f4efe4');
+      oval(c, 15, 30, 6, 6, '#fffaf2');
+      rect(c, 14, 14, 6, 10, '#efe9dd');
+      for (let y = 0; y < 14; y++) rect(c, 17 - (14 - y) / 5, y, ((14 - y) / 5) * 2 + 1, 1, '#f2c14e');
+      rect(c, 2, 56, 30, 2, '#cfc6b4');
+    },
+  ],
+  lotus: [
+    12,
+    7,
+    (c) => {
+      oval(c, 6, 4, 5, 2, '#4f9145');
+      rect(c, 6, 3, 1, 2, '#3f7a39');
+      rect(c, 4, 1, 3, 2, '#f28fb0');
+      rect(c, 5, 0, 1, 1, '#fbc2d6');
+    },
+  ],
+  bush: [
+    18,
+    14,
+    (c) => {
+      oval(c, 9, 12, 8, 2, 'rgba(40,25,10,0.2)');
+      disc(c, 6, 7, 5, '#4b873c');
+      disc(c, 12, 7, 5, '#4b873c');
+      disc(c, 9, 5, 5, '#5c9e46');
+      rect(c, 7, 3, 2, 1, '#86c766');
+      rect(c, 4, 6, 2, 2, '#f28fb0');
+      rect(c, 12, 4, 2, 2, '#f28fb0');
+    },
+  ],
+  pot: [
+    14,
+    18,
+    (c) => {
+      rect(c, 3, 10, 8, 7, '#c0663e');
+      rect(c, 2, 9, 10, 2, '#d4794e');
+      disc(c, 7, 5, 5, '#4f9145');
+      disc(c, 5, 4, 2, '#66ad55');
+    },
+  ],
+  sign: [
+    16,
+    20,
+    (c) => {
+      oval(c, 8, 18, 4, 1, 'rgba(40,25,10,0.25)');
+      rect(c, 7, 9, 2, 9, '#5b3a29');
+      rect(c, 1, 1, 14, 9, '#7a4e2d');
+      rect(c, 2, 2, 12, 7, '#d8a66c');
+      rect(c, 4, 4, 8, 1, '#7a4e2d');
+      rect(c, 4, 6, 6, 1, '#7a4e2d');
+    },
+  ],
+  boat: [
+    44,
+    16,
+    (c) => {
+      rect(c, 4, 8, 36, 5, '#7a4e2d');
+      rect(c, 2, 6, 4, 4, '#7a4e2d');
+      rect(c, 38, 6, 4, 4, '#7a4e2d');
+      rect(c, 4, 8, 36, 1, '#a0653b');
+      const fruit = ['#f2c14e', '#d9443a', '#9ccf6a', '#e8834a', '#8e6cc0'];
+      for (let i = 0; i < 9; i++) disc(c, 9 + i * 3, 6, 1, fruit[i % fruit.length]);
+      // seller with straw hat
+      rect(c, 30, 2, 5, 5, '#4f86c6');
+      rect(c, 28, 1, 9, 1, '#e3c27a');
+      rect(c, 30, -1, 5, 2, '#d4b062');
+    },
+  ],
+  bird: [16, 16, (c) => drawBird(c)],
+};
+
+export function drawBird(c: C) {
+  // Khun Thong, the hill myna (นกขุนทอง)
+  rect(c, 2, 9, 4, 2, '#1d1d24');
+  disc(c, 8, 9, 4, '#1d1d24');
+  disc(c, 10, 5, 3, '#23232c');
+  rect(c, 5, 8, 3, 2, '#ffffff');
+  rect(c, 13, 5, 2, 2, '#f7a531');
+  rect(c, 9, 7, 3, 1, '#ffd24a');
+  rect(c, 11, 4, 1, 1, '#ffffff');
+  rect(c, 7, 13, 1, 2, '#f7a531');
+  rect(c, 9, 13, 1, 2, '#f7a531');
+  rect(c, 9, 3, 1, 1, '#4a4a5a');
+}
+
+export function birdDataUrl(scale = 4) {
+  const { cv, c } = makeCanvas(16, 16);
+  drawBird(c);
+  const big = makeCanvas(16 * scale, 16 * scale);
+  big.c.drawImage(cv, 0, 0, 16 * scale, 16 * scale);
+  return big.cv.toDataURL();
+}
+
+// ---------- Characters ----------
+
+export const SKINS = ['#ffe3c8', '#f6c9a0', '#e2a878', '#c08458', '#8a5a3b'];
+export const HAIR_COLORS = ['#2b1d16', '#5b3a29', '#a0653b', '#e6c270', '#b8423a', '#7a62c9'];
+export const OUTFITS = ['#e8834a', '#4f86c6', '#6aa84f', '#d65d8b', '#8e6cc0', '#e9b949'];
+export const HAIR_STYLES = 4;
+
+/** dir: 0 down, 1 left, 2 right, 3 up. frame: 0 idle, 1 step A, 2 step B, 3 sitting. Frame is 16x24. */
+export function drawChar(c: C, ox: number, oy: number, dir: number, frame: number, look: Look) {
+  const flip = dir === 2;
+  const side = dir === 1 || dir === 2;
+  const P = (x: number, y: number, w: number, h: number, col: string) => {
+    c.fillStyle = col;
+    c.fillRect(ox + (flip ? 16 - x - w : x), oy + y, w, h);
+  };
+  const skin = SKINS[look.skin % SKINS.length];
+  const skinD = shade(skin, -0.15);
+  const hc = HAIR_COLORS[look.hairColor % HAIR_COLORS.length];
+  const hd = shade(hc, -0.25);
+  const hl = shade(hc, 0.4);
+  const oc = OUTFITS[look.outfit % OUTFITS.length];
+  const od = shade(oc, -0.25);
+  const pants = '#4a3a33';
+  const shoe = '#2c211c';
+  const sit = frame === 3;
+  const s = sit ? 2 : 0;
+
+  P(4, 21, 8, 2, 'rgba(40,25,10,0.25)');
+  if (!sit) {
+    if (side) {
+      if (frame === 1) {
+        P(4, 18, 2, 3, pants);
+        P(10, 18, 2, 3, pants);
+        P(4, 20, 2, 1, shoe);
+        P(10, 20, 2, 1, shoe);
+      } else if (frame === 2) {
+        P(5, 18, 2, 3, pants);
+        P(9, 18, 2, 3, pants);
+        P(5, 20, 2, 1, shoe);
+        P(9, 20, 2, 1, shoe);
+      } else {
+        P(6, 18, 4, 3, pants);
+        P(6, 20, 4, 1, shoe);
+      }
+    } else {
+      const lh = frame === 1 ? 2 : 3;
+      const rh = frame === 2 ? 2 : 3;
+      P(5, 18, 2, lh, pants);
+      P(9, 18, 2, rh, pants);
+      P(5, 17 + lh, 2, 1, shoe);
+      P(9, 17 + rh, 2, 1, shoe);
+    }
+  } else if (dir === 0) {
+    P(5, 20, 2, 1, shoe);
+    P(9, 20, 2, 1, shoe);
+  }
+
+  // body
+  P(4, 12 + s, 8, 6, oc);
+  P(4, 17 + s, 8, 1, od);
+  if (look.extra === 'apron' && dir !== 3) {
+    P(5, 13 + s, 6, 5, '#fdf6e3');
+    P(5, 13 + s, 6, 1, '#e8d9b5');
+  }
+  if (look.extra === 'chef' && dir !== 3) P(6, 12 + s, 4, 6, '#ffffff');
+  if (dir === 0) P(7, 12 + s, 2, 1, skin);
+
+  // arms
+  if (side) {
+    const sw = frame === 1 ? -1 : frame === 2 ? 1 : 0;
+    P(7 + sw, 13 + s, 2, 4, od);
+    P(7 + sw, 17 + s, 2, 1, skin);
+  } else {
+    const a = frame === 1 ? 1 : 0;
+    const b = frame === 2 ? 1 : 0;
+    P(3, 13 + s - a, 1, 4, od);
+    P(12, 13 + s - b, 1, 4, od);
+    P(3, 17 + s - a, 1, 1, skin);
+    P(12, 17 + s - b, 1, 1, skin);
+  }
+
+  // head
+  P(4, 2 + s, 8, 1, skin);
+  P(3, 3 + s, 10, 8, skin);
+  P(4, 11 + s, 8, 1, skinD);
+
+  // face
+  if (dir === 0) {
+    P(5, 7 + s, 1, 2, '#2b1d16');
+    P(10, 7 + s, 1, 2, '#2b1d16');
+    P(4, 9 + s, 1, 1, '#f2a0a0');
+    P(11, 9 + s, 1, 1, '#f2a0a0');
+  } else if (side) {
+    P(4, 7 + s, 1, 2, '#2b1d16');
+    P(3, 9 + s, 1, 1, '#f2a0a0');
+  }
+
+  // hair
+  const st = look.hair % HAIR_STYLES; // 0 short, 1 long, 2 bun, 3 bob
+  if (dir === 3) {
+    P(4, 1 + s, 8, 1, hc);
+    P(3, 2 + s, 10, 9, hc);
+    P(4, 10 + s, 8, 1, hd);
+    if (st === 1) {
+      P(3, 11 + s, 10, 3, hc);
+      P(3, 13 + s, 10, 1, hd);
+    }
+    if (st === 3) P(3, 10 + s, 10, 2, hc);
+  } else if (side) {
+    P(4, 1 + s, 8, 1, hc);
+    P(3, 2 + s, 10, 3, hc);
+    P(8, 5 + s, 5, 4, hc);
+    P(3, 5 + s, 2, 1, hc);
+    P(5, 2 + s, 3, 1, hl);
+    if (st === 1) P(9, 9 + s, 4, 5, hc);
+    if (st === 3) P(9, 9 + s, 4, 2, hc);
+  } else {
+    P(4, 1 + s, 8, 1, hc);
+    P(3, 2 + s, 10, 3, hc);
+    P(3, 5 + s, 1, 2, hc);
+    P(12, 5 + s, 1, 2, hc);
+    P(4, 5 + s, 3, 1, hc);
+    P(9, 5 + s, 2, 1, hc);
+    P(5, 2 + s, 3, 1, hl);
+    if (st === 1) {
+      P(2, 5 + s, 2, 9, hc);
+      P(12, 5 + s, 2, 9, hc);
+    }
+    if (st === 3) {
+      P(2, 4 + s, 2, 6, hc);
+      P(12, 4 + s, 2, 6, hc);
+    }
+  }
+  if (st === 2) {
+    if (side) P(10, s, 3, 2, hc);
+    else P(6, s, 4, 2, hc);
+  }
+  if (look.extra === 'chef') {
+    P(4, s, 8, 3, '#ffffff');
+    P(3, 1 + s, 10, 2, '#ffffff');
+    P(4, 3 + s, 8, 1, '#e5e5e5');
+  }
+  if (look.extra === 'farmer') {
+    P(1, 3 + s, 14, 1, '#e3c27a');
+    P(4, s, 8, 3, '#d4b062');
+  }
+}
+
+export function lookKey(l: Look) {
+  return `char_${l.skin}_${l.hair}_${l.hairColor}_${l.outfit}_${l.extra ?? ''}`;
+}
+
+/** Builds (once) a 4x4 sheet for a look: rows = directions, columns = frames. */
+export function ensureChar(scene: Phaser.Scene, look: Look): string {
+  const key = lookKey(look);
+  if (scene.textures.exists(key)) return key;
+  const { cv, c } = makeCanvas(16 * 4, 24 * 4);
+  for (let d = 0; d < 4; d++) for (let f = 0; f < 4; f++) drawChar(c, f * 16, d * 24, d, f, look);
+  const tex = scene.textures.addCanvas(key, cv)!;
+  for (let d = 0; d < 4; d++) for (let f = 0; f < 4; f++) tex.add(`${d}_${f}`, 0, f * 16, d * 24, 16, 24);
+  for (let d = 0; d < 4; d++) {
+    scene.anims.create({
+      key: `${key}_w${d}`,
+      frames: [1, 0, 2, 0].map((f) => ({ key, frame: `${d}_${f}` })),
+      frameRate: 8,
+      repeat: -1,
+    });
+  }
+  return key;
+}
+
+/** Draws a character big on a normal canvas (used by the character creator). */
+export function drawCharPreview(cv: HTMLCanvasElement, look: Look, dir = 0, frame = 0) {
+  const scale = Math.floor(cv.width / 16);
+  const small = makeCanvas(16, 24);
+  drawChar(small.c, 0, 0, dir, frame, look);
+  const c = cv.getContext('2d')!;
+  c.imageSmoothingEnabled = false;
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.drawImage(small.cv, 0, 0, 16 * scale, 24 * scale);
+}
+
+export function generateArt(scene: Phaser.Scene) {
+  if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
+  for (const [key, [w, h, paint]] of Object.entries(SPRITES)) {
+    if (scene.textures.exists(key)) continue;
+    const { cv, c } = makeCanvas(w, h);
+    paint(c);
+    scene.textures.addCanvas(key, cv);
+  }
+}

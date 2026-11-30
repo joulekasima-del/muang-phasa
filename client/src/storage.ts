@@ -1,0 +1,63 @@
+// Small wrappers around localStorage. Everything still works if storage is blocked.
+// (Later: profile + progress move to Supabase with Google login.)
+
+import type { Lang, Look } from '../../shared/protocol';
+
+export interface Profile {
+  name: string;
+  look: Look;
+  native: Lang;
+  country: string;
+  level: 'beginner' | 'some' | 'chat';
+  goal: string;
+}
+
+export interface Settings {
+  uiLang: Lang;
+  pron: boolean;
+  names: boolean;
+  range: boolean;
+  volume: number;
+  deafen: boolean;
+  ptt: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'en', pron: true, names: true, range: true, volume: 1, deafen: false, ptt: false };
+
+function read<T>(key: string): T | null {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : null;
+  } catch {
+    return null;
+  }
+}
+function write(key: string, v: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export const loadProfile = () => read<Profile>('mp_profile');
+export const saveProfile = (p: Profile) => write('mp_profile', p);
+export const clearProfile = () => {
+  try {
+    localStorage.removeItem('mp_profile');
+  } catch {
+    /* ignore */
+  }
+};
+export const loadSettings = (): Settings => ({ ...DEFAULT_SETTINGS, ...(read<Partial<Settings>>('mp_settings') ?? {}) });
+export const saveSettings = (s: Settings) => write('mp_settings', s);
+export const loadNotebook = () => read<string[]>('mp_notebook') ?? [];
+export const saveNotebook = (n: string[]) => write('mp_notebook', n);
+
+export interface QuestState {
+  date: string;
+  prog: Record<string, number>;
+  stars: number;
+}
+export const loadQuests = () => read<QuestState>('mp_quests');
+export const saveQuests = (q: QuestState) => write('mp_quests', q);

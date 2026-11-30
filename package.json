@@ -1,0 +1,15 @@
+{
+  "name": "muang-phasa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Muang Phasa (เมืองภาษา) — a cozy pixel-art town for Thai ⇄ English language exchange",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "typecheck": "npm run typecheck -w client && npm run typecheck -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

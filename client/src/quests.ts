@@ -1,0 +1,43 @@
+// Daily quests from Khun Thong. They reset every day and give stars.
+
+import { bus } from './app';
+import { loadQuests, saveQuests, type QuestState } from './storage';
+
+export const QUESTS = [
+  { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
+  { id: 'npc', need: 1, en: 'Order from Auntie Noi or Chef Ken', th: 'สั่งของจากป้าน้อยหรือเชฟเคน' },
+  { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
+  { id: 'card', need: 1, en: 'Draw a conversation card', th: 'จั่วการ์ดชวนคุย' },
+  { id: 'listen', need: 3, en: 'Listen to 3 phrases 🔊', th: 'กดฟังประโยค 3 ครั้ง 🔊' },
+  { id: 'save', need: 3, en: 'Save 3 phrases to your notebook', th: 'เก็บ 3 ประโยคลงสมุดจด' },
+  { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
+] as const;
+export type QuestId = (typeof QUESTS)[number]['id'];
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+function state(): QuestState {
+  const s = loadQuests() ?? { date: today(), prog: {}, stars: 0 };
+  if (s.date !== today()) {
+    s.date = today();
+    s.prog = {};
+  }
+  return s;
+}
+
+export function questState() {
+  return state();
+}
+
+export function progress(id: QuestId, n = 1) {
+  const s = state();
+  const q = QUESTS.find((x) => x.id === id)!;
+  const before = s.prog[id] ?? 0;
+  if (before >= q.need) return;
+  s.prog[id] = Math.min(q.need, before + n);
+  if (s.prog[id] >= q.need) {
+    s.stars += 1;
+    bus.emit('questDone', q);
+  }
+  saveQuests(s);
+}

@@ -1,0 +1,12 @@
+name = "muang-phasa-server"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+# One Durable Object instance = one live world (room). Free plan needs SQLite-backed classes.
+[[durable_objects.bindings]]
+name = "WORLD"
+class_name = "World"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["World"]

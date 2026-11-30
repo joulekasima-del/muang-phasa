@@ -1,0 +1,83 @@
+# Muang Phasa · เมืองภาษา
+
+A cozy top-down pixel town for **Thai ⇄ English language exchange**.
+Walk around, talk with people near you by voice, sit at tables for private chats,
+and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you along the way.
+
+เมืองพิกเซลแสนอบอุ่นสำหรับแลกเปลี่ยนภาษาไทย ⇄ อังกฤษ เดินเล่น คุยกับคนที่อยู่ใกล้ๆ
+นั่งโต๊ะคุยแบบส่วนตัว และเรียนไปกับ "ขุนทอง" นกขุนทองผู้ช่วยฝึกภาษา
+
+## What's in the prototype (phase 1)
+
+- **Onboarding**: choose your language (Thai speakers learn English, English speakers learn Thai), level, goal, country, and make your character.
+- **The town**: Spirit Tree Plaza, Lotus Temple Garden, Afternoon Tea Sala, Night Ramen Stall, Chess Pavilion (5 tables), Floating Market Canal.
+- **Proximity voice**: turn on voice and anyone within your circle can hear you, getting quieter with distance. Mute, push-to-talk, and "silence everyone" options.
+- **Private tables**: sit down and only people at your table can hear you.
+- **Khun Thong, the guide**:
+  - greets you in each area with useful phrases (🔊 listen, ☆ save)
+  - bilingual signs around town
+  - practice conversations with Auntie Noi (tea) and Chef Ken (ramen)
+  - culture tips from Uncle Som the gardener
+  - conversation cards + "half-half" timer (10 min Thai / 10 min English) at tables
+  - word notebook and daily quests with stars
+- **Desktop and mobile**: keyboard (WASD / arrows, E to interact, M mute, G guide, hold V for push-to-talk) or a touch joystick (drag anywhere).
+
+All art is placeholder pixel art drawn in code (`client/src/art.ts`), so it can be swapped for real art later.
+
+## Run it on your computer
+
+Needs [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open <http://localhost:5173>. Open a second browser (or a private window) to be a second player.
+
+> Voice needs a secure page: it works on `localhost` and on the real https site,
+> but not when a phone opens your computer's `192.168.x.x` address.
+
+## How it's built (all free)
+
+| Part | Tech | Where it runs |
+|---|---|---|
+| Game website | Phaser 3 + TypeScript + Vite (`client/`) | GitHub Pages |
+| World server (positions, seats, voice handshakes) | Cloudflare Worker + Durable Object (`server/`) | Cloudflare free plan |
+| Voice audio | WebRTC peer-to-peer, players connect directly | players' browsers |
+| Pronunciation | Browser text-to-speech | players' browsers |
+| Shared message types | `shared/protocol.ts` | both |
+
+## Put it online
+
+1. **Push to GitHub** (repo name `muang-phasa`).
+2. **Website**: repo **Settings → Pages → Source: GitHub Actions**. Every push to `main` deploys it to `https://<you>.github.io/muang-phasa/`.
+3. **Server** (free Cloudflare account, no credit card):
+   - Create an API token at dash.cloudflare.com → My Profile → API Tokens → "Edit Cloudflare Workers" template.
+   - In the GitHub repo add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+   - Run the **Deploy server** workflow. It prints the server address, `https://muang-phasa-server.<subdomain>.workers.dev`.
+   - Add a repo **variable** `SERVER_URL` = `wss://muang-phasa-server.<subdomain>.workers.dev/ws` and re-run **Deploy website**.
+
+## Roadmap
+
+- **Phase 2**: real chess at the 5 tables (chess.js), Google login + saved progress (Supabase free plan), more guide content.
+- **Phase 3**: hangout rooms ("Lantern Houses"), teacher classroom rental and booking, friends list, block / report / moderation.
+- Real pixel art (asset packs or commissioned), maps in the Tiled editor, ambient music.
+
+## Project layout
+
+```
+client/src/
+  main.ts        start-up
+  scene.ts       the town: movement, seats, who-can-hear-whom
+  map.ts         town layout (zones, tables, signs, shopkeepers)
+  art.ts         placeholder pixel art drawn in code
+  voice.ts       peer-to-peer proximity voice
+  net.ts         connection to the world server
+  ui.ts          buttons, guide, signs, dialogues, table tools, settings, joystick
+  onboarding.ts  first-visit flow + character creator
+  content.ts     phrases, conversation cards, culture tips, NPC dialogues
+  quests.ts      daily quests
+server/src/index.ts  world server
+shared/protocol.ts   message types
+```

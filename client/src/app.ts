@@ -1,0 +1,25 @@
+import Phaser from 'phaser';
+import type { Net } from './net';
+import type { Voice } from './voice';
+import type { Profile, Settings } from './storage';
+import type { Lang } from '../../shared/protocol';
+
+/** Event bus between the game scene and the DOM interface. */
+export const bus = new Phaser.Events.EventEmitter();
+
+export interface App {
+  profile: Profile;
+  settings: Settings;
+  learning: Lang;
+  net: Net;
+  voice: Voice;
+  joy: { x: number; y: number }; // virtual joystick vector (mobile)
+  modalOpen: boolean;
+  /** Display name of a player id (filled in by the scene). */
+  nameOf: (id: string) => string;
+}
+
+// Where the world server lives. In production this is set at build time
+// (VITE_SERVER_URL); locally it's the wrangler dev server on port 8787.
+export const SERVER_URL: string =
+  import.meta.env.VITE_SERVER_URL || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.hostname}:8787/ws`;

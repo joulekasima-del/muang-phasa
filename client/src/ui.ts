@@ -1,0 +1,618 @@
+// Everything drawn in HTML on top of the game: buttons, Khun Thong's guide,
+// signs, shopkeeper practice, table tools, settings, and the mobile joystick.
+
+import { bus, type App } from './app';
+import { t, bi, setUiLang, getUiLang, type StrKey } from './i18n';
+import { birdDataUrl } from './art';
+import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, type Phrase, type Dialog } from './content';
+import type { ZoneId, SignId, NpcId, Table } from './map';
+import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile } from './storage';
+import { QUESTS, progress, questState } from './quests';
+import { speak, chime } from './speech';
+import { runOnboarding } from './onboarding';
+
+import { esc } from './util';
+
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+
+let app: App;
+let bird = '';
+let currentZone: ZoneId | null = null;
+let seatedTable: Table | null = null;
+let interactKind: string | null = null;
+const zoneGreeted = new Map<string, number>();
+
+// ---------- Phrases ----------
+
+function phraseById(id: string): Phrase | undefined {
+  const [z, i] = id.split('.');
+  return PHRASES[z as ZoneId]?.[Number(i)];
+}
+
+function phraseHtml(id: string, compact = false) {
+  const p = phraseById(id);
+  if (!p) return '';
+  const learnTh = app.learning === 'th';
+  const main = learnTh ? p.th : p.en;
+  const pron = learnTh ? p.rom : p.enPron;
+  const mean = learnTh ? p.en : p.th;
+  const saved = loadNotebook().includes(id);
+  return `<div class="phrase${compact ? ' compact' : ''}">
+    <div class="p-text">
+      <div class="p-main" lang="${app.learning}">${esc(main)}</div>
+      ${app.settings.pron ? `<div class="p-pron">${esc(pron)}</div>` : ''}
+      <div class="p-mean">${esc(mean)}</div>
+    </div>
+    <div class="p-actions">
+      <button class="icon" data-say="${id}" title="Listen">🔊</button>
+      <button class="icon" data-save="${id}" title="Save">${saved ? '⭐' : '☆'}</button>
+    </div>
+  </div>`;
+}
+
+function zonePhraseIds(z: ZoneId) {
+  return PHRASES[z].map((_, i) => `${z}.${i}`);
+}
+
+/** Handles 🔊 and ☆ buttons anywhere inside `el`. */
+function wirePhraseButtons(el: HTMLElement) {
+  el.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.say) {
+      const p = phraseById(b.dataset.say);
+      if (p) {
+        speak(app.learning === 'th' ? p.th : p.en, app.learning);
+        progress('listen');
+      }
+    } else if (b.dataset.save) {
+      const nb = loadNotebook();
+      const id = b.dataset.save;
+      const i = nb.indexOf(id);
+      if (i >= 0) nb.splice(i, 1);
+      else {
+        nb.push(id);
+        progress('save');
+      }
+      saveNotebook(nb);
+      b.textContent = i >= 0 ? '☆' : '⭐';
+    } else if (b.dataset.speak) {
+      speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning);
+    }
+  });
+}
+
+// ---------- Toast from Khun Thong ----------
+
+let toastTimer = 0;
+function toast(html: string, ms = 7000, buttons: { label: string; onClick: () => void }[] = []) {
+  const el = $('#toast');
+  el.innerHTML = `<img src="${bird}" alt="" class="t-bird" /><div class="t-body">${html}${
+    buttons.length ? `<div class="t-btns">${buttons.map((b, i) => `<button data-tb="${i}">${b.label}</button>`).join('')}</div>` : ''
+  }</div><button class="t-x" aria-label="close">✕</button>`;
+  el.hidden = false;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  el.querySelector('.t-x')!.addEventListener('click', () => (el.hidden = true));
+  buttons.forEach((b, i) =>
+    el.querySelector(`[data-tb="${i}"]`)!.addEventListener('click', () => {
+      el.hidden = true;
+      b.onClick();
+    }),
+  );
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => (el.hidden = true), ms);
+}
+
+// ---------- Modal ----------
+
+function openModal(html: string, onClose?: () => void) {
+  const m = $('#modal');
+  m.querySelector('.modal-body')!.innerHTML = html;
+  m.hidden = false;
+  app.modalOpen = true;
+  app.joy.x = app.joy.y = 0;
+  const close = () => {
+    m.hidden = true;
+    app.modalOpen = false;
+    onClose?.();
+  };
+  (m.querySelector('.x') as HTMLButtonElement).onclick = close;
+  m.onclick = (e) => {
+    if (e.target === m) close();
+  };
+  return { body: m.querySelector<HTMLElement>('.modal-body')!, close };
+}
+
+// ---------- Guide (Khun Thong) ----------
+
+type GuideTab = 'phrases' | 'notebook' | 'quests' | 'tips' | 'help';
+
+function openGuide(tab: GuideTab = 'phrases', zone: ZoneId = currentZone ?? 'plaza') {
+  const tabs: [GuideTab, StrKey][] = [
+    ['phrases', 'tabPhrases'],
+    ['notebook', 'tabNotebook'],
+    ['quests', 'tabQuests'],
+    ['tips', 'tabTips'],
+    ['help', 'tabHelp'],
+  ];
+  const content = () => {
+    switch (tab) {
+      case 'phrases': {
+        const others = (Object.keys(PHRASES) as ZoneId[]).filter((z) => z !== zone);
+        return `<h3>${t('phrasesFor')} ${bi(ZONE_NAMES[zone])}</h3>
+          ${zonePhraseIds(zone)
+            .map((id) => phraseHtml(id))
+            .join('')}
+          <h4>${t('otherPlaces')}</h4>
+          <div class="chips">${others.map((z) => `<button class="chipbtn" data-zone="${z}">${bi(ZONE_NAMES[z])}</button>`).join('')}</div>`;
+      }
+      case 'notebook': {
+        const nb = loadNotebook();
+        return nb.length ? nb.map((id) => phraseHtml(id)).join('') : `<p class="empty">${t('notebookEmpty')}</p>`;
+      }
+      case 'quests': {
+        const s = questState();
+        return `<h3>${t('questsTitle')} <span class="stars">⭐ ${s.stars} ${t('stars')}</span></h3>
+          <ul class="quests">${QUESTS.map((q) => {
+            const p = s.prog[q.id] ?? 0;
+            const done = p >= q.need;
+            return `<li class="${done ? 'done' : ''}"><span>${done ? '✅' : '⬜'}</span>${bi(q)}<em>${p}/${q.need}</em></li>`;
+          }).join('')}</ul>`;
+      }
+      case 'tips': {
+        const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
+        return `<ul class="tips">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      }
+      case 'help':
+        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
+    }
+  };
+  const render = () => {
+    body.innerHTML = `<div class="g-head"><img src="${bird}" alt="" /><div><b>${t('guide')}</b><small>${
+      app.learning === 'th' ? 'Learning Thai 🇹🇭' : 'กำลังเรียนภาษาอังกฤษ 🇬🇧'
+    }</small></div></div>
+      <div class="tabs">${tabs.map(([id, k]) => `<button class="${id === tab ? 'on' : ''}" data-tab="${id}">${t(k)}</button>`).join('')}</div>
+      <div class="g-content">${content()}</div>`;
+  };
+  const { body } = openModal('');
+  render();
+  wirePhraseButtons(body);
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.tab) {
+      tab = b.dataset.tab as GuideTab;
+      render();
+    } else if (b?.dataset.zone) {
+      zone = b.dataset.zone as ZoneId;
+      render();
+    }
+  });
+}
+
+// ---------- Signs ----------
+
+function openSign(id: SignId) {
+  const s = SIGNS[id];
+  const other = getUiLang() === 'th' ? 'en' : 'th';
+  progress('sign');
+  const zonePhrases = id in PHRASES ? zonePhraseIds(id as ZoneId) : [];
+  const { body } = openModal(`<div class="sign">
+      <div class="sign-board"><h2>${esc(bi(s.title))}</h2><div class="sub">${esc(s.title[other])}</div></div>
+      <p>${esc(bi(s.body))}</p><p class="sub">${esc(s.body[other])}</p>
+      <div class="sign-say">
+        <button class="ghost small" data-speak="${esc(s.title[app.learning])}" data-lang="${app.learning}">🔊 ${esc(s.title[app.learning])}</button>
+      </div>
+      ${zonePhrases.length ? `<h4>${t('tryThese')}</h4>${zonePhrases.map((p) => phraseHtml(p, true)).join('')}` : ''}
+    </div>`);
+  wirePhraseButtons(body);
+}
+
+// ---------- Shopkeepers ----------
+
+function openNpc(id: NpcId) {
+  if (id === 'som') {
+    const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
+    const tip = list[Math.floor(Math.random() * list.length)];
+    openModal(`<div class="npc">
+      <h3>🌱 ${bi(NPC_NAMES.som)}</h3>
+      <p class="npc-say">${
+        getUiLang() === 'th' ? 'อ้าว มีแขกมาเยี่ยม! ลุงทำสวนมาหกสิบปี มีเรื่องจะเล่าให้ฟัง:' : "Ah, a visitor! Sixty years of gardening taught me this:"
+      }</p>
+      <div class="tipcard">💡 ${esc(tip)}</div>
+    </div>`);
+    return;
+  }
+  const d: Dialog = DIALOGS[id][app.learning];
+  let step = 0;
+  let feedback = '';
+  const { body } = openModal('');
+  const lineHtml = (l: { text: string; pron: string; mean: string }) => `
+    <div class="line"><div class="p-main" lang="${app.learning}">${esc(l.text)}
+      <button class="icon" data-speak="${esc(l.text)}" data-lang="${app.learning}">🔊</button></div>
+      ${app.settings.pron ? `<div class="p-pron">${esc(l.pron)}</div>` : ''}
+      <div class="p-mean">${esc(l.mean)}</div></div>`;
+  const render = () => {
+    if (step >= d.steps.length) {
+      body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(d.end)}
+        <p class="good">${t('wellDone')}</p>
+        <div class="ob-nav"><button class="ghost" data-again>${t('again')}</button></div></div>`;
+      speak(d.end.text, app.learning);
+      progress('npc');
+      return;
+    }
+    const s = d.steps[step];
+    body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(s.npc)}
+      <h4>${t('chooseReply')}</h4>
+      <div class="options">${s.options
+        .map((o, i) => `<button class="opt" data-opt="${i}"><span lang="${app.learning}">${esc(o.text)}</span>${app.settings.pron ? `<small>${esc(o.pron)}</small>` : ''}</button>`)
+        .join('')}</div>
+      ${feedback ? `<p class="bad">${feedback}</p>` : ''}</div>`;
+    speak(s.npc.text, app.learning);
+  };
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.speak) speak(b.dataset.speak, app.learning);
+    if (b.dataset.again) {
+      step = 0;
+      feedback = '';
+      render();
+    }
+    if (b.dataset.opt) {
+      const o = d.steps[step].options[Number(b.dataset.opt)];
+      if (o.ok) {
+        speak(o.text, app.learning);
+        step++;
+        feedback = '';
+        setTimeout(render, 900);
+      } else {
+        feedback = `${t('notQuite')} “${esc(o.mean)}” 🐦`;
+        render();
+      }
+    }
+  });
+  render();
+}
+
+// ---------- Table tools (conversation cards + half-half timer) ----------
+
+let timer: { start: number; first: 'th' | 'en' } | null = null;
+let timerInt = 0;
+let lastSeg = -1;
+const SEG = 10 * 60 * 1000;
+
+function sendTable(data: unknown) {
+  if (app.net.online) app.net.send({ t: 'table', data });
+  else onTableEvent(app.net.myId || 'me', data); // solo mode
+}
+
+function onTableEvent(from: string, data: unknown) {
+  if (!seatedTable) return;
+  const d = data as { k: string; i?: number; first?: 'th' | 'en' };
+  const who = from === app.net.myId || from === 'me' ? app.profile.name : app.nameOf(from);
+  if (d.k === 'card' && typeof d.i === 'number' && CARDS[d.i]) {
+    const c = CARDS[d.i];
+    const el = $('#tp-card');
+    el.hidden = false;
+    el.innerHTML = `<div class="tp-who">🃏 ${esc(who)} ${t('drewCard')}</div>
+      <div class="card-face">
+        <div lang="en">${esc(c.en)} <button class="icon" data-speak="${esc(c.en)}" data-lang="en">🔊</button></div>
+        <div lang="th">${esc(c.th)} <button class="icon" data-speak="${esc(c.th)}" data-lang="th">🔊</button></div>
+      </div>`;
+  } else if (d.k === 'timer') {
+    timer = { start: Date.now(), first: d.first === 'en' ? 'en' : 'th' };
+    lastSeg = -1;
+    renderTimer();
+  } else if (d.k === 'timerStop') {
+    timer = null;
+    renderTimer();
+  }
+}
+
+function renderTimer() {
+  const el = $('#tp-timer');
+  const btn = document.querySelector<HTMLButtonElement>('[data-tp="timer"]');
+  clearInterval(timerInt);
+  if (!timer) {
+    el.hidden = true;
+    if (btn) btn.textContent = `⏱ ${t('halfHalf')}`;
+    return;
+  }
+  if (btn) btn.textContent = `⏹ ${t('stopTimer')}`;
+  el.hidden = false;
+  const tick = () => {
+    if (!timer) return;
+    const el2 = Date.now() - timer.start;
+    const seg = Math.floor(el2 / SEG);
+    const lang = seg % 2 === 0 ? timer.first : timer.first === 'th' ? 'en' : 'th';
+    if (lastSeg !== -1 && seg !== lastSeg) {
+      chime();
+      toast(`<b>${t('switchLang')}</b> ${lang === 'th' ? t('thai') : t('english')}`, 5000);
+    }
+    lastSeg = seg;
+    const left = SEG - (el2 % SEG);
+    const mm = String(Math.floor(left / 60000)).padStart(2, '0');
+    const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, '0');
+    el.innerHTML = `<div class="timer ${lang}"><span>${t('nowSpeak')}</span><b>${lang === 'th' ? t('thai') : t('english')}</b><em>${mm}:${ss}</em></div>`;
+  };
+  tick();
+  timerInt = window.setInterval(tick, 1000);
+}
+
+function renderTablePanel() {
+  const el = $('#tablePanel');
+  if (!seatedTable) {
+    el.hidden = true;
+    timer = null;
+    clearInterval(timerInt);
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = `<div class="tp-head">🔒 ${t('privateTable')}</div>
+    ${seatedTable.kind === 'chess' ? `<div class="tp-note">${t('chessSoon')}</div>` : ''}
+    <div class="tp-btns">
+      <button data-tp="card">🃏 ${t('drawCard')}</button>
+      <button data-tp="timer">⏱ ${t('halfHalf')}</button>
+    </div>
+    <div class="tp-help">${t('halfHalfHelp')}</div>
+    <div id="tp-card" hidden></div>
+    <div id="tp-timer" hidden></div>`;
+}
+
+// ---------- Settings ----------
+
+function openSettings() {
+  const s = app.settings;
+  const tog = (k: 'pron' | 'names' | 'range' | 'deafen' | 'ptt', label: StrKey) =>
+    `<label class="toggle"><input type="checkbox" data-set="${k}" ${s[k] ? 'checked' : ''}/><span>${t(label)}</span></label>`;
+  const { body } = openModal(`<h3>⚙️ ${t('settings')}</h3>
+    <label class="row">${t('setUiLang')}
+      <select data-set="uiLang"><option value="th" ${s.uiLang === 'th' ? 'selected' : ''}>ไทย</option><option value="en" ${s.uiLang === 'en' ? 'selected' : ''}>English</option></select>
+    </label>
+    ${tog('pron', 'setPron')}
+    ${tog('names', 'setNames')}
+    ${tog('range', 'setRange')}
+    ${tog('ptt', 'setPtt')}
+    ${tog('deafen', 'setDeafen')}
+    <label class="row">${t('setVolume')}<input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"/></label>
+    <div class="ob-nav">
+      ${app.voice.enabled ? `<button class="ghost" data-leave>${t('voiceOff')}</button>` : ''}
+      <button class="ghost" data-edit>✏️ ${t('setEdit')}</button>
+    </div>`);
+  body.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    const k = el.dataset.set;
+    if (!k) return;
+    if (k === 'uiLang') {
+      s.uiLang = el.value as 'th' | 'en';
+      setUiLang(s.uiLang);
+      saveSettings(s);
+      refreshHud();
+      openSettings();
+      return;
+    }
+    if (k === 'volume') s.volume = Number(el.value);
+    else (s as unknown as Record<string, boolean>)[k] = el.checked;
+    saveSettings(s);
+    app.voice.setDeafened(s.deafen);
+    app.voice.setVolume(s.volume);
+    app.voice.setPtt(s.ptt);
+    refreshHud();
+  });
+  body.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.leave !== undefined) {
+      app.voice.disable();
+      bus.emit('myStatus');
+      refreshHud();
+      openSettings();
+    }
+    if (b?.dataset.edit !== undefined) {
+      $('#modal').hidden = true;
+      const p = await runOnboarding(loadProfile());
+      saveProfile(p);
+      location.reload();
+    }
+  });
+}
+
+// ---------- HUD ----------
+
+function refreshHud() {
+  $('#zoneChip').textContent = `📍 ${bi(ZONE_NAMES[currentZone ?? 'town'])}`;
+  const v = app.voice;
+  const vb = $('#btnVoice');
+  const mic = $('#btnMic');
+  vb.hidden = v.enabled;
+  vb.textContent = `🎙 ${t('voiceOn')}`;
+  mic.hidden = !v.enabled;
+  mic.classList.toggle('muted', v.muted);
+  mic.classList.toggle('ptt', v.ptt && !v.muted);
+  mic.classList.toggle('live', v.transmitting);
+  mic.innerHTML = `<span>${v.muted ? '🔇' : '🎙'}</span><small>${v.muted ? t('unmute') : v.ptt ? 'Hold / V' : t('mute')}</small>`;
+  const a = $('#btnAction');
+  a.hidden = !interactKind;
+  if (interactKind) a.textContent = `${t(interactKind as StrKey)} (E)`;
+  setCount();
+}
+
+let lastCount = 1;
+function setCount(n = lastCount) {
+  lastCount = n;
+  const chip = $('#netChip');
+  if (app.net.stopped) chip.textContent = `⛔ ${t('full')}`;
+  else if (app.net.online) chip.innerHTML = `🟢 ${n}<span class="lbl"> ${t('online')}</span>`;
+  else chip.innerHTML = `⚪<span class="lbl"> ${t('offline')}</span>`;
+}
+
+// ---------- Mobile joystick ----------
+
+function setupJoystick() {
+  const game = $('#game');
+  const base = $('#joy');
+  const knob = $('#joyKnob');
+  let pid: number | null = null;
+  let ox = 0,
+    oy = 0;
+  const R = 44;
+  game.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || pid !== null || app.modalOpen) return;
+    pid = e.pointerId;
+    ox = e.clientX;
+    oy = e.clientY;
+    base.style.left = `${ox}px`;
+    base.style.top = `${oy}px`;
+    knob.style.transform = 'translate(-50%,-50%)';
+    base.hidden = false;
+    app.voice.resumeAudio();
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pid) return;
+    let dx = e.clientX - ox,
+      dy = e.clientY - oy;
+    const d = Math.hypot(dx, dy);
+    if (d > R) {
+      dx = (dx / d) * R;
+      dy = (dy / d) * R;
+    }
+    knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    app.joy.x = dx / R;
+    app.joy.y = dy / R;
+  });
+  const end = (e: PointerEvent) => {
+    if (e.pointerId !== pid) return;
+    pid = null;
+    base.hidden = true;
+    app.joy.x = app.joy.y = 0;
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+}
+
+// ---------- Init ----------
+
+export function initUI(a: App) {
+  app = a;
+  bird = birdDataUrl(4);
+  const ui = $('#ui');
+  ui.innerHTML = `
+    <div class="top">
+      <div class="chip" id="zoneChip"></div>
+      <div class="chip" id="netChip"></div>
+      <div class="grow"></div>
+      <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
+      <button class="round" id="btnSettings" title="Settings">⚙️</button>
+    </div>
+    <div id="tablePanel" class="panel" hidden></div>
+    <div id="toast" hidden></div>
+    <div class="bottom">
+      <button id="btnVoice" class="pill"></button>
+      <button id="btnMic" class="round big" hidden></button>
+      <div class="grow"></div>
+      <button id="btnAction" class="action" hidden></button>
+    </div>`;
+
+  $('#btnGuide').addEventListener('click', () => openGuide());
+  $('#btnSettings').addEventListener('click', openSettings);
+  $('#btnAction').addEventListener('click', () => bus.emit('action'));
+  $('#btnVoice').addEventListener('click', async () => {
+    const ok = await app.voice.enable();
+    if (!ok) {
+      toast(t('micDenied'), 8000);
+      return;
+    }
+    app.voice.setDeafened(app.settings.deafen);
+    app.voice.setVolume(app.settings.volume);
+    app.voice.setPtt(app.settings.ptt);
+    bus.emit('myStatus');
+    refreshHud();
+  });
+  const mic = $('#btnMic');
+  mic.addEventListener('click', () => {
+    if (app.voice.ptt) return;
+    app.voice.setMuted(!app.voice.muted);
+    bus.emit('myStatus');
+    refreshHud();
+  });
+  mic.addEventListener('pointerdown', () => {
+    if (!app.voice.ptt) return;
+    app.voice.setPttHeld(true);
+    refreshHud();
+  });
+  const release = () => {
+    if (!app.voice.ptt || !app.voice.pttHeld) return;
+    app.voice.setPttHeld(false);
+    refreshHud();
+  };
+  mic.addEventListener('pointerup', release);
+  mic.addEventListener('pointerleave', release);
+  wirePhraseButtons($('#toast'));
+  wirePhraseButtons($('#tablePanel'));
+  $('#tablePanel').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.tp === 'card') {
+      sendTable({ k: 'card', i: Math.floor(Math.random() * CARDS.length) });
+      progress('card');
+    } else if (b?.dataset.tp === 'timer') {
+      sendTable(timer ? { k: 'timerStop' } : { k: 'timer', first: 'th' });
+    }
+  });
+
+  app.net.on('table', (m) => onTableEvent(m.from, m.data));
+  app.net.onConn(() => setCount());
+  app.net.on('full', () => setCount());
+
+  bus.on('toggleMute', () => {
+    if (!app.voice.enabled) return;
+    app.voice.setMuted(!app.voice.muted);
+    bus.emit('myStatus');
+    refreshHud();
+  });
+  bus.on('openGuide', () => openGuide());
+  bus.on('count', (n: number) => setCount(n));
+  bus.on('interact', (k: string | null) => {
+    interactKind = k;
+    refreshHud();
+  });
+  bus.on('sign', (id: SignId) => openSign(id));
+  bus.on('npc', (id: NpcId) => openNpc(id));
+  bus.on('seated', (tb: Table | null) => {
+    seatedTable = tb;
+    renderTablePanel();
+    if (tb) progress('sit');
+  });
+  bus.on('toast', (k: StrKey) => toast(t(k)));
+  bus.on('hintNoVoice', (name: string) => toast(`${esc(name)} ${t('noVoiceYet')}`));
+  bus.on('questDone', (q: { en: string; th: string }) => toast(`⭐ <b>${t('questDone')}</b><br/>${esc(bi(q))}`, 5000));
+  bus.on('zone', (z: ZoneId | null) => {
+    currentZone = z;
+    refreshHud();
+    if (!z) return;
+    if (z === 'tea') progress('visit_tea');
+    const last = zoneGreeted.get(z) ?? 0;
+    if (Date.now() - last < 3 * 60 * 1000) return;
+    zoneGreeted.set(z, Date.now());
+    const ids = zonePhraseIds(z).slice(0, 2);
+    toast(
+      `<b>${t('welcomeTo')} ${bi(ZONE_NAMES[z])}!</b> ${t('tryThese')}${ids.map((id) => phraseHtml(id, true)).join('')}`,
+      9000,
+      [{ label: `📖 ${t('seePhrases')}`, onClick: () => openGuide('phrases', z) }],
+    );
+  });
+
+  setupJoystick();
+  refreshHud();
+
+  // Welcome back message
+  setTimeout(() => {
+    const learnTh = app.learning === 'th';
+    toast(
+      learnTh
+        ? `Welcome to <b>Muang Phasa</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and walk up to someone to say <b>สวัสดี</b>. Tap me any time for help.`
+        : `ยินดีต้อนรับสู่ <b>เมืองภาษา</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วเดินไปทักทายคนอื่นด้วยคำว่า <b>Hello!</b> แตะฉันได้ตลอดถ้าต้องการความช่วยเหลือ`,
+      9000,
+    );
+  }, 800);
+}

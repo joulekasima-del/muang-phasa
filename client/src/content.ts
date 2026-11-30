@@ -1,0 +1,290 @@
+// Learning content for Khun Thong (ขุนทอง), the guide bird.
+// Every phrase works both ways:
+//   English speakers learning Thai see  th + rom (romanised Thai) + en (meaning)
+//   Thai speakers learning English see en + enPron (Thai-script reading) + th (meaning)
+
+import type { ZoneId, SignId, NpcId } from './map';
+
+export interface Phrase {
+  en: string;
+  th: string;
+  rom: string; // how to say the Thai, for English speakers
+  enPron: string; // how to say the English, written in Thai script
+}
+export interface Bi {
+  en: string;
+  th: string;
+}
+
+export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
+  town: { en: 'Muang Phasa', th: 'เมืองภาษา' },
+  plaza: { en: 'Spirit Tree Plaza', th: 'ลานต้นไม้ศักดิ์สิทธิ์' },
+  garden: { en: 'Lotus Temple Garden', th: 'สวนบัววัดเก่า' },
+  tea: { en: 'Afternoon Tea Sala', th: 'ศาลาน้ำชายามบ่าย' },
+  chess: { en: 'Chess Pavilion', th: 'ศาลาหมากรุก' },
+  ramen: { en: 'Night Ramen Stall', th: 'ร้านราเมนริมคลอง' },
+  canal: { en: 'Floating Market Canal', th: 'คลองตลาดน้ำ' },
+};
+
+export const PHRASES: Record<ZoneId, Phrase[]> = {
+  plaza: [
+    { en: 'Hello!', th: 'สวัสดีครับ / ค่ะ', rom: 'sà-wàt-dee kráp / kâ', enPron: 'เฮล-โล' },
+    { en: "What's your name?", th: 'คุณชื่ออะไร', rom: 'kun chêu à-rai', enPron: 'วอทส์ ยัวร์ เนม' },
+    { en: 'Nice to meet you.', th: 'ยินดีที่ได้รู้จัก', rom: 'yin-dee têe dâai rúu-jàk', enPron: 'ไนซ์ ทู มีท ยู' },
+    { en: 'Where are you from?', th: 'คุณมาจากไหน', rom: 'kun maa jàak nǎi', enPron: 'แวร์ อาร์ ยู ฟรอม' },
+    { en: 'Have you eaten yet?', th: 'กินข้าวหรือยัง', rom: 'gin kâao rʉ̌ʉ yang', enPron: 'แฮฟ ยู อีทเท่น เย็ท' },
+  ],
+  tea: [
+    { en: 'One Thai iced tea, please.', th: 'ขอชาเย็นหนึ่งแก้ว', rom: 'kǒr chaa-yen nʉ̀ng gâew', enPron: 'วัน ไท ไอซ์-ที พลีส' },
+    { en: 'Less sweet, please.', th: 'หวานน้อย', rom: 'wǎan nói', enPron: 'เลส สวีท พลีส' },
+    { en: 'How much is it?', th: 'เท่าไหร่ครับ / คะ', rom: 'tâo-rài kráp / ká', enPron: 'ฮาว มัช อีส อิท' },
+    { en: 'This is delicious!', th: 'อร่อยมาก', rom: 'à-ròi mâak', enPron: 'ดิส อีส ดิ-ลิช-เชิส' },
+  ],
+  garden: [
+    { en: 'The weather is nice today.', th: 'วันนี้อากาศดี', rom: 'wan-née aa-gàat dee', enPron: 'เดอะ เวท-เธอร์ อีส ไนซ์ ทู-เดย์' },
+    { en: 'What do you like to do?', th: 'คุณชอบทำอะไร', rom: 'kun chôp tam à-rai', enPron: 'วอท ดู ยู ไลค์ ทู ดู' },
+    { en: 'The flowers are so pretty!', th: 'ดอกไม้สวยจัง', rom: 'dòk-máai sǔay jang', enPron: 'เดอะ ฟลาว-เวอร์ส อาร์ โซ พริท-ตี้' },
+    { en: "Let's take a photo.", th: 'ถ่ายรูปกันเถอะ', rom: 'tàai rûup gan tə̀', enPron: 'เล็ทส์ เทค อะ โฟ-โต้' },
+  ],
+  ramen: [
+    { en: 'One bowl of ramen, please.', th: 'ขอราเมนหนึ่งชาม', rom: 'kǒr raa-men nʉ̀ng chaam', enPron: 'วัน โบวล์ ออฟ รา-เมน พลีส' },
+    { en: 'Not spicy, please.', th: 'ไม่เผ็ด', rom: 'mâi pèt', enPron: 'น็อท สไป-ซี่ พลีส' },
+    { en: 'A little spicy.', th: 'เผ็ดนิดหน่อย', rom: 'pèt nít-nòi', enPron: 'อะ ลิท-เทิล สไป-ซี่' },
+    { en: 'The bill, please.', th: 'เช็คบิลครับ / ค่ะ', rom: 'chék bin kráp / kâ', enPron: 'เดอะ บิล พลีส' },
+  ],
+  chess: [
+    { en: 'Do you want to play?', th: 'อยากเล่นด้วยกันไหม', rom: 'yàak lên dûay-gan mǎi', enPron: 'ดู ยู วอนท์ ทู เพลย์' },
+    { en: 'Your turn.', th: 'ตาคุณ', rom: 'taa kun', enPron: 'ยัวร์ เทิร์น' },
+    { en: 'You play really well!', th: 'เล่นเก่งมาก', rom: 'lên gèng mâak', enPron: 'ยู เพลย์ เรีย-ลี่ เวล' },
+    { en: 'Checkmate!', th: 'รุกฆาต', rom: 'rúk-kâat', enPron: 'เช็ค-เมท' },
+  ],
+  canal: [
+    { en: 'How much is this?', th: 'อันนี้เท่าไหร่', rom: 'an-née tâo-rài', enPron: 'ฮาว มัช อีส ดิส' },
+    { en: 'Can you give me a discount?', th: 'ลดหน่อยได้ไหม', rom: 'lót nòi dâai mǎi', enPron: 'แคน ยู กิฟ มี อะ ดิส-เคานท์' },
+    { en: "I'll take this one.", th: 'เอาอันนี้', rom: 'ao an-née', enPron: 'ไอล์ เทค ดิส วัน' },
+    { en: 'Mango sticky rice', th: 'ข้าวเหนียวมะม่วง', rom: 'kâao-nǐao má-mûang', enPron: 'แมง-โก้ สติก-กี้ ไรซ์' },
+  ],
+};
+
+/** Conversation cards drawn at tables — always shown in both languages. */
+export const CARDS: Bi[] = [
+  { en: 'What food do you miss most when you travel?', th: 'เวลาเดินทาง คุณคิดถึงอาหารอะไรที่สุด' },
+  { en: 'Why are you learning this language?', th: 'ทำไมคุณถึงเรียนภาษานี้' },
+  { en: 'What did you do last weekend?', th: 'สุดสัปดาห์ที่แล้วคุณทำอะไร' },
+  { en: 'Tea or coffee? Why?', th: 'ชาหรือกาแฟ? เพราะอะไร' },
+  { en: 'Describe your hometown in three words.', th: 'อธิบายบ้านเกิดของคุณด้วยคำสามคำ' },
+  { en: 'Is there a word in your language that is hard to translate?', th: 'มีคำไหนในภาษาของคุณที่แปลยากบ้าง' },
+  { en: 'What is your dream trip?', th: 'ทริปในฝันของคุณคือที่ไหน' },
+  { en: 'Spicy food: love it or no thanks?', th: 'อาหารเผ็ด ชอบหรือไม่ไหว' },
+  { en: 'What festival do you love most?', th: 'เทศกาลที่คุณชอบที่สุดคืออะไร' },
+  { en: 'If you could live anywhere, where would it be?', th: 'ถ้าเลือกอยู่ที่ไหนก็ได้ คุณจะอยู่ที่ไหน' },
+  { en: 'What does your morning look like?', th: 'ตอนเช้าของคุณเป็นยังไงบ้าง' },
+  { en: 'Teach me one word you love.', th: 'สอนคำที่คุณชอบให้หนึ่งคำหน่อย' },
+  { en: 'What movie or series do you recommend?', th: 'แนะนำหนังหรือซีรีส์สักเรื่องหน่อย' },
+  { en: 'What surprised you most about the other culture?', th: 'อะไรในอีกวัฒนธรรมที่ทำให้คุณแปลกใจที่สุด' },
+  { en: 'What music are you listening to these days?', th: 'ช่วงนี้ฟังเพลงอะไรอยู่' },
+  { en: 'What is the best meal you have ever had?', th: 'มื้ออาหารที่อร่อยที่สุดที่เคยกินคืออะไร' },
+  { en: 'What do you do to relax?', th: 'คุณทำอะไรเพื่อผ่อนคลาย' },
+  { en: 'Tell me about a funny language mistake you made.', th: 'เล่าเรื่องตลกตอนพูดภาษาผิดให้ฟังหน่อย' },
+  { en: 'Beach or mountains?', th: 'ทะเลหรือภูเขา' },
+  { en: 'What is something you want to learn this year?', th: 'ปีนี้อยากเรียนรู้อะไรใหม่ๆ บ้าง' },
+];
+
+/** Culture tips, written in the reader's own language about the culture they're learning. */
+export const TIPS: { forEnglishSpeakers: string[]; forThaiSpeakers: string[] } = {
+  forEnglishSpeakers: [
+    'End sentences with ครับ (kráp) if you are male, or ค่ะ (kâ) if you are female. It makes everything polite.',
+    'The wai 🙏 (palms together, small bow) is used to greet, thank and apologise. Younger people usually wai first.',
+    'Thai has 5 tones. ใกล้ (glâi, near) and ไกล (glai, far) differ only by tone, so listen closely!',
+    'Most Thais have a short nickname, like Ploy, Bank or Mint. It is normal to ask "What\'s your nickname?" (ชื่อเล่นอะไร).',
+    'ไม่เป็นไร (mâi bpen rai), "no worries", is almost a philosophy. Use it when someone apologises.',
+    '"Have you eaten yet?" (กินข้าวหรือยัง) is a friendly greeting, a bit like "How are you?"',
+    'Address people older than you as พี่ (pîi) + their name, and younger people as น้อง (nóng).',
+  ],
+  forThaiSpeakers: [
+    'เวลาฝรั่งถามว่า "How are you?" ตอบสั้นๆ ได้เลยว่า "Good, thanks! And you?" ไม่ต้องเล่ายาว',
+    '"What do you do?" แปลว่า "คุณทำงานอะไร" ไม่ใช่ "คุณกำลังทำอะไรอยู่"',
+    'อายุ น้ำหนัก และเงินเดือน ถือเป็นเรื่องส่วนตัวในวัฒนธรรมตะวันตก ไม่ควรถามตอนเพิ่งรู้จักกัน',
+    '"Please" และ "Thank you" ใช้บ่อยมาก ทำหน้าที่คล้าย ครับ/ค่ะ ในภาษาไทย',
+    'เวลาคุยกัน คนตะวันตกมักสบตา ถือว่าแสดงความจริงใจและตั้งใจฟัง',
+    'คุยเรื่องอากาศเป็น small talk ที่ปลอดภัยที่สุด ลองพูดว่า "Lovely weather today!"',
+    'ภาษาอังกฤษไม่มีวรรณยุกต์แบบไทย แต่ "เน้นเสียง" สำคัญมาก เช่น PHO-to กับ pho-TO-gra-pher',
+  ],
+};
+
+export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
+  plaza: {
+    title: ZONE_NAMES.plaza,
+    body: {
+      en: 'The Spirit Tree understands every language. Make a wish, in the language you are learning!',
+      th: 'ต้นไม้ศักดิ์สิทธิ์ฟังเข้าใจทุกภาษา ลองอธิษฐานด้วยภาษาที่คุณกำลังเรียนดูสิ!',
+    },
+  },
+  garden: {
+    title: ZONE_NAMES.garden,
+    body: { en: 'A quiet garden beside the old temple. Sit with a friend and practise slowly.', th: 'สวนเงียบสงบข้างวัดเก่า นั่งคุยกับเพื่อนแล้วค่อยๆ ฝึกกันนะ' },
+  },
+  tea: {
+    title: ZONE_NAMES.tea,
+    body: { en: "Auntie Noi has poured tea here for a hundred years (she won't tell you her age).", th: 'ป้าน้อยชงชาที่นี่มาร้อยปีแล้ว (แต่ป้าไม่ยอมบอกอายุหรอกนะ)' },
+  },
+  chess: {
+    title: ZONE_NAMES.chess,
+    body: { en: 'Five tables for friendly games. Real chess boards arrive in the next update!', th: 'โต๊ะ 5 ตัวสำหรับเล่นกันสนุกๆ กระดานหมากรุกจริงจะมาในอัปเดตหน้า!' },
+  },
+  ramen: {
+    title: ZONE_NAMES.ramen,
+    body: { en: "Chef Ken's stall opens when the lanterns glow. Spicy or not? Your call.", th: 'ร้านของเชฟเคนเปิดเมื่อโคมไฟส่องแสง เผ็ดหรือไม่เผ็ด แล้วแต่คุณเลย' },
+  },
+  canal: {
+    title: ZONE_NAMES.canal,
+    body: { en: 'Boats bring fruit from faraway lands. Practise bargaining here!', th: 'เรือนำผลไม้มาจากแดนไกล มาฝึกต่อราคากันที่นี่!' },
+  },
+  rooms: {
+    title: { en: 'Lantern Houses (coming soon)', th: 'บ้านโคมไฟ (เร็วๆ นี้)' },
+    body: {
+      en: 'Hangout rooms and classrooms for Thai and English teachers will open beyond this gate.',
+      th: 'ห้องนั่งเล่นและห้องเรียนสำหรับครูสอนภาษาไทยและภาษาอังกฤษ จะเปิดหลังประตูนี้',
+    },
+  },
+};
+
+// ---------- NPC practice dialogues ----------
+
+export interface Line {
+  text: string;
+  pron: string;
+  mean: string;
+}
+export interface Option extends Line {
+  ok: boolean;
+}
+export interface Dialog {
+  name: Bi;
+  steps: { npc: Line; options: Option[] }[];
+  end: Line;
+}
+
+/** Dialogues are keyed by the language the player is LEARNING. */
+export const DIALOGS: Record<'noi' | 'ken', Record<'th' | 'en', Dialog>> = {
+  noi: {
+    th: {
+      name: { en: 'Auntie Noi', th: 'ป้าน้อย' },
+      steps: [
+        {
+          npc: { text: 'สวัสดีจ้า รับอะไรดีจ๊ะ', pron: 'sà-wàt-dee jâa, ráp à-rai dee já', mean: 'Hello dear! What would you like?' },
+          options: [
+            { text: 'ขอชาเย็นหนึ่งแก้วครับ / ค่ะ', pron: 'kǒr chaa-yen nʉ̀ng gâew', mean: 'One Thai iced tea, please.', ok: true },
+            { text: 'ไม่เผ็ด', pron: 'mâi pèt', mean: 'Not spicy.', ok: false },
+            { text: 'รุกฆาต', pron: 'rúk-kâat', mean: 'Checkmate!', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'หวานปกติไหมจ๊ะ', pron: 'wǎan bpòk-gà-tì mǎi já', mean: 'Normal sweetness?' },
+          options: [
+            { text: 'ตาคุณ', pron: 'taa kun', mean: 'Your turn.', ok: false },
+            { text: 'หวานน้อยครับ / ค่ะ', pron: 'wǎan nói', mean: 'Less sweet, please.', ok: true },
+            { text: 'เช็คบิล', pron: 'chék bin', mean: 'The bill, please.', ok: false },
+          ],
+        },
+      ],
+      end: { text: 'ได้เลยจ้า ห้าสิบบาทจ้า', pron: 'dâai ləəi jâa, hâa-sìp bàat jâa', mean: "Sure thing! That's 50 baht." },
+    },
+    en: {
+      name: { en: 'Auntie Noi', th: 'ป้าน้อย' },
+      steps: [
+        {
+          npc: { text: 'Good afternoon! What can I get you?', pron: 'กู๊ด อาฟ-เตอร์-นูน! วอท แคน ไอ เก็ท ยู', mean: 'สวัสดีตอนบ่าย! รับอะไรดีคะ' },
+          options: [
+            { text: 'Checkmate!', pron: 'เช็ค-เมท', mean: 'รุกฆาต!', ok: false },
+            { text: 'One Thai iced tea, please.', pron: 'วัน ไท ไอซ์-ที พลีส', mean: 'ขอชาเย็นหนึ่งแก้ว', ok: true },
+            { text: 'Where are you from?', pron: 'แวร์ อาร์ ยู ฟรอม', mean: 'คุณมาจากไหน', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'Would you like it sweet?', pron: 'วู้ด ยู ไลค์ อิท สวีท', mean: 'เอาหวานไหมคะ' },
+          options: [
+            { text: 'Less sweet, please.', pron: 'เลส สวีท พลีส', mean: 'หวานน้อย', ok: true },
+            { text: 'Your turn.', pron: 'ยัวร์ เทิร์น', mean: 'ตาคุณ', ok: false },
+            { text: 'Not spicy, please.', pron: 'น็อท สไป-ซี่ พลีส', mean: 'ไม่เผ็ด', ok: false },
+          ],
+        },
+      ],
+      end: { text: "Here you go! That's 50 baht.", pron: 'เฮียร์ ยู โก! แดทส์ ฟิฟ-ตี้ บาท', mean: 'ได้แล้วค่ะ! ห้าสิบบาทค่ะ' },
+    },
+  },
+  ken: {
+    th: {
+      name: { en: 'Chef Ken', th: 'เชฟเคน' },
+      steps: [
+        {
+          npc: { text: 'ยินดีต้อนรับครับ รับราเมนไหมครับ', pron: 'yin-dee dtôn-ráp kráp, ráp raa-men mǎi kráp', mean: 'Welcome! Would you like some ramen?' },
+          options: [
+            { text: 'วันนี้อากาศดี', pron: 'wan-née aa-gàat dee', mean: 'The weather is nice today.', ok: false },
+            { text: 'หวานน้อย', pron: 'wǎan nói', mean: 'Less sweet.', ok: false },
+            { text: 'ขอราเมนหนึ่งชามครับ / ค่ะ', pron: 'kǒr raa-men nʉ̀ng chaam', mean: 'One bowl of ramen, please.', ok: true },
+          ],
+        },
+        {
+          npc: { text: 'เผ็ดไหมครับ', pron: 'pèt mǎi kráp', mean: 'Spicy?' },
+          options: [
+            { text: 'เผ็ดนิดหน่อย', pron: 'pèt nít-nòi', mean: 'A little spicy.', ok: true },
+            { text: 'ไม่เผ็ด', pron: 'mâi pèt', mean: 'Not spicy.', ok: true },
+            { text: 'ยินดีที่ได้รู้จัก', pron: 'yin-dee têe dâai rúu-jàk', mean: 'Nice to meet you.', ok: false },
+          ],
+        },
+      ],
+      end: { text: 'รอสักครู่นะครับ!', pron: 'ror sàk-krûu ná kráp', mean: 'Just a moment, please!' },
+    },
+    en: {
+      name: { en: 'Chef Ken', th: 'เชฟเคน' },
+      steps: [
+        {
+          npc: { text: 'Welcome! Ramen tonight?', pron: 'เวล-คัม! รา-เมน ทู-ไนท์', mean: 'ยินดีต้อนรับ! คืนนี้รับราเมนไหมครับ' },
+          options: [
+            { text: 'One bowl of ramen, please.', pron: 'วัน โบวล์ ออฟ รา-เมน พลีส', mean: 'ขอราเมนหนึ่งชาม', ok: true },
+            { text: 'The flowers are so pretty!', pron: 'เดอะ ฟลาว-เวอร์ส อาร์ โซ พริท-ตี้', mean: 'ดอกไม้สวยจัง', ok: false },
+            { text: 'Less sweet, please.', pron: 'เลส สวีท พลีส', mean: 'หวานน้อย', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'Do you want it spicy?', pron: 'ดู ยู วอนท์ อิท สไป-ซี่', mean: 'เอาเผ็ดไหมครับ' },
+          options: [
+            { text: 'Nice to meet you.', pron: 'ไนซ์ ทู มีท ยู', mean: 'ยินดีที่ได้รู้จัก', ok: false },
+            { text: 'A little spicy.', pron: 'อะ ลิท-เทิล สไป-ซี่', mean: 'เผ็ดนิดหน่อย', ok: true },
+            { text: 'Not spicy, please.', pron: 'น็อท สไป-ซี่ พลีส', mean: 'ไม่เผ็ด', ok: true },
+          ],
+        },
+      ],
+      end: { text: 'Coming right up!', pron: 'คัม-มิ่ง ไรท์ อัพ', mean: 'ได้เลยครับ เดี๋ยวมา!' },
+    },
+  },
+};
+
+export const NPC_NAMES: Record<NpcId, Bi> = {
+  noi: { en: 'Auntie Noi', th: 'ป้าน้อย' },
+  ken: { en: 'Chef Ken', th: 'เชฟเคน' },
+  som: { en: 'Uncle Som the gardener', th: 'ลุงส้ม คนสวน' },
+};
+
+export const COUNTRIES = [
+  'Thailand',
+  'United States',
+  'United Kingdom',
+  'Australia',
+  'Canada',
+  'Ireland',
+  'New Zealand',
+  'Philippines',
+  'India',
+  'Singapore',
+  'Germany',
+  'France',
+  'Netherlands',
+  'Japan',
+  'China',
+  'South Korea',
+  'Laos',
+  'Myanmar',
+  'Other',
+];
