@@ -72,6 +72,21 @@ Then open <http://localhost:5173>. Open a second browser (or a private window) t
 - **Phase 3**: ✅ hangout rooms (Lantern Houses) · ✅ mute / block · teacher classroom rental and booking, friends list, reporting / moderation.
 - Real pixel art (asset packs or commissioned), maps in the Tiled editor, ambient music.
 
+## Pronunciation recordings
+
+Every phrase, shopkeeper line, conversation card and sign title has a natural-sounding
+recording in `client/public/audio/` (Thai: Niwat, English: Ava, neural voices from the free
+Microsoft Edge read-aloud service via [edge-tts](https://github.com/rany2/edge-tts)).
+The game plays these; anything without a recording falls back to the browser's own voice
+(never an English voice reading Thai).
+
+After adding or changing phrases, record the new ones (existing files are kept):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install edge-tts   # once
+npm run audio
+```
+
 ## Project layout
 
 ```

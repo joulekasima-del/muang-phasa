@@ -3,11 +3,15 @@
   "private": true,
   "version": "0.1.0",
   "description": "Muang Phasa (เมืองภาษา) — a cozy pixel-art town for Thai ⇄ English language exchange",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
-    "typecheck": "npm run typecheck -w client && npm run typecheck -w server"
+    "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
+    "audio": "node --experimental-strip-types --no-warnings scripts/audio-list.ts > scripts/.audio-list.json && .venv/bin/python scripts/make_audio.py scripts/.audio-list.json client/public/audio"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

@@ -31,6 +31,7 @@ const S = {
   switchLang: { en: 'Time to switch languages!', th: 'ได้เวลาสลับภาษาแล้ว!' },
   drewCard: { en: 'drew a card', th: 'จั่วการ์ด' },
   watch: { en: 'Watch', th: 'ดู' },
+  noVoice: { en: "This device has no voice for that language, so it can't read it aloud.", th: 'อุปกรณ์นี้ไม่มีเสียงอ่านสำหรับภาษานี้ จึงอ่านออกเสียงไม่ได้' },
   tabToday: { en: 'Today', th: 'วันนี้' },
   tabReview: { en: 'Review', th: 'ทบทวน' },
   wordOfDay: { en: 'Word of the day', th: 'คำศัพท์ประจำวัน' },
