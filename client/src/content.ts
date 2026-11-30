@@ -24,6 +24,11 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   chess: { en: 'Chess Pavilion', th: 'ศาลาหมากรุก' },
   ramen: { en: 'Night Ramen Stall', th: 'ร้านราเมนริมคลอง' },
   canal: { en: 'Floating Market Canal', th: 'คลองตลาดน้ำ' },
+  houses: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
+  reading: { en: 'Lantern Library', th: 'ห้องสมุดโคมไฟ' },
+  karaoke: { en: 'Karaoke Room', th: 'ห้องคาราโอเกะ' },
+  lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
+  study: { en: 'Study Room', th: 'ห้องติวหนังสือ' },
 };
 
 export const PHRASES: Record<ZoneId, Phrase[]> = {
@@ -57,6 +62,36 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { en: 'Your turn.', th: 'ตาคุณ', rom: 'taa kun', enPron: 'ยัวร์ เทิร์น' },
     { en: 'You play really well!', th: 'เล่นเก่งมาก', rom: 'lên gèng mâak', enPron: 'ยู เพลย์ เรีย-ลี่ เวล' },
     { en: 'Checkmate!', th: 'รุกฆาต', rom: 'rúk-kâat', enPron: 'เช็ค-เมท' },
+  ],
+  houses: [
+    { en: 'Can I join you?', th: 'ขอเข้าไปด้วยได้ไหม', rom: 'kǒr kâo bpai dûay dâai mǎi', enPron: 'แคน ไอ จอยน์ ยู' },
+    { en: 'Come in!', th: 'เข้ามาเลย', rom: 'kâo maa ləəi', enPron: 'คัม อิน' },
+    { en: 'Where are you going?', th: 'ไปไหน', rom: 'bpai nǎi', enPron: 'แวร์ อาร์ ยู โก-อิ้ง' },
+    { en: 'See you later!', th: 'แล้วเจอกัน', rom: 'láew jəə gan', enPron: 'ซี ยู เล-เทอร์' },
+  ],
+  reading: [
+    { en: 'What are you reading?', th: 'อ่านอะไรอยู่', rom: 'àan à-rai yùu', enPron: 'วอท อาร์ ยู รีด-ดิ้ง' },
+    { en: 'Do you like reading?', th: 'ชอบอ่านหนังสือไหม', rom: 'chôp àan nǎng-sʉ̌ʉ mǎi', enPron: 'ดู ยู ไลค์ รีด-ดิ้ง' },
+    { en: 'Can you recommend a book?', th: 'แนะนำหนังสือหน่อยได้ไหม', rom: 'náe-nam nǎng-sʉ̌ʉ nòi dâai mǎi', enPron: 'แคน ยู เรค-คอม-เมนด์ อะ บุ๊ค' },
+    { en: 'What does this word mean?', th: 'คำนี้แปลว่าอะไร', rom: 'kam née bplae wâa à-rai', enPron: 'วอท ดัส ดิส เวิร์ด มีน' },
+  ],
+  karaoke: [
+    { en: "Let's sing together!", th: 'ร้องเพลงด้วยกันเถอะ', rom: 'róng pleng dûay-gan tə̀', enPron: 'เล็ทส์ ซิง ทู-เก็ธ-เธอร์' },
+    { en: "What's your favourite song?", th: 'เพลงโปรดของคุณคือเพลงอะไร', rom: 'pleng bpròht kǒng kun keu pleng à-rai', enPron: 'วอทส์ ยัวร์ เฟ-เวอ-ริท ซอง' },
+    { en: 'You sing so well!', th: 'ร้องเพลงเพราะมาก', rom: 'róng pleng práw mâak', enPron: 'ยู ซิง โซ เวล' },
+    { en: 'One more song!', th: 'อีกเพลง!', rom: 'ìik pleng', enPron: 'วัน มอร์ ซอง' },
+  ],
+  lounge: [
+    { en: 'Make yourself at home.', th: 'ตามสบายนะ', rom: 'taam sà-baai ná', enPron: 'เมค ยัวร์-เซลฟ์ แอท โฮม' },
+    { en: 'Are you tired?', th: 'เหนื่อยไหม', rom: 'nʉ̀ay mǎi', enPron: 'อาร์ ยู ไท-เอิร์ด' },
+    { en: "I'm so full!", th: 'อิ่มมาก', rom: 'ìm mâak', enPron: 'แอม โซ ฟูล' },
+    { en: "Let's chat for a bit.", th: 'คุยกันหน่อย', rom: 'kui gan nòi', enPron: 'เล็ทส์ แชท ฟอร์ อะ บิท' },
+  ],
+  study: [
+    { en: "I don't understand.", th: 'ไม่เข้าใจ', rom: 'mâi kâo-jai', enPron: 'ไอ ดอนท์ อัน-เดอร์-สแตนด์' },
+    { en: 'Can you say that again?', th: 'พูดอีกทีได้ไหม', rom: 'pûut ìik tii dâai mǎi', enPron: 'แคน ยู เซย์ แดท อะ-เกน' },
+    { en: 'How do you say this?', th: 'อันนี้พูดว่ายังไง', rom: 'an née pûut wâa yang-ngai', enPron: 'ฮาว ดู ยู เซย์ ดิส' },
+    { en: 'Please speak slowly.', th: 'พูดช้าๆ หน่อย', rom: 'pûut cháa-cháa nòi', enPron: 'พลีส สปีค สโลว์-ลี่' },
   ],
   canal: [
     { en: 'How much is this?', th: 'อันนี้เท่าไหร่', rom: 'an-née tâo-rài', enPron: 'ฮาว มัช อีส ดิส' },
@@ -141,10 +176,10 @@ export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
     body: { en: 'Boats bring fruit from faraway lands. Practise bargaining here!', th: 'เรือนำผลไม้มาจากแดนไกล มาฝึกต่อราคากันที่นี่!' },
   },
   rooms: {
-    title: { en: 'Lantern Houses (coming soon)', th: 'บ้านโคมไฟ (เร็วๆ นี้)' },
+    title: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
     body: {
-      en: 'Hangout rooms and classrooms for Thai and English teachers will open beyond this gate.',
-      th: 'ห้องนั่งเล่นและห้องเรียนสำหรับครูสอนภาษาไทยและภาษาอังกฤษ จะเปิดหลังประตูนี้',
+      en: 'Four cozy rooms for up to 8 friends each: the Lantern Library, Karaoke Room, Cushion Lounge and Study Room. Everyone inside a room can hear each other, and nobody outside can. Teachers’ classrooms are coming soon!',
+      th: 'ห้องแสนอบอุ่น 4 ห้อง รับได้ห้องละ 8 คน: ห้องสมุดโคมไฟ ห้องคาราโอเกะ ห้องนั่งเล่นหมอนขวาน และห้องติวหนังสือ ทุกคนในห้องได้ยินกัน คนข้างนอกไม่ได้ยิน ห้องเรียนสำหรับครูกำลังจะมาเร็วๆ นี้!',
     },
   },
 };

@@ -21,6 +21,7 @@ and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you al
   - conversation cards + "half-half" timer (10 min Thai / 10 min English) at tables
   - word notebook and daily quests with stars
 - **Chess Pavilion** (phase 2): real chess at all 5 tables. Sit on the left to play White, on the right to play Black. The server checks every move and saves games; anyone standing by a table can **Watch**.
+- **Lantern Houses** (north street): four rooms for up to 8 people each: Lantern Library, Karaoke Room, Cushion Lounge and Study Room. Everyone inside a room hears everyone inside it; nobody outside can. Door labels show how many people are inside.
 - **Safety**: tap any player to see their card, then mute them (you stop hearing them) or block them (you can't see or hear each other). Mutes and blocks are remembered per browser and can be undone in Settings.
 - **Emotes** (😊 button or keys 1–8): 🙏 wai, 👋, 😂, ❤️, 👍, 🤔, ❓ "Say again?" and 🐢 "Slower, please", shown in the viewer's own language.
 - **Desktop and mobile**: keyboard (WASD / arrows, E to interact, M mute, G guide, hold V for push-to-talk) or a touch joystick (drag anywhere).
@@ -64,7 +65,7 @@ Then open <http://localhost:5173>. Open a second browser (or a private window) t
 ## Roadmap
 
 - **Phase 2**: ✅ real chess at the 5 tables (chess.js) · Google login + saved progress (Supabase free plan) · more guide content.
-- **Phase 3**: hangout rooms ("Lantern Houses"), teacher classroom rental and booking, friends list, block / report / moderation.
+- **Phase 3**: ✅ hangout rooms (Lantern Houses) · ✅ mute / block · teacher classroom rental and booking, friends list, reporting / moderation.
 - Real pixel art (asset packs or commissioned), maps in the Tiled editor, ambient music.
 
 ## Project layout

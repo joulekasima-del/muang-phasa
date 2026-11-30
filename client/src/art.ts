@@ -16,8 +16,16 @@ export const TILE = {
   SAND: 7,
   STONE: 8,
   DIRT: 9,
+  WALL_TOP: 10, // dark wooden beam at the top of an inside wall
+  WALL: 11, // plaster wall with wood panelling
+  WALL_SIDE: 12, // side / bottom walls seen from above
+  CARPET: 13, // red karaoke carpet
+  MAT: 14, // woven Thai mat
+  DOORMAT: 15,
+  VOID: 16, // nothing (outside the rooms)
+  FLOORBOARD: 17, // lighter wooden floor for rooms
 } as const;
-const TILE_COUNT = 10;
+const TILE_COUNT = 18;
 
 type C = CanvasRenderingContext2D;
 
@@ -136,6 +144,54 @@ function drawTile(c: C, i: number) {
       break;
     case TILE.DIRT:
       speckle(c, '#b08a62', ['#9c7753', '#c29c72'], 22, 77);
+      break;
+    case TILE.WALL_TOP:
+      rect(c, 0, 0, 16, 16, '#5b3a29');
+      rect(c, 0, 12, 16, 4, '#7a4e2d');
+      rect(c, 0, 12, 16, 1, '#8e5e37');
+      break;
+    case TILE.WALL:
+      rect(c, 0, 0, 16, 16, '#f3e6c8');
+      rect(c, 0, 0, 16, 2, '#e3d2ae');
+      rect(c, 0, 9, 16, 7, '#a0653b');
+      rect(c, 0, 9, 16, 1, '#c68956');
+      rect(c, 7, 10, 1, 6, '#8a5634');
+      rect(c, 0, 15, 16, 1, '#6e4528');
+      break;
+    case TILE.WALL_SIDE:
+      rect(c, 0, 0, 16, 16, '#5b3a29');
+      rect(c, 3, 0, 10, 16, '#6e4528');
+      rect(c, 3, 0, 1, 16, '#7f5532');
+      break;
+    case TILE.CARPET:
+      rect(c, 0, 0, 16, 16, '#a8322d');
+      for (let i = 0; i < 16; i += 4) {
+        rect(c, i, i, 2, 2, '#c9483b');
+        rect(c, (i + 8) % 16, i, 2, 2, '#8e2622');
+      }
+      rect(c, 7, 7, 2, 2, '#f2c14e');
+      break;
+    case TILE.MAT:
+      rect(c, 0, 0, 16, 16, '#d8bd85');
+      for (let y = 0; y < 16; y += 2) rect(c, (y % 4) * 2, y, 16, 1, '#c9aa6e');
+      for (let x = 0; x < 16; x += 4) rect(c, x, 0, 1, 16, '#e6d0a0');
+      break;
+    case TILE.DOORMAT:
+      rect(c, 0, 0, 16, 16, '#c98b5a');
+      rect(c, 2, 3, 12, 10, '#6aa84f');
+      rect(c, 3, 4, 10, 8, '#7cb35b');
+      rect(c, 4, 7, 8, 1, '#f2c14e');
+      break;
+    case TILE.VOID:
+      rect(c, 0, 0, 16, 16, '#2b1d16');
+      break;
+    case TILE.FLOORBOARD:
+      rect(c, 0, 0, 16, 16, '#d39563');
+      for (let y = 0; y < 16; y += 4) {
+        rect(c, 0, y, 16, 1, '#dea877');
+        rect(c, 0, y + 3, 16, 1, '#b7794a');
+        rect(c, (y * 7 + 5) % 16, y, 1, 3, '#b7794a');
+      }
       break;
   }
 }
@@ -666,7 +722,233 @@ export function drawCharPreview(cv: HTMLCanvasElement, look: Look, dir = 0, fram
   c.drawImage(small.cv, 0, 0, 16 * scale, 24 * scale);
 }
 
+// ---------- Lantern Houses: outside and furniture ----------
+
+function house(roof: string): Painter {
+  // 56x64 Thai wooden house with a steep roof, gold finials and a paper lantern
+  return (c) => {
+    const roofD = shade(roof, -0.25);
+    const roofL = shade(roof, 0.2);
+    oval(c, 28, 61, 26, 3, 'rgba(40,25,10,0.25)');
+    rect(c, 6, 30, 44, 30, '#b7794a'); // walls
+    for (let y = 33; y < 60; y += 4) rect(c, 6, y, 44, 1, '#97633b');
+    rect(c, 6, 30, 2, 30, '#8a5634');
+    rect(c, 48, 30, 2, 30, '#8a5634');
+    // windows with warm light
+    for (const wx of [10, 38]) {
+      rect(c, wx, 36, 8, 8, '#5b3a29');
+      rect(c, wx + 1, 37, 6, 6, '#ffd98a');
+      rect(c, wx + 3, 37, 1, 6, '#5b3a29');
+    }
+    // door
+    rect(c, 21, 40, 14, 20, '#5b3a29');
+    rect(c, 23, 42, 10, 18, '#3a2618');
+    rect(c, 31, 51, 1, 2, '#f2c14e');
+    // roof
+    for (let y = 0; y < 30; y++) {
+      const w = Math.min(56, 8 + y * 2);
+      rect(c, 28 - w / 2, y + 2, w, 1, y % 5 === 4 ? roofD : roof);
+    }
+    rect(c, 26, 2, 4, 6, roofL);
+    rect(c, 0, 30, 56, 3, roofD);
+    rect(c, 27, 0, 2, 4, '#f2c14e');
+    rect(c, 0, 26, 3, 6, '#f2c14e');
+    rect(c, 53, 26, 3, 6, '#f2c14e');
+    // hanging lantern by the door
+    rect(c, 39, 33, 1, 4, '#3a2618');
+    oval(c, 39, 41, 3, 4, '#e8553e');
+    rect(c, 37, 40, 5, 1, '#f2c14e');
+    rect(c, 39, 40, 1, 3, '#ffb35c');
+  };
+}
+
+const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
+  house0: [56, 64, house('#c9483b')],
+  house1: [56, 64, house('#2f8f83')],
+  house2: [56, 64, house('#8e6cc0')],
+  house3: [56, 64, house('#e8834a')],
+  bookshelf: [
+    32,
+    34,
+    (c) => {
+      rect(c, 0, 0, 32, 34, '#6e4528');
+      rect(c, 2, 2, 28, 30, '#5b3a29');
+      const cols = ['#c9483b', '#4f86c6', '#6aa84f', '#e9b949', '#8e6cc0', '#e8834a', '#fdf6e3'];
+      const r = rand(17);
+      for (const sy of [2, 12, 22]) {
+        rect(c, 2, sy + 8, 28, 2, '#8a5634');
+        for (let x = 3; x < 29; ) {
+          const w = 2 + Math.floor(r() * 2);
+          const h = 6 + Math.floor(r() * 3);
+          rect(c, x, sy + 8 - h, w, h, cols[Math.floor(r() * cols.length)]);
+          x += w + (r() < 0.2 ? 2 : 0);
+        }
+      }
+    },
+  ],
+  armchair: [
+    16,
+    18,
+    (c) => {
+      oval(c, 8, 16, 7, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 2, 2, 12, 12, '#4f86c6');
+      rect(c, 0, 6, 3, 10, '#3d6ea8');
+      rect(c, 13, 6, 3, 10, '#3d6ea8');
+      rect(c, 3, 9, 10, 6, '#6a9fd8');
+      rect(c, 2, 2, 12, 2, '#6a9fd8');
+    },
+  ],
+  redchair: [
+    16,
+    18,
+    (c) => {
+      oval(c, 8, 16, 7, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 2, 2, 12, 12, '#a8322d');
+      rect(c, 0, 6, 3, 10, '#8e2622');
+      rect(c, 13, 6, 3, 10, '#8e2622');
+      rect(c, 3, 9, 10, 6, '#c9483b');
+      rect(c, 2, 2, 12, 2, '#d65d4a');
+    },
+  ],
+  cushion: [
+    16,
+    14,
+    (c) => {
+      // Thai triangle cushion (หมอนขวาน) with a seat pad
+      oval(c, 8, 12, 7, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 1, 8, 14, 5, '#d9443a');
+      rect(c, 1, 8, 14, 1, '#f2c14e');
+      for (let y = 0; y < 8; y++) rect(c, 8 - y, y + 1, y * 2, 1, y % 3 === 0 ? '#f2c14e' : '#c9483b');
+    },
+  ],
+  chair: [
+    14,
+    16,
+    (c) => {
+      oval(c, 7, 14, 6, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 2, 0, 10, 7, '#8a5634');
+      rect(c, 3, 1, 8, 5, '#a0653b');
+      rect(c, 1, 7, 12, 4, '#b7794a');
+      rect(c, 2, 11, 2, 4, '#6e4528');
+      rect(c, 10, 11, 2, 4, '#6e4528');
+    },
+  ],
+  lowtable: [
+    28,
+    16,
+    (c) => {
+      oval(c, 14, 13, 13, 3, 'rgba(40,25,10,0.22)');
+      rect(c, 2, 3, 24, 8, '#7a4e2d');
+      rect(c, 2, 3, 24, 2, '#a0653b');
+      rect(c, 4, 11, 2, 3, '#5b3a29');
+      rect(c, 22, 11, 2, 3, '#5b3a29');
+      rect(c, 8, 5, 3, 2, '#fdf6e3');
+      rect(c, 16, 6, 4, 2, '#6aa84f');
+    },
+  ],
+  desk: [
+    22,
+    16,
+    (c) => {
+      oval(c, 11, 14, 10, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 1, 2, 20, 8, '#c68956');
+      rect(c, 1, 2, 20, 2, '#dea877');
+      rect(c, 2, 10, 2, 5, '#8a5634');
+      rect(c, 18, 10, 2, 5, '#8a5634');
+      rect(c, 5, 4, 6, 4, '#fdf6e3');
+      rect(c, 6, 5, 4, 1, '#4f86c6');
+      rect(c, 13, 5, 1, 4, '#c9483b');
+    },
+  ],
+  whiteboard: [
+    64,
+    24,
+    (c) => {
+      rect(c, 0, 0, 64, 22, '#8d8d94');
+      rect(c, 2, 2, 60, 18, '#fbfbf7');
+      rect(c, 6, 5, 22, 2, '#4f86c6');
+      rect(c, 6, 9, 30, 1, '#4f86c6');
+      rect(c, 6, 12, 18, 1, '#c9483b');
+      rect(c, 40, 5, 16, 1, '#3a2618');
+      rect(c, 40, 8, 12, 1, '#3a2618');
+      rect(c, 2, 20, 60, 2, '#b4b4bc');
+    },
+  ],
+  tvscreen: [
+    64,
+    30,
+    (c) => {
+      rect(c, 0, 0, 64, 30, '#1d1d24');
+      const bands = ['#c9483b', '#e8834a', '#f2c14e', '#6aa84f', '#4f86c6', '#8e6cc0'];
+      bands.forEach((b, i) => rect(c, 3, 3 + i * 4, 58, 4, b));
+      rect(c, 10, 20, 44, 3, '#ffffff');
+      rect(c, 10, 20, 20, 3, '#f2c14e');
+    },
+  ],
+  micstand: [
+    10,
+    26,
+    (c) => {
+      oval(c, 5, 24, 4, 1, 'rgba(40,25,10,0.25)');
+      rect(c, 4, 6, 2, 18, '#5a5a64');
+      rect(c, 1, 23, 8, 2, '#3a3a44');
+      oval(c, 5, 3, 3, 3, '#3a3a44');
+      rect(c, 3, 2, 4, 1, '#8d8d94');
+    },
+  ],
+  floorlamp: [
+    14,
+    32,
+    (c) => {
+      oval(c, 7, 30, 5, 1, 'rgba(40,25,10,0.25)');
+      rect(c, 6, 9, 2, 21, '#5b3a29');
+      rect(c, 3, 29, 8, 2, '#5b3a29');
+      for (let y = 0; y < 9; y++) rect(c, 7 - 2 - y / 2, y, 5 + y, 1, y < 2 ? '#f2c14e' : '#ffd98a');
+    },
+  ],
+  hanglantern: [
+    12,
+    16,
+    (c) => {
+      rect(c, 5, 0, 1, 4, '#3a2618');
+      oval(c, 6, 9, 5, 6, '#e8553e');
+      rect(c, 2, 4, 8, 1, '#f2c14e');
+      rect(c, 2, 14, 8, 1, '#f2c14e');
+      rect(c, 5, 7, 2, 5, '#ffb35c');
+    },
+  ],
+  window: [
+    24,
+    22,
+    (c) => {
+      rect(c, 0, 0, 24, 22, '#6e4528');
+      rect(c, 2, 2, 20, 18, '#9fd3ec');
+      rect(c, 2, 12, 20, 8, '#7cb35b');
+      disc(c, 16, 7, 3, '#fff3b0');
+      rect(c, 11, 2, 2, 18, '#6e4528');
+      rect(c, 2, 10, 20, 2, '#6e4528');
+    },
+  ],
+  rug: [
+    64,
+    40,
+    (c) => {
+      rect(c, 0, 0, 64, 40, '#8e2622');
+      rect(c, 3, 3, 58, 34, '#c0663e');
+      rect(c, 6, 6, 52, 28, '#e3c27a');
+      rect(c, 10, 10, 44, 20, '#c0663e');
+      for (let x = 14; x < 52; x += 8) rect(c, x, 18, 4, 4, '#e3c27a');
+    },
+  ],
+};
+
 export function generateArt(scene: Phaser.Scene) {
+  for (const [key, [w, h, paint]] of Object.entries(ROOM_SPRITES)) {
+    if (scene.textures.exists(key)) continue;
+    const { cv, c } = makeCanvas(w, h);
+    paint(c);
+    scene.textures.addCanvas(key, cv);
+  }
   if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
   for (const [key, [w, h, paint]] of Object.entries(SPRITES)) {
     if (scene.textures.exists(key)) continue;

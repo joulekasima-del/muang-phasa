@@ -4,10 +4,51 @@
 import { TILE, TS } from './art';
 import type { Look } from '../../shared/protocol';
 
-export const MAP_W = 64;
+export const OUT_W = 64; // the outdoor town
+export const MAP_W = 272; // + the Lantern House interiors, far off to the east (never on screen together)
 export const MAP_H = 44;
 
-export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal';
+export type RoomId = 'reading' | 'karaoke' | 'lounge' | 'study';
+export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | RoomId;
+
+/** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
+export interface Room {
+  id: RoomId;
+  rx: number; // tile rect including walls
+  ry: number;
+  w: number;
+  h: number;
+  door: { x: number; y: number }; // outside, where you press Enter
+  inside: { x: number; y: number }; // where you appear inside
+  exit: { x: number; y: number }; // inside, where you press Leave
+  house: string; // house sprite
+}
+export const ROOM_CAPACITY = 8;
+const ROOM_W = 14;
+const ROOM_H = 11;
+const DOORS: Record<RoomId, number> = { reading: 24, karaoke: 28, lounge: 35, study: 39 };
+export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as RoomId[]).map((id, i) => {
+  const rx = 80 + i * 48;
+  const ry = 3;
+  return {
+    id,
+    rx,
+    ry,
+    w: ROOM_W,
+    h: ROOM_H,
+    door: { x: DOORS[id] * 16 + 8, y: 8 * 16 + 10 },
+    inside: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
+    exit: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
+    house: `house${i}`,
+  };
+});
+
+export function roomAt(px: number, py: number): Room | null {
+  const tx = Math.floor(px / 16),
+    ty = Math.floor(py / 16);
+  for (const r of ROOMS) if (tx >= r.rx && tx < r.rx + r.w && ty >= r.ry && ty < r.ry + r.h) return r;
+  return null;
+}
 
 export interface Seat {
   x: number;
@@ -17,10 +58,13 @@ export interface Seat {
 export interface Table {
   id: string;
   zone: ZoneId;
-  kind: 'round' | 'chess';
+  kind: 'round' | 'chess' | 'room';
   x: number;
   y: number;
   seats: Seat[];
+  private: boolean; // outdoor tables are private voice bubbles; room furniture isn't
+  sprite: string | null;
+  seatSprite: string;
 }
 export interface Deco {
   key: string;
@@ -31,7 +75,7 @@ export interface Deco {
   bob?: boolean;
   glow?: boolean;
 }
-export type SignId = ZoneId | 'rooms';
+export type SignId = Exclude<ZoneId, RoomId | 'houses'> | 'rooms';
 export interface Sign {
   id: SignId;
   x: number;
@@ -65,9 +109,12 @@ export const ZONES: { id: ZoneId; rect: [number, number, number, number] }[] = [
   { id: 'ramen', rect: [42, 25, 17, 12] },
   { id: 'plaza', rect: [23, 14, 18, 14] },
   { id: 'canal', rect: [0, 36, 64, 8] },
+  { id: 'houses', rect: [23, 2, 18, 12] },
 ];
 
 export function zoneAt(px: number, py: number): ZoneId | null {
+  const room = roomAt(px, py);
+  if (room) return room.id;
   const tx = Math.floor(px / TS),
     ty = Math.floor(py / TS);
   for (const z of ZONES) {
@@ -89,8 +136,9 @@ export function buildWorld(): World {
     blocked.push([]);
     for (let x = 0; x < MAP_W; x++) {
       const h = hash(x, y);
-      ground[y].push(h < 9 ? TILE.GRASS2 : h < 12 ? TILE.FLOWERS : TILE.GRASS);
-      blocked[y].push(false);
+      const outside = x >= OUT_W;
+      ground[y].push(outside ? TILE.VOID : h < 9 ? TILE.GRASS2 : h < 12 ? TILE.FLOWERS : TILE.GRASS);
+      blocked[y].push(outside);
     }
   }
   const fill = (x: number, y: number, w: number, h: number, t: number) => {
@@ -127,6 +175,9 @@ export function buildWorld(): World {
       id: `${zone}-${n}`,
       zone,
       kind: 'round',
+      private: true,
+      sprite: 'table',
+      seatSprite: 'stool',
       x: cx(tx),
       y: cx(ty),
       seats: [
@@ -143,6 +194,9 @@ export function buildWorld(): World {
       id: `chess-${n}`,
       zone: 'chess',
       kind: 'chess',
+      private: true,
+      sprite: 'chesstable',
+      seatSprite: 'stool',
       x: cx(tx),
       y: cx(ty),
       seats: [
@@ -153,11 +207,113 @@ export function buildWorld(): World {
     block(tx, ty);
   };
 
+  function buildRoom(r: Room) {
+    const { rx, ry, w, h } = r;
+    const floor = r.id === 'lounge' ? TILE.MAT : TILE.FLOORBOARD;
+    fill(rx, ry, w, h, TILE.WALL_SIDE);
+    block(rx, ry, w, h);
+    fill(rx + 1, ry, w - 2, 1, TILE.WALL_TOP);
+    fill(rx + 1, ry + 1, w - 2, 1, TILE.WALL);
+    fill(rx + 1, ry + 2, w - 2, h - 3, floor);
+    for (let y = ry + 2; y < ry + h - 1; y++) for (let x = rx + 1; x < rx + w - 1; x++) blocked[y][x] = false;
+    fill(rx + 6, ry + h - 1, 2, 1, TILE.DOORMAT);
+    const X = (t: number) => (rx + t) * 16; // tile edge inside the room
+    const Y = (t: number) => (ry + t) * 16;
+    const wall = (key: string, t: number, depth = -3) => decos.push({ key, x: X(t), y: Y(2) - 2, depth });
+    const thing = (key: string, tx: number, ty: number, blockIt = true) => {
+      decos.push({ key, x: X(tx) + 8, y: Y(ty + 1) - 1 });
+      if (blockIt) block(rx + tx, ry + ty);
+    };
+    let n = 0;
+    const roundTable = (tx: number, ty: number, seatSprite: string) => {
+      const x = X(tx) + 8,
+        y = Y(ty) + 8;
+      tables.push({
+        id: `${r.id}-${++n}`,
+        zone: r.id,
+        kind: 'room',
+        private: false,
+        sprite: 'table',
+        seatSprite,
+        x,
+        y,
+        seats: [
+          { x, y: y - 16, face: 0 },
+          { x: x + 16, y, face: 1 },
+          { x, y: y + 16, face: 3 },
+          { x: x - 16, y, face: 2 },
+        ],
+      });
+      block(rx + tx, ry + ty);
+    };
+    const lowTable = (tx: number, ty: number) => {
+      roundTable(tx, ty, 'cushion');
+      tables[tables.length - 1].sprite = 'lowtable';
+    };
+    const desk = (tx: number, ty: number, teacher = false) => {
+      const x = X(tx) + 8,
+        y = Y(ty) + 8;
+      tables.push({
+        id: `${r.id}-${++n}`,
+        zone: r.id,
+        kind: 'room',
+        private: false,
+        sprite: 'desk',
+        seatSprite: 'chair',
+        x,
+        y,
+        seats: [teacher ? { x, y: y - 16, face: 0 } : { x, y: y + 16, face: 3 }],
+      });
+      block(rx + tx, ry + ty);
+    };
+
+    if (r.id === 'reading') {
+      for (const t of [2, 5, 9]) {
+        decos.push({ key: 'bookshelf', x: X(t) + 16, y: Y(3) - 2 });
+        block(rx + t, ry + 2, 2, 1);
+      }
+      wall('window', 7.5);
+      decos.push({ key: 'rug', x: X(7), y: Y(8) + 4, depth: -6 });
+      roundTable(4, 6, 'armchair');
+      roundTable(10, 6, 'armchair');
+      thing('floorlamp', 1, 3);
+      thing('pot', 12, 3);
+      thing('pot', 1, 8);
+      thing('pot', 12, 8);
+    } else if (r.id === 'karaoke') {
+      fill(rx + 4, ry + 2, 7, 3, TILE.CARPET);
+      wall('tvscreen', 7, -2);
+      wall('hanglantern', 2.5);
+      wall('hanglantern', 11.5);
+      thing('micstand', 7, 3);
+      roundTable(4, 7, 'redchair');
+      roundTable(10, 7, 'redchair');
+      thing('floorlamp', 1, 3);
+      thing('floorlamp', 12, 3);
+    } else if (r.id === 'lounge') {
+      wall('window', 4);
+      wall('window', 11);
+      wall('hanglantern', 7.5);
+      lowTable(4, 5);
+      lowTable(10, 5);
+      thing('pot', 1, 3);
+      thing('pot', 12, 3);
+      thing('pot', 1, 8);
+      thing('pot', 12, 8);
+    } else {
+      wall('whiteboard', 7);
+      desk(7, 3, true);
+      for (const ty of [5, 7]) for (const tx of [3, 7, 11]) desk(tx, ty);
+      thing('pot', 1, 3);
+      thing('pot', 12, 3);
+    }
+  }
+
   // --- Canal along the south edge
-  fill(0, 38, MAP_W, 1, TILE.SAND);
-  fill(0, 39, MAP_W, 5, TILE.WATER);
-  fill(0, 39, MAP_W, 1, TILE.WATER_EDGE);
-  block(0, 39, MAP_W, 5);
+  fill(0, 38, OUT_W, 1, TILE.SAND);
+  fill(0, 39, OUT_W, 5, TILE.WATER);
+  fill(0, 39, OUT_W, 1, TILE.WATER_EDGE);
+  block(0, 39, OUT_W, 5);
   decos.push({ key: 'boat', x: 20 * TS, y: 41 * TS, bob: true });
   decos.push({ key: 'boat', x: 46 * TS, y: 40 * TS + 10, bob: true, flip: true });
   decos.push({ key: 'lotus', x: 8 * TS, y: 41 * TS + 4 });
@@ -262,7 +418,16 @@ export function buildWorld(): World {
 
   // --- Canal sign + coming-soon sign at the north gate
   sign('canal', 34, 37);
-  sign('rooms', 30, 5);
+  sign('rooms', 34, 10);
+
+  // --- Lantern Houses street (north) and the rooms inside
+  fill(23, 8, 18, 1, TILE.PATH);
+  for (const r of ROOMS) {
+    const dx = DOORS[r.id];
+    decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
+    block(dx - 1, 5, 3, 3);
+    buildRoom(r);
+  }
 
   // --- Street lanterns
   [6, 10, 16, 20, 44, 53, 57].forEach((x) => lantern(x, 19));
@@ -273,12 +438,12 @@ export function buildWorld(): World {
   lantern(33, 34);
 
   // --- Trees: border + scattered (frangipani mixed in)
-  for (let x = 0; x < MAP_W; x += 2) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
+  for (let x = 0; x < OUT_W; x += 2) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
   for (let y = 3; y < 38; y += 2) {
     tree(0, y);
     tree(63, y, y % 4 === 1 ? 'tree2' : 'tree');
   }
-  block(0, 0, MAP_W, 2);
+  block(0, 0, OUT_W, 2);
   block(0, 0, 1, 39);
   block(63, 0, 1, 39);
   [
@@ -286,8 +451,6 @@ export function buildWorld(): World {
     [22, 8, 'tree'],
     [24, 12, 'tree'],
     [39, 12, 'tree2'],
-    [26, 8, 'tree'],
-    [37, 7, 'tree2'],
     [26, 31, 'tree2'],
     [37, 30, 'tree'],
     [60, 16, 'tree'],

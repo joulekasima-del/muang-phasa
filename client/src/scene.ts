@@ -2,10 +2,10 @@
 
 import Phaser from 'phaser';
 import { bus, type App } from './app';
-import { buildWorld, zoneAt, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc } from './map';
+import { buildWorld, zoneAt, roomAt, ROOMS, ROOM_CAPACITY, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, TS, TILE_MARGIN, TILE_SPACING } from './art';
 import type { PlayerInfo } from '../../shared/protocol';
-import { EMOTES } from './content';
+import { EMOTES, ZONE_NAMES } from './content';
 import { bi } from './i18n';
 
 const SPEED = 75; // px per second
@@ -17,7 +17,9 @@ type Target =
   | { kind: 'seat'; table: Table; seat: number; x: number; y: number }
   | { kind: 'sign'; sign: Sign; x: number; y: number }
   | { kind: 'npc'; npc: Npc; x: number; y: number }
-  | { kind: 'watch'; table: Table; x: number; y: number };
+  | { kind: 'watch'; table: Table; x: number; y: number }
+  | { kind: 'door'; room: Room; x: number; y: number }
+  | { kind: 'exit'; room: Room; x: number; y: number };
 
 class Avatar {
   sprite: Phaser.GameObjects.Sprite;
@@ -125,6 +127,8 @@ export class WorldScene extends Phaser.Scene {
   private lastSent = 0;
   private sentState = '';
   private zone: ZoneId | null = null;
+  private area: string | null = null; // room id I'm in, or null outdoors
+  private houseLabels = new Map<string, Phaser.GameObjects.Text>();
   private voiceTimer = 0;
   private ring!: Phaser.GameObjects.Graphics;
   private bird!: Phaser.GameObjects.Image;
@@ -158,14 +162,34 @@ export class WorldScene extends Phaser.Scene {
     }
     // Tables and their seats
     for (const t of w.tables) {
-      for (const s of t.seats) this.add.image(s.x, s.y + 3, 'stool').setOrigin(0.5, 0.5).setDepth(s.y - 2);
-      this.add.image(t.x, t.y + 8, t.kind === 'chess' ? 'chesstable' : 'table').setOrigin(0.5, 1).setDepth(t.y + 8);
+      for (const s of t.seats) {
+        if (t.seatSprite === 'stool') this.add.image(s.x, s.y + 3, 'stool').setOrigin(0.5, 0.5).setDepth(s.y - 2);
+        else this.add.image(s.x, s.y + 5, t.seatSprite).setOrigin(0.5, 0.75).setDepth(s.y - 2);
+      }
+      if (t.sprite) this.add.image(t.x, t.y + 8, t.sprite).setOrigin(0.5, 1).setDepth(t.y + 8);
+      if (!t.private) continue;
       const lock = this.add
         .text(t.x, t.y - 10, '🔒', { fontSize: '7px', resolution: 6 })
         .setOrigin(0.5, 1)
         .setDepth(100000)
         .setVisible(false);
       this.locks.set(t.id, lock);
+    }
+    // Lantern House name tags (with how many people are inside)
+    for (const r of ROOMS) {
+      const label = this.add
+        .text(r.door.x, r.door.y - 74, '', {
+          fontFamily: 'Mali, sans-serif',
+          fontSize: '6px',
+          color: '#fff3b0',
+          stroke: '#3a2618',
+          strokeThickness: 2,
+          resolution: 6,
+          align: 'center',
+        })
+        .setOrigin(0.5, 1)
+        .setDepth(100000);
+      this.houseLabels.set(r.id, label);
     }
     // Shopkeepers
     for (const n of w.npcs) {
@@ -201,7 +225,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Camera
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, MAP_W * TS, MAP_H * TS);
+    cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
     cam.startFollow(this.me.sprite, true, 0.15, 0.15);
     cam.setRoundPixels(true);
     this.fitZoom();
@@ -253,6 +277,10 @@ export class WorldScene extends Phaser.Scene {
     const { width, height } = this.scale;
     const z = Math.max(2, Math.min(4, Math.floor(Math.min(width, height) / (13 * TS))));
     this.cameras.main.setZoom(z);
+    if (this.me) {
+      this.area = '?'; // force the camera bounds to be recomputed for the new size
+      this.applyArea();
+    }
   }
 
   // ---------- Networking ----------
@@ -378,6 +406,10 @@ export class WorldScene extends Phaser.Scene {
         if (!this.seatTaken(table.id, i)) consider({ kind: 'seat', table, seat: i, x: s.x, y: s.y }, 18);
       });
     for (const table of this.world.tables) if (table.kind === 'chess') consider({ kind: 'watch', table, x: table.x, y: table.y }, 24);
+    for (const room of ROOMS) {
+      consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
+      consider({ kind: 'exit', room, x: room.exit.x, y: room.exit.y }, 20);
+    }
     for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
     for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
     return best;
@@ -395,7 +427,70 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'seat') this.sitDown(t.table, t.seat);
     else if (t.kind === 'sign') bus.emit('sign', t.sign.id);
     else if (t.kind === 'watch') bus.emit('watch', t.table);
+    else if (t.kind === 'door') this.enterRoom(t.room);
+    else if (t.kind === 'exit') this.teleport(t.room.door.x, t.room.door.y + 6, 0);
     else bus.emit('npc', t.npc.id);
+  }
+
+  private peopleIn(room: Room) {
+    let n = 0;
+    for (const a of this.others.values()) if (roomAt(a.info.x, a.info.y)?.id === room.id) n++;
+    return n;
+  }
+
+  private enterRoom(room: Room) {
+    if (this.peopleIn(room) >= ROOM_CAPACITY) {
+      bus.emit('toast', 'roomFull');
+      return;
+    }
+    this.teleport(room.inside.x, room.inside.y, 3);
+  }
+
+  /** Jump somewhere (doors), snapping the camera instead of gliding. */
+  private teleport(x: number, y: number, dir: number) {
+    const i = this.me.info;
+    i.x = x;
+    i.y = y;
+    i.dir = dir;
+    i.moving = false;
+    this.me.sprite.setPosition(x, y);
+    this.applyArea();
+    this.cameras.main.centerOn(x, y);
+    this.app.net.send({ t: 'move', x: Math.round(x), y: Math.round(y), dir, moving: false });
+  }
+
+  /** Inside a room the camera shows only that room; outside, only the town. */
+  private applyArea() {
+    const room = roomAt(this.me.info.x, this.me.info.y);
+    const id = room?.id ?? null;
+    if (id === this.area) return;
+    this.area = id;
+    const cam = this.cameras.main;
+    if (room) {
+      // Centre the room on screen (rooms are smaller than most screens).
+      const vw = cam.width / cam.zoom,
+        vh = cam.height / cam.zoom;
+      const w = Math.max(room.w * TS, vw),
+        h = Math.max(room.h * TS, vh);
+      const cx = (room.rx + room.w / 2) * TS,
+        cy = (room.ry + room.h / 2) * TS;
+      cam.setBounds(cx - w / 2, cy - h / 2, w, h);
+      cam.setBackgroundColor('#2b1d16');
+    } else {
+      cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
+      cam.setBackgroundColor('rgba(0,0,0,0)');
+    }
+    this.ring.setVisible(!room);
+  }
+
+  private updateHouseLabels() {
+    for (const r of ROOMS) {
+      let n = this.peopleIn(r);
+      if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id) n++;
+      const text = `🏮 ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${ROOM_CAPACITY}` : ''}`;
+      const label = this.houseLabels.get(r.id);
+      if (label && label.text !== text) label.setText(text);
+    }
   }
 
   private sitDown(table: Table, seat: number) {
@@ -500,9 +595,11 @@ export class WorldScene extends Phaser.Scene {
     const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
-      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch' };
+      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave' };
       bus.emit('interact', labels[tk] ?? null);
     }
+
+    this.applyArea();
 
     // Zone changes → Khun Thong greets you
     const z = zoneAt(i.x, i.y);
@@ -545,13 +642,20 @@ export class WorldScene extends Phaser.Scene {
     let nearNoVoice: string | null = null;
     let nearVoiced = false;
     const { muted, blocked } = this.app.safety;
+    const myRoom = roomAt(me.x, me.y)?.id ?? null;
+    this.updateHouseLabels();
     for (const [id, a] of this.others) {
       const o = a.info;
       const pid = o.pid ?? o.id;
       a.hidden = pid in blocked;
       if (a.hidden) continue; // blocked: no voice either way
       let vol = 0;
-      if (me.table || o.table) {
+      const theirRoom = roomAt(o.x, o.y)?.id ?? null;
+      if (myRoom !== theirRoom) {
+        // walls: people in different rooms (or inside vs outside) can't hear each other
+      } else if (myRoom) {
+        vol = 1; // everyone inside the same Lantern House hears everyone
+      } else if (me.table || o.table) {
         // Tables are private bubbles: only people at the same table hear each other.
         if (me.table && me.table === o.table) vol = 1;
       } else {

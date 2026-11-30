@@ -198,7 +198,8 @@ function openSign(id: SignId) {
   const s = SIGNS[id];
   const other = getUiLang() === 'th' ? 'en' : 'th';
   progress('sign');
-  const zonePhrases = id in PHRASES ? zonePhraseIds(id as ZoneId) : [];
+  const pz = id === 'rooms' ? 'houses' : id;
+  const zonePhrases = pz in PHRASES ? zonePhraseIds(pz as ZoneId) : [];
   const { body } = openModal(`<div class="sign">
       <div class="sign-board"><h2>${esc(bi(s.title))}</h2><div class="sub">${esc(s.title[other])}</div></div>
       <p>${esc(bi(s.body))}</p><p class="sub">${esc(s.body[other])}</p>
@@ -388,7 +389,7 @@ function renderTablePanel() {
   }
   el.classList.remove('chess-panel');
   activeBoard = null;
-  el.innerHTML = `<div class="tp-head">🔒 ${t('privateTable')}</div>
+  el.innerHTML = `<div class="tp-head">${seatedTable.private ? `🔒 ${t('privateTable')}` : `🏮 ${t('roomTable')}`}</div>
     <div class="tp-btns">
       <button data-tp="card">🃏 ${t('drawCard')}</button>
       <button data-tp="timer">⏱ ${t('halfHalf')}</button>
@@ -742,6 +743,7 @@ export function initUI(a: App) {
     refreshHud();
     if (!z) return;
     if (z === 'tea') progress('visit_tea');
+    if (z === 'reading' || z === 'karaoke' || z === 'lounge' || z === 'study') progress('room');
     const last = zoneGreeted.get(z) ?? 0;
     if (Date.now() - last < 3 * 60 * 1000) return;
     zoneGreeted.set(z, Date.now());
