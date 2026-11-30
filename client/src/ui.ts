@@ -518,9 +518,10 @@ export function initUI(a: App) {
   $('#btnSettings').addEventListener('click', openSettings);
   $('#btnAction').addEventListener('click', () => bus.emit('action'));
   $('#btnVoice').addEventListener('click', async () => {
-    const ok = await app.voice.enable();
-    if (!ok) {
-      toast(t('micDenied'), 8000);
+    const err = await app.voice.enable();
+    if (err) {
+      const key = ({ denied: 'micDenied', nomic: 'micNoMic', busy: 'micBusy', unsupported: 'micUnsupported', insecure: 'micInsecure', embedded: 'micEmbedded' } as const)[err];
+      openModal(`<h3>🎙 ${t('micTitle')}</h3><div class="mic-help">${t(key)}</div>`);
       return;
     }
     app.voice.setDeafened(app.settings.deafen);

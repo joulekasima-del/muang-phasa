@@ -808,3 +808,11 @@ select {
     bottom: calc(var(--safe-b) + 96px);
   }
 }
+
+.mic-help ol {
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+.mic-help li {
+  margin: 6px 0;
+}

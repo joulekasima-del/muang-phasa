@@ -55,7 +55,22 @@ const S = {
   setDeafen: { en: "Silence everyone (I won't hear others)", th: 'ปิดเสียงทุกคน (จะไม่ได้ยินคนอื่น)' },
   setPtt: { en: 'Push-to-talk (hold V / hold mic button)', th: 'กดค้างเพื่อพูด (กด V / กดปุ่มไมค์ค้าง)' },
   setEdit: { en: 'Edit my character', th: 'แก้ไขตัวละคร' },
-  micDenied: { en: 'Microphone is blocked. Allow it in your browser settings to talk.', th: 'ไมโครโฟนถูกปิดกั้น อนุญาตในการตั้งค่าเบราว์เซอร์ก่อนนะ' },
+  micTitle: { en: "Your microphone didn't turn on", th: 'เปิดไมโครโฟนไม่ได้' },
+  micDenied: {
+    en: 'The browser is blocking the microphone for this site.<ol><li>Click the 🔒 or ⚙️ icon at the left of the address bar.</li><li>Set <b>Microphone</b> to <b>Allow</b>, then reload the page.</li><li>On a Mac, also check <b>System Settings → Privacy &amp; Security → Microphone</b> and switch your browser on (Brave, Chrome or Safari), then restart the browser.</li><li>On iPhone: <b>Settings → Safari (or your browser) → Microphone → Allow</b>.</li></ol>',
+    th: 'เบราว์เซอร์กำลังปิดกั้นไมโครโฟนสำหรับเว็บนี้<ol><li>คลิกไอคอน 🔒 หรือ ⚙️ ทางซ้ายของแถบที่อยู่เว็บ</li><li>ตั้ง <b>ไมโครโฟน</b> เป็น <b>อนุญาต</b> แล้วรีโหลดหน้า</li><li>ถ้าใช้ Mac ให้เช็ค <b>System Settings → Privacy &amp; Security → Microphone</b> แล้วเปิดให้เบราว์เซอร์ของคุณ (Brave, Chrome หรือ Safari) จากนั้นเปิดเบราว์เซอร์ใหม่</li><li>ถ้าใช้ iPhone: <b>ตั้งค่า → Safari (หรือเบราว์เซอร์ที่ใช้) → ไมโครโฟน → อนุญาต</b></li></ol>',
+  },
+  micNoMic: { en: 'No microphone was found. Plug in a headset or microphone and try again.', th: 'ไม่พบไมโครโฟน ลองเสียบหูฟังหรือไมโครโฟนแล้วลองใหม่' },
+  micBusy: { en: 'Another app is using the microphone (for example Zoom, Meet or Discord). Close it and try again.', th: 'มีแอปอื่นใช้ไมโครโฟนอยู่ (เช่น Zoom, Meet หรือ Discord) ปิดแอปนั้นแล้วลองใหม่' },
+  micUnsupported: {
+    en: "This browser can't use a microphone. If you opened the link inside LINE, Facebook or Instagram, open it in Safari, Chrome or Brave instead.",
+    th: 'เบราว์เซอร์นี้ใช้ไมโครโฟนไม่ได้ ถ้าเปิดลิงก์จากใน LINE, Facebook หรือ Instagram ให้เปิดใน Safari, Chrome หรือ Brave แทน',
+  },
+  micInsecure: { en: 'Voice only works on a secure (https://) page.', th: 'เสียงคุยใช้ได้เฉพาะหน้าเว็บที่ปลอดภัย (https://) เท่านั้น' },
+  micEmbedded: {
+    en: "This preview window can't use a microphone. Open the game in Brave, Chrome or Safari.",
+    th: 'หน้าต่างพรีวิวนี้ใช้ไมโครโฟนไม่ได้ เปิดเกมใน Brave, Chrome หรือ Safari แทนนะ',
+  },
   seatTaken: { en: 'Someone just took that seat!', th: 'มีคนนั่งที่นี่แล้ว!' },
   welcomeTo: { en: 'Welcome to', th: 'ยินดีต้อนรับสู่' },
   tryThese: { en: 'Try saying:', th: 'ลองพูดว่า:' },

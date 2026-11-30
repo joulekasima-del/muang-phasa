@@ -7,6 +7,8 @@ import type { Net } from './net';
 
 const ICE: RTCIceServer[] = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
 
+export type MicError = 'denied' | 'nomic' | 'busy' | 'unsupported' | 'insecure' | 'embedded';
+
 interface Peer {
   pc: RTCPeerConnection;
   audio: HTMLAudioElement;
@@ -40,14 +42,20 @@ export class Voice {
   }
 
   /** Asks for the microphone. Must be called from a click/tap. */
-  async enable(): Promise<boolean> {
-    if (this.enabled) return true;
+  /** Returns null on success, or why the microphone could not start. */
+  async enable(): Promise<MicError | null> {
+    if (this.enabled) return null;
+    if (!window.isSecureContext) return 'insecure';
+    if (!navigator.mediaDevices?.getUserMedia) return 'unsupported';
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
-    } catch {
-      return false;
+    } catch (e) {
+      const name = (e as DOMException)?.name;
+      if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'nomic';
+      if (name === 'NotReadableError' || name === 'AbortError') return 'busy';
+      return /Claude\//.test(navigator.userAgent) ? 'embedded' : 'denied';
     }
     try {
       this.ctx = new AudioContext();
@@ -61,7 +69,7 @@ export class Voice {
     }
     this.enabled = true;
     this.applyMic();
-    return true;
+    return null;
   }
 
   disable() {
