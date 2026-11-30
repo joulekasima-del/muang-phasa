@@ -29,7 +29,15 @@ export default {
 
 // Each socket carries its player's state as an "attachment", so the state
 // survives the Durable Object hibernating between messages.
-type Att = PlayerInfo & { joined: boolean };
+type Att = PlayerInfo & {
+  joined: boolean;
+  key: string; // random per browser; a newer tab/reconnect replaces the older socket
+  lastSeen: number; // last message time (ms)
+};
+
+// A socket that has sent nothing (not even a keep-alive ping) for this long is a "ghost".
+const STALE_MS = 150_000; // generous: background tabs only run timers ~once a minute
+const SWEEP_MS = 30_000;
 
 const num = (v: unknown, max = 5000) => {
   const n = Number(v);
@@ -58,6 +66,8 @@ export class World implements DurableObject {
     const att: Att = {
       id: crypto.randomUUID().replace(/-/g, '').slice(0, 10),
       joined: false,
+      key: '',
+      lastSeen: Date.now(),
       name: '',
       look: { skin: 0, hair: 0, hairColor: 0, outfit: 0 },
       native: 'en',
@@ -72,6 +82,7 @@ export class World implements DurableObject {
       voice: false,
     };
     server.serializeAttachment(att);
+    await this.ensureSweep();
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -105,8 +116,37 @@ export class World implements DurableObject {
   }
 
   private pub(a: Att): PlayerInfo {
-    const { joined: _j, ...p } = a;
+    const { joined: _j, key: _k, lastSeen: _l, ...p } = a;
     return p;
+  }
+
+  // ---------- Ghost cleanup ----------
+  // Phones sleeping, tabs killed or Wi-Fi switching can leave a socket that never
+  // closes properly. A timer checks every 30s and removes sockets that went silent.
+
+  private async ensureSweep() {
+    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + SWEEP_MS);
+  }
+
+  async alarm() {
+    const now = Date.now();
+    const sockets = this.ctx.getWebSockets();
+    for (const ws of sockets) {
+      const a = ws.deserializeAttachment() as Att | null;
+      const pinged = this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0;
+      const last = Math.max(a?.lastSeen ?? 0, pinged);
+      if (now - last > STALE_MS) this.drop(ws, 4001, 'timeout');
+    }
+    if (this.ctx.getWebSockets().length > 0) await this.ctx.storage.setAlarm(Date.now() + SWEEP_MS);
+  }
+
+  private drop(ws: WebSocket, code: number, reason: string) {
+    this.leave(ws);
+    try {
+      ws.close(code, reason);
+    } catch {
+      /* already closed */
+    }
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
@@ -119,6 +159,8 @@ export class World implements DurableObject {
     }
     const a = ws.deserializeAttachment() as Att;
     if (!a) return;
+    a.lastSeen = Date.now();
+    if (m.t !== 'move') ws.serializeAttachment(a); // 'move' saves it below anyway
 
     if (m.t === 'join') {
       if (a.joined) return;
@@ -134,8 +176,14 @@ export class World implements DurableObject {
       a.x = num(m.x);
       a.y = num(m.y);
       a.dir = int(m.dir, 0, 3);
+      a.key = String(m.key ?? '').slice(0, 64);
+      // Same browser (reconnect or a second tab): one character only, the newest wins.
+      if (a.key) {
+        for (const p of this.players()) if (p.a.key === a.key && p.a.id !== a.id) this.drop(p.ws, 4000, 'replaced');
+      }
       a.joined = true;
       ws.serializeAttachment(a);
+      await this.ensureSweep();
       const others = this.players()
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));

@@ -42,7 +42,7 @@ export type ChessAction =
   | { action: 'new' };
 
 export type ClientMsg =
-  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number }
+  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
   | { t: 'sit'; table: string; seat: number }
   | { t: 'stand' }

@@ -31,6 +31,8 @@ const S = {
   switchLang: { en: 'Time to switch languages!', th: 'ได้เวลาสลับภาษาแล้ว!' },
   drewCard: { en: 'drew a card', th: 'จั่วการ์ด' },
   watch: { en: 'Watch', th: 'ดู' },
+  otherTab: { en: 'Your character is now playing in another tab or window.', th: 'ตัวละครของคุณกำลังเล่นอยู่ในแท็บหรือหน้าต่างอื่น' },
+  playHere: { en: 'Play here instead', th: 'เล่นที่นี่แทน' },
   chessOffline: { en: 'Chess needs a connection to the town server.', th: 'ต้องเชื่อมต่อเซิร์ฟเวอร์ก่อนถึงจะเล่นหมากรุกได้' },
   chessWaiting: { en: 'Waiting for an opponent to sit down…', th: 'รอคู่แข่งมานั่ง…' },
   chessWaitingWatch: { en: 'Waiting for two players to sit down…', th: 'รอผู้เล่นสองคนมานั่ง…' },

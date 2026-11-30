@@ -600,6 +600,15 @@ export function initUI(a: App) {
 
   app.net.on('table', (m) => onTableEvent(m.from, m.data));
   app.net.onConn(() => setCount());
+  app.net.onReplaced(() => {
+    app.voice.disable();
+    refreshHud();
+    const { body, close } = openModal(`<div class="replaced"><h3>🐦 ${t('otherTab')}</h3><button class="primary" data-resume>${t('playHere')}</button></div>`);
+    body.querySelector('[data-resume]')!.addEventListener('click', () => {
+      close();
+      app.net.resume();
+    });
+  });
   app.net.on('full', () => setCount());
 
   bus.on('toggleMute', () => {
