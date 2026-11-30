@@ -140,16 +140,31 @@ function drawTile(c: C, i: number) {
   }
 }
 
+/** Ground tiles get a 1px border copied from their own edges ("extruded"),
+ *  so a camera stopping between pixels never shows a hairline gap. */
+export const TILE_MARGIN = 1;
+export const TILE_SPACING = 2;
+
 function tilesCanvas() {
-  const { cv, c } = makeCanvas(TS * TILE_COUNT, TS);
+  const step = TS + TILE_SPACING;
+  const { cv, c } = makeCanvas(step * TILE_COUNT, TS + TILE_SPACING);
+  const one = makeCanvas(TS, TS);
   for (let i = 0; i < TILE_COUNT; i++) {
-    c.save();
-    c.translate(i * TS, 0);
-    c.beginPath();
-    c.rect(0, 0, TS, TS);
-    c.clip();
-    drawTile(c, i);
-    c.restore();
+    one.c.clearRect(0, 0, TS, TS);
+    drawTile(one.c, i);
+    const x = TILE_MARGIN + i * step;
+    const y = TILE_MARGIN;
+    c.drawImage(one.cv, x, y);
+    // copy edges outward
+    c.drawImage(one.cv, 0, 0, 1, TS, x - 1, y, 1, TS);
+    c.drawImage(one.cv, TS - 1, 0, 1, TS, x + TS, y, 1, TS);
+    c.drawImage(one.cv, 0, 0, TS, 1, x, y - 1, TS, 1);
+    c.drawImage(one.cv, 0, TS - 1, TS, 1, x, y + TS, TS, 1);
+    // corners
+    c.drawImage(one.cv, 0, 0, 1, 1, x - 1, y - 1, 1, 1);
+    c.drawImage(one.cv, TS - 1, 0, 1, 1, x + TS, y - 1, 1, 1);
+    c.drawImage(one.cv, 0, TS - 1, 1, 1, x - 1, y + TS, 1, 1);
+    c.drawImage(one.cv, TS - 1, TS - 1, 1, 1, x + TS, y + TS, 1, 1);
   }
   return cv;
 }

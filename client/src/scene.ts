@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { bus, type App } from './app';
 import { buildWorld, zoneAt, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc } from './map';
-import { generateArt, ensureChar, TS } from './art';
+import { generateArt, ensureChar, TS, TILE_MARGIN, TILE_SPACING } from './art';
 import type { PlayerInfo } from '../../shared/protocol';
 import { EMOTES } from './content';
 import { bi } from './i18n';
@@ -142,7 +142,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Ground
     const map = this.make.tilemap({ data: w.ground, tileWidth: TS, tileHeight: TS });
-    const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, 0, 0)!;
+    const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, TILE_MARGIN, TILE_SPACING)!;
     map.createLayer(0, tileset, 0, 0)!.setDepth(-10);
 
     // Decorations
