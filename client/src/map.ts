@@ -81,7 +81,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som';
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai';
 export interface Npc {
   id: NpcId;
   x: number;
@@ -317,6 +317,10 @@ export function buildWorld(): World {
   decos.push({ key: 'boat', x: 20 * TS, y: 41 * TS, bob: true });
   decos.push({ key: 'boat', x: 46 * TS, y: 40 * TS + 10, bob: true, flip: true });
   decos.push({ key: 'lotus', x: 8 * TS, y: 41 * TS + 4 });
+  // Auntie Lamai sells mangoes on the canal bank (bargaining practice)
+  npcs.push({ id: 'lamai', x: cx(22), y: bottom(38) - 2, ix: cx(22), iy: bottom(37), dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' } });
+  decos.push({ key: 'fruitbasket', x: cx(23) + 2, y: bottom(38) - 1 });
+  block(22, 38, 2, 1);
   decos.push({ key: 'lotus', x: 34 * TS, y: 42 * TS });
   decos.push({ key: 'lotus', x: 57 * TS, y: 41 * TS });
 

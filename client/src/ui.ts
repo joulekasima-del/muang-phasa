@@ -4,9 +4,9 @@
 import { bus, type App } from './app';
 import { t, bi, setUiLang, getUiLang, type StrKey } from './i18n';
 import { birdDataUrl, drawCharPreview } from './art';
-import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES, type Phrase, type Dialog } from './content';
+import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES, LEVEL_OF, LEVEL_ICON, phraseLevel, wordOfTheDay, type Phrase, type Dialog } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
-import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety } from './storage';
+import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
 import { runOnboarding } from './onboarding';
@@ -42,7 +42,7 @@ function phraseHtml(id: string, compact = false) {
     <div class="p-text">
       <div class="p-main" lang="${app.learning}">${esc(main)}</div>
       ${app.settings.pron ? `<div class="p-pron">${esc(pron)}</div>` : ''}
-      <div class="p-mean">${esc(mean)}</div>
+      <div class="p-mean"><span class="lvl" title="level">${LEVEL_ICON[phraseLevel(p)]}</span> ${esc(mean)}</div>
     </div>
     <div class="p-actions">
       <button class="icon" data-say="${id}" title="Listen">🔊</button>
@@ -53,6 +53,44 @@ function phraseHtml(id: string, compact = false) {
 
 function zonePhraseIds(z: ZoneId) {
   return PHRASES[z].map((_, i) => `${z}.${i}`);
+}
+
+/** A zone's phrases, the ones closest to my level first. */
+function zonePhrasesForMe(z: ZoneId) {
+  const mine = LEVEL_OF[app.profile.level] ?? 1;
+  return zonePhraseIds(z)
+    .map((id, i) => ({ id, i, d: Math.abs(phraseLevel(phraseById(id)!) - mine) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .map((x) => x.id);
+}
+
+// ---------- Flashcards (Leitner boxes: cards you know come back less often) ----------
+
+const BOX_DAYS = [0, 1, 2, 4, 7, 14, 30];
+const dayStr = (offset = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+function reviewDeck(): { ids: string[]; starter: boolean } {
+  const nb = loadNotebook();
+  if (nb.length) return { ids: nb, starter: false };
+  const wod = wordOfTheDay();
+  return { ids: [wod, ...zonePhrasesForMe(currentZone && currentZone in PHRASES ? currentZone : 'plaza').filter((x) => x !== wod).slice(0, 4)], starter: true };
+}
+function dueCards() {
+  const cards = loadCards();
+  const today = dayStr();
+  const { ids, starter } = reviewDeck();
+  return { ids: ids.filter((id) => phraseById(id) && (!cards[id] || cards[id].due <= today)), starter };
+}
+function gradeCard(id: string, good: boolean) {
+  const cards = loadCards();
+  const c = cards[id] ?? { box: 0, due: dayStr() };
+  c.box = good ? Math.min(c.box + 1, BOX_DAYS.length - 1) : 0;
+  c.due = dayStr(good ? BOX_DAYS[c.box] : 0);
+  cards[id] = c;
+  saveCards(cards);
 }
 
 /** Handles 🔊 and ☆ buttons anywhere inside `el`. */
@@ -128,11 +166,18 @@ function openModal(html: string, onClose?: () => void) {
 
 // ---------- Guide (Khun Thong) ----------
 
-type GuideTab = 'phrases' | 'notebook' | 'quests' | 'tips' | 'help';
+type GuideTab = 'today' | 'phrases' | 'review' | 'notebook' | 'quests' | 'tips' | 'help';
 
-function openGuide(tab: GuideTab = 'phrases', zone: ZoneId = currentZone ?? 'plaza') {
+function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza') {
+  // flashcard session state
+  let queue: string[] = [];
+  let starter = false;
+  let revealed = false;
+  let started = false;
   const tabs: [GuideTab, StrKey][] = [
+    ['today', 'tabToday'],
     ['phrases', 'tabPhrases'],
+    ['review', 'tabReview'],
     ['notebook', 'tabNotebook'],
     ['quests', 'tabQuests'],
     ['tips', 'tabTips'],
@@ -140,10 +185,44 @@ function openGuide(tab: GuideTab = 'phrases', zone: ZoneId = currentZone ?? 'pla
   ];
   const content = () => {
     switch (tab) {
+      case 'today': {
+        const tips = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
+        const day = Math.floor(Date.now() / 86400000);
+        const due = dueCards().ids.length;
+        return `<h3>🌟 ${t('wordOfDay')}</h3>${phraseHtml(wordOfTheDay())}
+          <h3>💡 ${t('tipOfDay')}</h3><ul class="tips"><li>${esc(tips[day % tips.length])}</li></ul>
+          <div class="review-cta"><span>🃏 <b>${due}</b> ${t('reviewDue')}</span>${due ? `<button class="primary small" data-tab="review">${t('reviewStart')}</button>` : ''}</div>`;
+      }
+      case 'review': {
+        if (!started) {
+          const d = dueCards();
+          queue = d.ids.slice(0, 10);
+          starter = d.starter;
+          started = true;
+          revealed = false;
+        }
+        if (!queue.length) return `<p class="empty">${t('reviewDone')}</p>`;
+        const id = queue[0];
+        const p = phraseById(id)!;
+        const learnTh = app.learning === 'th';
+        return `${starter ? `<p class="tp-help">${t('starterDeck')}</p>` : ''}
+          <div class="flash">
+            <div class="flash-count">${queue.length} ${t('cardsLeft')}</div>
+            <div class="p-main big" lang="${app.learning}">${esc(learnTh ? p.th : p.en)}</div>
+            <button class="icon" data-say="${id}">🔊</button>
+            ${
+              revealed
+                ? `${app.settings.pron ? `<div class="p-pron">${esc(learnTh ? p.rom : p.enPron)}</div>` : ''}
+                   <div class="flash-mean">${esc(learnTh ? p.en : p.th)}</div>
+                   <div class="flash-btns"><button class="ghost" data-flash="again">${t('flashAgain')}</button><button class="primary small" data-flash="good">${t('flashGood')}</button></div>`
+                : `<div class="flash-btns"><button class="primary small" data-flash="show">${t('showAnswer')}</button></div>`
+            }
+          </div>`;
+      }
       case 'phrases': {
         const others = (Object.keys(PHRASES) as ZoneId[]).filter((z) => z !== zone);
         return `<h3>${t('phrasesFor')} ${bi(ZONE_NAMES[zone])}</h3>
-          ${zonePhraseIds(zone)
+          ${zonePhrasesForMe(zone)
             .map((id) => phraseHtml(id))
             .join('')}
           <h4>${t('otherPlaces')}</h4>
@@ -182,8 +261,21 @@ function openGuide(tab: GuideTab = 'phrases', zone: ZoneId = currentZone ?? 'pla
   wirePhraseButtons(body);
   body.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
-    if (b?.dataset.tab) {
+    if (b?.dataset.flash) {
+      const id = queue[0];
+      if (b.dataset.flash === 'show') revealed = true;
+      else if (id) {
+        const good = b.dataset.flash === 'good';
+        gradeCard(id, good);
+        progress('review');
+        queue.shift();
+        if (!good) queue.push(id); // see it again later in this session
+        revealed = false;
+      }
+      render();
+    } else if (b?.dataset.tab) {
       tab = b.dataset.tab as GuideTab;
+      if (tab === 'review') started = false;
       render();
     } else if (b?.dataset.zone) {
       zone = b.dataset.zone as ZoneId;
@@ -475,6 +567,9 @@ function openSettings() {
     ${tog('range', 'setRange')}
     ${tog('ptt', 'setPtt')}
     ${tog('deafen', 'setDeafen')}
+    <label class="row">${t('myLevel')}
+      <select data-set="level">${(['beginner', 'some', 'chat'] as const).map((l, i) => `<option value="${l}" ${app.profile.level === l ? 'selected' : ''}>${t(`lvl${i + 1}` as StrKey)}</option>`).join('')}</select>
+    </label>
     <label class="row">${t('setVolume')}<input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"/></label>
     ${(['blocked', 'muted'] as const)
       .map(
@@ -494,6 +589,11 @@ function openSettings() {
     const el = e.target as HTMLInputElement;
     const k = el.dataset.set;
     if (!k) return;
+    if (k === 'level') {
+      app.profile.level = el.value as 'beginner' | 'some' | 'chat';
+      saveProfile(app.profile);
+      return;
+    }
     if (k === 'uiLang') {
       s.uiLang = el.value as 'th' | 'en';
       setUiLang(s.uiLang);
@@ -747,7 +847,7 @@ export function initUI(a: App) {
     const last = zoneGreeted.get(z) ?? 0;
     if (Date.now() - last < 3 * 60 * 1000) return;
     zoneGreeted.set(z, Date.now());
-    const ids = zonePhraseIds(z).slice(0, 2);
+    const ids = (z in PHRASES ? zonePhrasesForMe(z) : []).slice(0, 2);
     toast(
       `<b>${t('welcomeTo')} ${bi(ZONE_NAMES[z])}!</b> ${t('tryThese')}${ids.map((id) => phraseHtml(id, true)).join('')}`,
       9000,
@@ -758,14 +858,18 @@ export function initUI(a: App) {
   setupJoystick();
   refreshHud();
 
-  // Welcome back message
+  // Welcome back message (with the word of the day). The plaza greeting waits,
+  // so it doesn't cover this one when you first arrive.
+  zoneGreeted.set('plaza', Date.now());
   setTimeout(() => {
     const learnTh = app.learning === 'th';
     toast(
       learnTh
         ? `Welcome to <b>Muang Phasa</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and walk up to someone to say <b>สวัสดี</b>. Tap me any time for help.`
         : `ยินดีต้อนรับสู่ <b>เมืองภาษา</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วเดินไปทักทายคนอื่นด้วยคำว่า <b>Hello!</b> แตะฉันได้ตลอดถ้าต้องการความช่วยเหลือ`,
-      9000,
+      12000,
     );
+    const wod = $('#toast .t-body');
+    wod?.insertAdjacentHTML('beforeend', `<div class="wod"><b>🌟 ${t('wordOfDay')}</b>${phraseHtml(wordOfTheDay(), true)}</div>`);
   }, 800);
 }

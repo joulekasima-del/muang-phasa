@@ -69,3 +69,8 @@ export interface Safety {
 }
 export const loadSafety = (): Safety => ({ muted: {}, blocked: {}, ...(read<Safety>('mp_safety') ?? {}) });
 export const saveSafety = (s: Safety) => write('mp_safety', s);
+
+/** Flashcard progress per phrase id: Leitner box (0-6) and next due day (YYYY-MM-DD). */
+export type Cards = Record<string, { box: number; due: string }>;
+export const loadCards = (): Cards => read<Cards>('mp_cards') ?? {};
+export const saveCards = (c: Cards) => write('mp_cards', c);

@@ -1034,3 +1034,55 @@ select {
 .safety-list .row {
   padding: 4px 0;
 }
+
+/* ---------- Guide: Today and flashcards ---------- */
+.p-mean .lvl {
+  font-size: 11px;
+}
+.review-cta {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.review-cta .primary {
+  margin: 0;
+}
+.flash {
+  background: #fff;
+  border: 3px dashed var(--brown2);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.flash .p-main.big {
+  font-size: 26px;
+}
+.flash-count {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.flash-mean {
+  font-size: 18px;
+  font-weight: 600;
+}
+.flash-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.flash-btns .primary {
+  margin: 0;
+}
+.wod {
+  margin-top: 8px;
+  border-top: 1px dashed var(--cream2);
+  padding-top: 6px;
+}

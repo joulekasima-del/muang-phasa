@@ -20,6 +20,9 @@ and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you al
   - culture tips from Uncle Som the gardener
   - conversation cards + "half-half" timer (10 min Thai / 10 min English) at tables
   - word notebook and daily quests with stars
+  - phrases in 3 levels (🌱 🌿 🌳), sorted for your level (changeable in Settings)
+  - a "Today" page: word of the day, tip of the day, and flashcard review with spaced repetition
+  - bargaining practice with Auntie Lamai, the mango seller at the canal
 - **Chess Pavilion** (phase 2): real chess at all 5 tables. Sit on the left to play White, on the right to play Black. The server checks every move and saves games; anyone standing by a table can **Watch**.
 - **Lantern Houses** (north street): four rooms for up to 8 people each: Lantern Library, Karaoke Room, Cushion Lounge and Study Room. Everyone inside a room hears everyone inside it; nobody outside can. Door labels show how many people are inside.
 - **Safety**: tap any player to see their card, then mute them (you stop hearing them) or block them (you can't see or hear each other). Mutes and blocks are remembered per browser and can be undone in Settings.

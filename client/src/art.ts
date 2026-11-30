@@ -929,6 +929,20 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 2, 10, 20, 2, '#6e4528');
     },
   ],
+  fruitbasket: [
+    18,
+    14,
+    (c) => {
+      oval(c, 9, 12, 8, 2, 'rgba(40,25,10,0.2)');
+      rect(c, 2, 6, 14, 7, '#b7794a');
+      rect(c, 2, 6, 14, 1, '#d39563');
+      for (let x = 3; x < 16; x += 3) rect(c, x, 7, 1, 6, '#97633b');
+      disc(c, 6, 5, 2, '#f2c14e');
+      disc(c, 10, 4, 2, '#e9b949');
+      disc(c, 13, 5, 2, '#9ccf6a');
+      rect(c, 9, 2, 2, 1, '#6aa84f');
+    },
+  ],
   rug: [
     64,
     40,

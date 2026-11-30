@@ -6,6 +6,7 @@
 import type { ZoneId, SignId, NpcId } from './map';
 
 export interface Phrase {
+  lvl?: 1 | 2 | 3; // 🌱 beginner (default), 🌿 some, 🌳 can chat
   en: string;
   th: string;
   rom: string; // how to say the Thai, for English speakers
@@ -38,30 +39,45 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { en: 'Nice to meet you.', th: 'ยินดีที่ได้รู้จัก', rom: 'yin-dee têe dâai rúu-jàk', enPron: 'ไนซ์ ทู มีท ยู' },
     { en: 'Where are you from?', th: 'คุณมาจากไหน', rom: 'kun maa jàak nǎi', enPron: 'แวร์ อาร์ ยู ฟรอม' },
     { en: 'Have you eaten yet?', th: 'กินข้าวหรือยัง', rom: 'gin kâao rʉ̌ʉ yang', enPron: 'แฮฟ ยู อีทเท่น เย็ท' },
+    { lvl: 2, en: 'How long have you been learning?', th: 'เรียนมานานแค่ไหนแล้ว', rom: 'rian maa naan kâe nǎi láew', enPron: 'ฮาว ลอง แฮฟ ยู บีน เลิร์น-นิ่ง' },
+    { lvl: 2, en: 'What do you do for work?', th: 'ทำงานอะไร', rom: 'tam-ngaan à-rai', enPron: 'วอท ดู ยู ดู ฟอร์ เวิร์ค' },
+    { lvl: 3, en: 'You speak really well!', th: 'คุณพูดเก่งมากเลย', rom: 'kun pûut gèng mâak ləəi', enPron: 'ยู สปีค เรีย-ลี่ เวล' },
   ],
   tea: [
     { en: 'One Thai iced tea, please.', th: 'ขอชาเย็นหนึ่งแก้ว', rom: 'kǒr chaa-yen nʉ̀ng gâew', enPron: 'วัน ไท ไอซ์-ที พลีส' },
     { en: 'Less sweet, please.', th: 'หวานน้อย', rom: 'wǎan nói', enPron: 'เลส สวีท พลีส' },
     { en: 'How much is it?', th: 'เท่าไหร่ครับ / คะ', rom: 'tâo-rài kráp / ká', enPron: 'ฮาว มัช อีส อิท' },
     { en: 'This is delicious!', th: 'อร่อยมาก', rom: 'à-ròi mâak', enPron: 'ดิส อีส ดิ-ลิช-เชิส' },
+    { lvl: 2, en: 'No ice, please.', th: 'ขอไม่ใส่น้ำแข็ง', rom: 'kǒr mâi sài nám-kǎeng', enPron: 'โน ไอซ์ พลีส' },
+    { lvl: 2, en: 'What do you recommend?', th: 'มีอะไรแนะนำไหม', rom: 'mii à-rai náe-nam mǎi', enPron: 'วอท ดู ยู เรค-คอม-เมนด์' },
+    { lvl: 3, en: 'Shall we order a snack to share?', th: 'สั่งขนมมากินด้วยกันไหม', rom: 'sàng kà-nǒm maa gin dûay-gan mǎi', enPron: 'แชล วี ออร์-เดอร์ อะ สแน็ค ทู แชร์' },
   ],
   garden: [
     { en: 'The weather is nice today.', th: 'วันนี้อากาศดี', rom: 'wan-née aa-gàat dee', enPron: 'เดอะ เวท-เธอร์ อีส ไนซ์ ทู-เดย์' },
     { en: 'What do you like to do?', th: 'คุณชอบทำอะไร', rom: 'kun chôp tam à-rai', enPron: 'วอท ดู ยู ไลค์ ทู ดู' },
     { en: 'The flowers are so pretty!', th: 'ดอกไม้สวยจัง', rom: 'dòk-máai sǔay jang', enPron: 'เดอะ ฟลาว-เวอร์ส อาร์ โซ พริท-ตี้' },
     { en: "Let's take a photo.", th: 'ถ่ายรูปกันเถอะ', rom: 'tàai rûup gan tə̀', enPron: 'เล็ทส์ เทค อะ โฟ-โต้' },
+    { lvl: 2, en: 'Have you been to Thailand before?', th: 'เคยไปเมืองไทยไหม', rom: 'kəəi bpai mʉang-tai mǎi', enPron: 'แฮฟ ยู บีน ทู ไท-แลนด์ บิ-ฟอร์' },
+    { lvl: 2, en: 'What is the weather like where you live?', th: 'ที่ที่คุณอยู่อากาศเป็นยังไง', rom: 'têe têe kun yùu aa-gàat bpen yang-ngai', enPron: 'วอท อีส เดอะ เวท-เธอร์ ไลค์ แวร์ ยู ลิฟ' },
+    { lvl: 3, en: 'It feels so peaceful here.', th: 'ที่นี่สงบดีจัง', rom: 'têe-nîi sà-ngòp dee jang', enPron: 'อิท ฟีลส์ โซ พีซ-ฟูล เฮียร์' },
   ],
   ramen: [
     { en: 'One bowl of ramen, please.', th: 'ขอราเมนหนึ่งชาม', rom: 'kǒr raa-men nʉ̀ng chaam', enPron: 'วัน โบวล์ ออฟ รา-เมน พลีส' },
     { en: 'Not spicy, please.', th: 'ไม่เผ็ด', rom: 'mâi pèt', enPron: 'น็อท สไป-ซี่ พลีส' },
     { en: 'A little spicy.', th: 'เผ็ดนิดหน่อย', rom: 'pèt nít-nòi', enPron: 'อะ ลิท-เทิล สไป-ซี่' },
     { en: 'The bill, please.', th: 'เช็คบิลครับ / ค่ะ', rom: 'chék bin kráp / kâ', enPron: 'เดอะ บิล พลีส' },
+    { lvl: 2, en: 'Extra noodles, please.', th: 'ขอเส้นเพิ่ม', rom: 'kǒr sên pə̂əm', enPron: 'เอ็กซ์-ตร้า นู้ด-เดิ้ลส์ พลีส' },
+    { lvl: 2, en: 'Is this spicy?', th: 'อันนี้เผ็ดไหม', rom: 'an-née pèt mǎi', enPron: 'อีส ดิส สไป-ซี่' },
+    { lvl: 3, en: 'Which do you like more, ramen or Thai noodles?', th: 'ชอบราเมนหรือก๋วยเตี๋ยวมากกว่ากัน', rom: 'chôp raa-men rʉ̌ʉ gǔay-tǐao mâak-gwàa gan', enPron: 'วิช ดู ยู ไลค์ มอร์ รา-เมน ออร์ ไท นู้ด-เดิ้ลส์' },
   ],
   chess: [
     { en: 'Do you want to play?', th: 'อยากเล่นด้วยกันไหม', rom: 'yàak lên dûay-gan mǎi', enPron: 'ดู ยู วอนท์ ทู เพลย์' },
     { en: 'Your turn.', th: 'ตาคุณ', rom: 'taa kun', enPron: 'ยัวร์ เทิร์น' },
     { en: 'You play really well!', th: 'เล่นเก่งมาก', rom: 'lên gèng mâak', enPron: 'ยู เพลย์ เรีย-ลี่ เวล' },
     { en: 'Checkmate!', th: 'รุกฆาต', rom: 'rúk-kâat', enPron: 'เช็ค-เมท' },
+    { lvl: 2, en: 'Good move!', th: 'เดินดีมาก', rom: 'dəən dee mâak', enPron: 'กู๊ด มูฟ' },
+    { lvl: 2, en: 'Can I take that move back?', th: 'ขอเดินใหม่ได้ไหม', rom: 'kǒr dəən mài dâai mǎi', enPron: 'แคน ไอ เทค แดท มูฟ แบ็ค' },
+    { lvl: 3, en: "Let's play again tomorrow.", th: 'พรุ่งนี้มาเล่นกันอีกนะ', rom: 'prûng-née maa lên gan ìik ná', enPron: 'เล็ทส์ เพลย์ อะ-เกน ทู-มอร์-โร่' },
   ],
   houses: [
     { en: 'Can I join you?', th: 'ขอเข้าไปด้วยได้ไหม', rom: 'kǒr kâo bpai dûay dâai mǎi', enPron: 'แคน ไอ จอยน์ ยู' },
@@ -98,6 +114,9 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { en: 'Can you give me a discount?', th: 'ลดหน่อยได้ไหม', rom: 'lót nòi dâai mǎi', enPron: 'แคน ยู กิฟ มี อะ ดิส-เคานท์' },
     { en: "I'll take this one.", th: 'เอาอันนี้', rom: 'ao an-née', enPron: 'ไอล์ เทค ดิส วัน' },
     { en: 'Mango sticky rice', th: 'ข้าวเหนียวมะม่วง', rom: 'kâao-nǐao má-mûang', enPron: 'แมง-โก้ สติก-กี้ ไรซ์' },
+    { lvl: 2, en: 'Is it sweet?', th: 'หวานไหม', rom: 'wǎan mǎi', enPron: 'อีส อิท สวีท' },
+    { lvl: 2, en: "I'll take two, please.", th: 'เอาสองอัน', rom: 'ao sǒng an', enPron: 'ไอล์ เทค ทู พลีส' },
+    { lvl: 3, en: "It's a bit expensive. How about 50 baht?", th: 'แพงไปหน่อย ห้าสิบบาทได้ไหม', rom: 'paeng bpai nòi, hâa-sìp bàat dâai mǎi', enPron: 'อิทส์ อะ บิท เอ็กซ์-เพน-ซิฟ ฮาว อะ-เบาท์ ฟิฟ-ตี้ บาท' },
   ],
 };
 
@@ -123,6 +142,14 @@ export const CARDS: Bi[] = [
   { en: 'Tell me about a funny language mistake you made.', th: 'เล่าเรื่องตลกตอนพูดภาษาผิดให้ฟังหน่อย' },
   { en: 'Beach or mountains?', th: 'ทะเลหรือภูเขา' },
   { en: 'What is something you want to learn this year?', th: 'ปีนี้อยากเรียนรู้อะไรใหม่ๆ บ้าง' },
+  { en: 'What is your favourite Thai dish?', th: 'อาหารไทยจานโปรดของคุณคืออะไร' },
+  { en: 'What was your first job?', th: 'งานแรกของคุณคืออะไร' },
+  { en: 'Where would you take a friend visiting your city?', th: 'ถ้ามีเพื่อนมาเที่ยว คุณจะพาไปที่ไหนในเมืองของคุณ' },
+  { en: 'Do you have any pets?', th: 'คุณเลี้ยงสัตว์ไหม' },
+  { en: 'What is the hardest part of learning a language?', th: 'ส่วนที่ยากที่สุดของการเรียนภาษาคืออะไร' },
+  { en: 'What did you want to be when you were a child?', th: 'ตอนเด็กๆ อยากเป็นอะไร' },
+  { en: 'What always makes you laugh?', th: 'อะไรที่ทำให้คุณหัวเราะได้ทุกครั้ง' },
+  { en: 'Morning person or night owl?', th: 'คุณเป็นคนตื่นเช้าหรือนอนดึก' },
 ];
 
 /** Culture tips, written in the reader's own language about the culture they're learning. */
@@ -135,6 +162,9 @@ export const TIPS: { forEnglishSpeakers: string[]; forThaiSpeakers: string[] } =
     'ไม่เป็นไร (mâi bpen rai), "no worries", is almost a philosophy. Use it when someone apologises.',
     '"Have you eaten yet?" (กินข้าวหรือยัง) is a friendly greeting, a bit like "How are you?"',
     'Address people older than you as พี่ (pîi) + their name, and younger people as น้อง (nóng).',
+    'Thai writing has no spaces between words. A space marks the end of a sentence or a pause instead.',
+    'จ้า (jâa) and นะ (ná) at the end of a sentence sound warm and friendly, as in ได้จ้า (dâai jâa), "sure!"',
+    'Pointing with your feet, or touching someone on the head, is considered rude in Thailand.',
   ],
   forThaiSpeakers: [
     'เวลาฝรั่งถามว่า "How are you?" ตอบสั้นๆ ได้เลยว่า "Good, thanks! And you?" ไม่ต้องเล่ายาว',
@@ -144,6 +174,9 @@ export const TIPS: { forEnglishSpeakers: string[]; forThaiSpeakers: string[] } =
     'เวลาคุยกัน คนตะวันตกมักสบตา ถือว่าแสดงความจริงใจและตั้งใจฟัง',
     'คุยเรื่องอากาศเป็น small talk ที่ปลอดภัยที่สุด ลองพูดว่า "Lovely weather today!"',
     'ภาษาอังกฤษไม่มีวรรณยุกต์แบบไทย แต่ "เน้นเสียง" สำคัญมาก เช่น PHO-to กับ pho-TO-gra-pher',
+    'คำว่า "Sorry" ใช้ได้ทั้งขอโทษและแสดงความเห็นใจ เช่น "Sorry to hear that" แปลว่า "เสียใจด้วยนะ"',
+    'ถ้าฟังไม่ทัน พูดว่า "Could you say that again, please?" ได้เลย ไม่เสียมารยาทเลย',
+    'ฝรั่งมักเรียกกันด้วยชื่อต้นเลย ไม่ต้องมีคำนำหน้าแบบ พี่/น้อง',
   ],
 };
 
@@ -201,7 +234,53 @@ export interface Dialog {
 }
 
 /** Dialogues are keyed by the language the player is LEARNING. */
-export const DIALOGS: Record<'noi' | 'ken', Record<'th' | 'en', Dialog>> = {
+export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog>> = {
+  lamai: {
+    th: {
+      name: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
+      steps: [
+        {
+          npc: { text: 'มะม่วงสุกๆ จ้า ลูกละสามสิบบาท', pron: 'má-mûang sùk-sùk jâa, lûuk lá sǎam-sìp bàat', mean: 'Ripe mangoes! 30 baht each.' },
+          options: [
+            { text: 'หวานน้อย', pron: 'wǎan nói', mean: 'Less sweet.', ok: false },
+            { text: 'ลดหน่อยได้ไหม', pron: 'lót nòi dâai mǎi', mean: 'Can you give me a discount?', ok: true },
+            { text: 'รุกฆาต', pron: 'rúk-kâat', mean: 'Checkmate!', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'ได้จ้า ยี่สิบห้าบาท เอากี่ลูก', pron: 'dâai jâa, yîi-sìp-hâa bàat, ao gìi lûuk', mean: 'Okay, 25 baht. How many?' },
+          options: [
+            { text: 'เอาสองลูก', pron: 'ao sǒng lûuk', mean: 'Two, please.', ok: true },
+            { text: 'ตาคุณ', pron: 'taa kun', mean: 'Your turn.', ok: false },
+            { text: 'วันนี้อากาศดี', pron: 'wan-née aa-gàat dee', mean: 'The weather is nice today.', ok: false },
+          ],
+        },
+      ],
+      end: { text: 'ห้าสิบบาทจ้า ขอบคุณจ้า', pron: 'hâa-sìp bàat jâa, kòp-kun jâa', mean: "That's 50 baht. Thank you!" },
+    },
+    en: {
+      name: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
+      steps: [
+        {
+          npc: { text: 'Sweet ripe mangoes! Thirty baht each.', pron: 'สวีท ไรพ์ แมง-โก้ส์! เธอร์-ตี้ บาท อีช', mean: 'มะม่วงสุกหวานๆ ลูกละสามสิบบาท' },
+          options: [
+            { text: 'Checkmate!', pron: 'เช็ค-เมท', mean: 'รุกฆาต!', ok: false },
+            { text: 'Less sweet, please.', pron: 'เลส สวีท พลีส', mean: 'หวานน้อย', ok: false },
+            { text: 'Can you give me a discount?', pron: 'แคน ยู กิฟ มี อะ ดิส-เคานท์', mean: 'ลดหน่อยได้ไหม', ok: true },
+          ],
+        },
+        {
+          npc: { text: 'Okay, twenty-five baht. How many would you like?', pron: 'โอ-เค ทเวน-ตี้ ไฟฟ์ บาท ฮาว เม-นี่ วู้ด ยู ไลค์', mean: 'ได้ ยี่สิบห้าบาท เอากี่ลูก' },
+          options: [
+            { text: 'Two, please.', pron: 'ทู พลีส', mean: 'สองลูก', ok: true },
+            { text: 'Your turn.', pron: 'ยัวร์ เทิร์น', mean: 'ตาคุณ', ok: false },
+            { text: 'Nice to meet you.', pron: 'ไนซ์ ทู มีท ยู', mean: 'ยินดีที่ได้รู้จัก', ok: false },
+          ],
+        },
+      ],
+      end: { text: "That's fifty baht. Thank you!", pron: 'แดทส์ ฟิฟ-ตี้ บาท แธงค์ ยู', mean: 'ห้าสิบบาทค่ะ ขอบคุณค่ะ' },
+    },
+  },
   noi: {
     th: {
       name: { en: 'Auntie Noi', th: 'ป้าน้อย' },
@@ -300,6 +379,7 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   noi: { en: 'Auntie Noi', th: 'ป้าน้อย' },
   ken: { en: 'Chef Ken', th: 'เชฟเคน' },
   som: { en: 'Uncle Som the gardener', th: 'ลุงส้ม คนสวน' },
+  lamai: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
 };
 
 export const COUNTRIES = [
@@ -335,3 +415,21 @@ export const EMOTES: { e: string; en: string; th: string; say?: boolean }[] = [
   { e: '❓', en: 'Say again?', th: 'พูดอีกทีได้ไหม?', say: true },
   { e: '🐢', en: 'Slower, please', th: 'ช้าๆ หน่อยนะ', say: true },
 ];
+
+// ---------- Level helpers, word of the day ----------
+
+export const LEVEL_OF = { beginner: 1, some: 2, chat: 3 } as const;
+export const LEVEL_ICON = { 1: '🌱', 2: '🌿', 3: '🌳' } as const;
+export const phraseLevel = (p: Phrase) => p.lvl ?? 1;
+
+/** Every phrase id ("zone.index") in town. */
+export function allPhraseIds() {
+  return (Object.keys(PHRASES) as ZoneId[]).flatMap((z) => PHRASES[z].map((_, i) => `${z}.${i}`));
+}
+
+/** Same phrase for everyone on the same day. */
+export function wordOfTheDay(date = new Date()) {
+  const ids = allPhraseIds();
+  const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  return ids[(day * 2654435761) % ids.length];
+}
