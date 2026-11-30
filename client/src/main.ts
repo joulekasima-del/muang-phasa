@@ -8,6 +8,7 @@ import { initUI } from './ui';
 import { setUiLang } from './i18n';
 import { Net } from './net';
 import { Voice } from './voice';
+import { Sound } from './sound';
 
 async function start() {
   // Wait (briefly) for the Thai-friendly font so names render nicely.
@@ -30,6 +31,7 @@ async function start() {
     learning: profile.native === 'th' ? 'en' : 'th',
     net,
     voice: new Voice(net),
+    sound: new Sound(),
     joy: { x: 0, y: 0 },
     modalOpen: false,
     nameOf: () => '?',
@@ -38,6 +40,8 @@ async function start() {
     safety: loadSafety(),
     player: () => undefined,
   };
+  app.sound.setMusic(settings.music, settings.musicVol);
+  app.sound.setSfx(settings.sfx);
   initUI(app);
 
   const game = new Phaser.Game({

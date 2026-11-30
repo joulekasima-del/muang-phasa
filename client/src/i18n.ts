@@ -114,6 +114,11 @@ const S = {
   setVolume: { en: 'Voice volume', th: 'ระดับเสียง' },
   setDeafen: { en: "Silence everyone (I won't hear others)", th: 'ปิดเสียงทุกคน (จะไม่ได้ยินคนอื่น)' },
   setPtt: { en: 'Push-to-talk (hold V / hold mic button)', th: 'กดค้างเพื่อพูด (กด V / กดปุ่มไมค์ค้าง)' },
+  setAtmo: { en: 'Music & atmosphere', th: 'เพลงและบรรยากาศ' },
+  setMusic: { en: 'Background music', th: 'เพลงประกอบ' },
+  setMusicVol: { en: 'Music volume', th: 'ระดับเสียงเพลง' },
+  setSfx: { en: 'Sounds (footsteps, nature, effects)', th: 'เสียงประกอบ (เดิน ธรรมชาติ เอฟเฟกต์)' },
+  setDayCycle: { en: 'Day and night cycle (off = always daytime)', th: 'กลางวัน-กลางคืน (ปิด = กลางวันตลอด)' },
   setEdit: { en: 'Edit my character', th: 'แก้ไขตัวละคร' },
   micTitle: { en: "Your microphone didn't turn on", th: 'เปิดไมโครโฟนไม่ได้' },
   micDenied: {

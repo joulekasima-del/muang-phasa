@@ -20,9 +20,25 @@ export interface Settings {
   volume: number;
   deafen: boolean;
   ptt: boolean;
+  music: boolean;
+  musicVol: number;
+  sfx: boolean;
+  dayCycle: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'en', pron: true, names: true, range: true, volume: 1, deafen: false, ptt: false };
+export const DEFAULT_SETTINGS: Settings = {
+  uiLang: 'en',
+  pron: true,
+  names: true,
+  range: true,
+  volume: 1,
+  deafen: false,
+  ptt: false,
+  music: true,
+  musicVol: 0.35,
+  sfx: true,
+  dayCycle: true,
+};
 
 function read<T>(key: string): T | null {
   try {

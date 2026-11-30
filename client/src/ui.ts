@@ -22,6 +22,7 @@ let currentZone: ZoneId | null = null;
 let seatedTable: Table | null = null;
 let interactKind: string | null = null;
 const zoneGreeted = new Map<string, number>();
+let skyIcon = '';
 
 // ---------- Phrases ----------
 
@@ -556,7 +557,7 @@ function openPlayerCard(id: string) {
 
 function openSettings() {
   const s = app.settings;
-  const tog = (k: 'pron' | 'names' | 'range' | 'deafen' | 'ptt', label: StrKey) =>
+  const tog = (k: 'pron' | 'names' | 'range' | 'deafen' | 'ptt' | 'music' | 'sfx' | 'dayCycle', label: StrKey) =>
     `<label class="toggle"><input type="checkbox" data-set="${k}" ${s[k] ? 'checked' : ''}/><span>${t(label)}</span></label>`;
   const { body } = openModal(`<h3>⚙️ ${t('settings')}</h3>
     <label class="row">${t('setUiLang')}
@@ -571,6 +572,11 @@ function openSettings() {
       <select data-set="level">${(['beginner', 'some', 'chat'] as const).map((l, i) => `<option value="${l}" ${app.profile.level === l ? 'selected' : ''}>${t(`lvl${i + 1}` as StrKey)}</option>`).join('')}</select>
     </label>
     <label class="row">${t('setVolume')}<input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"/></label>
+    <h4>🎵 ${t('setAtmo')}</h4>
+    ${tog('music', 'setMusic')}
+    <label class="row">${t('setMusicVol')}<input type="range" min="0" max="1" step="0.05" value="${s.musicVol}" data-set="musicVol"/></label>
+    ${tog('sfx', 'setSfx')}
+    ${tog('dayCycle', 'setDayCycle')}
     ${(['blocked', 'muted'] as const)
       .map(
         (kind) => `<h4>${t(kind === 'blocked' ? 'blockedList' : 'mutedList')}</h4>
@@ -603,8 +609,12 @@ function openSettings() {
       return;
     }
     if (k === 'volume') s.volume = Number(el.value);
+    else if (k === 'musicVol') s.musicVol = Number(el.value);
     else (s as unknown as Record<string, boolean>)[k] = el.checked;
     saveSettings(s);
+    app.sound.setMusic(s.music, s.musicVol);
+    app.sound.setSfx(s.sfx);
+    bus.emit('dayCycle', s.dayCycle);
     app.voice.setDeafened(s.deafen);
     app.voice.setVolume(s.volume);
     app.voice.setPtt(s.ptt);
@@ -636,7 +646,7 @@ function openSettings() {
 // ---------- HUD ----------
 
 function refreshHud() {
-  $('#zoneChip').textContent = `📍 ${bi(ZONE_NAMES[currentZone ?? 'town'])}`;
+  $('#zoneChip').textContent = `📍 ${bi(ZONE_NAMES[currentZone ?? 'town'])}${skyIcon ? ` · ${skyIcon}` : ''}`;
   const v = app.voice;
   const vb = $('#btnVoice');
   const mic = $('#btnMic');
@@ -821,9 +831,14 @@ export function initUI(a: App) {
     bus.emit('emote', Number(b.dataset.emote));
     toggleEmotes(false);
   });
-  bus.on('chess', () => {
+  bus.on('chess', (table: string | null) => {
     activeBoard?.render();
     watchBoard?.render();
+    if (table && (activeBoard || watchBoard)) app.sound.chessMove();
+  });
+  bus.on('sky', (icon: string) => {
+    skyIcon = icon;
+    refreshHud();
   });
   bus.on('seats', () => {
     activeBoard?.render();
@@ -837,7 +852,10 @@ export function initUI(a: App) {
   });
   bus.on('toast', (k: StrKey) => toast(t(k)));
   bus.on('hintNoVoice', (name: string) => toast(`${esc(name)} ${t('noVoiceYet')}`));
-  bus.on('questDone', (q: { en: string; th: string }) => toast(`⭐ <b>${t('questDone')}</b><br/>${esc(bi(q))}`, 5000));
+  bus.on('questDone', (q: { en: string; th: string }) => {
+    toast(`⭐ <b>${t('questDone')}</b><br/>${esc(bi(q))}`, 5000);
+    app.sound.chime();
+  });
   bus.on('zone', (z: ZoneId | null) => {
     currentZone = z;
     refreshHud();

@@ -3,7 +3,9 @@
 import Phaser from 'phaser';
 import { bus, type App } from './app';
 import { buildWorld, zoneAt, roomAt, ROOMS, ROOM_CAPACITY, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
-import { generateArt, ensureChar, TS, TILE_MARGIN, TILE_SPACING } from './art';
+import { generateArt, ensureChar, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
+import { Atmosphere } from './atmosphere';
+import type { Surface } from './sound';
 import type { PlayerInfo } from '../../shared/protocol';
 import { EMOTES, ZONE_NAMES } from './content';
 import { bi } from './i18n';
@@ -129,6 +131,10 @@ export class WorldScene extends Phaser.Scene {
   private zone: ZoneId | null = null;
   private area: string | null = null; // room id I'm in, or null outdoors
   private houseLabels = new Map<string, Phaser.GameObjects.Text>();
+  atmo!: Atmosphere;
+  private stepTimer = 0;
+  private ambTimer = 0;
+  private skyIcon = '';
   private voiceTimer = 0;
   private ring!: Phaser.GameObjects.Graphics;
   private bird!: Phaser.GameObjects.Image;
@@ -149,16 +155,17 @@ export class WorldScene extends Phaser.Scene {
     const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, TILE_MARGIN, TILE_SPACING)!;
     map.createLayer(0, tileset, 0, 0)!.setDepth(-10);
 
+    // Day and night (overlay, window glows, fireflies)
+    this.atmo = new Atmosphere(this, w, MAP_W * TS, MAP_H * TS);
+    if (!this.app.settings.dayCycle) this.atmo.override = 0.3;
+
     // Decorations
     for (const d of w.decos) {
       const img = this.add.image(d.x, d.y, d.key).setOrigin(0.5, 1).setDepth(d.depth ?? d.y);
       if (d.flip) img.setFlipX(true);
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      if (d.glow) {
-        const g = this.add.image(d.x, d.y - 24, 'glow').setDepth(d.y + 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7);
-        this.tweens.add({ targets: g, alpha: 0.45, duration: 1800 + Math.random() * 800, yoyo: true, repeat: -1 });
-      }
+      if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
     }
     // Tables and their seats
     for (const t of w.tables) {
@@ -243,6 +250,7 @@ export class WorldScene extends Phaser.Scene {
     kb.on('keyup-V', () => this.app.voice.setPttHeld(false));
 
     bus.on('action', () => this.action());
+    bus.on('dayCycle', (on: boolean) => (this.atmo.override = on ? null : 0.3));
     bus.on('myStatus', () => {
       this.me.info.voice = this.app.voice.enabled;
       this.me.info.muted = this.app.voice.muted;
@@ -257,11 +265,15 @@ export class WorldScene extends Phaser.Scene {
     bus.on('emote', (e: number) => {
       if (!EMOTES[e]) return;
       this.me.emote(emoteText(e));
+      this.app.sound.pop();
       this.app.net.send({ t: 'emote', e });
     });
     this.app.net.on('emote', (m) => {
       const a = this.others.get(m.id);
-      if (a && !a.hidden) a.emote(emoteText(m.e));
+      if (a && !a.hidden) {
+        a.emote(emoteText(m.e));
+        if (Math.hypot(a.info.x - this.me.info.x, a.info.y - this.me.info.y) < 160) this.app.sound.pop();
+      }
     });
     for (let n = 1; n <= EMOTES.length; n++) kb.on(`keydown-${['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'][n - 1]}`, () => !this.app.modalOpen && bus.emit('emote', n - 1));
     this.app.seatName = (table, seat) => {
@@ -428,7 +440,10 @@ export class WorldScene extends Phaser.Scene {
     else if (t.kind === 'sign') bus.emit('sign', t.sign.id);
     else if (t.kind === 'watch') bus.emit('watch', t.table);
     else if (t.kind === 'door') this.enterRoom(t.room);
-    else if (t.kind === 'exit') this.teleport(t.room.door.x, t.room.door.y + 6, 0);
+    else if (t.kind === 'exit') {
+      this.teleport(t.room.door.x, t.room.door.y + 6, 0);
+      this.app.sound.door();
+    }
     else bus.emit('npc', t.npc.id);
   }
 
@@ -444,6 +459,17 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     this.teleport(room.inside.x, room.inside.y, 3);
+    this.app.sound.door();
+  }
+
+  /** What kind of ground is under a point (for footstep sounds). */
+  private surfaceAt(x: number, y: number): Surface {
+    const t = this.world.ground[Math.floor(y / TS)]?.[Math.floor(x / TS)];
+    if (t === TILE.PATH || t === TILE.STONE) return 'stone';
+    if (t === TILE.WOOD || t === TILE.FLOORBOARD || t === TILE.DOORMAT) return 'wood';
+    if (t === TILE.SAND || t === TILE.DIRT) return 'sand';
+    if (t === TILE.MAT || t === TILE.CARPET) return 'soft';
+    return 'grass';
   }
 
   /** Jump somewhere (doors), snapping the camera instead of gliding. */
@@ -601,6 +627,31 @@ export class WorldScene extends Phaser.Scene {
 
     this.applyArea();
 
+    // Day / night, music mood, footsteps and nature sounds
+    const sound = this.app.sound;
+    this.atmo.update(time, !!this.area);
+    sound.setNight(this.atmo.night);
+    if (this.atmo.icon !== this.skyIcon) {
+      this.skyIcon = this.atmo.icon;
+      bus.emit('sky', this.skyIcon);
+    }
+    this.stepTimer -= dtMs;
+    if (i.moving && this.stepTimer <= 0) {
+      this.stepTimer = 290;
+      sound.footstep(this.surfaceAt(i.x, i.y));
+    }
+    this.ambTimer -= dtMs;
+    if (this.ambTimer <= 0) {
+      this.ambTimer = 1000;
+      const outdoors = !this.area;
+      sound.setWater(outdoors ? Math.max(0, 1 - (39 * TS - i.y) / 170) : 0);
+      if (outdoors) {
+        const leafy = this.zone === 'garden' || this.zone === 'plaza' || this.zone === 'houses';
+        if (this.atmo.night < 0.4 && Math.random() < (leafy ? 0.22 : 0.08)) sound.bird();
+        if (this.atmo.night > 0.6 && Math.random() < 0.3) sound.crickets();
+      }
+    }
+
     // Zone changes → Khun Thong greets you
     const z = zoneAt(i.x, i.y);
     if (z !== this.zone) {
@@ -672,6 +723,7 @@ export class WorldScene extends Phaser.Scene {
     }
     voice.blocked = new Set([...this.others].filter(([, a]) => a.hidden).map(([id]) => id));
     voice.update(desired);
+    this.app.sound.duck(voice.enabled && desired.size > 0);
 
     // Speaking bubbles
     const lv = voice.levels();

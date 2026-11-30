@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Net } from './net';
 import type { Voice } from './voice';
+import type { Sound } from './sound';
 import type { Profile, Settings, Safety } from './storage';
 import type { ChessState, Lang, PlayerInfo } from '../../shared/protocol';
 
@@ -13,6 +14,7 @@ export interface App {
   learning: Lang;
   net: Net;
   voice: Voice;
+  sound: Sound;
   joy: { x: number; y: number }; // virtual joystick vector (mobile)
   modalOpen: boolean;
   /** Display name of a player id (filled in by the scene). */
