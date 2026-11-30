@@ -10,6 +10,7 @@ export const QUESTS = [
   { id: 'card', need: 1, en: 'Draw a conversation card', th: 'จั่วการ์ดชวนคุย' },
   { id: 'listen', need: 3, en: 'Listen to 3 phrases 🔊', th: 'กดฟังประโยค 3 ครั้ง 🔊' },
   { id: 'save', need: 3, en: 'Save 3 phrases to your notebook', th: 'เก็บ 3 ประโยคลงสมุดจด' },
+  { id: 'chess', need: 1, en: 'Play a move at the Chess Pavilion', th: 'เดินหมากรุกที่ศาลาหมากรุก' },
   { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
 ] as const;
 export type QuestId = (typeof QUESTS)[number]['id'];

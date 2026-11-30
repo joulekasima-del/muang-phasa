@@ -2,13 +2,17 @@
 // Runs on the Cloudflare free plan. It only relays small JSON messages:
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
-import type { ClientMsg, Look, PlayerInfo, ServerMsg } from '../../shared/protocol';
+import { Chess } from 'chess.js';
+import type { ChessState, ClientMsg, Look, PlayerInfo, ServerMsg } from '../../shared/protocol';
 
 export interface Env {
   WORLD: DurableObjectNamespace;
 }
 
 const MAX_PLAYERS = 60;
+const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
+const START_FEN = new Chess().fen();
+const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
@@ -135,7 +139,7 @@ export class World implements DurableObject {
       const others = this.players()
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));
-      this.send(ws, { t: 'welcome', id: a.id, players: others });
+      this.send(ws, { t: 'welcome', id: a.id, players: others, chess: await this.allChess() });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
       return;
     }
@@ -185,6 +189,10 @@ export class World implements DurableObject {
         if (target) this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
         return;
       }
+      case 'chess': {
+        await this.onChess(a, m);
+        return;
+      }
       case 'table': {
         if (!a.table) return;
         const msg = JSON.stringify({ t: 'table', from: a.id, data: m.data } satisfies ServerMsg);
@@ -200,6 +208,67 @@ export class World implements DurableObject {
         return;
       }
     }
+  }
+
+  // ---------- Chess ----------
+  // Games are saved in Durable Object storage, so they survive the server sleeping.
+
+  private async getChess(table: string): Promise<ChessState> {
+    return (await this.ctx.storage.get<ChessState>(`chess:${table}`)) ?? newGame();
+  }
+
+  private async allChess(): Promise<Record<string, ChessState>> {
+    const stored = await this.ctx.storage.get<ChessState>(CHESS_TABLES.map((t) => `chess:${t}`));
+    return Object.fromEntries(CHESS_TABLES.map((t) => [t, stored.get(`chess:${t}`) ?? newGame()]));
+  }
+
+  private async onChess(a: Att, m: Extract<ClientMsg, { t: 'chess' }>) {
+    const table = m.table;
+    if (!CHESS_TABLES.includes(table) || a.table !== table) return;
+    const color = a.seat === 0 ? 'w' : 'b'; // left seat plays white
+    const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat !== a.seat);
+    let st = await this.getChess(table);
+
+    if (m.action === 'move') {
+      if (st.result || !opponentSeated) return;
+      const game = new Chess();
+      for (const mv of st.moves) game.move(mv);
+      if (game.turn() !== color) return;
+      let played;
+      try {
+        played = game.move({ from: String(m.from), to: String(m.to), promotion: m.promotion ?? 'q' });
+      } catch {
+        // illegal move: resend the real position so the player's board resets
+        this.broadcast({ t: 'chess', table, s: st });
+        return;
+      }
+      st = { moves: [...st.moves, played.san], fen: game.fen(), last: { from: played.from, to: played.to }, result: null, reason: null };
+      if (game.isCheckmate()) {
+        st.result = color === 'w' ? '1-0' : '0-1';
+        st.reason = 'checkmate';
+      } else if (game.isStalemate()) {
+        st.result = '1/2-1/2';
+        st.reason = 'stalemate';
+      } else if (game.isThreefoldRepetition()) {
+        st.result = '1/2-1/2';
+        st.reason = 'repetition';
+      } else if (game.isInsufficientMaterial()) {
+        st.result = '1/2-1/2';
+        st.reason = 'insufficient';
+      } else if (game.isDrawByFiftyMoves()) {
+        st.result = '1/2-1/2';
+        st.reason = 'fifty';
+      }
+    } else if (m.action === 'resign') {
+      if (st.result || st.moves.length === 0) return;
+      st = { ...st, result: color === 'w' ? '0-1' : '1-0', reason: 'resign' };
+    } else if (m.action === 'new') {
+      if (!st.result && st.moves.length > 0) return; // finish or resign first
+      st = newGame();
+    } else return;
+
+    await this.ctx.storage.put(`chess:${table}`, st);
+    this.broadcast({ t: 'chess', table, s: st });
   }
 
   async webSocketClose(ws: WebSocket, code: number, reason: string) {

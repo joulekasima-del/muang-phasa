@@ -660,3 +660,140 @@ export function generateArt(scene: Phaser.Scene) {
     scene.textures.addCanvas(key, cv);
   }
 }
+
+// ---------- Chess pieces (pixel art, outlined automatically) ----------
+
+const PIECES: Record<string, string[]> = {
+  p: [
+    '..............',
+    '..............',
+    '..............',
+    '......xx......',
+    '.....xxxx.....',
+    '.....xxxx.....',
+    '......xx......',
+    '.....xxxx.....',
+    '......xx......',
+    '.....xxxx.....',
+    '....xxxxxx....',
+    '...xxxxxxxx...',
+    '..............',
+    '..............',
+  ],
+  r: [
+    '..............',
+    '..............',
+    '...xx.xx.xx...',
+    '...xxxxxxxx...',
+    '....xxxxxx....',
+    '....xxxxxx....',
+    '....xxxxxx....',
+    '....xxxxxx....',
+    '....xxxxxx....',
+    '...xxxxxxxx...',
+    '..xxxxxxxxxx..',
+    '..xxxxxxxxxx..',
+    '..............',
+    '..............',
+  ],
+  n: [
+    '..............',
+    '......xx......',
+    '.....xxxxx....',
+    '....xxxxxxx...',
+    '...xxxxxxxxx..',
+    '..xxxxxxxxxx..',
+    '..xxx..xxxxx..',
+    '.......xxxxx..',
+    '......xxxxx...',
+    '.....xxxxxx...',
+    '....xxxxxxxx..',
+    '...xxxxxxxxxx.',
+    '..............',
+    '..............',
+  ],
+  b: [
+    '..............',
+    '......xx......',
+    '.....xxxx.....',
+    '....xxx.xx....',
+    '....xx.xxx....',
+    '....xxxxxx....',
+    '.....xxxx.....',
+    '......xx......',
+    '.....xxxx.....',
+    '......xx......',
+    '....xxxxxx....',
+    '...xxxxxxxx...',
+    '..............',
+    '..............',
+  ],
+  q: [
+    '......xx......',
+    '..x...xx...x..',
+    '..xx.xxxx.xx..',
+    '...xxxxxxxx...',
+    '...xxxxxxxx...',
+    '....xxxxxx....',
+    '.....xxxx.....',
+    '.....xxxx.....',
+    '.....xxxx.....',
+    '....xxxxxx....',
+    '...xxxxxxxx...',
+    '..xxxxxxxxxx..',
+    '..............',
+    '..............',
+  ],
+  k: [
+    '......xx......',
+    '.....xxxx.....',
+    '......xx......',
+    '...xx.xx.xx...',
+    '..xxxxxxxxxx..',
+    '..xxxxxxxxxx..',
+    '...xxxxxxxx...',
+    '....xxxxxx....',
+    '.....xxxx.....',
+    '....xxxxxx....',
+    '...xxxxxxxx...',
+    '..xxxxxxxxxx..',
+    '..............',
+    '..............',
+  ],
+};
+
+const pieceCache = new Map<string, string>();
+
+/** type: p r n b q k, color: w or b. Returns a crisp PNG data URL. */
+export function pieceUrl(type: string, color: 'w' | 'b') {
+  const key = type + color;
+  const hit = pieceCache.get(key);
+  if (hit) return hit;
+  const rows = PIECES[type];
+  const N = 14;
+  const { cv, c } = makeCanvas(N, N);
+  const fill = color === 'w' ? '#fdf6e3' : '#3d3446';
+  const shadeCol = color === 'w' ? '#dcc79c' : '#2a2331';
+  const hi = color === 'w' ? '#ffffff' : '#6b5d78';
+  const outline = color === 'w' ? '#5b3a29' : '#120c10';
+  const isX = (x: number, y: number) => rows[y]?.[x] === 'x';
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      if (isX(x, y)) {
+        const bottom = y >= 10;
+        rect(c, x, y, 1, 1, bottom ? shadeCol : fill);
+        if (!isX(x - 1, y) || !isX(x, y - 1)) rect(c, x, y, 1, 1, hi);
+      } else {
+        let near = false;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (isX(x + dx, y + dy)) near = true;
+        if (near) rect(c, x, y, 1, 1, outline);
+      }
+    }
+  if (type === 'n') rect(c, 7, 4, 1, 1, color === 'w' ? '#3a2618' : '#f2c14e'); // knight's eye
+  const scale = 4;
+  const big = makeCanvas(N * scale, N * scale);
+  big.c.drawImage(cv, 0, 0, N * scale, N * scale);
+  const url = big.cv.toDataURL();
+  pieceCache.set(key, url);
+  return url;
+}

@@ -10,6 +10,7 @@ import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile } fr
 import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
 import { runOnboarding } from './onboarding';
+import { mountBoard } from './chessui';
 
 import { esc } from './util';
 
@@ -341,17 +342,53 @@ function renderTimer() {
   timerInt = window.setInterval(tick, 1000);
 }
 
+let activeBoard: { render: () => void } | null = null;
+let watchBoard: { render: () => void } | null = null;
+let mySeatIdx = -1;
+
+function openWatch(tb: Table) {
+  const { body } = openModal(`<h3>♟️ ${t('watch')}</h3><div id="watch-board"></div>`, () => (watchBoard = null));
+  watchBoard = mountBoard(body.querySelector<HTMLElement>('#watch-board')!, {
+    table: tb.id,
+    getState: () => app.chess.get(tb.id),
+    myColor: () => null,
+    seatName: (seat) => app.seatName(tb.id, seat),
+    send: () => {},
+  });
+}
+
 function renderTablePanel() {
   const el = $('#tablePanel');
   if (!seatedTable) {
+    activeBoard = null;
+    el.classList.remove('chess-panel');
     el.hidden = true;
     timer = null;
     clearInterval(timerInt);
     return;
   }
   el.hidden = false;
+  if (seatedTable.kind === 'chess') {
+    const tb = seatedTable;
+    el.classList.add('chess-panel');
+    const mySeat = () => (seatedTable?.id === tb.id ? mySeatIdx : -1);
+    el.innerHTML = `<div class="tp-head">🔒 ${t('privateTable')} · ${t('chessYouAre')} ${mySeatIdx === 0 ? t('chessWhite') : t('chessBlack')}</div>
+      <div class="tp-help">${t('chessTip')}</div><div id="tp-chess"></div>`;
+    activeBoard = mountBoard($('#tp-chess'), {
+      table: tb.id,
+      getState: () => app.chess.get(tb.id),
+      myColor: () => (mySeat() === 0 ? 'w' : mySeat() === 1 ? 'b' : null),
+      seatName: (seat) => app.seatName(tb.id, seat),
+      send: (msg) => {
+        app.net.send({ t: 'chess', table: tb.id, ...msg });
+        if (msg.action === 'move') progress('chess');
+      },
+    });
+    return;
+  }
+  el.classList.remove('chess-panel');
+  activeBoard = null;
   el.innerHTML = `<div class="tp-head">🔒 ${t('privateTable')}</div>
-    ${seatedTable.kind === 'chess' ? `<div class="tp-note">${t('chessSoon')}</div>` : ''}
     <div class="tp-btns">
       <button data-tp="card">🃏 ${t('drawCard')}</button>
       <button data-tp="timer">⏱ ${t('halfHalf')}</button>
@@ -579,8 +616,18 @@ export function initUI(a: App) {
   });
   bus.on('sign', (id: SignId) => openSign(id));
   bus.on('npc', (id: NpcId) => openNpc(id));
-  bus.on('seated', (tb: Table | null) => {
+  bus.on('watch', (tb: Table) => openWatch(tb));
+  bus.on('chess', () => {
+    activeBoard?.render();
+    watchBoard?.render();
+  });
+  bus.on('seats', () => {
+    activeBoard?.render();
+    watchBoard?.render();
+  });
+  bus.on('seated', (tb: Table | null, seat?: number) => {
     seatedTable = tb;
+    mySeatIdx = tb ? (seat ?? -1) : -1;
     renderTablePanel();
     if (tb) progress('sit');
   });

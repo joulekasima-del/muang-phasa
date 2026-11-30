@@ -14,7 +14,8 @@ const FULL_VOL = 28;
 type Target =
   | { kind: 'seat'; table: Table; seat: number; x: number; y: number }
   | { kind: 'sign'; sign: Sign; x: number; y: number }
-  | { kind: 'npc'; npc: Npc; x: number; y: number };
+  | { kind: 'npc'; npc: Npc; x: number; y: number }
+  | { kind: 'watch'; table: Table; x: number; y: number };
 
 class Avatar {
   sprite: Phaser.GameObjects.Sprite;
@@ -185,6 +186,10 @@ export class WorldScene extends Phaser.Scene {
       this.me.info.muted = this.app.voice.muted;
       this.app.net.send({ t: 'status', muted: this.me.info.muted, voice: this.me.info.voice });
     });
+    this.app.seatName = (table, seat) => {
+      for (const a of [this.me, ...this.others.values()]) if (a.info.table === table && a.info.seat === seat) return a.info.name;
+      return null;
+    };
     this.app.nameOf = (id) => (id === this.app.net.myId ? this.me.info.name : (this.others.get(id)?.info.name ?? '?'));
 
     this.setupNet();
@@ -204,6 +209,9 @@ export class WorldScene extends Phaser.Scene {
       this.others.forEach((a) => a.destroy());
       this.others.clear();
       m.players.forEach((p) => this.addOther(p));
+      this.app.chess.clear();
+      for (const [id, s] of Object.entries(m.chess ?? {})) this.app.chess.set(id, s);
+      bus.emit('chess', null);
       // Seat may have been lost on reconnect
       if (this.me.info.table) this.app.net.send({ t: 'sit', table: this.me.info.table, seat: this.me.info.seat });
       bus.emit('myStatus');
@@ -255,6 +263,10 @@ export class WorldScene extends Phaser.Scene {
         a.info.voice = m.voice;
       }
     });
+    net.on('chess', (m) => {
+      this.app.chess.set(m.table, m.s);
+      bus.emit('chess', m.table);
+    });
     net.onConn(() => bus.emit('count', this.others.size + 1));
     net.connect(() => ({
       t: 'join',
@@ -286,6 +298,7 @@ export class WorldScene extends Phaser.Scene {
     for (const a of [this.me, ...this.others.values()]) if (a.info.table) counts.set(a.info.table, (counts.get(a.info.table) ?? 0) + 1);
     this.locks.forEach((lock, id) => lock.setVisible((counts.get(id) ?? 0) > 0));
     bus.emit('count', this.others.size + 1);
+    bus.emit('seats');
   }
 
   // ---------- Interaction ----------
@@ -310,6 +323,7 @@ export class WorldScene extends Phaser.Scene {
       table.seats.forEach((s, i) => {
         if (!this.seatTaken(table.id, i)) consider({ kind: 'seat', table, seat: i, x: s.x, y: s.y }, 18);
       });
+    for (const table of this.world.tables) if (table.kind === 'chess') consider({ kind: 'watch', table, x: table.x, y: table.y }, 24);
     for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
     for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
     return best;
@@ -326,6 +340,7 @@ export class WorldScene extends Phaser.Scene {
     if (!t) return;
     if (t.kind === 'seat') this.sitDown(t.table, t.seat);
     else if (t.kind === 'sign') bus.emit('sign', t.sign.id);
+    else if (t.kind === 'watch') bus.emit('watch', t.table);
     else bus.emit('npc', t.npc.id);
   }
 
@@ -339,7 +354,7 @@ export class WorldScene extends Phaser.Scene {
     i.dir = s.face;
     i.moving = false;
     this.app.net.send({ t: 'sit', table: table.id, seat });
-    bus.emit('seated', table);
+    bus.emit('seated', table, seat);
     this.afterSeatsChanged();
   }
 
@@ -431,7 +446,8 @@ export class WorldScene extends Phaser.Scene {
     const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
-      bus.emit('interact', tk === 'seat' ? 'sit' : tk === 'sign' ? 'read' : tk === 'npc' ? 'talk' : tk === 'stand' ? 'stand' : null);
+      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch' };
+      bus.emit('interact', labels[tk] ?? null);
     }
 
     // Zone changes → Khun Thong greets you

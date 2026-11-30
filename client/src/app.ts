@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { Net } from './net';
 import type { Voice } from './voice';
 import type { Profile, Settings } from './storage';
-import type { Lang } from '../../shared/protocol';
+import type { ChessState, Lang } from '../../shared/protocol';
 
 /** Event bus between the game scene and the DOM interface. */
 export const bus = new Phaser.Events.EventEmitter();
@@ -17,6 +17,10 @@ export interface App {
   modalOpen: boolean;
   /** Display name of a player id (filled in by the scene). */
   nameOf: (id: string) => string;
+  /** Name of whoever sits in a seat, or null (filled in by the scene). */
+  seatName: (table: string, seat: number) => string | null;
+  /** Latest chess game per chess table, from the server. */
+  chess: Map<string, ChessState>;
 }
 
 // Where the world server lives. In production this is set at build time

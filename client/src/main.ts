@@ -33,6 +33,8 @@ async function start() {
     joy: { x: 0, y: 0 },
     modalOpen: false,
     nameOf: () => '?',
+    seatName: () => null,
+    chess: new Map(),
   };
   initUI(app);
 

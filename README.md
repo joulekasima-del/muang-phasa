@@ -20,6 +20,7 @@ and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you al
   - culture tips from Uncle Som the gardener
   - conversation cards + "half-half" timer (10 min Thai / 10 min English) at tables
   - word notebook and daily quests with stars
+- **Chess Pavilion** (phase 2): real chess at all 5 tables. Sit on the left to play White, on the right to play Black. The server checks every move and saves games; anyone standing by a table can **Watch**.
 - **Desktop and mobile**: keyboard (WASD / arrows, E to interact, M mute, G guide, hold V for push-to-talk) or a touch joystick (drag anywhere).
 
 All art is placeholder pixel art drawn in code (`client/src/art.ts`), so it can be swapped for real art later.
@@ -60,7 +61,7 @@ Then open <http://localhost:5173>. Open a second browser (or a private window) t
 
 ## Roadmap
 
-- **Phase 2**: real chess at the 5 tables (chess.js), Google login + saved progress (Supabase free plan), more guide content.
+- **Phase 2**: ✅ real chess at the 5 tables (chess.js) · Google login + saved progress (Supabase free plan) · more guide content.
 - **Phase 3**: hangout rooms ("Lantern Houses"), teacher classroom rental and booking, friends list, block / report / moderation.
 - Real pixel art (asset packs or commissioned), maps in the Tiled editor, ambient music.
 

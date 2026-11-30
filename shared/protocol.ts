@@ -27,6 +27,20 @@ export interface PlayerInfo {
   voice: boolean; // has turned voice on
 }
 
+/** One chess game, stored per chess table on the server. */
+export interface ChessState {
+  moves: string[]; // SAN history, e.g. ["e4", "e5", "Nf3"]
+  fen: string; // current position
+  last: { from: string; to: string } | null;
+  result: '1-0' | '0-1' | '1/2-1/2' | null;
+  reason: 'checkmate' | 'resign' | 'stalemate' | 'repetition' | 'insufficient' | 'fifty' | null;
+}
+
+export type ChessAction =
+  | { action: 'move'; from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' }
+  | { action: 'resign' }
+  | { action: 'new' };
+
 export type ClientMsg =
   | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
@@ -34,10 +48,11 @@ export type ClientMsg =
   | { t: 'stand' }
   | { t: 'status'; muted: boolean; voice: boolean }
   | { t: 'signal'; to: string; data: unknown } // WebRTC voice handshake, relayed to one player
-  | { t: 'table'; data: unknown }; // table event (conversation card, timer), relayed to the same table
+  | { t: 'table'; data: unknown } // table event (conversation card, timer), relayed to the same table
+  | ({ t: 'chess'; table: string } & ChessAction);
 
 export type ServerMsg =
-  | { t: 'welcome'; id: string; players: PlayerInfo[] }
+  | { t: 'welcome'; id: string; players: PlayerInfo[]; chess: Record<string, ChessState> }
   | { t: 'add'; p: PlayerInfo }
   | { t: 'remove'; id: string }
   | { t: 'move'; id: string; x: number; y: number; dir: number; moving: boolean }
@@ -47,4 +62,5 @@ export type ServerMsg =
   | { t: 'status'; id: string; muted: boolean; voice: boolean }
   | { t: 'signal'; from: string; data: unknown }
   | { t: 'table'; from: string; data: unknown }
+  | { t: 'chess'; table: string; s: ChessState }
   | { t: 'full' };
