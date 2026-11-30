@@ -961,3 +961,76 @@ select {
 #watch-board .chess {
   --cell: min(44px, calc((100vw - 72px) / 8), calc((100dvh - 260px) / 8));
 }
+
+/* ---------- Emotes ---------- */
+#emoteTray {
+  position: absolute;
+  bottom: calc(var(--safe-b) + 100px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px;
+  width: min(380px, calc(100vw - 24px));
+  z-index: 2;
+}
+#emoteTray button {
+  border: 2px solid var(--cream2);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 2px;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+#emoteTray button span {
+  font-size: 22px;
+  line-height: 1;
+}
+#emoteTray button small {
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+}
+#emoteTray button:active {
+  background: var(--cream2);
+}
+
+/* ---------- Player card ---------- */
+.pcard {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.pcard canvas {
+  image-rendering: pixelated;
+  background: linear-gradient(#bfe3a5, #8fc46a);
+  border: 3px solid var(--brown);
+  border-radius: 10px;
+  padding: 4px;
+  flex: none;
+}
+.pcard h3 {
+  margin: 0 0 4px;
+}
+.pcard p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+.pcard-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.pcard-btns button {
+  flex: 1;
+}
+.ghost.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+.safety-list .row {
+  padding: 4px 0;
+}

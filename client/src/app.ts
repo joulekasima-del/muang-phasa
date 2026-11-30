@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import type { Net } from './net';
 import type { Voice } from './voice';
-import type { Profile, Settings } from './storage';
-import type { ChessState, Lang } from '../../shared/protocol';
+import type { Profile, Settings, Safety } from './storage';
+import type { ChessState, Lang, PlayerInfo } from '../../shared/protocol';
 
 /** Event bus between the game scene and the DOM interface. */
 export const bus = new Phaser.Events.EventEmitter();
@@ -21,6 +21,10 @@ export interface App {
   seatName: (table: string, seat: number) => string | null;
   /** Latest chess game per chess table, from the server. */
   chess: Map<string, ChessState>;
+  /** Current info for another player (filled in by the scene). */
+  player: (id: string) => PlayerInfo | undefined;
+  /** Mutes and blocks (by pid). */
+  safety: Safety;
 }
 
 // Where the world server lives. In production this is set at build time

@@ -53,7 +53,18 @@ function cleanLook(l: unknown): Look {
   return { skin: int(o.skin, 0, 9), hair: int(o.hair, 0, 9), hairColor: int(o.hairColor, 0, 9), outfit: int(o.outfit, 0, 9) };
 }
 
+/** Public id derived from the private browser key, so the key itself is never shared. */
+async function publicId(key: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('muang-phasa:' + key));
+  return [...new Uint8Array(digest)]
+    .slice(0, 8)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export class World implements DurableObject {
+  private lastEmote = new Map<string, number>();
+
   constructor(private ctx: DurableObjectState, _env: Env) {
     // Keep-alive pings are answered without waking the object (saves free quota).
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
@@ -186,6 +197,7 @@ export class World implements DurableObject {
       a.y = num(m.y);
       a.dir = int(m.dir, 0, 3);
       a.key = String(m.key ?? '').slice(0, 64);
+      a.pid = a.key ? await publicId(a.key) : a.id;
       // Same browser (reconnect or a second tab): one character only, the newest wins.
       if (a.key) {
         for (const p of this.players()) if (p.a.key === a.key && p.a.id !== a.id) this.drop(p.ws, 4000, 'replaced');
@@ -244,6 +256,14 @@ export class World implements DurableObject {
       case 'signal': {
         const target = this.players().find((p) => p.a.id === m.to);
         if (target) this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
+        return;
+      }
+      case 'emote': {
+        const e = int(m.e, 0, 15);
+        const now = Date.now();
+        if (now - (this.lastEmote.get(a.id) ?? 0) < 900) return; // gentle rate limit
+        this.lastEmote.set(a.id, now);
+        this.broadcast({ t: 'emote', id: a.id, e });
         return;
       }
       case 'chess': {

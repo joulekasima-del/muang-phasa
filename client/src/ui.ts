@@ -3,10 +3,10 @@
 
 import { bus, type App } from './app';
 import { t, bi, setUiLang, getUiLang, type StrKey } from './i18n';
-import { birdDataUrl } from './art';
-import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, type Phrase, type Dialog } from './content';
+import { birdDataUrl, drawCharPreview } from './art';
+import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES, type Phrase, type Dialog } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
-import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile } from './storage';
+import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
 import { runOnboarding } from './onboarding';
@@ -167,7 +167,7 @@ function openGuide(tab: GuideTab = 'phrases', zone: ZoneId = currentZone ?? 'pla
         return `<ul class="tips">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
       }
       case 'help':
-        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
+        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help7', 'help8', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
     }
   };
   const render = () => {
@@ -398,6 +398,67 @@ function renderTablePanel() {
     <div id="tp-timer" hidden></div>`;
 }
 
+// ---------- Emotes ----------
+
+function toggleEmotes(show = $('#emoteTray').hidden) {
+  const tray = $('#emoteTray');
+  tray.hidden = !show;
+  if (!show) return;
+  tray.innerHTML = EMOTES.map(
+    (em, i) => `<button data-emote="${i}" title="${esc(bi(em))} (${i + 1})"><span>${em.e}</span><small>${esc(bi(em))}</small></button>`,
+  ).join('');
+}
+
+// ---------- Player card: who is this? mute / block ----------
+
+function openPlayerCard(id: string) {
+  const p = app.player(id);
+  if (!p) return;
+  const pid = p.pid ?? p.id;
+  const s = app.safety;
+  let armed = false;
+  const { body, close } = openModal('');
+  const render = () => {
+    const isMuted = pid in s.muted;
+    const learning = p.native === 'th' ? t('english') : t('thai');
+    body.innerHTML = `<div class="pcard">
+      <canvas width="64" height="96"></canvas>
+      <div>
+        <h3>${esc(p.name)}</h3>
+        <p>🗣 ${t('speaks')} ${p.native === 'th' ? t('thai') : t('english')} · ${t('learns')} ${learning}</p>
+        ${p.country && COUNTRIES.includes(p.country) ? `<p>📍 ${t('from')} ${esc(p.country)}</p>` : ''}
+      </div>
+    </div>
+    <div class="pcard-btns">
+      <button class="ghost" data-mute>${isMuted ? `🔊 ${t('unmutePerson')}` : `🔇 ${t('mutePerson')}`}</button>
+      <button class="ghost danger" data-block>${armed ? `⛔ ${t('blockConfirm')}` : `⛔ ${t('blockPerson')}`}</button>
+    </div>
+    <p class="tp-help">${t('muteHelp')}<br/>${t('blockHelp')}</p>`;
+    drawCharPreview(body.querySelector('canvas')!, p.look, 0, 0);
+  };
+  render();
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.mute !== undefined) {
+      if (pid in s.muted) delete s.muted[pid];
+      else s.muted[pid] = p.name;
+      saveSafety(s);
+      render();
+    } else if (b.dataset.block !== undefined) {
+      if (!armed) {
+        armed = true;
+        render();
+        return;
+      }
+      s.blocked[pid] = p.name;
+      saveSafety(s);
+      close();
+      toast(`⛔ ${esc(p.name)} ${t('blockedToast')}`, 6000);
+    }
+  });
+}
+
 // ---------- Settings ----------
 
 function openSettings() {
@@ -414,6 +475,16 @@ function openSettings() {
     ${tog('ptt', 'setPtt')}
     ${tog('deafen', 'setDeafen')}
     <label class="row">${t('setVolume')}<input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-set="volume"/></label>
+    ${(['blocked', 'muted'] as const)
+      .map(
+        (kind) => `<h4>${t(kind === 'blocked' ? 'blockedList' : 'mutedList')}</h4>
+      <div class="safety-list">${
+        Object.entries(app.safety[kind])
+          .map(([pid, name]) => `<div class="row"><span>${esc(name)}</span><button class="ghost small" data-un="${kind}" data-pid="${esc(pid)}">${t(kind === 'blocked' ? 'unblock' : 'unmutePerson')}</button></div>`)
+          .join('') || `<p class="tp-help">${t('noneYet')}</p>`
+      }</div>`,
+      )
+      .join('')}
     <div class="ob-nav">
       ${app.voice.enabled ? `<button class="ghost" data-leave>${t('voiceOff')}</button>` : ''}
       <button class="ghost" data-edit>✏️ ${t('setEdit')}</button>
@@ -440,6 +511,12 @@ function openSettings() {
   });
   body.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.un && b.dataset.pid) {
+      delete app.safety[b.dataset.un as 'blocked' | 'muted'][b.dataset.pid];
+      saveSafety(app.safety);
+      openSettings();
+      return;
+    }
     if (b?.dataset.leave !== undefined) {
       app.voice.disable();
       bus.emit('myStatus');
@@ -544,9 +621,11 @@ export function initUI(a: App) {
     </div>
     <div id="tablePanel" class="panel" hidden></div>
     <div id="toast" hidden></div>
+    <div id="emoteTray" class="panel" hidden></div>
     <div class="bottom">
       <button id="btnVoice" class="pill"></button>
       <button id="btnMic" class="round big" hidden></button>
+      <button id="btnEmote" class="round" title="Emotes (1-8)">😊</button>
       <div class="grow"></div>
       <button id="btnAction" class="action" hidden></button>
     </div>`;
@@ -631,6 +710,16 @@ export function initUI(a: App) {
   bus.on('sign', (id: SignId) => openSign(id));
   bus.on('npc', (id: NpcId) => openNpc(id));
   bus.on('watch', (tb: Table) => openWatch(tb));
+  bus.on('playerTap', (id: string) => {
+    if (!app.modalOpen) openPlayerCard(id);
+  });
+  $('#btnEmote').addEventListener('click', () => toggleEmotes());
+  $('#emoteTray').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b?.dataset.emote) return;
+    bus.emit('emote', Number(b.dataset.emote));
+    toggleEmotes(false);
+  });
   bus.on('chess', () => {
     activeBoard?.render();
     watchBoard?.render();

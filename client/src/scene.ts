@@ -5,6 +5,8 @@ import { bus, type App } from './app';
 import { buildWorld, zoneAt, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc } from './map';
 import { generateArt, ensureChar, TS } from './art';
 import type { PlayerInfo } from '../../shared/protocol';
+import { EMOTES } from './content';
+import { bi } from './i18n';
 
 const SPEED = 75; // px per second
 export const HEAR_ON = 80; // start hearing someone within 5 tiles
@@ -25,6 +27,9 @@ class Avatar {
   tx: number;
   ty: number;
   speaking = 0;
+  hidden = false;
+  private bubble: Phaser.GameObjects.Text | null = null;
+  private bubbleTimer: Phaser.Time.TimerEvent | null = null;
 
   constructor(
     scene: Phaser.Scene,
@@ -44,6 +49,11 @@ class Avatar {
       })
       .setOrigin(0.5, 1);
     this.icon = scene.add.text(info.x, info.y, '', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1);
+    if (!isMe) {
+      // Tap / click a player to see who they are (and mute or block them).
+      this.sprite.setInteractive({ useHandCursor: true, pixelPerfect: false });
+      this.sprite.on('pointerup', () => bus.emit('playerTap', this.info.id));
+    }
     this.tx = info.x;
     this.ty = info.y;
   }
@@ -64,13 +74,41 @@ class Avatar {
     s.setPosition(Math.round(i.x), Math.round(i.y + bounce));
     s.setDepth(i.y + (i.table ? 4 : 0));
     const top = i.y - 20 + (i.table ? 2 : 0);
-    this.label.setPosition(Math.round(i.x), Math.round(top)).setDepth(100000).setVisible(showName);
+    s.setVisible(!this.hidden);
+    this.icon.setVisible(!this.hidden);
+    this.bubble?.setVisible(!this.hidden).setPosition(Math.round(i.x), Math.round(top - (showName ? 8 : 1)));
+    this.label.setPosition(Math.round(i.x), Math.round(top)).setDepth(100000).setVisible(showName && !this.hidden);
     this.label.setAlpha(i.voice ? 1 : 0.75);
     this.icon.setText(i.muted && i.voice ? '🔇' : this.speaking > 0 ? '💬' : '');
     this.icon.setPosition(Math.round(i.x), Math.round(top - (showName ? 7 : 0))).setDepth(100001);
   }
 
+  emote(text: string) {
+    const scene = this.sprite.scene;
+    this.bubble?.destroy();
+    this.bubbleTimer?.remove();
+    this.bubble = scene.add
+      .text(this.info.x, this.info.y - 28, text, {
+        fontFamily: 'Mali, sans-serif',
+        fontSize: '7px',
+        color: '#3a2618',
+        backgroundColor: '#fff4dc',
+        padding: { x: 3, y: 2 },
+        resolution: 6,
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(100003);
+    // a little hop (a bow for the wai)
+    scene.tweens.add({ targets: this.sprite, scaleY: 0.88, duration: 120, yoyo: true, repeat: 1 });
+    const b = this.bubble;
+    this.bubbleTimer = scene.time.delayedCall(2600, () => {
+      scene.tweens.add({ targets: b, alpha: 0, duration: 300, onComplete: () => b.destroy() });
+      if (this.bubble === b) this.bubble = null;
+    });
+  }
+
   destroy() {
+    this.bubble?.destroy();
     this.sprite.destroy();
     this.label.destroy();
     this.icon.destroy();
@@ -186,6 +224,22 @@ export class WorldScene extends Phaser.Scene {
       this.me.info.muted = this.app.voice.muted;
       this.app.net.send({ t: 'status', muted: this.me.info.muted, voice: this.me.info.voice });
     });
+    this.app.player = (id) => this.others.get(id)?.info;
+    // Emotes: mine (from the picker or keys 1-8) and other people's
+    const emoteText = (e: number) => {
+      const em = EMOTES[e];
+      return em ? em.e + (em.say ? ' ' + bi(em) : '') : '';
+    };
+    bus.on('emote', (e: number) => {
+      if (!EMOTES[e]) return;
+      this.me.emote(emoteText(e));
+      this.app.net.send({ t: 'emote', e });
+    });
+    this.app.net.on('emote', (m) => {
+      const a = this.others.get(m.id);
+      if (a && !a.hidden) a.emote(emoteText(m.e));
+    });
+    for (let n = 1; n <= EMOTES.length; n++) kb.on(`keydown-${['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'][n - 1]}`, () => !this.app.modalOpen && bus.emit('emote', n - 1));
     this.app.seatName = (table, seat) => {
       for (const a of [this.me, ...this.others.values()]) if (a.info.table === table && a.info.seat === seat) return a.info.name;
       return null;
@@ -490,8 +544,12 @@ export class WorldScene extends Phaser.Scene {
     const desired = new Map<string, number>();
     let nearNoVoice: string | null = null;
     let nearVoiced = false;
+    const { muted, blocked } = this.app.safety;
     for (const [id, a] of this.others) {
       const o = a.info;
+      const pid = o.pid ?? o.id;
+      a.hidden = pid in blocked;
+      if (a.hidden) continue; // blocked: no voice either way
       let vol = 0;
       if (me.table || o.table) {
         // Tables are private bubbles: only people at the same table hear each other.
@@ -503,11 +561,12 @@ export class WorldScene extends Phaser.Scene {
       }
       if (vol > 0) {
         if (o.voice) {
-          desired.set(id, vol);
+          desired.set(id, pid in muted ? 0 : vol); // muted: they can still hear me, I don't hear them
           nearVoiced = true;
         } else nearNoVoice = o.name;
       }
     }
+    voice.blocked = new Set([...this.others].filter(([, a]) => a.hidden).map(([id]) => id));
     voice.update(desired);
 
     // Speaking bubbles

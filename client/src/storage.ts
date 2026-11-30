@@ -61,3 +61,11 @@ export interface QuestState {
 }
 export const loadQuests = () => read<QuestState>('mp_quests');
 export const saveQuests = (q: QuestState) => write('mp_quests', q);
+
+/** People I muted or blocked, by their stable pid, with the name I saw. */
+export interface Safety {
+  muted: Record<string, string>;
+  blocked: Record<string, string>;
+}
+export const loadSafety = (): Safety => ({ muted: {}, blocked: {}, ...(read<Safety>('mp_safety') ?? {}) });
+export const saveSafety = (s: Safety) => write('mp_safety', s);

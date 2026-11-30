@@ -26,6 +26,8 @@ export class Voice {
   ptt = false;
   pttHeld = false;
   volume = 1;
+  /** Connection ids of people I blocked: never connect, drop at once. */
+  blocked = new Set<string>();
   private stream: MediaStream | null = null;
   private ctx: AudioContext | null = null;
   private localAnalyser: AnalyserNode | null = null;
@@ -125,6 +127,7 @@ export class Voice {
     }
     const now = Date.now();
     const myId = this.net.myId;
+    for (const id of this.blocked) if (this.peers.has(id)) this.close(id, true);
     for (const [id, p] of this.peers) {
       if (desired.has(id)) {
         p.unwantedSince = 0;
@@ -229,6 +232,10 @@ export class Voice {
     }
     try {
       if (data.k === 'offer') {
+        if (this.blocked.has(from)) {
+          this.send(from, { k: 'bye' });
+          return;
+        }
         if (this.peers.has(from)) this.close(from, false);
         const p = this.createPeer(from, false);
         await p.pc.setRemoteDescription(data.sdp);

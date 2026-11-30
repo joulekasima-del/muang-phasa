@@ -21,6 +21,8 @@ and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you al
   - conversation cards + "half-half" timer (10 min Thai / 10 min English) at tables
   - word notebook and daily quests with stars
 - **Chess Pavilion** (phase 2): real chess at all 5 tables. Sit on the left to play White, on the right to play Black. The server checks every move and saves games; anyone standing by a table can **Watch**.
+- **Safety**: tap any player to see their card, then mute them (you stop hearing them) or block them (you can't see or hear each other). Mutes and blocks are remembered per browser and can be undone in Settings.
+- **Emotes** (😊 button or keys 1–8): 🙏 wai, 👋, 😂, ❤️, 👍, 🤔, ❓ "Say again?" and 🐢 "Slower, please", shown in the viewer's own language.
 - **Desktop and mobile**: keyboard (WASD / arrows, E to interact, M mute, G guide, hold V for push-to-talk) or a touch joystick (drag anywhere).
 
 All art is placeholder pixel art drawn in code (`client/src/art.ts`), so it can be swapped for real art later.

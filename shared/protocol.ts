@@ -15,7 +15,8 @@ export interface Look {
 }
 
 export interface PlayerInfo {
-  id: string;
+  id: string; // changes every connection
+  pid?: string; // stable per browser (used to remember mutes and blocks)
   name: string;
   look: Look;
   native: Lang;
@@ -52,7 +53,8 @@ export type ClientMsg =
   | { t: 'status'; muted: boolean; voice: boolean }
   | { t: 'signal'; to: string; data: unknown } // WebRTC voice handshake, relayed to one player
   | { t: 'table'; data: unknown } // table event (conversation card, timer), relayed to the same table
-  | ({ t: 'chess'; table: string } & ChessAction);
+  | ({ t: 'chess'; table: string } & ChessAction)
+  | { t: 'emote'; e: number };
 
 export type ServerMsg =
   | { t: 'welcome'; id: string; players: PlayerInfo[]; chess: Record<string, ChessState> }
@@ -66,4 +68,5 @@ export type ServerMsg =
   | { t: 'signal'; from: string; data: unknown }
   | { t: 'table'; from: string; data: unknown }
   | { t: 'chess'; table: string; s: ChessState }
+  | { t: 'emote'; id: string; e: number }
   | { t: 'full' };

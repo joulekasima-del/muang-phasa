@@ -288,3 +288,15 @@ export const COUNTRIES = [
   'Myanmar',
   'Other',
 ];
+
+/** Emotes (keys 1-8). `say` ones also show a short label in the viewer's language. */
+export const EMOTES: { e: string; en: string; th: string; say?: boolean }[] = [
+  { e: '🙏', en: 'Wai (hello / thank you)', th: 'ไหว้' },
+  { e: '👋', en: 'Wave', th: 'โบกมือ' },
+  { e: '😂', en: 'Haha', th: 'ฮ่าๆ' },
+  { e: '❤️', en: 'Love it', th: 'ชอบมาก' },
+  { e: '👍', en: 'Nice!', th: 'เยี่ยม!' },
+  { e: '🤔', en: 'Thinking…', th: 'กำลังคิด…' },
+  { e: '❓', en: 'Say again?', th: 'พูดอีกทีได้ไหม?', say: true },
+  { e: '🐢', en: 'Slower, please', th: 'ช้าๆ หน่อยนะ', say: true },
+];

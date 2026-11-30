@@ -2,7 +2,7 @@ import './style.css';
 import Phaser from 'phaser';
 import { SERVER_URL, type App } from './app';
 import { WorldScene } from './scene';
-import { loadProfile, saveProfile, loadSettings, saveSettings } from './storage';
+import { loadProfile, saveProfile, loadSettings, saveSettings, loadSafety } from './storage';
 import { runOnboarding } from './onboarding';
 import { initUI } from './ui';
 import { setUiLang } from './i18n';
@@ -35,6 +35,8 @@ async function start() {
     nameOf: () => '?',
     seatName: () => null,
     chess: new Map(),
+    safety: loadSafety(),
+    player: () => undefined,
   };
   initUI(app);
 
