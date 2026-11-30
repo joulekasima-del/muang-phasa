@@ -1,4 +1,4 @@
-import type { ClientMsg, ServerMsg } from '../../shared/protocol';
+import { CLIENT_VERSION, type ClientMsg, type ServerMsg } from '../../shared/protocol';
 
 type Handler<T extends ServerMsg['t']> = (m: Extract<ServerMsg, { t: T }>) => void;
 
@@ -53,6 +53,10 @@ export class Net {
   }
   private connHandlers: ((online: boolean) => void)[] = [];
   private replacedHandlers: (() => void)[] = [];
+  private outdatedHandlers: (() => void)[] = [];
+  onOutdated(h: () => void) {
+    this.outdatedHandlers.push(h);
+  }
   onReplaced(h: () => void) {
     this.replacedHandlers.push(h);
   }
@@ -81,7 +85,7 @@ export class Net {
     ws.onopen = () => {
       this.retry = 0;
       this.lastHeard = Date.now();
-      if (this.joinFn) ws.send(JSON.stringify({ ...this.joinFn(), key: this.key }));
+      if (this.joinFn) ws.send(JSON.stringify({ ...this.joinFn(), key: this.key, v: CLIENT_VERSION }));
     };
     ws.onmessage = (e) => {
       this.lastHeard = Date.now();
@@ -103,13 +107,18 @@ export class Net {
     ws.onclose = (e) => {
       const was = this.online;
       this.online = false;
+      if (e.code === 4003) {
+        // this copy of the game is out of date
+        this.stopped = true;
+        this.outdatedHandlers.forEach((h) => h());
+      }
       if (e.code === 4000) {
         // another tab (or device session in this browser) took over
         this.replaced = true;
         this.replacedHandlers.forEach((h) => h());
       }
       if (was) this.connHandlers.forEach((h) => h(false));
-      if (!this.replaced) this.scheduleRetry();
+      if (!this.replaced && !this.stopped) this.scheduleRetry();
     };
     ws.onerror = () => {
       /* onclose follows */

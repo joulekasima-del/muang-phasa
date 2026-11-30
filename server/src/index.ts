@@ -33,9 +33,12 @@ type Att = PlayerInfo & {
   joined: boolean;
   key: string; // random per browser; a newer tab/reconnect replaces the older socket
   lastSeen: number; // last message time (ms)
+  v?: number; // game (client) version
 };
 
 // A socket that has sent nothing (not even a keep-alive ping) for this long is a "ghost".
+// Bump when old game versions must reload (they get removed from town and told to update).
+const MIN_CLIENT = 2;
 const STALE_MS = 150_000; // generous: background tabs only run timers ~once a minute
 const SWEEP_MS = 30_000;
 
@@ -116,7 +119,7 @@ export class World implements DurableObject {
   }
 
   private pub(a: Att): PlayerInfo {
-    const { joined: _j, key: _k, lastSeen: _l, ...p } = a;
+    const { joined: _j, key: _k, lastSeen: _l, v: _v, ...p } = a;
     return p;
   }
 
@@ -136,6 +139,7 @@ export class World implements DurableObject {
       const pinged = this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0;
       const last = Math.max(a?.lastSeen ?? 0, pinged);
       if (now - last > STALE_MS) this.drop(ws, 4001, 'timeout');
+      else if (a?.joined && (a.v ?? 0) < MIN_CLIENT) this.drop(ws, 4003, 'update'); // outdated game version
     }
     if (this.ctx.getWebSockets().length > 0) await this.ctx.storage.setAlarm(Date.now() + SWEEP_MS);
   }
@@ -164,6 +168,11 @@ export class World implements DurableObject {
 
     if (m.t === 'join') {
       if (a.joined) return;
+      if ((Number(m.v) || 0) < MIN_CLIENT) {
+        ws.close(4003, 'update'); // outdated game: ask it to reload
+        return;
+      }
+      a.v = Number(m.v);
       if (this.players().length >= MAX_PLAYERS) {
         this.send(ws, { t: 'full' });
         ws.close(1000, 'full');

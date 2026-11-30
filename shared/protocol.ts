@@ -3,6 +3,9 @@
 
 export type Lang = 'th' | 'en';
 
+/** Game version sent when joining. Bump together with MIN_CLIENT on the server. */
+export const CLIENT_VERSION = 2;
+
 export interface Look {
   skin: number;
   hair: number; // hair style index
@@ -42,7 +45,7 @@ export type ChessAction =
   | { action: 'new' };
 
 export type ClientMsg =
-  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string }
+  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
   | { t: 'sit'; table: string; seat: number }
   | { t: 'stand' }

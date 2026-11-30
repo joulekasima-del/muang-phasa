@@ -600,6 +600,11 @@ export function initUI(a: App) {
 
   app.net.on('table', (m) => onTableEvent(m.from, m.data));
   app.net.onConn(() => setCount());
+  app.net.onOutdated(() => {
+    app.voice.disable();
+    const { body } = openModal(`<div class="replaced"><h3>🐦 ${t('outdated')}</h3><button class="primary" data-reload>🔄 ${t('reload')}</button></div>`);
+    body.querySelector('[data-reload]')!.addEventListener('click', () => location.reload());
+  });
   app.net.onReplaced(() => {
     app.voice.disable();
     refreshHud();
