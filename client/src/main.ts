@@ -37,6 +37,8 @@ async function start() {
     nameOf: () => '?',
     seatName: () => null,
     chess: new Map(),
+    metas: new Map(),
+    plays: new Map(),
     safety: loadSafety(),
     player: () => undefined,
     mapInfo: () => null,

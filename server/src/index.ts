@@ -3,7 +3,8 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
-import type { ChessState, ClientMsg, Look, PlayerInfo, ServerMsg } from '../../shared/protocol';
+import type { ChessState, ClientMsg, Look, PlayerInfo, PlayState, ServerMsg } from '../../shared/protocol';
+import { ckNew, ckApply, memNew, memFlip, memView, type TableMeta, type CkState, type MemState, type GameId } from '../../shared/games';
 
 export interface Env {
   WORLD: DurableObjectNamespace;
@@ -11,6 +12,8 @@ export interface Env {
 
 const MAX_PLAYERS = 60;
 const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
+const HALL_TABLES = Array.from({ length: 12 }, (_, i) => `hall-${i + 1}`);
+const GAMES: GameId[] = ['free', 'chess', 'checkers', 'memory'];
 const START_FEN = new Chess().fen();
 const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
@@ -61,6 +64,9 @@ async function publicId(key: string) {
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
 }
+
+type StoredPlay = { game: 'checkers'; s: CkState } | { game: 'memory'; s: MemState };
+const viewOf = (p: StoredPlay): PlayState => (p.game === 'memory' ? { game: 'memory', s: memView(p.s) } : p);
 
 export class World implements DurableObject {
   private lastEmote = new Map<string, number>();
@@ -208,7 +214,7 @@ export class World implements DurableObject {
       const others = this.players()
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));
-      this.send(ws, { t: 'welcome', id: a.id, players: others, chess: await this.allChess() });
+      this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays() });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
       return;
     }
@@ -232,18 +238,23 @@ export class World implements DurableObject {
           this.send(ws, { t: 'sitDenied', table, seat });
           return;
         }
+        const prev = a.table;
         a.table = table;
         a.seat = seat;
         a.moving = false;
         ws.serializeAttachment(a);
         this.broadcast({ t: 'sit', id: a.id, table, seat });
+        if (prev && prev !== table) await this.tableChanged(prev);
+        await this.tableChanged(table, a);
         return;
       }
       case 'stand': {
         if (!a.table) return;
+        const prev = a.table;
         a.table = null;
         ws.serializeAttachment(a);
         this.broadcast({ t: 'stand', id: a.id });
+        await this.tableChanged(prev);
         return;
       }
       case 'status': {
@@ -264,6 +275,14 @@ export class World implements DurableObject {
         if (now - (this.lastEmote.get(a.id) ?? 0) < 900) return; // gentle rate limit
         this.lastEmote.set(a.id, now);
         this.broadcast({ t: 'emote', id: a.id, e });
+        return;
+      }
+      case 'meta': {
+        await this.onMeta(a, m);
+        return;
+      }
+      case 'play': {
+        await this.onPlay(a, m);
         return;
       }
       case 'chess': {
@@ -295,15 +314,134 @@ export class World implements DurableObject {
   }
 
   private async allChess(): Promise<Record<string, ChessState>> {
-    const stored = await this.ctx.storage.get<ChessState>(CHESS_TABLES.map((t) => `chess:${t}`));
-    return Object.fromEntries(CHESS_TABLES.map((t) => [t, stored.get(`chess:${t}`) ?? newGame()]));
+    const out: Record<string, ChessState> = Object.fromEntries(CHESS_TABLES.map((t) => [t, newGame()]));
+    for (const [k, v] of await this.ctx.storage.list<ChessState>({ prefix: 'chess:' })) out[k.slice(6)] = v;
+    return out;
+  }
+
+  // ---------- Board Game Sala ----------
+  // The first person to sit at an empty hall table becomes its host and picks the
+  // game, title, level and language. When the table empties, it resets.
+
+  private async allMetas() {
+    const out: Record<string, TableMeta> = {};
+    for (const [k, v] of await this.ctx.storage.list<TableMeta>({ prefix: 'meta:' })) out[k.slice(5)] = v;
+    return out;
+  }
+  private async allPlays() {
+    const out: Record<string, PlayState> = {};
+    for (const [k, v] of await this.ctx.storage.list<StoredPlay>({ prefix: 'play:' })) out[k.slice(5)] = viewOf(v);
+    return out;
+  }
+  private seatsAt(table: string) {
+    return this.players()
+      .filter((p) => p.a.table === table)
+      .map((p) => p.a.seat)
+      .sort((x, y) => x - y);
+  }
+
+  /** Someone sat down or left a table: hand out hosting, or reset an empty table. */
+  private async tableChanged(table: string, sitter?: Att) {
+    if (!HALL_TABLES.includes(table)) return;
+    const seated = this.players().filter((p) => p.a.table === table);
+    const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
+    if (!seated.length) {
+      if (meta || (await this.ctx.storage.get(`play:${table}`)) || (await this.ctx.storage.get(`chess:${table}`))) {
+        await this.ctx.storage.delete([`meta:${table}`, `play:${table}`, `chess:${table}`]);
+        this.broadcast({ t: 'meta', table, meta: null });
+        this.broadcast({ t: 'play', table, state: null });
+        this.broadcast({ t: 'chess', table, s: newGame() });
+      }
+      return;
+    }
+    const hostHere = meta && seated.some((p) => p.a.pid === meta.host);
+    if (!meta || !hostHere) {
+      const h = (sitter && seated.find((p) => p.a.id === sitter.id)?.a) ?? seated[0].a;
+      const next: TableMeta = meta ? { ...meta, host: h.pid ?? h.id, hostName: h.name } : { title: '', game: 'free', level: 0, lang: 'both', host: h.pid ?? h.id, hostName: h.name };
+      await this.ctx.storage.put(`meta:${table}`, next);
+      this.broadcast({ t: 'meta', table, meta: next });
+    }
+  }
+
+  private async onMeta(a: Att, m: Extract<ClientMsg, { t: 'meta' }>) {
+    const table = m.table;
+    if (!HALL_TABLES.includes(table) || a.table !== table) return;
+    const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
+    if (!meta || meta.host !== (a.pid ?? a.id)) return; // only the host
+    const n = m.meta ?? {};
+    const next: TableMeta = { ...meta };
+    if (typeof n.title === 'string') next.title = n.title.slice(0, 40);
+    if (n.level !== undefined) next.level = int(n.level, 0, 3) as TableMeta['level'];
+    if (n.lang === 'th' || n.lang === 'en' || n.lang === 'both') next.lang = n.lang;
+    if (n.game && GAMES.includes(n.game) && n.game !== meta.game) {
+      next.game = n.game;
+      await this.ctx.storage.delete([`play:${table}`, `chess:${table}`]);
+      this.broadcast({ t: 'play', table, state: null });
+      this.broadcast({ t: 'chess', table, s: newGame() });
+      if (n.game === 'checkers') await this.savePlay(table, { game: 'checkers', s: ckNew() });
+    }
+    await this.ctx.storage.put(`meta:${table}`, next);
+    this.broadcast({ t: 'meta', table, meta: next });
+  }
+
+  private async savePlay(table: string, p: StoredPlay) {
+    await this.ctx.storage.put(`play:${table}`, p);
+    this.broadcast({ t: 'play', table, state: viewOf(p) });
+  }
+
+  private async onPlay(a: Att, m: Extract<ClientMsg, { t: 'play' }>) {
+    const table = m.table;
+    if (!HALL_TABLES.includes(table) || a.table !== table) return;
+    const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
+    if (!meta) return;
+    const seats = this.seatsAt(table);
+    const cur = await this.ctx.storage.get<StoredPlay>(`play:${table}`);
+
+    if (meta.game === 'checkers') {
+      const color = a.seat === 0 ? 'r' : a.seat === 1 ? 'b' : null; // seats 2-3 watch
+      let s: CkState = cur?.game === 'checkers' ? cur.s : ckNew();
+      if (m.action === 'move') {
+        if (!color || s.turn !== color || !seats.includes(0) || !seats.includes(1)) return;
+        const next = ckApply(s, int(m.from, 0, 63), int(m.to, 0, 63));
+        if (!next) return this.savePlay(table, { game: 'checkers', s }); // resync
+        s = next;
+      } else if (m.action === 'resign') {
+        if (!color || s.result || s.moves === 0) return;
+        s = { ...s, result: color === 'r' ? 'b' : 'r', reason: 'resign' };
+      } else if (m.action === 'new') {
+        if (!color || (!s.result && s.moves > 0)) return;
+        s = ckNew();
+      } else return;
+      return this.savePlay(table, { game: 'checkers', s });
+    }
+
+    if (meta.game === 'memory') {
+      if (m.action === 'new') {
+        const pairs = (m.pairs ?? [])
+          .slice(0, 10)
+          .map((p) => ({ th: String(p.th ?? '').slice(0, 40), en: String(p.en ?? '').slice(0, 40) }))
+          .filter((p) => p.th && p.en);
+        if (pairs.length < 4) return;
+        return this.savePlay(table, { game: 'memory', s: memNew(pairs, seats[0] ?? 0) });
+      }
+      if (m.action === 'flip' && cur?.game === 'memory') {
+        const next = memFlip(cur.s, a.seat, int(m.i, 0, 63), seats);
+        if (next) return this.savePlay(table, { game: 'memory', s: next });
+      }
+    }
   }
 
   private async onChess(a: Att, m: Extract<ClientMsg, { t: 'chess' }>) {
     const table = m.table;
-    if (!CHESS_TABLES.includes(table) || a.table !== table) return;
+    if (a.table !== table) return;
+    if (!CHESS_TABLES.includes(table)) {
+      // chess at a Board Game Sala table, if the host picked chess
+      const meta = HALL_TABLES.includes(table) ? await this.ctx.storage.get<TableMeta>(`meta:${table}`) : null;
+      if (meta?.game !== 'chess') return;
+    }
+    if (a.seat > 1) return; // at 4-seat hall tables, seats 2-3 watch
     const color = a.seat === 0 ? 'w' : 'b'; // left seat plays white
-    const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat !== a.seat);
+    const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat === 1 - a.seat);
     let st = await this.getChess(table);
 
     if (m.action === 'move') {
@@ -364,9 +502,12 @@ export class World implements DurableObject {
   private leave(ws: WebSocket) {
     const a = ws.deserializeAttachment() as Att | null;
     if (a?.joined) {
+      const prev = a.table;
       a.joined = false;
+      a.table = null;
       ws.serializeAttachment(a);
       this.broadcast({ t: 'remove', id: a.id }, a.id);
+      if (prev) this.ctx.waitUntil?.(this.tableChanged(prev));
     }
   }
 }

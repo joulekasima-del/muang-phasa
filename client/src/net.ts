@@ -10,6 +10,7 @@ export class Net {
   private joinFn: (() => ClientMsg) | null = null;
   online = false;
   myId = '';
+  myPid = '';
   stopped = false;
 
   /** Random id for this browser: one browser = one character in town. */
@@ -98,6 +99,7 @@ export class Net {
       }
       if (m.t === 'welcome') {
         this.myId = m.id;
+        this.myPid = m.pid ?? m.id;
         this.online = true;
         this.connHandlers.forEach((h) => h(true));
       }

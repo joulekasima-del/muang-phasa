@@ -5,10 +5,10 @@ import { TILE, TS } from './art';
 import type { Look } from '../../shared/protocol';
 
 export const OUT_W = 64; // the outdoor town
-export const MAP_W = 272; // + the Lantern House interiors, far off to the east (never on screen together)
+export const MAP_W = 320; // + the Lantern House and Board Game Sala interiors, far off to the east (never on screen together)
 export const MAP_H = 44;
 
-export type RoomId = 'reading' | 'karaoke' | 'lounge' | 'study';
+export type RoomId = 'reading' | 'karaoke' | 'lounge' | 'study' | 'boardgames';
 export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | RoomId;
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
@@ -21,13 +21,16 @@ export interface Room {
   door: { x: number; y: number }; // outside, where you press Enter
   inside: { x: number; y: number }; // where you appear inside
   exit: { x: number; y: number }; // inside, where you press Leave
-  house: string; // house sprite
+  house: string; // building sprite outside
+  /** 'room': everyone inside hears everyone. 'hall': big space, private voice per table. */
+  mode: 'room' | 'hall';
+  capacity: number;
 }
 export const ROOM_CAPACITY = 8;
 const ROOM_W = 14;
 const ROOM_H = 11;
-const DOORS: Record<RoomId, number> = { reading: 24, karaoke: 28, lounge: 35, study: 39 };
-export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as RoomId[]).map((id, i) => {
+const DOORS: Record<Exclude<RoomId, 'boardgames'>, number> = { reading: 24, karaoke: 28, lounge: 35, study: 39 };
+export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as const).map((id, i) => {
   const rx = 80 + i * 48;
   const ry = 3;
   return {
@@ -40,7 +43,23 @@ export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as RoomI
     inside: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
     exit: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
     house: `house${i}`,
+    mode: 'room' as const,
+    capacity: ROOM_CAPACITY,
   };
+});
+
+// The Board Game Sala: a big hall east of the tea sala, door at tile (55, 18).
+export const HALL_TABLE_COUNT = 12;
+const HALL = { rx: 272, ry: 2, w: 30, h: 20 };
+ROOMS.push({
+  id: 'boardgames',
+  ...HALL,
+  door: { x: 55 * 16 + 8, y: 19 * 16 + 10 },
+  inside: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
+  exit: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
+  house: 'gamehall',
+  mode: 'hall',
+  capacity: 48,
 });
 
 export function roomAt(px: number, py: number): Room | null {
@@ -58,7 +77,7 @@ export interface Seat {
 export interface Table {
   id: string;
   zone: ZoneId;
-  kind: 'round' | 'chess' | 'room';
+  kind: 'round' | 'chess' | 'room' | 'game';
   x: number;
   y: number;
   seats: Seat[];
@@ -99,6 +118,7 @@ export interface World {
   tableById: Map<string, Table>;
   signs: Sign[];
   npcs: Npc[];
+  boards: { x: number; y: number }[]; // Board Game Sala lobby boards
   spawn: { x: number; y: number };
 }
 
@@ -152,6 +172,7 @@ export function buildWorld(): World {
   const tables: Table[] = [];
   const signs: Sign[] = [];
   const npcs: Npc[] = [];
+  const boards: { x: number; y: number }[] = [];
 
   const tree = (tx: number, ty: number, kind: 'tree' | 'tree2' = 'tree') => {
     decos.push({ key: kind, x: cx(tx), y: bottom(ty) - 2 });
@@ -216,7 +237,7 @@ export function buildWorld(): World {
     fill(rx + 1, ry + 1, w - 2, 1, TILE.WALL);
     fill(rx + 1, ry + 2, w - 2, h - 3, floor);
     for (let y = ry + 2; y < ry + h - 1; y++) for (let x = rx + 1; x < rx + w - 1; x++) blocked[y][x] = false;
-    fill(rx + 6, ry + h - 1, 2, 1, TILE.DOORMAT);
+    fill(rx + w / 2 - 1, ry + h - 1, 2, 1, TILE.DOORMAT);
     const X = (t: number) => (rx + t) * 16; // tile edge inside the room
     const Y = (t: number) => (ry + t) * 16;
     const wall = (key: string, t: number, depth = -3) => decos.push({ key, x: X(t), y: Y(2) - 2, depth });
@@ -300,6 +321,46 @@ export function buildWorld(): World {
       thing('pot', 12, 3);
       thing('pot', 1, 8);
       thing('pot', 12, 8);
+    } else if (r.id === 'boardgames') {
+      // shelves of games and posters along the back wall
+      for (const t of [3, 7, 21, 25]) {
+        decos.push({ key: 'gameshelf', x: X(t) + 16, y: Y(3) - 2 });
+        block(rx + t, ry + 2, 2, 1);
+      }
+      wall('gameposter', 15, -2);
+      wall('hanglantern', 11.5);
+      wall('hanglantern', 18.5);
+      let k = 0;
+      for (const ty of [6, 11, 16])
+        for (const tx of [4, 10, 20, 26]) {
+          const x = X(tx) + 8,
+            y = Y(ty) + 8;
+          tables.push({
+            id: `hall-${++k}`,
+            zone: 'boardgames',
+            kind: 'game',
+            private: true,
+            sprite: 'gametable',
+            seatSprite: 'chair',
+            x,
+            y,
+            seats: [
+              { x: x - 16, y, face: 2 },
+              { x: x + 16, y, face: 1 },
+              { x, y: y - 16, face: 0 },
+              { x, y: y + 16, face: 3 },
+            ],
+          });
+          block(rx + tx, ry + ty);
+        }
+      // the lobby board by the door lists every table
+      decos.push({ key: 'lobbyboard', x: X(12) + 8, y: Y(18) });
+      block(rx + 12, ry + 17);
+      boards.push({ x: X(12) + 8, y: Y(18) + 10 });
+      thing('pot', 1, 3);
+      thing('pot', 28, 3);
+      thing('pot', 1, 17);
+      thing('pot', 28, 17);
     } else {
       wall('whiteboard', 7);
       desk(7, 3, true);
@@ -427,10 +488,20 @@ export function buildWorld(): World {
   // --- Lantern Houses street (north) and the rooms inside
   fill(23, 8, 18, 1, TILE.PATH);
   for (const r of ROOMS) {
-    const dx = DOORS[r.id];
+    if (r.mode !== 'room') continue;
+    const dx = DOORS[r.id as keyof typeof DOORS];
     decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
     block(dx - 1, 5, 3, 3);
     buildRoom(r);
+  }
+
+  // --- Board Game Sala (outside: a big sala east of the tea sala; inside: 12 game tables)
+  {
+    const hall = ROOMS.find((r) => r.id === 'boardgames')!;
+    decos.push({ key: 'gamehall', x: cx(55), y: bottom(18) });
+    block(52, 16, 7, 3);
+    fill(54, 19, 3, 1, TILE.PATH);
+    buildRoom(hall);
   }
 
   // --- Street lanterns
@@ -474,6 +545,7 @@ export function buildWorld(): World {
     tableById: new Map(tables.map((t) => [t.id, t])),
     signs,
     npcs,
+    boards,
     spawn: { x: 32 * TS, y: 24 * TS + 8 },
   };
 }

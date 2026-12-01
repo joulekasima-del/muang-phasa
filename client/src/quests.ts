@@ -13,6 +13,7 @@ export const QUESTS = [
   { id: 'review', need: 5, en: 'Review 5 flashcards', th: 'ทบทวนแฟลชการ์ด 5 ใบ' },
   { id: 'save', need: 3, en: 'Save 3 phrases to your notebook', th: 'เก็บ 3 ประโยคลงสมุดจด' },
   { id: 'chess', need: 1, en: 'Play a move at the Chess Pavilion', th: 'เดินหมากรุกที่ศาลาหมากรุก' },
+  { id: 'boardgame', need: 3, en: 'Play 3 moves at the Board Game Sala', th: 'เล่น 3 ตาที่ศาลาบอร์ดเกม' },
   { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
 ] as const;
 export type QuestId = (typeof QUESTS)[number]['id'];

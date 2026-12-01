@@ -1,6 +1,8 @@
 // Messages exchanged between the game client and the world server.
 // Shared by client/ and server/ so both sides agree on the shapes.
 
+import type { TableMeta, CkState, MemView } from './games';
+
 export type Lang = 'th' | 'en';
 
 /** Game version sent when joining. Bump together with MIN_CLIENT on the server. */
@@ -54,10 +56,18 @@ export type ClientMsg =
   | { t: 'signal'; to: string; data: unknown } // WebRTC voice handshake, relayed to one player
   | { t: 'table'; data: unknown } // table event (conversation card, timer), relayed to the same table
   | ({ t: 'chess'; table: string } & ChessAction)
-  | { t: 'emote'; e: number };
+  | { t: 'emote'; e: number }
+  | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
+  | { t: 'play'; table: string; action: 'move'; from: number; to: number } // checkers
+  | { t: 'play'; table: string; action: 'flip'; i: number } // word match
+  | { t: 'play'; table: string; action: 'resign' }
+  | { t: 'play'; table: string; action: 'new'; pairs?: { th: string; en: string }[] }; // Word Match: the starter sends the word pairs
+
+/** A Board Game Sala table's current game (checkers or Word Match). */
+export type PlayState = { game: 'checkers'; s: CkState } | { game: 'memory'; s: MemView };
 
 export type ServerMsg =
-  | { t: 'welcome'; id: string; players: PlayerInfo[]; chess: Record<string, ChessState> }
+  | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState> }
   | { t: 'add'; p: PlayerInfo }
   | { t: 'remove'; id: string }
   | { t: 'move'; id: string; x: number; y: number; dir: number; moving: boolean }
@@ -69,4 +79,6 @@ export type ServerMsg =
   | { t: 'table'; from: string; data: unknown }
   | { t: 'chess'; table: string; s: ChessState }
   | { t: 'emote'; id: string; e: number }
+  | { t: 'meta'; table: string; meta: TableMeta | null }
+  | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

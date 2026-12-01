@@ -57,7 +57,9 @@ Ideas collected for later. Nothing here is built yet.
 - Useful on mobile, where the screen shows only a small part of the town.
 - Can be drawn from the same tile map the game already uses (a scaled-down render), so it stays correct as the world grows.
 
-## 3. Board Game Sala
+## 3. Board Game Sala ✅ (first version built: hosting, lobby board, Word Match, Checkers, Chess, Chat & cards)
+
+Still to do from this idea: invite-only tables, scheduled game nights, Go / makruk / Ludo / dominoes, more word games, coin rewards.
 
 A **big sala (pavilion) full of tables** for many kinds of games, bigger than the 5-table Chess Pavilion.
 

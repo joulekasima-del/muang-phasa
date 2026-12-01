@@ -929,6 +929,115 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 2, 10, 20, 2, '#6e4528');
     },
   ],
+  gamehall: [
+    104,
+    80,
+    (c) => {
+      // a wide open-sided sala with a three-tier Thai roof
+      oval(c, 52, 77, 50, 4, 'rgba(40,25,10,0.25)');
+      rect(c, 6, 44, 92, 34, '#c68956'); // floor platform
+      rect(c, 6, 44, 92, 2, '#dea877');
+      rect(c, 6, 74, 92, 4, '#8a5634');
+      // inside glimpses: little tables with boards
+      for (const tx of [18, 40, 62, 82]) {
+        rect(c, tx - 6, 56, 12, 8, '#3f7a52');
+        rect(c, tx - 5, 57, 10, 6, '#4f9466');
+        rect(c, tx - 2, 58, 4, 4, tx % 2 ? '#fdf6e3' : '#3a2618');
+      }
+      for (const px of [8, 34, 66, 92]) {
+        rect(c, px, 36, 5, 42, '#a8322d');
+        rect(c, px, 36, 2, 42, '#c0463e');
+        rect(c, px - 1, 74, 7, 3, '#f2c14e');
+      }
+      const tiers = ['#d9443a', '#a8322d', '#2f6f6a'];
+      tiers.forEach((col, i) => {
+        for (let y = 0; y < 12; y++) {
+          const w = 30 + y * 6 - i * 10 + i * 8;
+          rect(c, 52 - w / 2, 4 + y + i * 10, w, 1, y % 4 === 3 ? shade(col, -0.2) : col);
+        }
+      });
+      rect(c, 0, 34, 104, 4, '#2f6f6a');
+      rect(c, 0, 37, 104, 2, '#f2c14e');
+      rect(c, 51, 0, 2, 6, '#f2c14e');
+      rect(c, 0, 28, 3, 8, '#f2c14e');
+      rect(c, 101, 28, 3, 8, '#f2c14e');
+      // sign board
+      rect(c, 38, 40, 28, 9, '#5b3a29');
+      rect(c, 39, 41, 26, 7, '#f2c14e');
+      rect(c, 42, 43, 4, 3, '#3a2618');
+      rect(c, 48, 43, 3, 3, '#c9483b');
+      rect(c, 53, 43, 4, 3, '#3a2618');
+      rect(c, 59, 43, 3, 3, '#4f86c6');
+    },
+  ],
+  gametable: [
+    24,
+    20,
+    (c) => {
+      oval(c, 12, 17, 11, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 3, 12, 2, 5, '#6e4528');
+      rect(c, 19, 12, 2, 5, '#6e4528');
+      rect(c, 1, 2, 22, 11, '#7a4e2d');
+      rect(c, 2, 3, 20, 9, '#3f7a52');
+      rect(c, 2, 3, 20, 1, '#5aa070');
+      rect(c, 7, 5, 4, 5, '#fdf6e3');
+      rect(c, 13, 6, 3, 3, '#c9483b');
+      rect(c, 17, 5, 2, 2, '#f2c14e');
+    },
+  ],
+  gameshelf: [
+    32,
+    34,
+    (c) => {
+      rect(c, 0, 0, 32, 34, '#6e4528');
+      rect(c, 2, 2, 28, 30, '#5b3a29');
+      const cols = ['#c9483b', '#4f86c6', '#6aa84f', '#e9b949', '#8e6cc0', '#e8834a'];
+      const r = rand(23);
+      for (const sy of [2, 12, 22]) {
+        rect(c, 2, sy + 8, 28, 2, '#8a5634');
+        for (let x = 3; x < 28; ) {
+          const w = 5 + Math.floor(r() * 4);
+          const h = 3 + Math.floor(r() * 3);
+          const col = cols[Math.floor(r() * cols.length)];
+          rect(c, x, sy + 8 - h, w, h, col);
+          rect(c, x, sy + 8 - h, w, 1, shade(col, 0.3));
+          x += w + 1;
+        }
+      }
+    },
+  ],
+  gameposter: [
+    48,
+    22,
+    (c) => {
+      rect(c, 0, 0, 48, 22, '#5b3a29');
+      rect(c, 2, 2, 44, 18, '#fdf6e3');
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) rect(c, 4 + x * 3, 5 + y * 3, 3, 3, (x + y) % 2 ? '#3a2618' : '#f0dcb4');
+      disc(c, 24, 11, 4, '#c9483b');
+      disc(c, 24, 11, 2, '#e8834a');
+      rect(c, 32, 5, 10, 6, '#4f86c6');
+      rect(c, 32, 12, 10, 6, '#f2c14e');
+    },
+  ],
+  lobbyboard: [
+    30,
+    30,
+    (c) => {
+      oval(c, 15, 28, 10, 2, 'rgba(40,25,10,0.25)');
+      rect(c, 6, 20, 2, 9, '#5b3a29');
+      rect(c, 22, 20, 2, 9, '#5b3a29');
+      rect(c, 0, 0, 30, 22, '#7a4e2d');
+      rect(c, 2, 2, 26, 18, '#d8a66c');
+      const notes = ['#fdf6e3', '#f2c14e', '#9fd3ec', '#f28fb0', '#9ccf6a', '#fdf6e3'];
+      notes.forEach((n, i) => {
+        const x = 4 + (i % 3) * 8,
+          y = 4 + Math.floor(i / 3) * 8;
+        rect(c, x, y, 6, 6, n);
+        rect(c, x + 1, y + 2, 4, 1, '#7a4e2d');
+        rect(c, x + 2, y, 2, 1, '#c9483b');
+      });
+    },
+  ],
   fruitbasket: [
     18,
     14,

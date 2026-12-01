@@ -9,9 +9,13 @@ import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
+const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
+import { mountCheckers, mountMemory, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
+import { HALL_TABLE_COUNT } from './map';
+import type { GameId, TableMeta, CkState } from '../../shared/games';
 
 import { esc } from './util';
 
@@ -452,6 +456,128 @@ function openWatch(tb: Table) {
   });
 }
 
+// ---------- Board Game Sala ----------
+
+const levelLabel = (l: number) => (l === 0 ? `${LEVEL_TAG[0]} ${t('allLevels')}` : t(`lvl${l}` as StrKey));
+const langLabel = (l: TableMeta['lang']) => `${LANG_TAG[l]} ${l === 'both' ? t('bothLangs') : l === 'th' ? t('thai') : t('english')}`;
+
+function renderHall(el: HTMLElement, tb: Table) {
+  el.classList.add('chess-panel');
+  const meta = app.metas.get(tb.id);
+  const amHost = !!meta && meta.host === myPid();
+  const game: GameId = meta?.game ?? 'free';
+  const settings = amHost
+    ? `<div class="host-form">
+        <div class="tp-help">👑 ${t('youHost')}</div>
+        <input class="host-title" maxlength="40" placeholder="${esc(t('titlePlaceholder'))}" value="${esc(meta?.title ?? '')}" />
+        <div class="host-row">
+          <select data-meta="game">${(Object.keys(GAME_INFO) as GameId[]).map((g) => `<option value="${g}" ${g === game ? 'selected' : ''}>${gameName(g)}</option>`).join('')}</select>
+          <select data-meta="level">${[0, 1, 2, 3].map((l) => `<option value="${l}" ${l === (meta?.level ?? 0) ? 'selected' : ''}>${levelLabel(l)}</option>`).join('')}</select>
+          <select data-meta="lang">${(['both', 'th', 'en'] as const).map((l) => `<option value="${l}" ${l === (meta?.lang ?? 'both') ? 'selected' : ''}>${langLabel(l)}</option>`).join('')}</select>
+        </div>
+      </div>`
+    : `<div class="host-info"><b>${esc(tableTitle(tb.id, meta?.title))}</b> · ${gameName(game)} · ${levelLabel(meta?.level ?? 0)} · ${LANG_TAG[meta?.lang ?? 'both']}
+        ${meta ? `<div class="tp-help">👑 ${t('hostIs')} ${esc(meta.hostName)}</div>` : ''}</div>`;
+  el.innerHTML = `<div class="tp-head">🔒 ${t('privateTable')}</div>${settings}<div id="hall-game"></div>`;
+  const area = $('#hall-game');
+  hallBoard = null;
+  activeBoard = null;
+  if (game === 'free') {
+    area.innerHTML = `<div class="tp-btns"><button data-tp="card">🃏 ${t('drawCard')}</button><button data-tp="timer">⏱ ${t('halfHalf')}</button></div>
+      <div class="tp-help">${t('halfHalfHelp')}</div><div id="tp-card" hidden></div><div id="tp-timer" hidden></div>`;
+  } else if (game === 'chess') {
+    activeBoard = mountBoard(area, {
+      table: tb.id,
+      getState: () => app.chess.get(tb.id) ?? { moves: [], fen: START_FEN, last: null, result: null, reason: null },
+      myColor: () => (mySeatIdx === 0 ? 'w' : mySeatIdx === 1 ? 'b' : null),
+      seatName: (seat) => app.seatName(tb.id, seat),
+      send: (msg) => {
+        app.net.send({ t: 'chess', table: tb.id, ...msg });
+        if (msg.action === 'move') progress('boardgame');
+      },
+    });
+  } else if (game === 'checkers') {
+    hallBoard = mountCheckers(area, {
+      getState: () => {
+        const p = app.plays.get(tb.id);
+        return p?.game === 'checkers' ? (p.s as CkState) : undefined;
+      },
+      myColor: () => (mySeatIdx === 0 ? 'r' : mySeatIdx === 1 ? 'b' : null),
+      seatName: (seat) => app.seatName(tb.id, seat),
+      send: (msg) => {
+        app.net.send({ t: 'play', table: tb.id, ...msg });
+        if (msg.action === 'move') progress('boardgame');
+      },
+    });
+  } else {
+    hallBoard = mountMemory(area, {
+      getView: () => {
+        const p = app.plays.get(tb.id);
+        return p?.game === 'memory' ? p.s : undefined;
+      },
+      mySeat: () => mySeatIdx,
+      seatName: (seat) => app.seatName(tb.id, seat),
+      start: () => app.net.send({ t: 'play', table: tb.id, action: 'new', pairs: pickPairs(app.metas.get(tb.id)?.level ?? 0) }),
+      flip: (i) => {
+        app.net.send({ t: 'play', table: tb.id, action: 'flip', i });
+        progress('boardgame');
+      },
+      speak: (text, lang) => speak(text, lang),
+    });
+  }
+}
+let hallBoard: { render: () => void } | null = null;
+const myPid = () => app.net.myPid;
+
+function openLobby() {
+  const { body, close } = openModal('');
+  const render = () => {
+    const rows = Array.from({ length: HALL_TABLE_COUNT }, (_, i) => `hall-${i + 1}`)
+      .map((id) => {
+        const meta = app.metas.get(id);
+        const names = [0, 1, 2, 3].map((s) => app.seatName(id, s)).filter(Boolean) as string[];
+        return { id, meta, names };
+      })
+      .sort((a, b) => b.names.length - a.names.length);
+    body.innerHTML = `<h3>🎲 ${t('lobbyTitle')}</h3><p class="tp-help">${t('lobbyHelp')}</p>
+      <div class="lobby">${rows
+        .map(
+          ({ id, meta, names }) => `<div class="lobby-row ${names.length ? '' : 'empty'}">
+          <div class="lr-main"><b>${esc(tableTitle(id, meta?.title))}</b>
+            ${meta ? `<span class="tag">${gameName(meta.game)}</span><span class="tag">${levelLabel(meta.level)}</span><span class="tag">${LANG_TAG[meta.lang]}</span>` : ''}
+            <div class="lr-players">${names.length ? `👥 ${names.map(esc).join(', ')}` : t('emptyTable')}</div></div>
+          <div class="lr-side"><span>${names.length}/4</span><button class="primary small" data-go="${id}">${t('goThere')}</button></div>
+        </div>`,
+        )
+        .join('')}</div>`;
+  };
+  render();
+  const onChange = () => render();
+  bus.on('meta', onChange);
+  bus.on('seats', onChange);
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b?.dataset.go) return;
+    const info = app.mapInfo();
+    const tbl = info?.world.tableById.get(b.dataset.go);
+    if (!tbl) return;
+    const free = tbl.seats.find((_, i) => !app.seatName(tbl.id, i)) ?? tbl.seats[0];
+    bus.off('meta', onChange);
+    bus.off('seats', onChange);
+    close();
+    app.travel(free.x, free.y);
+  });
+  const modal = $('#modal');
+  const obs = new MutationObserver(() => {
+    if (modal.hidden) {
+      bus.off('meta', onChange);
+      bus.off('seats', onChange);
+      obs.disconnect();
+    }
+  });
+  obs.observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+}
+
 function renderTablePanel() {
   const el = $('#tablePanel');
   if (!seatedTable) {
@@ -463,6 +589,11 @@ function renderTablePanel() {
     return;
   }
   el.hidden = false;
+  if (seatedTable.kind === 'game') {
+    renderHall(el, seatedTable);
+    return;
+  }
+  hallBoard = null;
   if (seatedTable.kind === 'chess') {
     const tb = seatedTable;
     el.classList.add('chess-panel');
@@ -857,6 +988,34 @@ export function initUI(a: App) {
   bus.on('seats', () => {
     activeBoard?.render();
     watchBoard?.render();
+    hallBoard?.render();
+  });
+  bus.on('lobby', () => openLobby());
+  bus.on('meta', (table: string) => {
+    if (seatedTable?.id !== table) return;
+    // don't wipe the title box while the host is typing in it
+    if (document.activeElement?.classList.contains('host-title')) return;
+    renderTablePanel();
+  });
+  bus.on('play', (table: string) => {
+    if (seatedTable?.id === table) {
+      hallBoard?.render();
+      app.sound.chessMove();
+    }
+  });
+  // host settings changes
+  $('#tablePanel').addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (!seatedTable || seatedTable.kind !== 'game') return;
+    if (el.classList.contains('host-title')) app.net.send({ t: 'meta', table: seatedTable.id, meta: { title: el.value } });
+    const k = el.dataset.meta;
+    if (k === 'game') app.net.send({ t: 'meta', table: seatedTable.id, meta: { game: el.value as GameId } });
+    if (k === 'level') app.net.send({ t: 'meta', table: seatedTable.id, meta: { level: Number(el.value) as TableMeta['level'] } });
+    if (k === 'lang') app.net.send({ t: 'meta', table: seatedTable.id, meta: { lang: el.value as TableMeta['lang'] } });
+  });
+  $('#tablePanel').addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') (e.target as HTMLElement).blur?.();
+    e.stopPropagation(); // typing a title shouldn't walk the character
   });
   bus.on('seated', (tb: Table | null, seat?: number) => {
     seatedTable = tb;

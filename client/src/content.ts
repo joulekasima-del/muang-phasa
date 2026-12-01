@@ -30,6 +30,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   karaoke: { en: 'Karaoke Room', th: 'ห้องคาราโอเกะ' },
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
   study: { en: 'Study Room', th: 'ห้องติวหนังสือ' },
+  boardgames: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
 };
 
 export const PHRASES: Record<ZoneId, Phrase[]> = {
@@ -108,6 +109,15 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { en: 'Can you say that again?', th: 'พูดอีกทีได้ไหม', rom: 'pûut ìik tii dâai mǎi', enPron: 'แคน ยู เซย์ แดท อะ-เกน' },
     { en: 'How do you say this?', th: 'อันนี้พูดว่ายังไง', rom: 'an née pûut wâa yang-ngai', enPron: 'ฮาว ดู ยู เซย์ ดิส' },
     { en: 'Please speak slowly.', th: 'พูดช้าๆ หน่อย', rom: 'pûut cháa-cháa nòi', enPron: 'พลีส สปีค สโลว์-ลี่' },
+  ],
+  boardgames: [
+    { en: 'Whose turn is it?', th: 'ตาใคร', rom: 'taa krai', enPron: 'ฮูส เทิร์น อีส อิท' },
+    { en: 'Can I join your game?', th: 'ขอเล่นด้วยได้ไหม', rom: 'kǒr lên dûay dâai mǎi', enPron: 'แคน ไอ จอยน์ ยัวร์ เกม' },
+    { en: 'That was fun!', th: 'สนุกมาก', rom: 'sà-nùk mâak', enPron: 'แดท วอส ฟัน' },
+    { en: 'I won!', th: 'ฉันชนะแล้ว', rom: 'chǎn chá-ná láew', enPron: 'ไอ วอน' },
+    { lvl: 2, en: 'Shall we play one more round?', th: 'เล่นอีกรอบไหม', rom: 'lên ìik rôp mǎi', enPron: 'แชล วี เพลย์ วัน มอร์ ราวนด์' },
+    { lvl: 2, en: 'How do you play this game?', th: 'เกมนี้เล่นยังไง', rom: 'geem née lên yang-ngai', enPron: 'ฮาว ดู ยู เพลย์ ดิส เกม' },
+    { lvl: 3, en: 'I almost lost!', th: 'เกือบแพ้แล้ว', rom: 'gʉ̀ap páe láew', enPron: 'ไอ ออล-โมสท์ ลอสท์' },
   ],
   canal: [
     { en: 'How much is this?', th: 'อันนี้เท่าไหร่', rom: 'an-née tâo-rài', enPron: 'ฮาว มัช อีส ดิส' },

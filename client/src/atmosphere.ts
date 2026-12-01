@@ -72,6 +72,7 @@ export class Atmosphere {
 
     // Warm light from every house window and door lantern
     for (const r of ROOMS) {
+      if (r.mode !== 'room') continue;
       const left = r.door.x - 28;
       const top = 8 * 16 - 64;
       for (const [x, y, s] of [

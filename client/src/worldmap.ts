@@ -125,6 +125,16 @@ function drawStatic(info: MapInfo, s: number, dpr: number) {
         c.fillStyle = '#7a4e2d';
         c.fillRect(x - s * 1.3, y - s * 0.6, s * 2.6, s * 0.5);
         break;
+      case 'gamehall':
+        c.fillStyle = '#c68956';
+        c.fillRect(x - s * 3, y - s * 2.2, s * 6, s * 2.2);
+        c.fillStyle = '#d9443a';
+        c.beginPath();
+        c.moveTo(x - s * 3.3, y - s * 2);
+        c.lineTo(x, y - s * 4.8);
+        c.lineTo(x + s * 3.3, y - s * 2);
+        c.fill();
+        break;
       case 'pillar':
         c.fillStyle = '#a8322d';
         c.fillRect(x - s * 0.3, y - s * 0.6, s * 0.6, s * 0.6);
@@ -144,7 +154,7 @@ function drawStatic(info: MapInfo, s: number, dpr: number) {
     }
   }
   for (const tb of info.world.tables) {
-    if (P(tb.x) > OUT_W * s) continue;
+    if (P(tb.x) >= OUT_W * s) continue;
     dot(P(tb.x), P(tb.y), s * 0.45, tb.kind === 'chess' ? '#3a2618' : '#8a5634');
   }
   return cv;
@@ -171,7 +181,10 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
       <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}</span><small lang="${other}">${esc(name[other])}</small></button>`;
   };
   const rooms = ROOMS.map(
-    (r) => `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,
+    (r) =>
+      r.mode === 'hall'
+        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 2.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
+        : `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,
   ).join('');
   const npcs = info.world.npcs.map((n) => `<span class="wm-npc" style="left:${P(n.x)}px;top:${P(n.y) - s}px">${NPC_ICON[n.id] ?? '🙂'}</span>`).join('');
 

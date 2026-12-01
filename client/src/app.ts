@@ -3,7 +3,8 @@ import type { Net } from './net';
 import type { Voice } from './voice';
 import type { Sound } from './sound';
 import type { Profile, Settings, Safety } from './storage';
-import type { ChessState, Lang, PlayerInfo } from '../../shared/protocol';
+import type { ChessState, Lang, PlayerInfo, PlayState } from '../../shared/protocol';
+import type { TableMeta } from '../../shared/games';
 import type { World, RoomId } from './map';
 
 export interface MapInfo {
@@ -30,6 +31,9 @@ export interface App {
   seatName: (table: string, seat: number) => string | null;
   /** Latest chess game per chess table, from the server. */
   chess: Map<string, ChessState>;
+  /** Board Game Sala: host settings and current game per hall table. */
+  metas: Map<string, TableMeta>;
+  plays: Map<string, PlayState>;
   /** Current info for another player (filled in by the scene). */
   player: (id: string) => PlayerInfo | undefined;
   /** Everything the world map needs, read live (filled in by the scene). */
