@@ -53,7 +53,16 @@ const int = (v: unknown, min: number, max: number) => Math.max(min, Math.min(max
 
 function cleanLook(l: unknown): Look {
   const o = (l ?? {}) as Record<string, unknown>;
-  return { skin: int(o.skin, 0, 9), hair: int(o.hair, 0, 9), hairColor: int(o.hairColor, 0, 9), outfit: int(o.outfit, 0, 9) };
+  return {
+    skin: int(o.skin, 0, 9),
+    hair: int(o.hair, 0, 9),
+    hairColor: int(o.hairColor, 0, 9),
+    outfit: int(o.outfit, 0, 9),
+    // market shop items (0 = none)
+    hat: int(o.hat ?? 0, 0, 20),
+    acc: int(o.acc ?? 0, 0, 20),
+    pet: int(o.pet ?? 0, 0, 20),
+  };
 }
 
 /** Public id derived from the private browser key, so the key itself is never shared. */
@@ -288,6 +297,16 @@ export class World implements DurableObject {
       case 'signal': {
         const target = this.players().find((p) => p.a.id === m.to);
         if (target) this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
+        return;
+      }
+      case 'look': {
+        // new hat, accessory or pet from the market shop
+        const now = Date.now();
+        if (now - (this.lastEmote.get('look:' + a.id) ?? 0) < 500) return;
+        this.lastEmote.set('look:' + a.id, now);
+        a.look = cleanLook(m.look);
+        ws.serializeAttachment(a);
+        this.broadcast({ t: 'look', id: a.id, look: a.look }, a.id);
         return;
       }
       case 'lvl': {
@@ -567,6 +586,8 @@ export class World implements DurableObject {
       a.joined = false;
       a.table = null;
       ws.serializeAttachment(a);
+      this.lastEmote.delete(a.id); // rate-limit timers
+      this.lastEmote.delete('look:' + a.id);
       this.broadcast({ t: 'remove', id: a.id }, a.id);
       if (prev) this.ctx.waitUntil?.(this.tableChanged(prev));
     }

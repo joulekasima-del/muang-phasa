@@ -108,7 +108,10 @@ Chosen because they're well loved in groups (many are favourites in Thailand) an
 - Feedback: coin pops and sounds, level-up celebration with confetti, quest tracker under the top bar.
 - Saved in the browser for now; moves to the server with Google login before coins can buy classes.
 
-**Stage 2 (next): something to spend coins on.** A market shop for clothes, hats, accessories, bird colours and room decorations (cosmetic, seen by others); a phrase collection book with map stamps.
+**Stage 2 ✅ (built): something to spend coins on.**
+- Nong Fah's market stall in the Spirit Tree Plaza: 6 hats, 5 accessories and 5 pets that follow you (cosmetic, seen by everyone). Every item name is a Thai/English word with audio.
+- Phrase collection book (📖 Book tab): a phrase is collected when you get it right in Review; a full place earns a 🏅 stamp on the world map and +50 🪙.
+- Still to do from this idea: bird colours, room decorations, more items (festival outfits).
 
 **Stage 3: a living town.** Story quests over several days, night market and festival events, surprise NPC visitors, and "Thank you 🙏" after a conversation so both people earn coins.
 

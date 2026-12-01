@@ -9,6 +9,8 @@ import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { stats, talkTick, rankOf, type RewardEvent } from './rewards';
+import { mountShop } from './shop';
+import { collect, hasPhrase, hasStamp, zoneProgress, stampCount, STAMP_BONUS } from './collection';
 import { speak, chime, setMyVoice } from './speech';
 import { setReader, thaiHtml, th as thR, romOf } from './thai';
 import { runOnboarding } from './onboarding';
@@ -100,6 +102,7 @@ function gradeCard(id: string, good: boolean) {
   c.due = dayStr(good ? BOX_DAYS[c.box] : 0);
   cards[id] = c;
   saveCards(cards);
+  if (good) collect(id); // the collection book
 }
 
 /** Handles 🔊 and ☆ buttons anywhere inside `el`. */
@@ -175,7 +178,7 @@ function openModal(html: string, onClose?: () => void) {
 
 // ---------- Guide (Khun Thong) ----------
 
-type GuideTab = 'today' | 'phrases' | 'review' | 'notebook' | 'quests' | 'tips' | 'help';
+type GuideTab = 'today' | 'phrases' | 'review' | 'notebook' | 'book' | 'quests' | 'tips' | 'help';
 
 function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza') {
   // flashcard session state
@@ -188,6 +191,7 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
     ['phrases', 'tabPhrases'],
     ['review', 'tabReview'],
     ['notebook', 'tabNotebook'],
+    ['book', 'tabBook'],
     ['quests', 'tabQuests'],
     ['tips', 'tabTips'],
     ['help', 'tabHelp'],
@@ -244,6 +248,35 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
       case 'notebook': {
         const nb = loadNotebook();
         return nb.length ? nb.map((id) => phraseHtml(id)).join('') : `<p class="empty">${t('notebookEmpty')}</p>`;
+      }
+      case 'book': {
+        // The phrase collection: every place's phrases, collected or still a mystery
+        const zones = Object.keys(PHRASES) as ZoneId[];
+        const all = zones.reduce((n, z) => n + PHRASES[z].length, 0);
+        const got = zones.reduce((n, z) => n + zoneProgress(z).got, 0);
+        const learnTh = app.learning === 'th';
+        const nb = loadNotebook();
+        return `<div class="progress-card"><div class="pc-rank">📖 <b>${got}</b> / ${all} ${t('phrasesCollected')} · 🏅 <b>${stampCount()}</b> ${t('stampsWord')}</div>
+            <div class="xpbar big"><i style="width:${Math.round((100 * got) / all)}%"></i></div>
+            <div class="pc-sub">${t('bookHelp').replace('{n}', String(STAMP_BONUS))}</div></div>
+          ${zones
+            .map((z) => {
+              const pr = zoneProgress(z);
+              const tiles = PHRASES[z]
+                .map((p, i) => {
+                  const id = `${z}.${i}`;
+                  if (hasPhrase(id))
+                    return `<div class="bk-tile got" title="${esc(learnTh ? p.en : p.th)}">${learnTh ? `<b class="kara">${esc(romOf(p.th, p.rom)!)}</b>` : `<b>${esc(p.en)}</b>`}<small>${esc(learnTh ? p.en : thR(p.th))}</small></div>`;
+                  const saved = nb.includes(id);
+                  return `<div class="bk-tile"><b>${LEVEL_ICON[phraseLevel(p)]} ？</b><small>${esc(learnTh ? p.en : thR(p.th))}</small>
+                    <button class="ghost small" data-save="${id}">${saved ? '⭐' : '☆'}</button></div>`;
+                })
+                .join('');
+              return `<div class="bk-zone ${pr.done ? 'done' : ''}">
+                <div class="bk-head"><span class="bk-stamp">${pr.done ? '🏅' : '◯'}</span><b>${esc(bi(ZONE_NAMES[z]))}</b><em>${pr.got}/${pr.total}</em></div>
+                <div class="bk-tiles">${tiles}</div></div>`;
+            })
+            .join('')}`;
       }
       case 'quests': {
         const s = questState();
@@ -330,6 +363,12 @@ function openSign(id: SignId) {
 // ---------- Shopkeepers ----------
 
 function openNpc(id: NpcId) {
+  if (id === 'fah') {
+    progress('shop'); // first, so the coins shown include the quest reward
+    const { body } = openModal('');
+    mountShop({ app, body, speak: (text, lang) => speak(text, lang, 'f'), toast });
+    return;
+  }
   if (id === 'som') {
     const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
     const tip = list[Math.floor(Math.random() * list.length)];
@@ -1009,6 +1048,15 @@ export function initUI(a: App) {
   bus.on('questProgress', () => refreshStats());
   $('#questTrack').addEventListener('click', () => openGuide('quests'));
   refreshStats();
+  bus.on('spent', () => refreshStats());
+  bus.on('collected', (e: { zone: ZoneId; got: number; total: number; done: boolean }) => {
+    if (e.done) return; // the stamp message says it all
+    toast(`📖 <b>${t('newCollected')}</b> ${esc(bi(ZONE_NAMES[e.zone]))}: ${e.got}/${e.total}`, 3500);
+  });
+  bus.on('stamp', (e: { zone: ZoneId }) => {
+    toast(`🏅 <b>${t('stampEarned')}</b> ${esc(bi(ZONE_NAMES[e.zone]))}! +${STAMP_BONUS} 🪙<br/>${t('stampOnMap')}`, 7000);
+    app.sound.fanfare();
+  });
   bus.on('reward', (e: RewardEvent) => {
     refreshStats();
     if (e.coins) rewardPop(`+${e.coins} 🪙`);

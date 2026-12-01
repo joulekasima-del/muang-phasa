@@ -100,7 +100,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai';
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah';
 export interface Npc {
   id: NpcId;
   x: number;
@@ -406,6 +406,10 @@ export function buildWorld(): World {
     [39, 26],
   ].forEach(([x, y]) => lantern(x, y));
   sign('plaza', 35, 25);
+  // Nong Fah's market stall (the shop): hats, accessories and pets for coins
+  decos.push({ key: 'shopstall', x: 27 * TS, y: bottom(17) });
+  block(25, 16, 4, 2);
+  npcs.push({ id: 'fah', x: 27 * TS, y: bottom(17) - 22, ix: 27 * TS, iy: bottom(17) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
 
   // --- Lotus Temple Garden (north-west)
   for (let y = 3; y < 15; y++) for (let x = 3; x < 23; x++) if (hash(x * 3, y * 7) < 22 && ground[y][x] === TILE.GRASS) ground[y][x] = TILE.FLOWERS;

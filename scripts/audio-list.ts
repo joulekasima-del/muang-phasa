@@ -3,6 +3,7 @@
 import { PHRASES, DIALOGS, CARDS, SIGNS, NPC_VOICE } from '../client/src/content.ts';
 import { audioKey, spoken, type VoiceG } from '../client/src/audiokey.ts';
 import { WORDS, SPY_PAIRS } from '../shared/words.ts';
+import { CATALOG } from '../client/src/catalog.ts';
 
 type Lang = 'th' | 'en';
 type Who = 'me' | 'noi' | 'ken' | 'lamai';
@@ -50,4 +51,8 @@ for (const p of SPY_PAIRS)
     add(w.en, 'en');
     add(w.th, 'th');
   }
+for (const i of CATALOG) {
+  add(i.en, 'en');
+  add(i.th, 'th');
+}
 console.log(JSON.stringify([...out.values()], null, 1));

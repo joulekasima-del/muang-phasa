@@ -1767,3 +1767,123 @@ canvas.lad {
 @keyframes celHop {
   50% { transform: translateY(-10px); }
 }
+
+/* ---------- Nong Fah's market stall (shop.ts) ---------- */
+.shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.shop-head h3 {
+  margin: 0 0 4px;
+}
+.shop-coins {
+  flex: none;
+  background: #fff;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 16px;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+.shop-item {
+  background: #fff;
+  border: 2px solid var(--cream2);
+  border-radius: 12px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.shop-item.on {
+  border-color: var(--orange);
+  background: #fff7ea;
+}
+.shop-item canvas {
+  image-rendering: pixelated;
+  background: var(--cream);
+  border-radius: 8px;
+}
+.si-name {
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.si-name .icon {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+.si-en {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.si-owned {
+  font-size: 11px;
+  color: #4f8a3a;
+  font-weight: 700;
+}
+.shop-item button[disabled] {
+  opacity: 0.45;
+}
+
+/* ---------- Phrase collection book ---------- */
+.bk-zone {
+  margin: 10px 0 14px;
+}
+.bk-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bk-head em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+.bk-stamp {
+  font-size: 18px;
+}
+.bk-zone.done .bk-head b {
+  color: #b07a12;
+}
+.bk-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+}
+.bk-tile {
+  background: #f1e7d3;
+  border: 2px dashed #d9c7a3;
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  min-height: 54px;
+}
+.bk-tile small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.bk-tile button {
+  align-self: flex-start;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.bk-tile.got {
+  background: #fff;
+  border: 2px solid #8fc46a;
+}

@@ -5,6 +5,7 @@ import type { App, MapInfo } from './app';
 import { TILE, TS } from './art';
 import { OUT_W, MAP_H, ZONES, ROOMS, type ZoneId, type RoomId } from './map';
 import { ZONE_NAMES } from './content';
+import { hasStamp } from './collection';
 import { t, bi, getUiLang } from './i18n';
 import { esc } from './util';
 
@@ -178,7 +179,7 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
   const label = (p: Place) => {
     const name = ZONE_NAMES[p.id];
     return `<button class="wm-place" data-place="${p.id}" style="left:${P(p.cx)}px;top:${P(p.cy)}px">
-      <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}</span><small lang="${other}">${esc(name[other])}</small></button>`;
+      <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}${hasStamp(p.id) ? ' 🏅' : ''}</span><small lang="${other}">${esc(name[other])}</small></button>`;
   };
   const rooms = ROOMS.map(
     (r) =>

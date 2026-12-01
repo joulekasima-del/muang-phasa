@@ -378,6 +378,43 @@ const SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 58, 1, 4, 5, '#9ccf6a');
     },
   ],
+  shopstall: [
+    52,
+    46,
+    (c) => {
+      // Nong Fah's market stall: striped awning, hats and scarves on display
+      oval(c, 26, 43, 24, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 4, 12, 2, 31, '#6e4528'); // posts
+      rect(c, 46, 12, 2, 31, '#6e4528');
+      for (let i = 0; i < 12; i++) rect(c, 1 + i * 4, 4, 4, 9, i % 2 ? '#fdf6e3' : '#e86a8a'); // awning
+      for (let i = 0; i < 12; i++) oval(c, 3 + i * 4, 13, 2, 1.5, i % 2 ? '#fdf6e3' : '#e86a8a');
+      rect(c, 0, 3, 52, 2, '#c9483b');
+      rect(c, 20, 0, 12, 4, '#f2c14e'); // sign
+      rect(c, 22, 1, 8, 2, '#c9483b');
+      // hanging scarves (pha khao ma) and a garland
+      rect(c, 9, 15, 4, 9, '#4f86c6');
+      rect(c, 10, 16, 1, 1, '#c9483b');
+      rect(c, 11, 19, 1, 1, '#c9483b');
+      rect(c, 10, 22, 1, 1, '#c9483b');
+      rect(c, 39, 15, 4, 8, '#6aa84f');
+      rect(c, 40, 17, 2, 1, '#f2c14e');
+      for (let i = 0; i < 6; i++) rect(c, 16 + i * 3, 15 + (i % 2), 2, 2, '#ffffff');
+      // counter
+      rect(c, 2, 30, 48, 13, '#a86a3d');
+      rect(c, 2, 30, 48, 3, '#c08552');
+      for (let x = 6; x < 48; x += 8) rect(c, x, 34, 1, 9, '#8a5634');
+      // hats on the counter: straw hat, red cap, ngob
+      oval(c, 12, 29, 6, 1.5, '#e3c27a');
+      rect(c, 9, 25, 6, 4, '#d9b45f');
+      rect(c, 9, 27, 6, 1, '#c9483b');
+      rect(c, 21, 25, 8, 4, '#c9483b');
+      rect(c, 19, 28, 5, 1, '#9e2f27');
+      rect(c, 32, 28, 12, 1, '#b8913f');
+      rect(c, 34, 27, 8, 1, '#d4b062');
+      rect(c, 36, 26, 4, 1, '#d4b062');
+      rect(c, 37, 25, 2, 1, '#e3c27a');
+    },
+  ],
   ramencart: [
     58,
     46,
@@ -686,10 +723,218 @@ export function drawChar(c: C, ox: number, oy: number, dir: number, frame: numbe
     P(1, 3 + s, 14, 1, '#e3c27a');
     P(4, s, 8, 3, '#d4b062');
   }
+  drawWear(P, look, dir, s);
+}
+
+type Px = (x: number, y: number, w: number, h: number, col: string) => void;
+
+/** Hats and accessories from the market shop, drawn over the character. */
+function drawWear(P: Px, look: Look, dir: number, s: number) {
+  const side = dir === 1 || dir === 2;
+  const front = dir === 0;
+  const back = dir === 3;
+  switch (look.acc ?? 0) {
+    case 1: // sunglasses
+      if (front) {
+        P(4, 7 + s, 3, 2, '#1d1d1d');
+        P(9, 7 + s, 3, 2, '#1d1d1d');
+        P(7, 7 + s, 2, 1, '#1d1d1d');
+        P(4, 7 + s, 1, 1, '#5a5a5a');
+        P(9, 7 + s, 1, 1, '#5a5a5a');
+      } else if (side) {
+        P(3, 7 + s, 3, 2, '#1d1d1d');
+        P(6, 7 + s, 4, 1, '#1d1d1d');
+      }
+      break;
+    case 2: // pha khao ma, the checked Thai cloth, as a scarf
+      P(4, 11 + s, 8, 2, '#4f86c6');
+      for (const [x, y] of [[4, 11], [6, 12], [8, 11], [10, 12]]) P(x, y + s, 1, 1, '#c9483b');
+      if (front) {
+        P(9, 13 + s, 2, 3, '#4f86c6');
+        P(9, 14 + s, 1, 1, '#c9483b');
+      }
+      break;
+    case 3: // flower behind the ear
+      if (front) {
+        P(12, 4 + s, 2, 2, '#f48fb1');
+        P(12, 4 + s, 1, 1, '#fff1b0');
+      } else if (side) {
+        P(10, 4 + s, 2, 2, '#f48fb1');
+        P(10, 4 + s, 1, 1, '#fff1b0');
+      } else P(11, 4 + s, 2, 2, '#f48fb1');
+      break;
+    case 4: // phuang malai, a jasmine garland
+      P(4, 12 + s, 8, 1, '#ffffff');
+      if (!side) P(5, 13 + s, 6, 1, '#f4f4f4');
+      if (front) {
+        P(7, 14 + s, 2, 1, '#c9483b');
+        P(7, 15 + s, 2, 2, '#f2c14e');
+      }
+      break;
+    case 5: // backpack
+      if (back) {
+        P(4, 12 + s, 8, 6, '#8a5634');
+        P(5, 14 + s, 6, 3, '#a86a3d');
+        P(7, 14 + s, 2, 1, '#f2c14e');
+      } else if (side) P(10, 12 + s, 3, 5, '#8a5634');
+      else {
+        P(4, 12 + s, 1, 5, '#5b3a29');
+        P(11, 12 + s, 1, 5, '#5b3a29');
+      }
+      break;
+  }
+  switch (look.hat ?? 0) {
+    case 1: // straw hat
+      P(1, 3 + s, 14, 1, '#e3c27a');
+      P(4, s, 8, 3, '#d9b45f');
+      P(4, 2 + s, 8, 1, '#c9483b');
+      break;
+    case 2: // flower crown
+      P(3, 2 + s, 10, 1, '#6aa84f');
+      P(3, 1 + s, 2, 2, '#f48fb1');
+      P(6, 1 + s, 2, 2, '#fff1b0');
+      P(9, 1 + s, 2, 2, '#f48fb1');
+      P(11, 1 + s, 2, 2, '#ffffff');
+      break;
+    case 3: // red cap
+      P(4, s, 8, 1, '#c9483b');
+      P(3, 1 + s, 10, 3, '#c9483b');
+      P(7, s, 2, 1, '#f2c14e');
+      if (front) P(3, 4 + s, 10, 1, '#9e2f27');
+      else if (side) P(0, 3 + s, 5, 1, '#9e2f27');
+      break;
+    case 4: // ngob, the Thai farmer's hat
+      P(0, 4 + s, 16, 1, '#b8913f');
+      P(2, 3 + s, 12, 1, '#d4b062');
+      P(4, 2 + s, 8, 1, '#d9b96b');
+      P(6, 1 + s, 4, 1, '#d4b062');
+      P(7, s, 2, 1, '#e3c27a');
+      break;
+    case 5: // cat ears
+      P(3, s, 3, 2, '#5b3a29');
+      P(10, s, 3, 2, '#5b3a29');
+      if (!back) {
+        P(4, 1 + s, 1, 1, '#f2a0a0');
+        P(11, 1 + s, 1, 1, '#f2a0a0');
+      }
+      break;
+    case 6: // golden crown
+      P(3, 1 + s, 10, 2, '#f2c14e');
+      P(4, s, 1, 1, '#f2c14e');
+      P(7, s, 2, 1, '#f2c14e');
+      P(11, s, 1, 1, '#f2c14e');
+      P(3, 2 + s, 10, 1, '#d9a21b');
+      if (!back) P(7, 1 + s, 2, 1, '#c9483b');
+      break;
+  }
+}
+
+/** Pets that follow their owner: 14x12, two frames side by side (facing left). */
+const PETS: Record<number, (c: C, f: number) => void> = {
+  1: (c, f) => {
+    // ginger cat
+    const y = f;
+    oval(c, 7, 11, 5, 1, 'rgba(40,25,10,0.25)');
+    rect(c, 4, 6 + y, 8, 4, '#e8853e');
+    rect(c, 4, 9 + y, 1, 2 - y, '#c96a2a');
+    rect(c, 10, 9 + y, 1, 2 - y, '#c96a2a');
+    rect(c, 11, 3 + y, 2, 4, '#e8853e'); // tail up
+    rect(c, 1, 3 + y, 5, 4, '#e8853e'); // head
+    rect(c, 1, 2 + y, 1, 1, '#e8853e');
+    rect(c, 5, 2 + y, 1, 1, '#e8853e');
+    rect(c, 2, 4 + y, 1, 1, '#2b1d16');
+    rect(c, 4, 4 + y, 1, 1, '#2b1d16');
+    rect(c, 6, 7 + y, 3, 1, '#f3b27a');
+  },
+  2: (c, f) => {
+    // brown and white dog
+    const y = f;
+    oval(c, 7, 11, 6, 1, 'rgba(40,25,10,0.25)');
+    rect(c, 4, 5 + y, 8, 5, '#a86a3d');
+    rect(c, 5, 8 + y, 5, 2, '#f4ead8');
+    rect(c, 4, 10, 1, 1, '#7a4a28');
+    rect(c, 11, 10, 1, 1, '#7a4a28');
+    rect(c, 12, 4 + y - f, 1, 3, '#a86a3d'); // wagging tail
+    rect(c, 0, 3 + y, 5, 5, '#a86a3d');
+    rect(c, 0, 6 + y, 2, 2, '#f4ead8');
+    rect(c, 4, 3 + y, 2, 4, '#7a4a28'); // ear
+    rect(c, 1, 4 + y, 1, 1, '#2b1d16');
+    rect(c, 0, 6 + y, 1, 1, '#2b1d16');
+  },
+  3: (c, f) => {
+    // duck
+    const y = f;
+    oval(c, 7, 11, 5, 1, 'rgba(40,25,10,0.25)');
+    rect(c, 4, 6 + y, 8, 4, '#f2d24e');
+    rect(c, 10, 5 + y, 2, 2, '#f2d24e');
+    rect(c, 6, 7 + y, 4, 2, '#e6bf34');
+    rect(c, 3, 2 + y, 4, 4, '#f2d24e');
+    rect(c, 1, 4 + y, 2, 1, '#e8853e');
+    rect(c, 4, 3 + y, 1, 1, '#2b1d16');
+    rect(c, 6, 10, 1, 1, '#e8853e');
+    rect(c, 9, 10, 1, 1, '#e8853e');
+  },
+  4: (c, f) => {
+    // turtle
+    const y = f ? 0 : 0;
+    oval(c, 7, 11, 6, 1, 'rgba(40,25,10,0.25)');
+    oval(c, 7, 7 + y, 5, 3, '#4f8a3a');
+    rect(c, 5, 6, 1, 1, '#7bb35b');
+    rect(c, 8, 5, 1, 1, '#7bb35b');
+    rect(c, 7, 8, 1, 1, '#7bb35b');
+    rect(c, 0 + f, 7, 3, 2, '#9cc47a'); // head pokes out
+    rect(c, 1 + f, 7, 1, 1, '#2b1d16');
+    rect(c, 3, 10, 2, 1, '#9cc47a');
+    rect(c, 9, 10, 2, 1, '#9cc47a');
+  },
+  5: (c, f) => {
+    // baby elephant
+    const y = f;
+    oval(c, 7, 11, 6, 1, 'rgba(40,25,10,0.25)');
+    rect(c, 4, 4 + y, 9, 6, '#9aa3ad');
+    rect(c, 5, 10, 2, 1, '#7d8690');
+    rect(c, 10, 10, 2, 1, '#7d8690');
+    rect(c, 1, 3 + y, 5, 5, '#9aa3ad'); // head
+    rect(c, 0, 7 + y, 2, 3 - y, '#9aa3ad'); // trunk
+    rect(c, 4, 3 + y, 3, 5, '#c2c9d0'); // ear
+    rect(c, 2, 5 + y, 1, 1, '#2b1d16');
+    rect(c, 12, 5 + y, 1, 2, '#7d8690');
+  },
+};
+
+/** Builds (once) a pet's two-frame texture. */
+export function ensurePet(scene: Phaser.Scene, id: number): string | null {
+  const draw = PETS[id];
+  if (!draw) return null;
+  const key = `pet_${id}`;
+  if (scene.textures.exists(key)) return key;
+  const { cv, c } = makeCanvas(28, 12);
+  draw(c, 0);
+  c.save();
+  c.translate(14, 0);
+  draw(c, 1);
+  c.restore();
+  const tex = scene.textures.addCanvas(key, cv)!;
+  tex.add('0', 0, 0, 0, 14, 12);
+  tex.add('1', 0, 14, 0, 14, 12);
+  return key;
+}
+
+/** Draws a pet big on a normal canvas (shop previews). */
+export function drawPetPreview(cv: HTMLCanvasElement, id: number) {
+  const draw = PETS[id];
+  const c = cv.getContext('2d')!;
+  c.imageSmoothingEnabled = false;
+  c.clearRect(0, 0, cv.width, cv.height);
+  if (!draw) return;
+  const small = makeCanvas(14, 12);
+  draw(small.c, 0);
+  const scale = Math.floor(Math.min(cv.width / 14, cv.height / 12));
+  c.drawImage(small.cv, (cv.width - 14 * scale) / 2, (cv.height - 12 * scale) / 2, 14 * scale, 12 * scale);
 }
 
 export function lookKey(l: Look) {
-  return `char_${l.skin}_${l.hair}_${l.hairColor}_${l.outfit}_${l.extra ?? ''}`;
+  return `char_${l.skin}_${l.hair}_${l.hairColor}_${l.outfit}_${l.extra ?? ''}_${l.hat ?? 0}_${l.acc ?? 0}`;
 }
 
 /** Builds (once) a 4x4 sheet for a look: rows = directions, columns = frames. */

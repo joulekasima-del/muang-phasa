@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import { stats } from './rewards';
 import { bus, type App } from './app';
 import { buildWorld, zoneAt, roomAt, ROOMS, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
-import { generateArt, ensureChar, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
+import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
 import type { Surface } from './sound';
 import type { PlayerInfo } from '../../shared/protocol';
@@ -44,6 +44,9 @@ class Avatar {
   hidden = false;
   private bubble: Phaser.GameObjects.Text | null = null;
   private bubbleTimer: Phaser.Time.TimerEvent | null = null;
+  /** A pet from the market shop follows a little way behind. */
+  private pet: Phaser.GameObjects.Sprite | null = null;
+  private trail: { x: number; y: number }[] = [];
 
   constructor(
     scene: Phaser.Scene,
@@ -70,6 +73,54 @@ class Avatar {
     }
     this.tx = info.x;
     this.ty = info.y;
+    this.setPet(info.look.pet ?? 0);
+  }
+
+  /** New hat, accessory or pet. */
+  setLook(look: PlayerInfo['look']) {
+    this.info.look = look;
+    this.key = ensureChar(this.sprite.scene, look);
+    this.sprite.setTexture(this.key, `${this.info.dir}_0`);
+    this.setPet(look.pet ?? 0);
+  }
+
+  private setPet(id: number) {
+    this.pet?.destroy();
+    this.pet = null;
+    const key = id ? ensurePet(this.sprite.scene, id) : null;
+    if (!key) return;
+    this.pet = this.sprite.scene.add.sprite(this.info.x + 12, this.info.y, key, '0').setOrigin(0.5, 1);
+    this.trail = [];
+  }
+
+  private movePet(time: number) {
+    const pet = this.pet;
+    if (!pet) return;
+    const i = this.info;
+    const last = this.trail[this.trail.length - 1];
+    if (!last || Math.hypot(last.x - i.x, last.y - i.y) > 1) this.trail.push({ x: i.x, y: i.y });
+    if (this.trail.length > 40) this.trail.shift();
+    // A spot about 16 px back along the path walked (or beside the seat when sitting)
+    let tx = i.x + 12;
+    let ty = i.y + 2;
+    if (!i.table) {
+      let d = 0;
+      for (let k = this.trail.length - 1; k > 0; k--) {
+        d += Math.hypot(this.trail[k].x - this.trail[k - 1].x, this.trail[k].y - this.trail[k - 1].y);
+        if (d >= 16) {
+          tx = this.trail[k - 1].x;
+          ty = this.trail[k - 1].y + 2;
+          break;
+        }
+      }
+    }
+    const dx = tx - pet.x;
+    const nx = pet.x + dx * 0.2;
+    const ny = pet.y + (ty - pet.y) * 0.2;
+    const moving = Math.hypot(tx - pet.x, ty - pet.y) > 1;
+    if (Math.abs(dx) > 0.3) pet.setFlipX(dx > 0);
+    pet.setFrame(moving && Math.floor(time / 160) % 2 ? '1' : '0');
+    pet.setPosition(Math.round(nx), Math.round(ny)).setDepth(ny).setVisible(!this.hidden);
   }
 
   refresh(showName: boolean, time: number) {
@@ -95,6 +146,7 @@ class Avatar {
     this.label.setAlpha(i.voice ? 1 : 0.75);
     this.icon.setText(i.muted && i.voice ? '🔇' : this.speaking > 0 ? '💬' : '');
     this.icon.setPosition(Math.round(i.x), Math.round(top - (showName ? 7 : 0))).setDepth(100001);
+    this.movePet(time);
   }
 
   emote(text: string) {
@@ -122,6 +174,7 @@ class Avatar {
   }
 
   destroy() {
+    this.pet?.destroy();
     this.bubble?.destroy();
     this.sprite.destroy();
     this.label.destroy();
@@ -385,6 +438,11 @@ export class WorldScene extends Phaser.Scene {
       this.afterSeatsChanged();
     });
     net.on('lvl', (m) => this.others.get(m.id)?.setLevel(m.lvl));
+    net.on('look', (m) => this.others.get(m.id)?.setLook(m.look));
+    bus.on('myLook', (look: PlayerInfo['look']) => {
+      this.me.setLook(look);
+      net.send({ t: 'look', look });
+    });
     bus.on('levelUp', (e: { level: number }) => {
       this.me.setLevel(e.level);
       net.send({ t: 'lvl', lvl: e.level });

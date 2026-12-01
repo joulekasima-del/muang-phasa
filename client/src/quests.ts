@@ -9,6 +9,7 @@ const EACH: Partial<Record<string, Reason>> = { listen: 'listen', save: 'save', 
 
 export const QUESTS = [
   { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
+  { id: 'shop', need: 1, en: "Visit Nong Fah's market stall in the plaza", th: 'แวะร้านของฝากน้องฟ้าที่ลานกลางเมือง' },
   { id: 'npc', need: 1, en: 'Order from Auntie Noi or Chef Ken', th: 'สั่งของจากป้าน้อยหรือเชฟเคน' },
   { id: 'room', need: 1, en: 'Visit a Lantern House', th: 'แวะเข้าบ้านโคมไฟ' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },

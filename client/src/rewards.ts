@@ -46,6 +46,7 @@ interface State {
   today: Partial<Record<Reason, { coins: number; xp: number }>>;
   talkSec: number; // talking seconds not yet turned into a reward minute
   talkToday: number; // minutes rewarded today
+  owned?: string[]; // shop items, e.g. "hat:1", "pet:3"
 }
 
 const KEY = 'mp.rewards';
@@ -186,6 +187,28 @@ function touchStreak() {
   st.coins += bonus;
   save();
   bus.emit('streak', { streak: st.streak, bonus, froze });
+}
+
+// ---------- shop ----------
+
+export const owns = (item: string) => (st.owned ?? []).includes(item);
+
+/** Buys an item if there are enough coins. */
+export function buy(item: string, price: number): boolean {
+  if (owns(item)) return true;
+  if (st.coins < price) return false;
+  st.coins -= price;
+  (st.owned ??= []).push(item);
+  save();
+  bus.emit('spent', { item, price });
+  return true;
+}
+
+/** Bonus coins outside the daily table (e.g. a finished phrase collection). */
+export function bonus(coins: number) {
+  st.coins += coins;
+  save();
+  bus.emit('reward', { reason: 'level', coins, xp: 0 } satisfies RewardEvent);
 }
 
 // ---------- conversation time ----------

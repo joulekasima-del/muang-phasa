@@ -14,6 +14,10 @@ export interface Look {
   hairColor: number;
   outfit: number;
   extra?: 'apron' | 'chef' | 'farmer';
+  /** Bought in the market shop (0 or missing = none). See client/src/shop.ts. */
+  hat?: number;
+  acc?: number;
+  pet?: number;
 }
 
 export interface PlayerInfo {
@@ -59,6 +63,7 @@ export type ClientMsg =
   | ({ t: 'chess'; table: string } & ChessAction)
   | { t: 'emote'; e: number }
   | { t: 'lvl'; lvl: number } // my level went up
+  | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
   | PlayMsg;
 
@@ -98,6 +103,7 @@ export type ServerMsg =
   | { t: 'chess'; table: string; s: ChessState }
   | { t: 'emote'; id: string; e: number }
   | { t: 'lvl'; id: string; lvl: number }
+  | { t: 'look'; id: string; look: Look }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

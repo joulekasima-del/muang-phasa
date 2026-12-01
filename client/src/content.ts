@@ -394,6 +394,7 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   ken: { en: 'Chef Ken', th: 'เชฟเคน' },
   som: { en: 'Uncle Som the gardener', th: 'ลุงส้ม คนสวน' },
   lamai: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
+  fah: { en: 'Nong Fah at the market stall', th: 'น้องฟ้า ร้านของฝาก' },
 };
 
 export const COUNTRIES = [
