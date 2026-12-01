@@ -796,25 +796,26 @@ select {
   #netChip .lbl {
     display: none;
   }
-  #netChip {
-    flex: none;
-  }
-  #zoneChip {
-    min-width: 0;
-    flex: 0 1 auto;
-  }
   #ui .top {
     gap: 6px;
   }
   #zoneChip {
-    max-width: 52vw;
     /* long Thai place names: two short lines instead of cutting off the name and sky icon */
     white-space: normal;
-    border-radius: 14px;
     line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+  }
+  #hudCard {
+    padding: 4px 8px 5px;
+  }
+  #statsBar {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .xpbar {
+    width: 38px;
   }
   .chip {
     font-size: 12px;
@@ -827,9 +828,6 @@ select {
   .action {
     font-size: 16px;
     padding: 14px 16px;
-  }
-  #toast {
-    bottom: calc(var(--safe-b) + 96px);
   }
 }
 
@@ -1557,33 +1555,57 @@ canvas.lad {
   font-style: normal;
 }
 
-/* ---------- Progress HUD: streak, coins, level (rewards.ts) ---------- */
-#statsRow {
-  position: absolute;
-  top: calc(var(--safe-t) + 58px);
-  left: 12px;
+/* ---------- HUD card (top left): place · online / streak · coins · level / quests ---------- */
+#hudCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
-  z-index: 5;
+  gap: 3px;
+  background: rgba(255, 244, 220, 0.94);
+  border: 2px solid var(--brown);
+  border-radius: 14px;
+  padding: 5px 10px 6px;
+  box-shadow: var(--shadow);
+  max-width: min(300px, 56vw);
+  min-width: 0;
+}
+.hc-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown);
+  max-width: 100%;
+}
+#zoneChip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#netChip {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
 }
 #statsBar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(255, 244, 220, 0.94);
-  border: 2px solid var(--brown);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 14px;
+  gap: 9px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
   font-weight: 600;
   color: var(--brown);
-  box-shadow: var(--shadow);
   cursor: pointer;
 }
 #statsBar b {
   font-weight: 800;
+  margin-left: 2px;
 }
 #statsBar.cold .st-streak {
   filter: grayscale(1);
@@ -1592,12 +1614,12 @@ canvas.lad {
 .st-level {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .xpbar {
   display: inline-block;
-  width: 64px;
-  height: 8px;
+  width: 56px;
+  height: 7px;
   border-radius: 999px;
   background: var(--cream2);
   border: 1.5px solid var(--brown);
@@ -1616,15 +1638,24 @@ canvas.lad {
   margin: 6px 0 2px;
 }
 #questTrack {
-  background: rgba(58, 38, 24, 0.78);
+  background: var(--brown);
   color: #fff3d6;
   border: 0;
-  border-radius: 10px;
-  padding: 4px 10px;
-  font-size: 12px;
-  max-width: min(320px, 70vw);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
+}
+#questTrack.open {
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-weight: 500;
+  font-size: 12px;
+}
+#questTrack div + div {
+  margin-top: 2px;
 }
 #questTrack em {
   font-style: normal;
@@ -1632,16 +1663,26 @@ canvas.lad {
   color: #f2c14e;
   margin-left: 4px;
 }
+#questTrack small {
+  display: block;
+  margin-top: 3px;
+  color: #f2c14e;
+  font-weight: 700;
+}
+.qc-more {
+  opacity: 0.7;
+}
 .reward-pop {
   position: absolute;
-  left: 70px;
-  top: 0;
+  left: 60px;
+  top: 18px;
   font-weight: 800;
   font-size: 18px;
   color: #f2c14e;
   -webkit-text-stroke: 1px var(--brown);
   text-shadow: 0 2px 0 rgba(58, 38, 24, 0.4);
   pointer-events: none;
+  white-space: nowrap;
   animation: rewardUp 1.3s ease-out forwards;
 }
 .reward-pop.small {
@@ -1651,25 +1692,59 @@ canvas.lad {
 @keyframes rewardUp {
   0% { transform: translateY(6px) scale(0.6); opacity: 0; }
   20% { transform: translateY(0) scale(1.15); opacity: 1; }
-  100% { transform: translateY(-34px) scale(1); opacity: 0; }
+  100% { transform: translateY(-30px) scale(1); opacity: 0; }
 }
-/* The table panel covers the top of a phone screen: hide the stats while seated there */
-@media (max-width: 700px) {
-  #tablePanel:not([hidden]) ~ #statsRow {
-    display: none;
+/* while seated, the table panel owns the top of the screen: keep only the card's first two lines */
+body:has(#tablePanel:not([hidden])) #questTrack {
+  display: none;
+}
+
+/* ---------- Messages from Khun Thong: slim, at the top, one at a time ---------- */
+#toast {
+  position: absolute;
+  top: calc(var(--safe-t) + 12px);
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, calc(100vw - 24px));
+  gap: 8px;
+  padding: 7px 30px 7px 8px;
+  font-size: 13px;
+  z-index: 8;
+}
+#toast .t-bird {
+  width: 28px;
+  height: 28px;
+}
+#toast .phrase.compact {
+  margin-top: 4px;
+}
+#toast.show {
+  animation: dropIn 0.3s ease-out;
+}
+@keyframes dropIn {
+  from { transform: translate(-50%, -14px); opacity: 0; }
+}
+/* narrow screens: just below the HUD card (its height is measured, see ui.ts) */
+@media (max-width: 900px) {
+  #toast {
+    top: calc(var(--hud-bottom, 104px) + 8px);
   }
-  #statsRow {
-    top: calc(var(--safe-t) + 54px);
-    left: 10px;
+}
+@media (max-width: 520px) {
+  #zoneChip {
+    /* long Thai place names: two short lines instead of cutting off the name and sky icon */
+    white-space: normal;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
-  #statsBar {
-    font-size: 13px;
-    gap: 8px;
-    padding: 3px 10px;
-  }
-  .xpbar {
-    width: 44px;
-  }
+}
+/* while seated, the table panel is at the top: messages go to the bottom instead */
+#tablePanel:not([hidden]) ~ #toast {
+  top: auto;
+  bottom: calc(var(--safe-b) + 92px);
 }
 
 /* Progress tab */

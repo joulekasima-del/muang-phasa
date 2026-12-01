@@ -74,7 +74,7 @@ export class Atmosphere {
     for (const r of ROOMS) {
       if (r.mode !== 'room') continue;
       const left = r.door.x - 28;
-      const top = 8 * 16 - 64;
+      const top = r.door.y - 10 - 64; // the house stands just above its door
       for (const [x, y, s] of [
         [left + 14, top + 40, 0.5],
         [left + 42, top + 40, 0.5],
@@ -86,9 +86,9 @@ export class Atmosphere {
 
     // Fireflies in the garden, by the canal and around the plaza
     const areas = [
-      [3 * 16, 3 * 16, 20 * 16, 12 * 16],
-      [2 * 16, 34 * 16, 60 * 16, 4 * 16],
-      [23 * 16, 27 * 16, 18 * 16, 6 * 16],
+      [2 * 16, 2 * 16, 15 * 16, 9 * 16], // garden
+      [2 * 16, 30 * 16, 48 * 16, 3 * 16], // canal bank
+      [17 * 16, 22 * 16, 18 * 16, 6 * 16], // south of the plaza
     ];
     for (let i = 0; i < 36; i++) {
       const [ax, ay, aw, ah] = areas[i % areas.length];

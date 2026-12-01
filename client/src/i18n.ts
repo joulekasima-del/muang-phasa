@@ -23,6 +23,8 @@ const S = {
   privateTable: { en: 'Private table. Only people sitting here can hear you.', th: 'โต๊ะส่วนตัว มีแค่คนที่นั่งโต๊ะนี้ที่ได้ยินคุณ' },
   drawCard: { en: 'Conversation card', th: 'การ์ดชวนคุย' },
   levelWord: { en: 'Level', th: 'เลเวล' },
+  tryThis: { en: 'try saying:', th: 'ลองพูด:' },
+  allQuests: { en: 'All quests and progress', th: 'ภารกิจทั้งหมดและความคืบหน้า' },
   helpVisitor: { en: 'Help', th: 'ช่วย' },
   floatIt: { en: 'Float the krathong', th: 'ลอยกระทง' },
   storyWord: { en: 'Word of this step', th: 'คำศัพท์ของตอนนี้' },

@@ -38,26 +38,26 @@ type Place = { id: ZoneId; cx: number; cy: number; go: { x: number; y: number } 
 
 // Where "Go there" lands you (in tiles): an open spot inside each place.
 const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
-  plaza: [32, 24.5],
-  garden: [12.5, 13.5],
-  tea: [48.5, 12.6],
-  chess: [13.5, 27.6],
-  ramen: [50, 31.6],
-  canal: [30, 38.5],
-  houses: [31.5, 9.6],
-  market: [54, 20.5],
+  plaza: [26, 19.5],
+  garden: [9.5, 10.5],
+  tea: [42.5, 10.6],
+  chess: [9.5, 19.5],
+  ramen: [41.5, 27.4],
+  canal: [21, 32.5],
+  houses: [26, 8.5],
+  market: [41.5, 18.6],
 };
 
 // Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
 const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
-  garden: [11.5, 13.4],
-  tea: [49.5, 12.8],
-  houses: [31.5, 3.2],
-  plaza: [32, 22.6],
-  chess: [11.5, 24.8],
-  ramen: [50.5, 35.4],
-  canal: [32, 41.6],
-  market: [55.5, 25.4],
+  garden: [9.5, 2.6],
+  tea: [42.5, 2.4],
+  houses: [26, 2.4],
+  plaza: [26, 19.6],
+  chess: [9.5, 29.2],
+  ramen: [42.5, 31.4],
+  canal: [26, 35.8],
+  market: [41.5, 11.4],
 };
 
 function places(info: MapInfo): Place[] {

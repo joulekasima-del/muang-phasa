@@ -83,12 +83,12 @@ export const VISITOR_THANKS = { th: 'ขอบคุณมากครับ / �
 
 /** Open spots near the paths where a traveller may appear (tiles). */
 export const VISITOR_SPOTS: [number, number][] = [
-  [28, 25],
-  [36, 16],
-  [20, 21],
-  [44, 23],
-  [31, 12],
-  [12, 22],
-  [58, 21],
-  [40, 33],
+  [22, 20],
+  [31, 13],
+  [14, 17],
+  [33, 18],
+  [26, 9],
+  [11, 17],
+  [46, 17],
+  [23, 30],
 ];

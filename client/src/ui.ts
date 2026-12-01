@@ -139,7 +139,33 @@ function wirePhraseButtons(el: HTMLElement) {
 // ---------- Toast from Khun Thong ----------
 
 let toastTimer = 0;
-function toast(html: string, ms = 7000, buttons: { label: string; onClick: () => void }[] = []) {
+type ToastItem = { html: string; ms: number; buttons: { label: string; onClick: () => void }[]; kind?: string };
+const toastQueue: ToastItem[] = [];
+let toastKind: string | undefined;
+
+/**
+ * A message from Khun Thong. One at a time: new ones wait their turn, except that a
+ * message of the same `kind` (e.g. 'zone' greetings) replaces the waiting one.
+ */
+function toast(html: string, ms = 7000, buttons: { label: string; onClick: () => void }[] = [], kind?: string) {
+  const item = { html, ms, buttons, kind };
+  const el = $('#toast');
+  if (el.hidden || (kind && kind === toastKind)) return showToast(item);
+  if (kind) {
+    const i = toastQueue.findIndex((x) => x.kind === kind);
+    if (i >= 0) toastQueue.splice(i, 1);
+  }
+  toastQueue.push(item);
+}
+function hideToast() {
+  $('#toast').hidden = true;
+  toastKind = undefined;
+  clearTimeout(toastTimer);
+  const next = toastQueue.shift();
+  if (next) window.setTimeout(() => showToast(next), 250);
+}
+function showToast({ html, ms, buttons, kind }: ToastItem) {
+  toastKind = kind;
   const el = $('#toast');
   el.innerHTML = `<img src="${bird}" alt="" class="t-bird" /><div class="t-body">${html}${
     buttons.length ? `<div class="t-btns">${buttons.map((b, i) => `<button data-tb="${i}">${b.label}</button>`).join('')}</div>` : ''
@@ -148,15 +174,15 @@ function toast(html: string, ms = 7000, buttons: { label: string; onClick: () =>
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
-  el.querySelector('.t-x')!.addEventListener('click', () => (el.hidden = true));
+  el.querySelector('.t-x')!.addEventListener('click', hideToast);
   buttons.forEach((b, i) =>
     el.querySelector(`[data-tb="${i}"]`)!.addEventListener('click', () => {
-      el.hidden = true;
+      hideToast();
       b.onClick();
     }),
   );
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (el.hidden = true), ms);
+  toastTimer = window.setTimeout(hideToast, ms);
 }
 
 // ---------- Modal ----------
@@ -1084,6 +1110,9 @@ function thanksTick() {
 
 // ---------- Progress HUD: streak, coins, level, next quest ----------
 
+let questOpen = false;
+let questTimer = 0;
+
 function refreshStats() {
   const st = stats();
   $('#stStreak').textContent = String(st.streak);
@@ -1096,11 +1125,13 @@ function refreshStats() {
   const next = QUESTS.find((x) => (q.prog[x.id] ?? 0) < x.need);
   const track = $('#questTrack');
   const story = storyHint();
+  const done = QUESTS.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
   track.hidden = !next && !story;
-  track.innerHTML = [
-    story ? `<div>📜 ${esc(bi(story))}</div>` : '',
-    next ? `<div>🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em></div>` : '',
-  ].join('');
+  // Small by default ("🎯 3/13 · 📜"); tap to see what to do next
+  track.classList.toggle('open', questOpen);
+  track.innerHTML = questOpen
+    ? [story ? `<div>📜 ${esc(bi(story))}</div>` : '', next ? `<div>🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em></div>` : '', `<small>${t('allQuests')} ›</small>`].join('')
+    : `🎯 ${done}/${QUESTS.length}${story ? ' · 📜' : ''} <span class="qc-more">▾</span>`;
 }
 
 /** "+5 🪙" floating up from the stats bar. */
@@ -1108,7 +1139,7 @@ function rewardPop(text: string, small = false) {
   const el = document.createElement('div');
   el.className = `reward-pop${small ? ' small' : ''}`;
   el.textContent = text;
-  $('#statsRow').appendChild(el);
+  $('#hudCard').appendChild(el);
   setTimeout(() => el.remove(), 1400);
 }
 
@@ -1153,22 +1184,21 @@ export function initUI(a: App) {
   const ui = $('#ui');
   ui.innerHTML = `
     <div class="top">
-      <div class="chip" id="zoneChip"></div>
-      <div class="chip" id="netChip"></div>
+      <div id="hudCard">
+        <div class="hc-line"><span id="zoneChip"></span><span id="netChip"></span></div>
+        <button id="statsBar" title="Progress">
+          <span class="st-streak" title="Daily streak">🔥<b id="stStreak">0</b></span>
+          <span class="st-coins" title="Coins">🪙<b id="stCoins">0</b></span>
+          <span class="st-level"><b id="stLevel">Lv 1</b><i class="xpbar"><i id="stXp"></i></i></span>
+        </button>
+        <button id="questTrack" hidden></button>
+      </div>
       <div class="grow"></div>
       <button class="round" id="btnMap" title="Map (Tab)">🗺️</button>
       <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
       <button class="round" id="btnSettings" title="Settings">⚙️</button>
     </div>
     <div id="tablePanel" class="panel" hidden></div>
-    <div id="statsRow">
-      <button id="statsBar" title="Progress">
-        <span class="st-streak" title="Daily streak">🔥 <b id="stStreak">0</b></span>
-        <span class="st-coins" title="Coins">🪙 <b id="stCoins">0</b></span>
-        <span class="st-level"><b id="stLevel">Lv 1</b><i class="xpbar"><i id="stXp"></i></i></span>
-      </button>
-      <button id="questTrack" hidden></button>
-    </div>
     <div id="celebrate" hidden></div>
     <div id="toast" hidden></div>
     <div id="emoteTray" class="panel" hidden></div>
@@ -1195,6 +1225,11 @@ export function initUI(a: App) {
   bus.on('toggleMap', toggleMap);
   $('#btnSettings').addEventListener('click', openSettings);
   document.body.appendChild($('#celebrate')); // above every window, including the guide
+  // Messages sit just below the HUD card on narrow screens, however tall it is right now
+  const card = $('#hudCard');
+  const measure = () => document.documentElement.style.setProperty('--hud-bottom', `${Math.round(card.getBoundingClientRect().bottom)}px`);
+  new ResizeObserver(measure).observe(card);
+  window.addEventListener('resize', measure);
   $('#statsBar').addEventListener('click', () => openGuide('quests'));
   bus.on('questProgress', () => refreshStats());
   bus.on('story', () => refreshStats());
@@ -1214,7 +1249,14 @@ export function initUI(a: App) {
     app.sound.chime();
   });
   setInterval(thanksTick, 1000);
-  $('#questTrack').addEventListener('click', () => openGuide('quests'));
+  $('#questTrack').addEventListener('click', (e) => {
+    // first tap opens the chip, a tap on "all quests" (or a second tap) opens the Progress page
+    if (questOpen && (e.target as HTMLElement).closest('small')) return openGuide('quests');
+    questOpen = !questOpen;
+    clearTimeout(questTimer);
+    if (questOpen) questTimer = window.setTimeout(() => ((questOpen = false), refreshStats()), 8000);
+    refreshStats();
+  });
   refreshStats();
   bus.on('spent', () => refreshStats());
   bus.on('collected', (e: { zone: ZoneId; got: number; total: number; done: boolean }) => {
@@ -1399,11 +1441,12 @@ export function initUI(a: App) {
     const last = zoneGreeted.get(z) ?? 0;
     if (Date.now() - last < 3 * 60 * 1000) return;
     zoneGreeted.set(z, Date.now());
-    const ids = (z in PHRASES ? zonePhrasesForMe(z) : []).slice(0, 2);
+    const ids = (z in PHRASES ? zonePhrasesForMe(z) : []).slice(0, 1);
     toast(
-      `<b>${t('welcomeTo')} ${bi(ZONE_NAMES[z])}!</b> ${t('tryThese')}${ids.map((id) => phraseHtml(id, true)).join('')}`,
-      9000,
-      [{ label: `📖 ${t('seePhrases')}`, onClick: () => openGuide('phrases', z) }],
+      `<b>📍 ${bi(ZONE_NAMES[z])}</b> · ${t('tryThis')}${ids.map((id) => phraseHtml(id, true)).join('')}`,
+      6500,
+      ids.length ? [{ label: `📖 ${t('seePhrases')}`, onClick: () => openGuide('phrases', z) }] : [],
+      'zone',
     );
   });
 
@@ -1416,12 +1459,11 @@ export function initUI(a: App) {
   setTimeout(() => {
     const learnTh = app.learning === 'th';
     toast(
-      learnTh
-        ? `Welcome to <b>Muang Phasa</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and walk up to someone to say <b>sà-wàt-dee</b> (สวัสดี). Tap me any time for help.`
-        : `ยินดีต้อนรับสู่ <b>เมืองภาษา</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วเดินไปทักทายคนอื่นด้วยคำว่า <b>Hello!</b> แตะฉันได้ตลอดถ้าต้องการความช่วยเหลือ`,
-      12000,
+      (learnTh
+        ? `Welcome, <b>${esc(app.profile.name)}</b>! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone.`
+        : `ยินดีต้อนรับ คุณ<b>${esc(app.profile.name)}</b>! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b>`) +
+        `<div class="wod"><b>🌟 ${t('wordOfDay')}</b>${phraseHtml(wordOfTheDay(), true)}</div>`,
+      10000,
     );
-    const wod = $('#toast .t-body');
-    wod?.insertAdjacentHTML('beforeend', `<div class="wod"><b>🌟 ${t('wordOfDay')}</b>${phraseHtml(wordOfTheDay(), true)}</div>`);
   }, 800);
 }

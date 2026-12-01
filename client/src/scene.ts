@@ -102,6 +102,11 @@ class Avatar {
     if (!pet) return;
     const i = this.info;
     const last = this.trail[this.trail.length - 1];
+    if (last && Math.hypot(last.x - i.x, last.y - i.y) > 64) {
+      // a jump (door, "Go there"): the pet comes along instead of waiting at the old spot
+      this.trail = [];
+      pet.setPosition(i.x + 12, i.y + 2);
+    }
     if (!last || Math.hypot(last.x - i.x, last.y - i.y) > 1) this.trail.push({ x: i.x, y: i.y });
     if (this.trail.length > 40) this.trail.shift();
     // A spot about 16 px back along the path walked (or beside the seat when sitting)
@@ -858,7 +863,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.ambTimer <= 0) {
       this.ambTimer = 1000;
       const outdoors = !this.area;
-      sound.setWater(outdoors ? Math.max(0, 1 - (39 * TS - i.y) / 170) : 0);
+      sound.setWater(outdoors ? Math.max(0, 1 - (33 * TS - i.y) / 170) : 0); // the canal starts at row 33
       if (outdoors) {
         const leafy = this.zone === 'garden' || this.zone === 'plaza' || this.zone === 'houses';
         if (this.atmo.night < 0.4 && Math.random() < (leafy ? 0.22 : 0.08)) sound.bird();
