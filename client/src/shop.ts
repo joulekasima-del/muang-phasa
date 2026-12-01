@@ -48,7 +48,9 @@ export function mountShop({ app, body, speak, toast }: Deps) {
           ? `<button class="ghost small" data-off="${i.slot}">${t('takeOff')}</button>`
           : own
             ? `<button class="primary small" data-wear="${itemKey(i)}">${t('wearIt')}</button>`
-            : `<button class="primary small" data-buy="${itemKey(i)}" ${afford ? '' : 'disabled'}>🪙 ${i.price}</button>`;
+            : i.story
+              ? `<div class="si-story">🔒 ${t('storyOnly')}</div>`
+              : `<button class="primary small" data-buy="${itemKey(i)}" ${afford ? '' : 'disabled'}>🪙 ${i.price}</button>`;
         return `<div class="shop-item ${on ? 'on' : ''}">
           <canvas width="64" height="${i.slot === 'pet' ? 56 : 96}" data-prev="${itemKey(i)}"></canvas>
           <div class="si-name"><span class="th-line">${thaiHtml(i.th, i.rom)}</span>

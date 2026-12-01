@@ -309,6 +309,15 @@ export class World implements DurableObject {
         this.broadcast({ t: 'look', id: a.id, look: a.look }, a.id);
         return;
       }
+      case 'thanks': {
+        // a thank-you after a conversation: relayed to that one player (both earn coins on their side)
+        const now = Date.now();
+        if (now - (this.lastEmote.get('thanks:' + a.id) ?? 0) < 10_000) return;
+        this.lastEmote.set('thanks:' + a.id, now);
+        const target = this.players().find((p) => p.a.id === m.to);
+        if (target && target.a.id !== a.id) this.send(target.ws, { t: 'thanks', from: a.id, name: a.name });
+        return;
+      }
       case 'lvl': {
         const lvl = int(m.lvl, 1, 99);
         if (lvl === a.lvl) return;
@@ -588,6 +597,7 @@ export class World implements DurableObject {
       ws.serializeAttachment(a);
       this.lastEmote.delete(a.id); // rate-limit timers
       this.lastEmote.delete('look:' + a.id);
+      this.lastEmote.delete('thanks:' + a.id);
       this.broadcast({ t: 'remove', id: a.id }, a.id);
       if (prev) this.ctx.waitUntil?.(this.tableChanged(prev));
     }

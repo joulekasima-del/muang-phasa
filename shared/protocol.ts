@@ -64,6 +64,7 @@ export type ClientMsg =
   | { t: 'emote'; e: number }
   | { t: 'lvl'; lvl: number } // my level went up
   | { t: 'look'; look: Look } // changed hat, accessory or pet
+  | { t: 'thanks'; to: string } // thank someone after a conversation
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
   | PlayMsg;
 
@@ -104,6 +105,7 @@ export type ServerMsg =
   | { t: 'emote'; id: string; e: number }
   | { t: 'lvl'; id: string; lvl: number }
   | { t: 'look'; id: string; look: Look }
+  | { t: 'thanks'; from: string; name: string }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

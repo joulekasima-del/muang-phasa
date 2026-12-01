@@ -11,6 +11,8 @@ export interface MapInfo {
   world: World;
   me: { x: number; y: number; room: RoomId | null };
   others: { x: number; y: number; room: RoomId | null }[];
+  /** Things worth finding: a lost traveller ❓, the story spot ✨. */
+  marks?: { x: number; y: number; icon: string; label: string }[];
 }
 
 /** Event bus between the game scene and the DOM interface. */
@@ -40,6 +42,8 @@ export interface App {
   mapInfo: () => MapInfo | null;
   /** Jump to a spot in town (world map "Go there"). */
   travel: (x: number, y: number) => void;
+  /** Is it night in town right now? (filled in by the scene) */
+  isNight: () => boolean;
   /** Mutes and blocks (by pid). */
   safety: Safety;
 }

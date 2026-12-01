@@ -9,7 +9,7 @@ export const MAP_W = 320; // + the Lantern House and Board Game Sala interiors, 
 export const MAP_H = 44;
 
 export type RoomId = 'reading' | 'karaoke' | 'lounge' | 'study' | 'boardgames';
-export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | RoomId;
+export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | RoomId;
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
 export interface Room {
@@ -93,6 +93,8 @@ export interface Deco {
   flip?: boolean;
   bob?: boolean;
   glow?: boolean;
+  /** Shown only by day ('day') or only at night ('night'), e.g. the night market stalls. */
+  when?: 'day' | 'night';
 }
 export type SignId = Exclude<ZoneId, RoomId | 'houses'> | 'rooms';
 export interface Sign {
@@ -100,7 +102,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah';
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit';
 export interface Npc {
   id: NpcId;
   x: number;
@@ -109,6 +111,8 @@ export interface Npc {
   iy: number;
   dir: number;
   look: Look;
+  /** Only there at night (night market vendors). */
+  night?: boolean;
 }
 export interface World {
   ground: number[][];
@@ -132,7 +136,11 @@ export const ZONES: { id: ZoneId; rect: [number, number, number, number] }[] = [
   { id: 'plaza', rect: [23, 14, 18, 14] },
   { id: 'canal', rect: [0, 36, 64, 8] },
   { id: 'houses', rect: [23, 2, 18, 12] },
+  { id: 'market', rect: [41, 15, 20, 10] },
 ];
+
+/** The canal pier where the Loy Krathong story ends (a krathong is floated here at night). */
+export const PIER = { x: 30 * TS, y: 38 * TS + 8 };
 
 export function zoneAt(px: number, py: number): ZoneId | null {
   const room = roomAt(px, py);
@@ -540,6 +548,22 @@ export function buildWorld(): World {
     [38, 36, 'tree'],
   ].forEach(([x, y, k]) => tree(x as number, y as number, k as 'tree' | 'tree2'));
 
+  // --- Night Market (east of the plaza, along the main street): stalls open at dusk
+  for (const [tx, food] of [
+    [52, 'moo'],
+    [56, 'roti'],
+  ] as const) {
+    decos.push({ key: 'nightstall', x: cx(tx), y: bottom(17), when: 'day' });
+    decos.push({ key: `nightstall_${food}`, x: cx(tx), y: bottom(17), when: 'night' });
+    block(tx - 1, 16, 3, 2);
+  }
+  npcs.push({ id: 'chai', x: cx(52), y: bottom(17) - 22, ix: cx(52), iy: bottom(17) + 10, dir: 0, night: true, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'apron' } });
+  npcs.push({ id: 'jit', x: cx(56), y: bottom(17) - 22, ix: cx(56), iy: bottom(17) + 10, dir: 0, night: true, look: { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 } });
+  decos.push({ key: 'stringlights', x: cx(54), y: bottom(15) + 4, when: 'night', depth: bottom(17) + 40 });
+  roundTable('market', 1, 52, 23);
+  roundTable('market', 2, 56, 23);
+  sign('market', 50, 17);
+
   // --- Night lights: a warm pool over every outdoor table and chess table, and at each stall
   const lights: World['lights'] = [];
   for (const t of tables) if (t.kind === 'round' || t.kind === 'chess') lights.push({ x: t.x, y: t.y + 2, scale: t.kind === 'chess' ? 1.7 : 2 });
@@ -548,6 +572,8 @@ export function buildWorld(): World {
   lights.push({ x: cx(50), y: 30 * TS - 8, scale: 2.4 }); // Chef Ken's ramen cart
   lights.push({ x: cx(22) + 8, y: bottom(38) - 8, scale: 2.2 }); // Auntie Lamai's fruit stall
   lights.push({ x: 14 * TS, y: 26 * TS + 20, scale: 3 }); // under the chess pavilion roof
+  lights.push({ x: cx(52), y: bottom(17) - 4, scale: 2.4 }); // night market stalls
+  lights.push({ x: cx(56), y: bottom(17) - 4, scale: 2.4 });
 
   return {
     lights,

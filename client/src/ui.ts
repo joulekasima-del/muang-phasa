@@ -8,8 +8,11 @@ import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, NPC_VOICE, ZONE_NAMES,
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
-import { stats, talkTick, rankOf, type RewardEvent } from './rewards';
+import { stats, talkTick, rankOf, earn, grant, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
+import { LOY_KRATHONG, storyNow, storyHint, storyAdvance, storyDone, type Step } from './story';
+import { VISITORS, VISITOR_THANKS } from './visitors';
+import { gendered, type VoiceG } from './audiokey';
 import { collect, hasPhrase, hasStamp, zoneProgress, stampCount, STAMP_BONUS } from './collection';
 import { speak, chime, setMyVoice } from './speech';
 import { setReader, thaiHtml, th as thR, romOf } from './thai';
@@ -160,7 +163,12 @@ function toast(html: string, ms = 7000, buttons: { label: string; onClick: () =>
 
 function openModal(html: string, onClose?: () => void) {
   const m = $('#modal');
-  m.querySelector('.modal-body')!.innerHTML = html;
+  // A fresh body each time, so click handlers from the previous window don't pile up
+  // (otherwise one click could count twice, e.g. a story step advancing two steps).
+  const old = m.querySelector<HTMLElement>('.modal-body')!;
+  const fresh = old.cloneNode(false) as HTMLElement;
+  old.replaceWith(fresh);
+  fresh.innerHTML = html;
   m.hidden = false;
   app.modalOpen = true;
   app.joy.x = app.joy.y = 0;
@@ -173,7 +181,7 @@ function openModal(html: string, onClose?: () => void) {
   m.onclick = (e) => {
     if (e.target === m) close();
   };
-  return { body: m.querySelector<HTMLElement>('.modal-body')!, close };
+  return { body: fresh, close };
 }
 
 // ---------- Guide (Khun Thong) ----------
@@ -289,6 +297,11 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
             <div class="pc-stats"><span>🪙 <b>${st.coins}</b> ${t('coinsWord')}</span><span>🔥 <b>${st.streak}</b> ${t('dayStreak')}</span><span>🏆 ${t('bestStreak')} <b>${st.best}</b></span></div>
             <div class="pc-sub">${st.freezeUsedThisWeek ? t('freezeUsed') : t('freezeReady')}</div>
           </div>
+          ${
+            storyDone()
+              ? `<div class="story-card done">📜 <b>${esc(bi(LOY_KRATHONG.title))}</b> ✅</div>`
+              : `<div class="story-card">📜 <b>${esc(bi(LOY_KRATHONG.title))}</b><br/><small>${esc(bi(storyHint()!))}</small></div>`
+          }
           <h3>${t('questsTitle')} <span class="stars">+20 🪙 ${t('each')}</span></h3>
           <ul class="quests">${QUESTS.map((q) => {
             const p = s.prog[q.id] ?? 0;
@@ -363,6 +376,8 @@ function openSign(id: SignId) {
 // ---------- Shopkeepers ----------
 
 function openNpc(id: NpcId) {
+  const story = storyNow(app.isNight());
+  if (story?.ready && story.step.at === id) return openStory(story.step, story.index);
   if (id === 'fah') {
     progress('shop'); // first, so the coins shown include the quest reward
     const { body } = openModal('');
@@ -404,6 +419,7 @@ function openNpc(id: NpcId) {
         <div class="ob-nav"><button class="ghost" data-again>${t('again')}</button></div></div>`;
       speak(d.end.text, app.learning, npcVoice);
       progress('npc');
+      if (id === 'chai' || id === 'jit') progress('nightmarket');
       return;
     }
     const s = d.steps[step];
@@ -935,6 +951,137 @@ function setupJoystick() {
 
 // ---------- Init ----------
 
+// ---------- Story quests (story.ts) ----------
+
+const STORY_VOICE: Record<string, VoiceG> = { noi: 'f', som: 'm', lamai: 'f', pier: 'f' };
+
+/** One line in the language being learned (karaoke first for English speakers), with its meaning. */
+function storyLineHtml(l: { th: string; rom: string; en: string }) {
+  const learnTh = app.learning === 'th';
+  return learnTh
+    ? `<div class="line"><div class="p-main kara">${esc(romOf(l.th, l.rom)!)} <button class="icon" data-speak="${esc(l.th)}" data-lang="th">🔊</button></div>
+        ${app.settings.pron ? `<div class="p-script" lang="th">${esc(l.th)}</div>` : ''}<div class="p-mean">${esc(l.en)}</div></div>`
+    : `<div class="line"><div class="p-main" lang="en">${esc(l.en)} <button class="icon" data-speak="${esc(l.en)}" data-lang="en">🔊</button></div>
+        <div class="p-mean">${esc(l.th)}</div></div>`;
+}
+
+function openStory(step: Step, index: number) {
+  const total = LOY_KRATHONG.steps.length;
+  const last = index === total - 1;
+  const voice = STORY_VOICE[step.at] ?? 'f';
+  const who = step.at === 'pier' ? (getUiLang() === 'th' ? 'ท่าน้ำริมคลอง' : 'The canal pier') : bi(NPC_NAMES[step.at]);
+  const w = step.word;
+  const { body, close: closeModal } = openModal(`<div class="npc story">
+      <div class="story-head">📜 ${esc(bi(LOY_KRATHONG.title))} <em>${index + 1}/${total}</em></div>
+      <h3>${esc(who)}</h3>
+      ${step.lines.map(storyLineHtml).join('')}
+      <div class="story-word"><small>${t('storyWord')}</small>${storyLineHtml(w)}</div>
+      ${last ? `<div class="story-reward">🎁 ${t('storyReward')}: <b class="th-line">${thaiHtml(LOY_KRATHONG.reward.item.th, LOY_KRATHONG.reward.item.rom)}</b> ${esc(LOY_KRATHONG.reward.item.en)} + ${LOY_KRATHONG.reward.coins} 🪙</div>` : ''}
+      <div class="ob-nav"><button class="primary" data-go>${last ? t('floatIt') + ' 🏮' : t('storyOk')}</button></div>
+    </div>`);
+  const first = step.lines[0];
+  speak(app.learning === 'th' ? first.th : first.en, app.learning, voice);
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.speak) speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, voice);
+    if (b.dataset.go === undefined) return;
+    storyAdvance();
+    earn('story');
+    closeModal();
+    if (last) {
+      bus.emit('floatKrathong');
+      const it = LOY_KRATHONG.reward.item;
+      grant(`${it.slot}:${it.id}`);
+      earn('level', 1, { coins: LOY_KRATHONG.reward.coins, xp: 50 });
+      toast(`🏮 <b>${t('storyDone')}</b><br/>${t('storyGot')}: <span class="th-line">${thaiHtml(it.th, it.rom)}</span> (${esc(it.en)}). ${t('storyWearIt')}`, 9000);
+      app.sound.fanfare();
+    } else {
+      const next = step.next;
+      if (next) toast(`📜 <b>${t('storyNext')}</b> ${esc(bi(next))}`, 7000);
+      app.sound.chime();
+    }
+    refreshStats();
+  });
+}
+
+// ---------- Lost travellers (visitors.ts) ----------
+
+function openVisitor(idx: number, g: VoiceG) {
+  const v = VISITORS[idx];
+  const learnTh = app.learning === 'th';
+  const order = v.choices.map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+  let wrong = '';
+  const { body, close: closeModal } = openModal('');
+  const q = { th: gendered(v.th, g), rom: gendered(v.rom, g), en: v.en };
+  const render = () => {
+    body.innerHTML = `<div class="npc">
+      <h3>🧳 ${t('lostTraveller')}</h3>
+      ${storyLineHtml(q)}
+      <h4>${t('chooseReply')}</h4>
+      <div class="options">${order
+        .map(({ c, i }) =>
+          learnTh
+            ? `<button class="opt" data-c="${i}"><span class="kara">${esc(romOf(c.th, c.rom)!)}</span>${app.settings.pron ? `<small lang="th">${esc(c.th)}</small>` : ''}</button>`
+            : `<button class="opt" data-c="${i}"><span lang="en">${esc(c.en)}</span><small>${esc(c.th)}</small></button>`,
+        )
+        .join('')}</div>
+      ${wrong ? `<p class="bad">${wrong}</p>` : ''}
+      <p class="tp-help">${t('visitorHelp')}</p></div>`;
+  };
+  render();
+  speak(learnTh ? q.th : q.en, app.learning, g);
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.speak) return speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, g);
+    if (b.dataset.c === undefined) return;
+    const c = v.choices[Number(b.dataset.c)];
+    if (!c.ok) {
+      wrong = `🤔 ${t('visitorWrong')}`;
+      return render();
+    }
+    const thanks = { th: gendered(VISITOR_THANKS.th, g), rom: gendered(VISITOR_THANKS.rom, g), en: VISITOR_THANKS.en };
+    body.innerHTML = `<div class="npc"><h3>🧳 ${t('lostTraveller')}</h3>${storyLineHtml(thanks)}<p class="good">${t('visitorDone')}</p></div>`;
+    speak(learnTh ? thanks.th : thanks.en, app.learning, g);
+    earn('visitor');
+    bus.emit('visitorDone');
+    setTimeout(() => closeModal(), 2600);
+  });
+}
+
+// ---------- Thank you 🙏 after a conversation ----------
+
+const talkWith = new Map<string, number>(); // seconds of conversation per player today
+const thanked = new Set<string>(); // pids thanked this session
+
+function thanksTick() {
+  const v = app.voice;
+  if (!v.enabled || !v.connectedIds().length) return;
+  const lv = v.levels();
+  const someone = [...lv.values()].some((l) => l > 0.035);
+  if (!someone) return;
+  for (const id of v.connectedIds()) {
+    const n = (talkWith.get(id) ?? 0) + 1;
+    talkWith.set(id, n);
+    const p = app.player(id);
+    const key = p?.pid ?? id;
+    if (n === 120 && p && !thanked.has(key)) {
+      toast(`💬 ${t('thanksAsk').replace('{name}', esc(p.name))}`, 15000, [
+        {
+          label: `🙏 ${t('thanksBtn')}`,
+          onClick: () => {
+            thanked.add(key);
+            app.net.send({ t: 'thanks', to: id });
+            earn('thanks');
+            toast(`🙏 ${t('thanksSent').replace('{name}', esc(p.name))} +10 🪙`, 4000);
+          },
+        },
+      ]);
+    }
+  }
+}
+
 // ---------- Progress HUD: streak, coins, level, next quest ----------
 
 function refreshStats() {
@@ -948,8 +1095,12 @@ function refreshStats() {
   const q = questState();
   const next = QUESTS.find((x) => (q.prog[x.id] ?? 0) < x.need);
   const track = $('#questTrack');
-  track.hidden = !next;
-  if (next) track.innerHTML = `🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em>`;
+  const story = storyHint();
+  track.hidden = !next && !story;
+  track.innerHTML = [
+    story ? `<div>📜 ${esc(bi(story))}</div>` : '',
+    next ? `<div>🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em></div>` : '',
+  ].join('');
 }
 
 /** "+5 🪙" floating up from the stats bar. */
@@ -1046,6 +1197,23 @@ export function initUI(a: App) {
   document.body.appendChild($('#celebrate')); // above every window, including the guide
   $('#statsBar').addEventListener('click', () => openGuide('quests'));
   bus.on('questProgress', () => refreshStats());
+  bus.on('story', () => refreshStats());
+  bus.on('pier', () => {
+    const s = storyNow(app.isNight());
+    if (s?.ready && s.step.at === 'pier') openStory(s.step, s.index);
+  });
+  bus.on('visitor', (e: { idx: number; g: VoiceG }) => {
+    if (!app.modalOpen) openVisitor(e.idx, e.g);
+  });
+  bus.on('visitorAppeared', (z: ZoneId | null) => {
+    if (z) toast(`👀 ${t('visitorSeen').replace('{place}', esc(bi(ZONE_NAMES[z])))}`, 7000);
+  });
+  app.net.on('thanks', (m) => {
+    toast(`🙏 <b>${t('thanksGot').replace('{name}', esc(m.name))}</b> +10 🪙`, 6000);
+    earn('thanks');
+    app.sound.chime();
+  });
+  setInterval(thanksTick, 1000);
   $('#questTrack').addEventListener('click', () => openGuide('quests'));
   refreshStats();
   bus.on('spent', () => refreshStats());

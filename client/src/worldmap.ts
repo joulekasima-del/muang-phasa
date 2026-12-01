@@ -22,7 +22,7 @@ const TILE_COLORS: Record<number, string> = {
   [TILE.DIRT]: '#b08a62',
 };
 const ROOF = ['#c9483b', '#2f8f83', '#8e6cc0', '#e8834a'];
-const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭' };
+const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭', fah: '🛍️', chai: '🍢', jit: '🥞' };
 const PLACE_ICON: Partial<Record<ZoneId, string>> = {
   plaza: '🌳',
   garden: '🪷',
@@ -31,6 +31,7 @@ const PLACE_ICON: Partial<Record<ZoneId, string>> = {
   ramen: '🍜',
   canal: '🛶',
   houses: '🏮',
+  market: '🌙',
 };
 
 type Place = { id: ZoneId; cx: number; cy: number; go: { x: number; y: number } };
@@ -44,6 +45,7 @@ const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
   ramen: [50, 31.6],
   canal: [30, 38.5],
   houses: [31.5, 9.6],
+  market: [54, 20.5],
 };
 
 // Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
@@ -55,6 +57,7 @@ const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
   chess: [11.5, 24.8],
   ramen: [50.5, 35.4],
   canal: [32, 41.6],
+  market: [55.5, 25.4],
 };
 
 function places(info: MapInfo): Place[] {
@@ -187,7 +190,12 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 5.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
         : `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,
   ).join('');
-  const npcs = info.world.npcs.map((n) => `<span class="wm-npc" style="left:${P(n.x)}px;top:${P(n.y) - s}px">${NPC_ICON[n.id] ?? '🙂'}</span>`).join('');
+  // people (night market vendors only at night), plus a lost traveller ❓ and the story spot ✨
+  const npcs =
+    info.world.npcs
+      .filter((n) => !n.night || app.isNight())
+      .map((n) => `<span class="wm-npc" style="left:${P(n.x)}px;top:${P(n.y) - s}px">${NPC_ICON[n.id] ?? '🙂'}</span>`)
+      .join('') + (info.marks ?? []).map((m) => `<span class="wm-npc wm-mark" title="${esc(m.label)}" style="left:${P(m.x)}px;top:${P(m.y) - s}px">${m.icon}</span>`).join('');
 
   const { body, close } = openModal(
     `<div class="wm">

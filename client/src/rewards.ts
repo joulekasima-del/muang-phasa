@@ -18,6 +18,9 @@ export type Reason =
   | 'review' // a flashcard
   | 'save' // a phrase saved to the notebook
   | 'sign' // read a sign
+  | 'story' // a step of a story quest
+  | 'visitor' // helped a lost traveller
+  | 'thanks' // a thank-you after a conversation (both people)
   | 'streak' // first practice of the day
   | 'level'; // level-up bonus
 
@@ -31,6 +34,9 @@ const TABLE: Record<Reason, { coins: number; xp: number; dailyCoins: number; dai
   review: { coins: 1, xp: 4, dailyCoins: 30, dailyXp: 120 },
   save: { coins: 0, xp: 3, dailyCoins: 0, dailyXp: 30 },
   sign: { coins: 1, xp: 3, dailyCoins: 10, dailyXp: 30 },
+  story: { coins: 15, xp: 25, dailyCoins: 999, dailyXp: 999 },
+  visitor: { coins: 15, xp: 20, dailyCoins: 60, dailyXp: 80 },
+  thanks: { coins: 10, xp: 10, dailyCoins: 50, dailyXp: 50 },
   streak: { coins: 0, xp: 0, dailyCoins: 999, dailyXp: 999 },
   level: { coins: 0, xp: 0, dailyCoins: 999, dailyXp: 999 },
 };
@@ -202,6 +208,13 @@ export function buy(item: string, price: number): boolean {
   save();
   bus.emit('spent', { item, price });
   return true;
+}
+
+/** Gives an item for free (story rewards). */
+export function grant(item: string) {
+  if (owns(item)) return;
+  (st.owned ??= []).push(item);
+  save();
 }
 
 /** Bonus coins outside the daily table (e.g. a finished phrase collection). */

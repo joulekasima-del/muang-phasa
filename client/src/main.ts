@@ -49,6 +49,7 @@ async function start() {
     player: () => undefined,
     mapInfo: () => null,
     travel: () => {},
+    isNight: () => false,
   };
   app.sound.setMusic(settings.music, settings.musicVol);
   app.sound.setSfx(settings.sfx);

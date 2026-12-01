@@ -113,7 +113,13 @@ Chosen because they're well loved in groups (many are favourites in Thailand) an
 - Phrase collection book (📖 Book tab): a phrase is collected when you get it right in Review; a full place earns a 🏅 stamp on the world map and +50 🪙.
 - Still to do from this idea: bird colours, room decorations, more items (festival outfits).
 
-**Stage 3: a living town.** Story quests over several days, night market and festival events, surprise NPC visitors, and "Thank you 🙏" after a conversation so both people earn coins.
+**Stage 3 ✅ (built): a living town.**
+- 🌙 Night Market on the main street east of the plaza: covered carts by day; at night Uncle Chai (moo ping) and Pa Jit (banana roti) open with ordering talks, string lights, tables, new phrases and a stamp.
+- 📜 Story quest "Auntie Noi's Loy Krathong": 5 steps over 3 days (Noi → Uncle Som → Auntie Lamai → Noi → float the krathong at the canal pier at night), a key word each step, ❗ over whoever has the next step, and an exclusive paper lantern.
+- ❓ Lost travellers appear every 6–10 minutes and ask the way in the language you learn.
+- 🙏 After 2 minutes of conversation you can thank the other person; both earn coins.
+- The world map shows the Night Market, shopkeepers (vendors only at night), the traveller ❓ and the story spot ✨.
+- Still to do from this idea: festival days on the real calendar (Songkran, Loy Krathong night, New Year), more story quests.
 
 ## Already planned elsewhere
 

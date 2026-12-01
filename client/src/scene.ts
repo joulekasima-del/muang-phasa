@@ -2,8 +2,10 @@
 
 import Phaser from 'phaser';
 import { stats } from './rewards';
+import { storyNow } from './story';
+import { VISITORS, VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { buildWorld, zoneAt, roomAt, ROOMS, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
+import { buildWorld, zoneAt, roomAt, ROOMS, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
 import type { Surface } from './sound';
@@ -23,7 +25,9 @@ type Target =
   | { kind: 'watch'; table: Table; x: number; y: number }
   | { kind: 'door'; room: Room; x: number; y: number }
   | { kind: 'exit'; room: Room; x: number; y: number }
-  | { kind: 'lobby'; x: number; y: number };
+  | { kind: 'lobby'; x: number; y: number }
+  | { kind: 'visitor'; x: number; y: number }
+  | { kind: 'pier'; x: number; y: number };
 
 class Avatar {
   /** Name tag: name · native language · level. */
@@ -188,6 +192,15 @@ export class WorldScene extends Phaser.Scene {
   private others = new Map<string, Avatar>();
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private target: Target | null = null;
+  // Night-only things (night market) and story / visitor markers
+  private dayDecos: Phaser.GameObjects.Image[] = [];
+  private nightDecos: Phaser.GameObjects.Image[] = [];
+  private npcSprites: { npc: Npc; sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text }[] = [];
+  private isNight = false;
+  private pierMark!: Phaser.GameObjects.Text;
+  private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; idx: number; until: number; g: 'm' | 'f' } | null = null;
+  private visitorAt = 0; // when the next traveller may appear
+  private storyTimer = 0;
   private lastTargetKey = '';
   private lastSent = 0;
   private sentState = '';
@@ -229,6 +242,8 @@ export class WorldScene extends Phaser.Scene {
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
+      if (d.when === 'day') this.dayDecos.push(img);
+      if (d.when === 'night') this.nightDecos.push(img.setVisible(false));
     }
     // Lights at tables and stalls: dark by day, warm at night
     for (const l of w.lights) this.atmo.addGlow(l.x, l.y, l.scale, 0);
@@ -266,10 +281,22 @@ export class WorldScene extends Phaser.Scene {
     // Shopkeepers
     for (const n of w.npcs) {
       const key = ensureChar(this, n.look);
-      this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
+      const sprite = this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
       const bubble = this.add.text(n.x, n.y - 22, '💬', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
       this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      if (n.night) {
+        sprite.setVisible(false);
+        bubble.setVisible(false);
+      }
+      this.npcSprites.push({ npc: n, sprite, bubble });
     }
+    // ✨ at the canal pier when the Loy Krathong story is ready to finish
+    this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
+    this.tweens.add({ targets: this.pierMark, y: PIER.y - 9, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
+    this.app.isNight = () => this.isNight;
+    bus.on('floatKrathong', () => this.floatKrathong());
+    bus.on('visitorDone', () => this.visitorLeaves());
 
     // Me
     const p = this.app.profile;
@@ -330,6 +357,10 @@ export class WorldScene extends Phaser.Scene {
       others: [...this.others.values()]
         .filter((a) => !a.hidden)
         .map((a) => ({ x: a.info.x, y: a.info.y, room: roomAt(a.info.x, a.info.y)?.id ?? null })),
+      marks: [
+        ...(this.visitor ? [{ x: this.visitor.x, y: this.visitor.y, icon: '❓', label: 'Lost traveller' }] : []),
+        ...(this.pierMark.visible ? [{ x: PIER.x, y: PIER.y, icon: '✨', label: 'Loy Krathong' }] : []),
+      ],
     });
     this.app.travel = (x, y) => {
       if (this.me.info.table) this.standUp(true);
@@ -532,7 +563,9 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const b of this.world.boards) consider({ kind: 'lobby', x: b.x, y: b.y }, 26);
     for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
-    for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
+    for (const npc of this.world.npcs) if (!npc.night || this.isNight) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
+    if (this.visitor) consider({ kind: 'visitor', x: this.visitor.x, y: this.visitor.y }, 26);
+    if (this.pierMark.visible) consider({ kind: 'pier', x: PIER.x, y: PIER.y }, 30);
     return best;
   }
 
@@ -554,7 +587,76 @@ export class WorldScene extends Phaser.Scene {
       this.teleport(t.room.door.x, t.room.door.y + 6, 0);
       this.app.sound.door();
     }
+    else if (t.kind === 'visitor') bus.emit('visitor', { idx: this.visitor!.idx, g: this.visitor!.g });
+    else if (t.kind === 'pier') bus.emit('pier');
     else bus.emit('npc', t.npc.id);
+  }
+
+  // ---------- Night market, story markers, travellers ----------
+
+  /** Called every frame: night-only stalls and vendors, story ❗, the traveller. */
+  private updateLife(now: number) {
+    const night = this.atmo.night > 0.45;
+    if (night !== this.isNight) {
+      this.isNight = night;
+      for (const d of this.dayDecos) d.setVisible(!night);
+      for (const d of this.nightDecos) d.setVisible(night);
+      for (const n of this.npcSprites)
+        if (n.npc.night) {
+          n.sprite.setVisible(night);
+          n.bubble.setVisible(night);
+        }
+      this.storyTimer = 0;
+    }
+    this.storyTimer -= 1;
+    if (this.storyTimer <= 0) {
+      this.storyTimer = 30;
+      const s = storyNow(this.isNight);
+      const who = s?.ready ? s.step.at : null;
+      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who ? '❗' : '💬');
+      this.pierMark.setVisible(who === 'pier');
+    }
+    // a lost traveller now and then (outdoors only)
+    if (!this.visitor && now > this.visitorAt && !this.area) this.spawnVisitor();
+    if (this.visitor && now > this.visitor.until) this.visitorLeaves(true);
+  }
+
+  private spawnVisitor() {
+    const i = this.me.info;
+    const spots = VISITOR_SPOTS.map(([tx, ty]) => ({ x: tx * TS + 8, y: ty * TS + 8 })).filter((p) => !this.collides(p.x, p.y) && Math.hypot(p.x - i.x, p.y - i.y) > 120);
+    if (!spots.length) return;
+    const at = spots[Math.floor(Math.random() * spots.length)];
+    const g = Math.random() < 0.5 ? 'm' : 'f';
+    const look = { skin: Math.floor(Math.random() * 5), hair: g === 'f' ? 1 : 0, hairColor: Math.floor(Math.random() * 3), outfit: Math.floor(Math.random() * 6), hat: 1, acc: 5 };
+    const sprite = this.add.sprite(at.x, at.y, ensureChar(this, look), '0_0').setOrigin(0.5, 22 / 24).setDepth(at.y).setAlpha(0);
+    const bubble = this.add.text(at.x, at.y - 22, '❓', { fontSize: '9px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
+    this.tweens.add({ targets: sprite, alpha: 1, duration: 600 });
+    this.tweens.add({ targets: bubble, y: at.y - 25, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // look around, a bit lost
+    this.time.addEvent({ delay: 1400, repeat: -1, callback: () => sprite.active && sprite.setFrame(`${Math.floor(Math.random() * 4)}_0`) });
+    this.visitor = { sprite, bubble, x: at.x, y: at.y, idx: Math.floor(Math.random() * VISITORS.length), until: Date.now() + 4 * 60_000, g };
+    bus.emit('visitorAppeared', zoneAt(at.x, at.y));
+  }
+
+  private visitorLeaves(timeout = false) {
+    const v = this.visitor;
+    if (!v) return;
+    this.visitor = null;
+    this.visitorAt = Date.now() + (6 + Math.random() * 4) * 60_000; // the next one in 6–10 minutes
+    v.bubble.setText(timeout ? '' : '🙏');
+    this.tweens.add({ targets: [v.sprite, v.bubble], alpha: 0, delay: timeout ? 0 : 1600, duration: 900, onComplete: () => {
+      v.sprite.destroy();
+      v.bubble.destroy();
+    } });
+  }
+
+  /** The end of the Loy Krathong story: a krathong drifts away along the canal. */
+  private floatKrathong() {
+    const k = this.add.image(PIER.x, PIER.y + 26, 'krathong').setDepth(PIER.y + 26);
+    const glow = this.atmo.addGlow(PIER.x, PIER.y + 22, 1.4, 1);
+    this.tweens.add({ targets: [k, glow], x: PIER.x + 260, duration: 26_000, ease: 'Sine.inOut' });
+    this.tweens.add({ targets: k, y: PIER.y + 28, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.tweens.add({ targets: [k, glow], alpha: 0, delay: 22_000, duration: 4000, onComplete: () => k.destroy() });
   }
 
   private peopleIn(room: Room) {
@@ -725,13 +827,15 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
+    this.updateLife(Date.now());
+
     // What can I interact with?
     this.target = i.table ? null : this.findTarget();
     const tk = i.table ? 'stand' : (this.target?.kind ?? '');
     const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
-      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables' };
+      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt' };
       bus.emit('interact', labels[tk] ?? null);
     }
 

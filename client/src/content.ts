@@ -32,6 +32,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
   study: { en: 'Study Room', th: 'ห้องติวหนังสือ' },
   boardgames: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
+  market: { en: 'Night Market', th: 'ตลาดกลางคืน' },
 };
 
 export const PHRASES: Record<ZoneId, Phrase[]> = {
@@ -119,6 +120,15 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { lvl: 2, en: 'Shall we play one more round?', th: 'เล่นอีกรอบไหม', rom: 'lên ìik rôp mǎi', enPron: 'แชล วี เพลย์ วัน มอร์ ราวนด์' },
     { lvl: 2, en: 'How do you play this game?', th: 'เกมนี้เล่นยังไง', rom: 'geem née lên yang-ngai', enPron: 'ฮาว ดู ยู เพลย์ ดิส เกม' },
     { lvl: 3, en: 'I almost lost!', th: 'เกือบแพ้แล้ว', rom: 'gʉ̀ap páe láew', enPron: 'ไอ ออล-โมสท์ ลอสท์' },
+  ],
+  market: [
+    { en: 'Two of these, please.', th: 'ขออันนี้สองไม้', rom: 'kǒr an-níi sǒng mái', enPron: 'ทู ออฟ ดีส พลีส' },
+    { en: 'How much is one pork skewer?', th: 'หมูปิ้งไม้ละเท่าไหร่', rom: 'mǔu-bpîng mái lá tâo-rài', enPron: 'ฮาว มัช อีส วัน พอร์ค สกิว-เวอร์' },
+    { en: 'Sticky rice too, please.', th: 'ขอข้าวเหนียวด้วย', rom: 'kǒr kâao-nǐao dûay', enPron: 'สติก-กี้ ไรซ์ ทู พลีส' },
+    { en: 'Lots of condensed milk, please.', th: 'ใส่นมข้นเยอะๆ', rom: 'sài nom-kôn yə́-yə́', enPron: 'ล็อทส์ ออฟ คอน-เดนสด์ มิลค์ พลีส' },
+    { lvl: 2, en: 'Eat here or take away?', th: 'กินที่นี่หรือกลับบ้าน', rom: 'gin tîi-nîi rʉ̌ʉ glàp bâan', enPron: 'อีท เฮียร์ ออร์ เทค อะ-เวย์' },
+    { lvl: 2, en: 'What is the most popular one?', th: 'อันไหนขายดีที่สุด', rom: 'an nǎi kǎai dii tîi-sùt', enPron: 'วอท อีส เดอะ โมสท์ ป๊อป-ปู-ล่าร์ วัน' },
+    { lvl: 3, en: 'The night market is so lively!', th: 'ตลาดกลางคืนคึกคักจัง', rom: 'dtà-làat glaang-kʉʉn kʉ́k-kák jang', enPron: 'เดอะ ไนท์ มาร์-เก็ท อีส โซ ไลฟ์-ลี่' },
   ],
   canal: [
     { en: 'How much is this?', th: 'อันนี้เท่าไหร่', rom: 'an-née tâo-rài', enPron: 'ฮาว มัช อีส ดิส' },
@@ -219,6 +229,13 @@ export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
     title: ZONE_NAMES.canal,
     body: { en: 'Boats bring fruit from faraway lands. Practise bargaining here!', th: 'เรือนำผลไม้มาจากแดนไกล มาฝึกต่อราคากันที่นี่!' },
   },
+  market: {
+    title: { en: 'Night Market', th: 'ตลาดกลางคืน' },
+    body: {
+      en: 'Opens at dusk! Uncle Chai grills moo ping and Pa Jit makes banana roti. Come hungry, and practise ordering.',
+      th: 'เปิดตอนค่ำ! ลุงชัยปิ้งหมูปิ้ง ป้าจิตทำโรตีกล้วย มาตอนหิวๆ แล้วฝึกสั่งอาหารกัน',
+    },
+  },
   rooms: {
     title: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
     body: {
@@ -245,7 +262,99 @@ export interface Dialog {
 }
 
 /** Dialogues are keyed by the language the player is LEARNING. */
-export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog>> = {
+export const DIALOGS: Record<'noi' | 'ken' | 'lamai' | 'chai' | 'jit', Record<'th' | 'en', Dialog>> = {
+  chai: {
+    th: {
+      name: { en: 'Uncle Chai', th: 'ลุงชัย' },
+      steps: [
+        {
+          npc: { text: 'หมูปิ้งร้อนๆ ครับ ไม้ละสิบบาท', pron: 'mǔu-bpîng rón-rón kráp, mái lá sìp bàat', mean: 'Hot grilled pork! Ten baht a skewer.' },
+          options: [
+            { text: 'ตาคุณ', pron: 'taa kun', mean: 'Your turn.', ok: false },
+            { text: 'ขอสามไม้', pron: 'kǒr sǎam mái', mean: 'Three skewers, please.', ok: true },
+            { text: 'หวานน้อย', pron: 'wǎan nói', mean: 'Less sweet.', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'เอาข้าวเหนียวด้วยไหมครับ', pron: 'ao kâao-nǐao dûay mǎi kráp', mean: 'Would you like sticky rice too?' },
+          options: [
+            { text: 'เอาครับ / ค่ะ ขอข้าวเหนียวด้วย', pron: 'ao kráp / kâ, kǒr kâao-nǐao dûay', mean: 'Yes, sticky rice too, please.', ok: true },
+            { text: 'รุกฆาต', pron: 'rúk-kâat', mean: 'Checkmate!', ok: false },
+            { text: 'ถ่ายรูปกันเถอะ', pron: 'tàai rûup gan tə̀', mean: "Let's take a photo.", ok: false },
+          ],
+        },
+      ],
+      end: { text: 'ทั้งหมดสี่สิบบาทครับ ขอบคุณครับ', pron: 'táng-mòt sìi-sìp bàat kráp, kòp-kun kráp', mean: "That's 40 baht in total. Thank you!" },
+    },
+    en: {
+      name: { en: 'Uncle Chai', th: 'ลุงชัย' },
+      steps: [
+        {
+          npc: { text: 'Hot grilled pork skewers! Ten baht each.', pron: 'ฮอท กริลด์ พอร์ค สกิว-เวอร์ส! เทน บาท อีช', mean: 'หมูปิ้งร้อนๆ ไม้ละสิบบาท' },
+          options: [
+            { text: 'Three skewers, please.', pron: 'ธรี สกิว-เวอร์ส พลีส', mean: 'ขอสามไม้', ok: true },
+            { text: 'Your turn.', pron: 'ยัวร์ เทิร์น', mean: 'ตาคุณ', ok: false },
+            { text: 'Checkmate!', pron: 'เช็ค-เมท', mean: 'รุกฆาต!', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'Would you like sticky rice too?', pron: 'วู้ด ยู ไลค์ สติก-กี้ ไรซ์ ทู', mean: 'เอาข้าวเหนียวด้วยไหม' },
+          options: [
+            { text: 'Less sweet, please.', pron: 'เลส สวีท พลีส', mean: 'หวานน้อย', ok: false },
+            { text: 'Yes, please!', pron: 'เยส พลีส', mean: 'เอาครับ / ค่ะ', ok: true },
+            { text: 'See you later!', pron: 'ซี ยู เล-เทอร์', mean: 'แล้วเจอกัน', ok: false },
+          ],
+        },
+      ],
+      end: { text: "That's forty baht. Enjoy!", pron: 'แดทส์ ฟอร์-ตี้ บาท เอ็น-จอย', mean: 'ทั้งหมดสี่สิบบาท ทานให้อร่อยนะ' },
+    },
+  },
+  jit: {
+    th: {
+      name: { en: 'Pa Jit', th: 'ป้าจิต' },
+      steps: [
+        {
+          npc: { text: 'โรตีกล้วยไข่จ้า อร่อยมาก', pron: 'roh-dtii glûay kài jâa, à-ròi mâak', mean: 'Banana and egg roti! Very tasty.' },
+          options: [
+            { text: 'ไปไหน', pron: 'bpai nǎi', mean: 'Where are you going?', ok: false },
+            { text: 'ถ่ายรูปกันเถอะ', pron: 'tàai rûup gan tə̀', mean: "Let's take a photo.", ok: false },
+            { text: 'ขอหนึ่งอัน', pron: 'kǒr nʉ̀ng an', mean: 'One, please.', ok: true },
+          ],
+        },
+        {
+          npc: { text: 'ใส่นมข้นไหมจ๊ะ', pron: 'sài nom-kôn mǎi já', mean: 'Condensed milk on top?' },
+          options: [
+            { text: 'ใส่เยอะๆ เลย', pron: 'sài yə́-yə́ ləəi', mean: 'Lots, please!', ok: true },
+            { text: 'ไม่ใส่', pron: 'mâi sài', mean: 'No, thanks.', ok: true },
+            { text: 'รุกฆาต', pron: 'rúk-kâat', mean: 'Checkmate!', ok: false },
+          ],
+        },
+      ],
+      end: { text: 'สามสิบบาทจ้า ระวังร้อนนะ', pron: 'sǎam-sìp bàat jâa, rá-wang rón ná', mean: 'Thirty baht. Careful, it is hot!' },
+    },
+    en: {
+      name: { en: 'Pa Jit', th: 'ป้าจิต' },
+      steps: [
+        {
+          npc: { text: 'Banana roti! Fresh and hot.', pron: 'บะ-นา-น่า โร-ตี! เฟรช แอนด์ ฮอท', mean: 'โรตีกล้วย สดๆ ร้อนๆ' },
+          options: [
+            { text: 'Where are you from?', pron: 'แวร์ อาร์ ยู ฟรอม', mean: 'คุณมาจากไหน', ok: false },
+            { text: 'One, please.', pron: 'วัน พลีส', mean: 'ขอหนึ่งอัน', ok: true },
+            { text: 'Good move!', pron: 'กู๊ด มูฟ', mean: 'เดินดีมาก', ok: false },
+          ],
+        },
+        {
+          npc: { text: 'Condensed milk on top?', pron: 'คอน-เดนสด์ มิลค์ ออน ท็อป', mean: 'ราดนมข้นไหม' },
+          options: [
+            { text: 'Yes, lots please!', pron: 'เยส ล็อทส์ พลีส', mean: 'ใส่เยอะๆ เลย', ok: true },
+            { text: 'I won!', pron: 'ไอ วอน', mean: 'ฉันชนะแล้ว', ok: false },
+            { text: 'No, thank you.', pron: 'โน แธงค์ ยู', mean: 'ไม่ใส่ ขอบคุณ', ok: true },
+          ],
+        },
+      ],
+      end: { text: "Thirty baht. Careful, it's hot!", pron: 'เธอร์-ตี้ บาท แคร์-ฟูล อิทส์ ฮอท', mean: 'สามสิบบาท ระวังร้อนนะ' },
+    },
+  },
   lamai: {
     th: {
       name: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
@@ -387,7 +496,7 @@ export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog
 };
 
 /** Who reads each NPC's lines aloud. */
-export const NPC_VOICE: Record<'noi' | 'ken' | 'lamai', VoiceG> = { noi: 'f', ken: 'm', lamai: 'f' };
+export const NPC_VOICE: Record<keyof typeof DIALOGS, VoiceG> = { noi: 'f', ken: 'm', lamai: 'f', chai: 'm', jit: 'f' };
 
 export const NPC_NAMES: Record<NpcId, Bi> = {
   noi: { en: 'Auntie Noi', th: 'ป้าน้อย' },
@@ -395,6 +504,8 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   som: { en: 'Uncle Som the gardener', th: 'ลุงส้ม คนสวน' },
   lamai: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
   fah: { en: 'Nong Fah at the market stall', th: 'น้องฟ้า ร้านของฝาก' },
+  chai: { en: 'Uncle Chai (moo ping)', th: 'ลุงชัย หมูปิ้ง' },
+  jit: { en: 'Pa Jit (roti)', th: 'ป้าจิต โรตี' },
 };
 
 export const COUNTRIES = [

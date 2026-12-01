@@ -1887,3 +1887,63 @@ canvas.lad {
   background: #fff;
   border: 2px solid #8fc46a;
 }
+
+/* ---------- Stage 3: story, travellers, map marks ---------- */
+.story-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  display: flex;
+  justify-content: space-between;
+}
+.story-head em {
+  font-style: normal;
+  opacity: 0.7;
+}
+.story-word {
+  background: #fff7ea;
+  border: 2px dashed #f2c14e;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin: 10px 0;
+}
+.story-word small {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b07a12;
+  text-transform: uppercase;
+}
+.story-reward {
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.story-card {
+  background: #fff7ea;
+  border: 2px solid #f2c14e;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.story-card.done {
+  border-color: #8fc46a;
+  background: #f3fbe9;
+}
+#questTrack div + div {
+  margin-top: 2px;
+}
+.wm-mark {
+  font-size: 16px;
+  z-index: 2;
+  filter: drop-shadow(0 0 3px #fff);
+  animation: markPulse 1.2s ease-in-out infinite;
+}
+@keyframes markPulse {
+  50% { transform: translate(-50%, -50%) scale(1.3); }
+}
+.si-story {
+  font-size: 11px;
+  font-weight: 700;
+  color: #b07a12;
+  line-height: 1.3;
+}

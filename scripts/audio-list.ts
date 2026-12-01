@@ -4,6 +4,8 @@ import { PHRASES, DIALOGS, CARDS, SIGNS, NPC_VOICE } from '../client/src/content
 import { audioKey, spoken, type VoiceG } from '../client/src/audiokey.ts';
 import { WORDS, SPY_PAIRS } from '../shared/words.ts';
 import { CATALOG } from '../client/src/catalog.ts';
+import { LOY_KRATHONG } from '../client/src/storydata.ts';
+import { VISITORS, VISITOR_THANKS } from '../client/src/visitors.ts';
 
 type Lang = 'th' | 'en';
 type Who = 'me' | 'noi' | 'ken' | 'lamai';
@@ -50,6 +52,22 @@ for (const p of SPY_PAIRS)
   for (const w of [p.a, p.b]) {
     add(w.en, 'en');
     add(w.th, 'th');
+  }
+// story quest lines, words and reward; lost travellers' questions and answers
+for (const st of LOY_KRATHONG.steps)
+  for (const l of [...st.lines, st.word]) {
+    add(l.th, 'th');
+    add(l.en, 'en');
+  }
+add(LOY_KRATHONG.reward.item.th, 'th');
+for (const v of [...VISITORS, VISITOR_THANKS]) {
+  add(v.th, 'th');
+  add(v.en, 'en');
+}
+for (const v of VISITORS)
+  for (const c of v.choices) {
+    add(c.th, 'th');
+    add(c.en, 'en');
   }
 for (const i of CATALOG) {
   add(i.en, 'en');

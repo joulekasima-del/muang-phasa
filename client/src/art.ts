@@ -378,6 +378,39 @@ const SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 58, 1, 4, 5, '#9ccf6a');
     },
   ],
+  // Night market cart: by day covered with a cloth and a sign; at night open with its food
+  nightstall: [44, 40, (c) => marketCart(c, null)],
+  nightstall_moo: [44, 40, (c) => marketCart(c, 'moo')],
+  nightstall_roti: [44, 40, (c) => marketCart(c, 'roti')],
+  stringlights: [
+    112,
+    14,
+    (c) => {
+      // a sagging wire of coloured bulbs across the market
+      const cols = ['#ffd45c', '#ff8a5c', '#9be37a', '#7ac8ff', '#ff7ab8'];
+      for (let x = 0; x < 112; x++) {
+        const y = 3 + Math.round(6 * Math.sin((Math.PI * (x % 56)) / 56));
+        rect(c, x, y, 1, 1, '#3a2618');
+        if (x % 7 === 3) {
+          rect(c, x - 1, y + 1, 3, 3, cols[(x / 7) % cols.length | 0]);
+          rect(c, x, y + 1, 1, 1, '#ffffff');
+        }
+      }
+    },
+  ],
+  krathong: [
+    16,
+    12,
+    (c) => {
+      // banana-leaf krathong with a lotus, marigolds and a candle
+      oval(c, 8, 9, 7, 2.5, '#3f7d2f');
+      oval(c, 8, 8, 6, 2, '#5aa03f');
+      for (let i = 0; i < 6; i++) rect(c, 3 + i * 2, 5 + (i % 2), 2, 2, i % 2 ? '#f2c14e' : '#f48fb1');
+      rect(c, 7, 2, 2, 4, '#fdf6e3');
+      rect(c, 7, 0, 2, 2, '#ffb35c');
+      rect(c, 8, 0, 1, 1, '#fff1b0');
+    },
+  ],
   shopstall: [
     52,
     46,
@@ -728,6 +761,49 @@ export function drawChar(c: C, ox: number, oy: number, dir: number, frame: numbe
 
 type Px = (x: number, y: number, w: number, h: number, col: string) => void;
 
+/** A small night market cart (44x40). `food` null = closed for the day. */
+function marketCart(c: C, food: 'moo' | 'roti' | null) {
+  oval(c, 22, 37, 20, 3, 'rgba(40,25,10,0.25)');
+  rect(c, 4, 10, 2, 26, '#6e4528');
+  rect(c, 38, 10, 2, 26, '#6e4528');
+  const roof = food === 'moo' ? '#c9483b' : '#2f8f83';
+  if (food) {
+    for (let i = 0; i < 11; i++) rect(c, 1 + i * 4, 4, 4, 7, i % 2 ? '#fdf6e3' : roof);
+    rect(c, 0, 3, 44, 2, shade(roof, -0.25));
+    // a glowing bulb
+    rect(c, 21, 11, 2, 3, '#3a2618');
+    rect(c, 20, 14, 4, 3, '#fff1b0');
+  } else {
+    rect(c, 0, 4, 44, 7, '#8a7a66'); // rolled-up canvas
+    rect(c, 0, 4, 44, 2, '#a89880');
+  }
+  rect(c, 2, 24, 40, 12, '#a86a3d'); // counter
+  rect(c, 2, 24, 40, 3, '#c08552');
+  for (let x = 6; x < 40; x += 8) rect(c, x, 28, 1, 8, '#8a5634');
+  if (!food) {
+    rect(c, 3, 17, 38, 9, '#d9cbb0'); // cloth over the counter
+    for (let x = 4; x < 40; x += 5) rect(c, x, 17, 1, 9, '#c9b896');
+    rect(c, 14, 19, 16, 5, '#fdf6e3'); // "closed" card
+    rect(c, 16, 21, 12, 1, '#5b3a29');
+    return;
+  }
+  if (food === 'moo') {
+    rect(c, 8, 20, 28, 4, '#3a2618'); // grill
+    for (let x = 9; x < 35; x += 3) {
+      rect(c, x, 15, 1, 6, '#e3c27a'); // skewers
+      rect(c, x - 1, 16, 3, 3, '#a8452c');
+    }
+    rect(c, 10, 22, 24, 1, '#ff8a3c'); // embers
+  } else {
+    oval(c, 22, 22, 11, 2.5, '#5b5b5b'); // hot plate
+    oval(c, 22, 21, 7, 1.8, '#f2d28e'); // roti
+    rect(c, 19, 20, 6, 1, '#e8b85c');
+    rect(c, 8, 17, 4, 6, '#f2c14e'); // bananas
+    rect(c, 32, 16, 3, 7, '#fdf6e3'); // condensed milk
+    rect(c, 32, 16, 3, 2, '#c9483b');
+  }
+}
+
 /** Hats and accessories from the market shop, drawn over the character. */
 function drawWear(P: Px, look: Look, dir: number, s: number) {
   const side = dir === 1 || dir === 2;
@@ -769,6 +845,18 @@ function drawWear(P: Px, look: Look, dir: number, s: number) {
       if (front) {
         P(7, 14 + s, 2, 1, '#c9483b');
         P(7, 15 + s, 2, 2, '#f2c14e');
+      }
+      break;
+    case 6: // a red paper lantern held in the hand (Loy Krathong story reward)
+      if (back) break;
+      if (side) {
+        P(6, 15 + s, 1, 2, '#3a2618');
+        P(5, 17 + s, 3, 3, '#e8553e');
+        P(6, 18 + s, 1, 1, '#ffd45c');
+      } else {
+        P(13, 13 + s, 1, 3, '#3a2618');
+        P(12, 16 + s, 3, 3, '#e8553e');
+        P(13, 17 + s, 1, 1, '#ffd45c');
       }
       break;
     case 5: // backpack
