@@ -31,6 +31,13 @@ const S = {
   switchLang: { en: 'Time to switch languages!', th: 'ได้เวลาสลับภาษาแล้ว!' },
   drewCard: { en: 'drew a card', th: 'จั่วการ์ด' },
   watch: { en: 'Watch', th: 'ดู' },
+  mapTitle: { en: 'Town map', th: 'แผนที่เมือง' },
+  youAreHere: { en: 'You', th: 'คุณ' },
+  otherPlayers: { en: 'Other players', th: 'ผู้เล่นคนอื่น' },
+  shopkeepers: { en: 'Shopkeepers', th: 'คนขายของ' },
+  youAreInside: { en: 'You are inside', th: 'ตอนนี้คุณอยู่ใน' },
+  goThere: { en: 'Go there', th: 'ไปที่นี่' },
+  peopleHere: { en: 'here now', th: 'คนอยู่ที่นี่ตอนนี้' },
   noVoice: { en: "This device has no voice for that language, so it can't read it aloud.", th: 'อุปกรณ์นี้ไม่มีเสียงอ่านสำหรับภาษานี้ จึงอ่านออกเสียงไม่ได้' },
   tabToday: { en: 'Today', th: 'วันนี้' },
   tabReview: { en: 'Review', th: 'ทบทวน' },
@@ -156,6 +163,7 @@ const S = {
   help5: { en: 'Read signs and talk to shopkeepers (E / Space) to practise.', th: 'อ่านป้ายและคุยกับคนขายของ (ปุ่ม E / Space) เพื่อฝึกภาษา' },
   help7: { en: 'Tap 😊 (or keys 1–8) for emotes like 🙏 wai, ❓ "say again?" and 🐢 "slower, please".', th: 'แตะ 😊 (หรือปุ่ม 1–8) เพื่อส่งอีโมต เช่น 🙏 ไหว้, ❓ "พูดอีกที" และ 🐢 "ช้าๆ หน่อย"' },
   help8: { en: 'Tap another player to mute or block them.', th: 'แตะผู้เล่นคนอื่นเพื่อปิดเสียงหรือบล็อก' },
+  help9: { en: 'Open the town map with 🗺️ (or Tab) and tap a place to travel there.', th: 'เปิดแผนที่เมืองด้วย 🗺️ (หรือปุ่ม Tab) แล้วแตะสถานที่เพื่อไปที่นั่น' },
   help6: { en: 'Tap me (the bird) for phrases, your notebook and daily quests.', th: 'แตะฉัน (นก) เพื่อดูประโยค สมุดจด และภารกิจประจำวัน' },
 } satisfies Record<string, { en: string; th: string }>;
 

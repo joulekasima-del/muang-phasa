@@ -11,6 +11,7 @@ import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
+import { openWorldMap } from './worldmap';
 
 import { esc } from './util';
 
@@ -247,7 +248,7 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
         return `<ul class="tips">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
       }
       case 'help':
-        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help7', 'help8', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
+        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help7', 'help8', 'help9', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
     }
   };
   const render = () => {
@@ -727,6 +728,7 @@ export function initUI(a: App) {
       <div class="chip" id="zoneChip"></div>
       <div class="chip" id="netChip"></div>
       <div class="grow"></div>
+      <button class="round" id="btnMap" title="Map (Tab)">🗺️</button>
       <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
       <button class="round" id="btnSettings" title="Settings">⚙️</button>
     </div>
@@ -742,6 +744,18 @@ export function initUI(a: App) {
     </div>`;
 
   $('#btnGuide').addEventListener('click', () => openGuide());
+  let closeMap: (() => void) | null = null;
+  const toggleMap = () => {
+    if (closeMap && !$('#modal').hidden) {
+      closeMap();
+      closeMap = null;
+      return;
+    }
+    if (app.modalOpen) return;
+    closeMap = openWorldMap(app, openModal) ?? null;
+  };
+  $('#btnMap').addEventListener('click', toggleMap);
+  bus.on('toggleMap', toggleMap);
   $('#btnSettings').addEventListener('click', openSettings);
   $('#btnAction').addEventListener('click', () => bus.emit('action'));
   $('#btnVoice').addEventListener('click', async () => {

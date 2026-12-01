@@ -49,7 +49,7 @@ Ideas collected for later. Nothing here is built yet.
   - the floating market's history
 - Recurring characters (Khun Thong, Auntie Noi, Chef Ken, Auntie Lamai, Uncle Som) with small story arcs and seasonal festivals, such as Songkran water fights and Loy Krathong lanterns on the canal.
 
-## 2. World map
+## 2. World map ✅ (built: 🗺️ button / Tab)
 
 - A **map screen** (button in the top bar, or key `M`/`Tab`) that shows the whole town: every area, the Lantern Houses, the market and farms.
 - **"You are here"** marker for the player, and optionally friends or other players.

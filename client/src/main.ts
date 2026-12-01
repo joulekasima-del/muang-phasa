@@ -39,6 +39,8 @@ async function start() {
     chess: new Map(),
     safety: loadSafety(),
     player: () => undefined,
+    mapInfo: () => null,
+    travel: () => {},
   };
   app.sound.setMusic(settings.music, settings.musicVol);
   app.sound.setSfx(settings.sfx);

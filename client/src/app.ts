@@ -4,6 +4,13 @@ import type { Voice } from './voice';
 import type { Sound } from './sound';
 import type { Profile, Settings, Safety } from './storage';
 import type { ChessState, Lang, PlayerInfo } from '../../shared/protocol';
+import type { World, RoomId } from './map';
+
+export interface MapInfo {
+  world: World;
+  me: { x: number; y: number; room: RoomId | null };
+  others: { x: number; y: number; room: RoomId | null }[];
+}
 
 /** Event bus between the game scene and the DOM interface. */
 export const bus = new Phaser.Events.EventEmitter();
@@ -25,6 +32,10 @@ export interface App {
   chess: Map<string, ChessState>;
   /** Current info for another player (filled in by the scene). */
   player: (id: string) => PlayerInfo | undefined;
+  /** Everything the world map needs, read live (filled in by the scene). */
+  mapInfo: () => MapInfo | null;
+  /** Jump to a spot in town (world map "Go there"). */
+  travel: (x: number, y: number) => void;
   /** Mutes and blocks (by pid). */
   safety: Safety;
 }

@@ -240,12 +240,13 @@ export class WorldScene extends Phaser.Scene {
 
     // Keyboard
     const kb = this.input.keyboard!;
-    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,M,G,V') as Record<string, Phaser.Input.Keyboard.Key>;
+    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,M,G,V,TAB') as Record<string, Phaser.Input.Keyboard.Key>;
     kb.on('keydown-E', () => this.action());
     kb.on('keydown-SPACE', () => this.action());
     kb.on('keydown-ENTER', () => this.action());
     kb.on('keydown-M', () => !this.app.modalOpen && bus.emit('toggleMute'));
     kb.on('keydown-G', () => !this.app.modalOpen && bus.emit('openGuide'));
+    kb.on('keydown-TAB', () => bus.emit('toggleMap'));
     kb.on('keydown-V', () => this.app.voice.setPttHeld(true));
     kb.on('keyup-V', () => this.app.voice.setPttHeld(false));
 
@@ -257,6 +258,24 @@ export class WorldScene extends Phaser.Scene {
       this.app.net.send({ t: 'status', muted: this.me.info.muted, voice: this.me.info.voice });
     });
     this.app.player = (id) => this.others.get(id)?.info;
+    this.app.mapInfo = () => ({
+      world: this.world,
+      me: { x: this.me.info.x, y: this.me.info.y, room: roomAt(this.me.info.x, this.me.info.y)?.id ?? null },
+      others: [...this.others.values()]
+        .filter((a) => !a.hidden)
+        .map((a) => ({ x: a.info.x, y: a.info.y, room: roomAt(a.info.x, a.info.y)?.id ?? null })),
+    });
+    this.app.travel = (x, y) => {
+      if (this.me.info.table) this.standUp(true);
+      // land on the nearest walkable spot
+      for (let r = 0; r < 64; r += 4)
+        for (const [dx, dy] of [[0, r], [r, 0], [-r, 0], [0, -r], [r, r], [-r, r]]) {
+          if (!this.collides(x + dx, y + dy)) {
+            this.teleport(x + dx, y + dy, 0);
+            return;
+          }
+        }
+    };
     // Emotes: mine (from the picker or keys 1-8) and other people's
     const emoteText = (e: number) => {
       const em = EMOTES[e];

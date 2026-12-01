@@ -28,6 +28,7 @@ and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you al
 - **Atmosphere**: a shared day–night cycle (one town day = 40 minutes) with sunsets, glowing lanterns and windows, and fireflies; gentle pentatonic background music and sounds (footsteps by ground type, canal water, birds, crickets, effects), all synthesised in the browser, with settings to turn them off.
 - **Safety**: tap any player to see their card, then mute them (you stop hearing them) or block them (you can't see or hear each other). Mutes and blocks are remembered per browser and can be undone in Settings.
 - **Emotes** (😊 button or keys 1–8): 🙏 wai, 👋, 😂, ❤️, 👍, 🤔, ❓ "Say again?" and 🐢 "Slower, please", shown in the viewer's own language.
+- **Town map** (🗺️ button or Tab): the whole town drawn from the real map, bilingual place names, a live "you are here" marker, other players, shopkeepers, and **Go there** to travel to any place or Lantern House.
 - **Desktop and mobile**: keyboard (WASD / arrows, E to interact, M mute, G guide, hold V for push-to-talk) or a touch joystick (drag anywhere).
 
 All art is placeholder pixel art drawn in code (`client/src/art.ts`), so it can be swapped for real art later.

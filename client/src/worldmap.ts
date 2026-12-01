@@ -1,0 +1,275 @@
+// The world map: the whole town drawn small from the real tile map, with
+// bilingual place names, "you are here", other players, and "Go there".
+
+import type { App, MapInfo } from './app';
+import { TILE, TS } from './art';
+import { OUT_W, MAP_H, ZONES, ROOMS, type ZoneId, type RoomId } from './map';
+import { ZONE_NAMES } from './content';
+import { t, bi, getUiLang } from './i18n';
+import { esc } from './util';
+
+const TILE_COLORS: Record<number, string> = {
+  [TILE.GRASS]: '#7cb35b',
+  [TILE.GRASS2]: '#76ad55',
+  [TILE.FLOWERS]: '#86bd63',
+  [TILE.PATH]: '#d6c39c',
+  [TILE.WATER]: '#4fa3c7',
+  [TILE.WATER_EDGE]: '#4596bb',
+  [TILE.WOOD]: '#b7794a',
+  [TILE.SAND]: '#e3cf98',
+  [TILE.STONE]: '#ece5d4',
+  [TILE.DIRT]: '#b08a62',
+};
+const ROOF = ['#c9483b', '#2f8f83', '#8e6cc0', '#e8834a'];
+const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭' };
+const PLACE_ICON: Partial<Record<ZoneId, string>> = {
+  plaza: '🌳',
+  garden: '🪷',
+  tea: '🍵',
+  chess: '♟️',
+  ramen: '🍜',
+  canal: '🛶',
+  houses: '🏮',
+};
+
+type Place = { id: ZoneId; cx: number; cy: number; go: { x: number; y: number } };
+
+// Where "Go there" lands you (in tiles): an open spot inside each place.
+const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
+  plaza: [32, 24.5],
+  garden: [12.5, 13.5],
+  tea: [48.5, 12.6],
+  chess: [13.5, 27.6],
+  ramen: [50, 31.6],
+  canal: [30, 38.5],
+  houses: [31.5, 9.6],
+};
+
+// Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
+const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
+  garden: [11.5, 13.4],
+  tea: [49.5, 12.8],
+  houses: [31.5, 11.2],
+  plaza: [32, 27.6],
+  chess: [14, 35.4],
+  ramen: [50.5, 35.4],
+  canal: [32, 41.6],
+};
+
+function places(info: MapInfo): Place[] {
+  const out: Place[] = [];
+  for (const z of ZONES) {
+    const [x, y, w, h] = z.rect;
+    const go = GO_AT[z.id];
+    const at = LABEL_AT[z.id];
+    out.push({
+      id: z.id,
+      cx: (at ? at[0] : x + w / 2) * TS,
+      cy: (at ? at[1] : y + h / 2) * TS,
+      go: go ? { x: go[0] * TS, y: go[1] * TS } : { x: (x + w / 2) * TS, y: (y + h / 2) * TS },
+    });
+  }
+  return out;
+}
+
+/** Draws the town (ground + buildings + trees) once; `s` = pixels per tile. */
+function drawStatic(info: MapInfo, s: number, dpr: number) {
+  const cv = document.createElement('canvas');
+  cv.width = OUT_W * s * dpr;
+  cv.height = MAP_H * s * dpr;
+  const c = cv.getContext('2d')!;
+  c.scale(dpr, dpr);
+  const { ground } = info.world;
+  for (let y = 0; y < MAP_H; y++)
+    for (let x = 0; x < OUT_W; x++) {
+      c.fillStyle = TILE_COLORS[ground[y][x]] ?? '#7cb35b';
+      c.fillRect(x * s, y * s, s + 0.5, s + 0.5);
+    }
+  const P = (px: number) => (px / TS) * s; // world px → map px
+  const dot = (x: number, y: number, r: number, col: string) => {
+    c.fillStyle = col;
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+  };
+  for (const d of info.world.decos) {
+    const x = P(d.x),
+      y = P(d.y);
+    if (x > OUT_W * s) continue;
+    switch (d.key) {
+      case 'tree':
+        dot(x, y - s * 0.9, s * 0.95, '#4b873c');
+        break;
+      case 'tree2':
+        dot(x, y - s * 0.9, s * 0.9, '#5c9e46');
+        dot(x - s * 0.3, y - s * 1.1, s * 0.18, '#fff7ea');
+        break;
+      case 'spirit':
+        dot(x, y - s * 1.8, s * 2, '#3f7a39');
+        dot(x - s * 0.5, y - s * 2.2, s * 0.9, '#66ad55');
+        break;
+      case 'chedi':
+        c.fillStyle = '#fffaf0';
+        c.fillRect(x - s, y - s * 2, s * 2, s * 2);
+        dot(x, y - s * 2.4, s * 0.6, '#f2c14e');
+        break;
+      case 'teacounter':
+      case 'ramencart':
+        c.fillStyle = d.key === 'ramencart' ? '#d9443a' : '#8a5a35';
+        c.fillRect(x - s * 2, y - s * 1.4, s * 4, s * 1.2);
+        break;
+      case 'lantern':
+        dot(x, y - s * 0.6, Math.max(1, s * 0.22), '#ffb35c');
+        break;
+      case 'boat':
+        c.fillStyle = '#7a4e2d';
+        c.fillRect(x - s * 1.3, y - s * 0.6, s * 2.6, s * 0.5);
+        break;
+      case 'pillar':
+        c.fillStyle = '#a8322d';
+        c.fillRect(x - s * 0.3, y - s * 0.6, s * 0.6, s * 0.6);
+        break;
+      default:
+        if (d.key.startsWith('house')) {
+          const i = Number(d.key.slice(5));
+          c.fillStyle = '#b7794a';
+          c.fillRect(x - s * 1.5, y - s * 2, s * 3, s * 2);
+          c.fillStyle = ROOF[i] ?? '#c9483b';
+          c.beginPath();
+          c.moveTo(x - s * 1.8, y - s * 1.8);
+          c.lineTo(x, y - s * 3.6);
+          c.lineTo(x + s * 1.8, y - s * 1.8);
+          c.fill();
+        }
+    }
+  }
+  for (const tb of info.world.tables) {
+    if (P(tb.x) > OUT_W * s) continue;
+    dot(P(tb.x), P(tb.y), s * 0.45, tb.kind === 'chess' ? '#3a2618' : '#8a5634');
+  }
+  return cv;
+}
+
+export function openWorldMap(app: App, openModal: (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void }) {
+  const info = app.mapInfo();
+  if (!info) return;
+  const vw = Math.min(window.innerWidth, 720) - 52;
+  const vh = window.innerHeight - 250;
+  // pixels per tile (can be fractional so the map fills small phone screens)
+  const s = Math.max(3, Math.min(vw / OUT_W, vh / MAP_H, 11));
+  const W = Math.round(OUT_W * s),
+    H = Math.round(MAP_H * s);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const learning = app.learning;
+  const other = getUiLang() === 'th' ? 'en' : 'th';
+  const P = (px: number) => (px / TS) * s;
+  const list = places(info);
+
+  const label = (p: Place) => {
+    const name = ZONE_NAMES[p.id];
+    return `<button class="wm-place" data-place="${p.id}" style="left:${P(p.cx)}px;top:${P(p.cy)}px">
+      <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}</span><small lang="${other}">${esc(name[other])}</small></button>`;
+  };
+  const rooms = ROOMS.map(
+    (r) => `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,
+  ).join('');
+  const npcs = info.world.npcs.map((n) => `<span class="wm-npc" style="left:${P(n.x)}px;top:${P(n.y) - s}px">${NPC_ICON[n.id] ?? '🙂'}</span>`).join('');
+
+  const { body, close } = openModal(
+    `<div class="wm">
+      <h3>🗺️ ${t('mapTitle')} <small class="sub">${esc(bi(ZONE_NAMES.town))} · ${esc(ZONE_NAMES.town[other])}</small></h3>
+      <div class="wm-frame" style="width:${W}px;height:${H}px">
+        <canvas class="wm-static" style="width:${W}px;height:${H}px"></canvas>
+        <canvas class="wm-live" style="width:${W}px;height:${H}px"></canvas>
+        ${npcs}${rooms}${list.map(label).join('')}
+        <div class="wm-you"></div>
+      </div>
+      <div class="wm-info"></div>
+      <div class="wm-legend"><span><i class="me"></i> ${t('youAreHere')}</span><span><i class="pl"></i> ${t('otherPlayers')}</span><span>🍵 🍜 🥭 🌱 ${t('shopkeepers')}</span></div>
+    </div>`,
+    () => clearInterval(timer),
+  );
+  void learning;
+
+  // keep every label fully inside the map
+  body.querySelectorAll<HTMLElement>('.wm-place').forEach((el) => {
+    const half = el.offsetWidth / 2 + 3;
+    const left = parseFloat(el.style.left);
+    el.style.left = `${Math.max(half, Math.min(W - half, left))}px`;
+    const halfH = el.offsetHeight / 2 + 2;
+    el.style.top = `${Math.max(halfH, Math.min(H - halfH, parseFloat(el.style.top)))}px`;
+  });
+
+  const stat = body.querySelector<HTMLCanvasElement>('.wm-static')!;
+  stat.width = W * dpr;
+  stat.height = H * dpr;
+  stat.getContext('2d')!.drawImage(drawStatic(info, s, dpr), 0, 0);
+
+  const live = body.querySelector<HTMLCanvasElement>('.wm-live')!;
+  live.width = W * dpr;
+  live.height = H * dpr;
+  const lc = live.getContext('2d')!;
+  lc.scale(dpr, dpr);
+  const you = body.querySelector<HTMLElement>('.wm-you')!;
+  const infoBox = body.querySelector<HTMLElement>('.wm-info')!;
+
+  // Someone inside a Lantern House is shown at that house's door.
+  const doorOf = (room: RoomId | null) => ROOMS.find((r) => r.id === room)?.door;
+  const where = (p: { x: number; y: number; room: RoomId | null }) => {
+    const d = doorOf(p.room);
+    return d ? { x: d.x, y: d.y - 20 } : p;
+  };
+
+  const drawLive = () => {
+    const now = app.mapInfo();
+    if (!now) return;
+    lc.clearRect(0, 0, W, H);
+    for (const o of now.others) {
+      const p = where(o);
+      lc.fillStyle = '#ffffff';
+      lc.strokeStyle = '#3a2618';
+      lc.lineWidth = 1.5;
+      lc.beginPath();
+      lc.arc(P(p.x), P(p.y), Math.max(2.5, s * 0.45), 0, Math.PI * 2);
+      lc.fill();
+      lc.stroke();
+    }
+    const me = where(now.me);
+    you.style.left = `${P(me.x)}px`;
+    you.style.top = `${P(me.y)}px`;
+    if (now.me.room && !infoBox.dataset.sel) {
+      infoBox.innerHTML = `🏮 ${t('youAreInside')} <b>${esc(bi(ZONE_NAMES[now.me.room]))}</b>`;
+    }
+  };
+  drawLive();
+  const timer = window.setInterval(drawLive, 250);
+
+  const select = (title: string, sub: string, go: { x: number; y: number }, count: number) => {
+    infoBox.dataset.sel = '1';
+    infoBox.innerHTML = `<div class="wm-sel"><div><b>${esc(title)}</b> <small class="sub">${esc(sub)}</small>
+      ${count ? `<div class="tp-help">👥 ${count} ${t('peopleHere')}</div>` : ''}</div>
+      <button class="primary small" data-go>🚶 ${t('goThere')}</button></div>`;
+    infoBox.querySelector('[data-go]')!.addEventListener('click', () => {
+      app.travel(go.x, go.y);
+      close();
+    });
+  };
+
+  body.querySelector('.wm-frame')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const now = app.mapInfo()!;
+    if (b.dataset.place) {
+      const p = list.find((x) => x.id === b.dataset.place)!;
+      const z = ZONES.find((x) => x.id === p.id)!;
+      const [zx, zy, zw, zh] = z.rect;
+      const count = now.others.filter((o) => !o.room && o.x >= zx * TS && o.x < (zx + zw) * TS && o.y >= zy * TS && o.y < (zy + zh) * TS).length;
+      select(bi(ZONE_NAMES[p.id]), ZONE_NAMES[p.id][other], p.go, count);
+    } else if (b.dataset.room) {
+      const r = ROOMS.find((x) => x.id === b.dataset.room)!;
+      const count = now.others.filter((o) => o.room === r.id).length;
+      select(bi(ZONE_NAMES[r.id]), ZONE_NAMES[r.id][other], { x: r.door.x, y: r.door.y + 6 }, count);
+    }
+  });
+  return close;
+}
