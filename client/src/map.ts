@@ -119,6 +119,8 @@ export interface World {
   signs: Sign[];
   npcs: Npc[];
   boards: { x: number; y: number }[]; // Board Game Sala lobby boards
+  /** Warm pools of light that switch on at night (outdoor tables and stalls). */
+  lights: { x: number; y: number; scale: number }[];
   spawn: { x: number; y: number };
 }
 
@@ -534,7 +536,17 @@ export function buildWorld(): World {
     [38, 36, 'tree'],
   ].forEach(([x, y, k]) => tree(x as number, y as number, k as 'tree' | 'tree2'));
 
+  // --- Night lights: a warm pool over every outdoor table and chess table, and at each stall
+  const lights: World['lights'] = [];
+  for (const t of tables) if (t.kind === 'round' || t.kind === 'chess') lights.push({ x: t.x, y: t.y + 2, scale: t.kind === 'chess' ? 1.7 : 2 });
+  lights.push({ x: 48 * TS, y: 6 * TS - 6, scale: 2.4 }); // Auntie Noi's tea counter
+  lights.push({ x: 49.5 * TS, y: 4 * TS + 20, scale: 3 }); // under the tea sala roof
+  lights.push({ x: cx(50), y: 30 * TS - 8, scale: 2.4 }); // Chef Ken's ramen cart
+  lights.push({ x: cx(22) + 8, y: bottom(38) - 8, scale: 2.2 }); // Auntie Lamai's fruit stall
+  lights.push({ x: 14 * TS, y: 26 * TS + 20, scale: 3 }); // under the chess pavilion roof
+
   return {
+    lights,
     ground,
     blocked,
     decos,

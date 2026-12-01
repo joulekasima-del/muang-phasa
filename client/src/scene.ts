@@ -168,6 +168,8 @@ export class WorldScene extends Phaser.Scene {
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
     }
+    // Lights at tables and stalls: dark by day, warm at night
+    for (const l of w.lights) this.atmo.addGlow(l.x, l.y, l.scale, 0);
     // Tables and their seats
     for (const t of w.tables) {
       for (const s of t.seats) {
