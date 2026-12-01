@@ -1511,3 +1511,33 @@ canvas.lad {
   border-radius: 50%;
   margin-right: 4px;
 }
+
+/* ---------- Thai karaoke (English speakers see it first, Thai alphabet second) ---------- */
+.kara {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
+}
+.p-script {
+  font-size: 14px;
+  color: var(--brown2);
+}
+.flash .p-script {
+  font-size: 17px;
+}
+.th-line {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+.th-line .th-script {
+  font-size: 0.78em;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.opt .kara {
+  font-weight: 700;
+}
+.opt small[lang='th'] {
+  font-style: normal;
+}

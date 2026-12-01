@@ -1,14 +1,21 @@
 // Lists every sentence the game can read aloud, as JSON:
 //   node --experimental-strip-types scripts/audio-list.ts > list.json
-import { PHRASES, DIALOGS, CARDS, SIGNS } from '../client/src/content.ts';
-import { audioKey, speakable } from '../client/src/audiokey.ts';
+import { PHRASES, DIALOGS, CARDS, SIGNS, NPC_VOICE } from '../client/src/content.ts';
+import { audioKey, spoken, type VoiceG } from '../client/src/audiokey.ts';
 import { WORDS, SPY_PAIRS } from '../shared/words.ts';
 
 type Lang = 'th' | 'en';
-const out = new Map<string, { key: string; lang: Lang; text: string }>();
-const add = (text: string, lang: Lang) => {
-  const key = audioKey(text, lang);
-  out.set(key, { key, lang, text: speakable(text) });
+type Who = 'me' | 'noi' | 'ken' | 'lamai';
+const out = new Map<string, { key: string; lang: Lang; g: VoiceG; who: Who; text: string }>();
+/**
+ * Records a sentence in both a man's and a woman's voice (the player's own lines),
+ * or, for an NPC's line, in that NPC's voice only.
+ */
+const add = (text: string, lang: Lang, npc?: Exclude<Who, 'me'>) => {
+  for (const g of npc ? [NPC_VOICE[npc]] : (['m', 'f'] as VoiceG[])) {
+    const key = audioKey(text, lang, g);
+    if (!out.has(key) || npc) out.set(key, { key, lang, g, who: npc ?? 'me', text: spoken(text, g) });
+  }
 };
 
 for (const list of Object.values(PHRASES))
@@ -16,14 +23,15 @@ for (const list of Object.values(PHRASES))
     add(p.th, 'th');
     add(p.en, 'en');
   }
-for (const byLang of Object.values(DIALOGS))
+for (const [id, byLang] of Object.entries(DIALOGS))
   for (const lang of ['th', 'en'] as Lang[]) {
     const d = byLang[lang];
+    const npc = id as keyof typeof NPC_VOICE; // NPC lines: the NPC's own voice
     for (const s of d.steps) {
-      add(s.npc.text, lang);
+      add(s.npc.text, lang, npc);
       for (const o of s.options) add(o.text, lang);
     }
-    add(d.end.text, lang);
+    add(d.end.text, lang, npc);
   }
 for (const c of CARDS) {
   add(c.en, 'en');

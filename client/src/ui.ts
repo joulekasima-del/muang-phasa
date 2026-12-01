@@ -4,11 +4,12 @@
 import { bus, type App } from './app';
 import { t, bi, setUiLang, getUiLang, type StrKey } from './i18n';
 import { birdDataUrl, drawCharPreview } from './art';
-import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES, LEVEL_OF, LEVEL_ICON, phraseLevel, wordOfTheDay, type Phrase, type Dialog } from './content';
+import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, NPC_VOICE, ZONE_NAMES, EMOTES, COUNTRIES, LEVEL_OF, LEVEL_ICON, phraseLevel, wordOfTheDay, type Phrase, type Dialog } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
-import { speak, chime } from './speech';
+import { speak, chime, setMyVoice } from './speech';
+import { setReader, thaiHtml, th as thR, romOf } from './thai';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
@@ -40,14 +41,15 @@ function phraseHtml(id: string, compact = false) {
   const p = phraseById(id);
   if (!p) return '';
   const learnTh = app.learning === 'th';
-  const main = learnTh ? p.th : p.en;
-  const pron = learnTh ? p.rom : p.enPron;
-  const mean = learnTh ? p.en : p.th;
+  const mean = learnTh ? p.en : thR(p.th);
   const saved = loadNotebook().includes(id);
+  // English speakers: Thai karaoke first, Thai alphabet second. Thai speakers: English + Thai-script reading.
+  const head = learnTh
+    ? `<div class="p-main kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
+    : `<div class="p-main" lang="en">${esc(p.en)}</div>${app.settings.pron ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}`;
   return `<div class="phrase${compact ? ' compact' : ''}">
     <div class="p-text">
-      <div class="p-main" lang="${app.learning}">${esc(main)}</div>
-      ${app.settings.pron ? `<div class="p-pron">${esc(pron)}</div>` : ''}
+      ${head}
       <div class="p-mean"><span class="lvl" title="level">${LEVEL_ICON[phraseLevel(p)]}</span> ${esc(mean)}</div>
     </div>
     <div class="p-actions">
@@ -214,12 +216,16 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
         return `${starter ? `<p class="tp-help">${t('starterDeck')}</p>` : ''}
           <div class="flash">
             <div class="flash-count">${queue.length} ${t('cardsLeft')}</div>
-            <div class="p-main big" lang="${app.learning}">${esc(learnTh ? p.th : p.en)}</div>
+            ${
+              learnTh
+                ? `<div class="p-main big kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
+                : `<div class="p-main big" lang="en">${esc(p.en)}</div>`
+            }
             <button class="icon" data-say="${id}">🔊</button>
             ${
               revealed
-                ? `${app.settings.pron ? `<div class="p-pron">${esc(learnTh ? p.rom : p.enPron)}</div>` : ''}
-                   <div class="flash-mean">${esc(learnTh ? p.en : p.th)}</div>
+                ? `${app.settings.pron && !learnTh ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}
+                   <div class="flash-mean">${esc(learnTh ? p.en : thR(p.th))}</div>
                    <div class="flash-btns"><button class="ghost" data-flash="again">${t('flashAgain')}</button><button class="primary small" data-flash="good">${t('flashGood')}</button></div>`
                 : `<div class="flash-btns"><button class="primary small" data-flash="show">${t('showAnswer')}</button></div>`
             }
@@ -328,17 +334,24 @@ function openNpc(id: NpcId) {
   let step = 0;
   let feedback = '';
   const { body } = openModal('');
+  const learnTh = app.learning === 'th';
+  const npcVoice = NPC_VOICE[id];
+  // Thai learners: karaoke first, Thai alphabet second. NPC lines keep the NPC's own ครับ / ค่ะ.
   const lineHtml = (l: { text: string; pron: string; mean: string }) => `
-    <div class="line"><div class="p-main" lang="${app.learning}">${esc(l.text)}
-      <button class="icon" data-speak="${esc(l.text)}" data-lang="${app.learning}">🔊</button></div>
-      ${app.settings.pron ? `<div class="p-pron">${esc(l.pron)}</div>` : ''}
+    <div class="line">${
+      learnTh
+        ? `<div class="p-main kara">${esc(romOf(l.text, l.pron)!)} <button class="icon" data-speak="${esc(l.text)}" data-npc>🔊</button></div>
+           ${app.settings.pron ? `<div class="p-script" lang="th">${esc(l.text)}</div>` : ''}`
+        : `<div class="p-main" lang="en">${esc(l.text)} <button class="icon" data-speak="${esc(l.text)}" data-npc>🔊</button></div>
+           ${app.settings.pron ? `<div class="p-pron">${esc(l.pron)}</div>` : ''}`
+    }
       <div class="p-mean">${esc(l.mean)}</div></div>`;
   const render = () => {
     if (step >= d.steps.length) {
       body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(d.end)}
         <p class="good">${t('wellDone')}</p>
         <div class="ob-nav"><button class="ghost" data-again>${t('again')}</button></div></div>`;
-      speak(d.end.text, app.learning);
+      speak(d.end.text, app.learning, npcVoice);
       progress('npc');
       return;
     }
@@ -346,15 +359,19 @@ function openNpc(id: NpcId) {
     body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(s.npc)}
       <h4>${t('chooseReply')}</h4>
       <div class="options">${s.options
-        .map((o, i) => `<button class="opt" data-opt="${i}"><span lang="${app.learning}">${esc(o.text)}</span>${app.settings.pron ? `<small>${esc(o.pron)}</small>` : ''}</button>`)
+        .map((o, i) =>
+          learnTh
+            ? `<button class="opt" data-opt="${i}"><span class="kara">${esc(romOf(o.text, o.pron)!)}</span>${app.settings.pron ? `<small lang="th">${esc(thR(o.text))}</small>` : ''}</button>`
+            : `<button class="opt" data-opt="${i}"><span lang="en">${esc(o.text)}</span>${app.settings.pron ? `<small>${esc(o.pron)}</small>` : ''}</button>`,
+        )
         .join('')}</div>
       ${feedback ? `<p class="bad">${feedback}</p>` : ''}</div>`;
-    speak(s.npc.text, app.learning);
+    speak(s.npc.text, app.learning, npcVoice);
   };
   body.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
-    if (b.dataset.speak) speak(b.dataset.speak, app.learning);
+    if (b.dataset.speak) speak(b.dataset.speak, app.learning, npcVoice);
     if (b.dataset.again) {
       step = 0;
       feedback = '';
@@ -399,7 +416,7 @@ function onTableEvent(from: string, data: unknown) {
     el.innerHTML = `<div class="tp-who">🃏 ${esc(who)} ${t('drewCard')}</div>
       <div class="card-face">
         <div lang="en">${esc(c.en)} <button class="icon" data-speak="${esc(c.en)}" data-lang="en">🔊</button></div>
-        <div lang="th">${esc(c.th)} <button class="icon" data-speak="${esc(c.th)}" data-lang="th">🔊</button></div>
+        <div class="th-line">${thaiHtml(c.th, c.rom)} <button class="icon" data-speak="${esc(c.th)}" data-lang="th">🔊</button></div>
       </div>`;
   } else if (d.k === 'timer') {
     timer = { start: Date.now(), first: d.first === 'en' ? 'en' : 'th' };
@@ -701,11 +718,14 @@ function openSettings() {
     <label class="row">${t('setUiLang')}
       <select data-set="uiLang"><option value="th" ${s.uiLang === 'th' ? 'selected' : ''}>ไทย</option><option value="en" ${s.uiLang === 'en' ? 'selected' : ''}>English</option></select>
     </label>
-    ${tog('pron', 'setPron')}
+    ${tog('pron', app.learning === 'th' ? 'setScript' : 'setPron')}
     ${tog('names', 'setNames')}
     ${tog('range', 'setRange')}
     ${tog('ptt', 'setPtt')}
     ${tog('deafen', 'setDeafen')}
+    <label class="row">${t('myVoice')}
+      <select data-set="voice"><option value="m" ${app.profile.voice === 'm' ? 'selected' : ''}>${t('voiceM')}</option><option value="f" ${app.profile.voice !== 'm' ? 'selected' : ''}>${t('voiceF')}</option></select>
+    </label>
     <label class="row">${t('myLevel')}
       <select data-set="level">${(['beginner', 'some', 'chat'] as const).map((l, i) => `<option value="${l}" ${app.profile.level === l ? 'selected' : ''}>${t(`lvl${i + 1}` as StrKey)}</option>`).join('')}</select>
     </label>
@@ -738,6 +758,13 @@ function openSettings() {
       saveProfile(app.profile);
       return;
     }
+    if (k === 'voice') {
+      app.profile.voice = el.value === 'm' ? 'm' : 'f';
+      saveProfile(app.profile);
+      setMyVoice(app.profile.voice);
+      syncReader();
+      return;
+    }
     if (k === 'uiLang') {
       s.uiLang = el.value as 'th' | 'en';
       setUiLang(s.uiLang);
@@ -750,6 +777,7 @@ function openSettings() {
     else if (k === 'musicVol') s.musicVol = Number(el.value);
     else (s as unknown as Record<string, boolean>)[k] = el.checked;
     saveSettings(s);
+    syncReader();
     app.sound.setMusic(s.music, s.musicVol);
     app.sound.setSfx(s.sfx);
     bus.emit('dayCycle', s.dayCycle);
@@ -856,8 +884,14 @@ function setupJoystick() {
 
 // ---------- Init ----------
 
+/** Tells thai.ts how this player reads Thai (karaoke first for English speakers). */
+function syncReader() {
+  setReader({ learnTh: app.learning === 'th', voice: app.profile.voice, script: app.settings.pron });
+}
+
 export function initUI(a: App) {
   app = a;
+  syncReader();
   bird = birdDataUrl(4);
   const ui = $('#ui');
   ui.innerHTML = `
@@ -1062,7 +1096,7 @@ export function initUI(a: App) {
     const learnTh = app.learning === 'th';
     toast(
       learnTh
-        ? `Welcome to <b>Muang Phasa</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and walk up to someone to say <b>สวัสดี</b>. Tap me any time for help.`
+        ? `Welcome to <b>Muang Phasa</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and walk up to someone to say <b>sà-wàt-dee</b> (สวัสดี). Tap me any time for help.`
         : `ยินดีต้อนรับสู่ <b>เมืองภาษา</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วเดินไปทักทายคนอื่นด้วยคำว่า <b>Hello!</b> แตะฉันได้ตลอดถ้าต้องการความช่วยเหลือ`,
       12000,
     );

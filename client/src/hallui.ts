@@ -5,6 +5,7 @@ import type { Word } from '../../shared/words';
 import { getUiLang } from './i18n';
 import { t, bi } from './i18n';
 import { esc } from './util';
+import { thaiHtml } from './thai';
 import { PHRASES, phraseLevel } from './content';
 
 export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; players: string }> = {
@@ -148,7 +149,7 @@ export function mountMemory(el: HTMLElement, o: MemOpts) {
         const up = !!c;
         const style = owner >= 0 ? `style="border-color:${SEAT_COLORS[owner]};background:${SEAT_COLORS[owner]}22"` : '';
         return `<button class="mcard ${up ? 'up' : ''} ${owner >= 0 ? 'got' : ''}" data-i="${i}" ${style}>${
-          up ? `<small>${c!.lang === 'th' ? '🇹🇭' : '🇬🇧'}</small><span lang="${c!.lang}">${esc(c!.text)}</span>` : '<span class="back">🏮</span>'
+          up ? `<small>${c!.lang === 'th' ? '🇹🇭' : '🇬🇧'}</small>${c!.lang === 'th' ? `<span class="th-line">${thaiHtml(c!.text)}</span>` : `<span lang="en">${esc(c!.text)}</span>`}` : '<span class="back">🏮</span>'
         }</button>`;
       })
       .join('');
@@ -193,9 +194,11 @@ export const gameName = (g: GameId) => `${GAME_INFO[g].icon} ${bi(GAME_INFO[g])}
 function wordCard(w: Word, lang: 'both' | 'th' | 'en', big = true) {
   const first: 'th' | 'en' = lang === 'th' ? 'th' : lang === 'en' ? 'en' : getUiLang() === 'th' ? 'en' : 'th';
   const second = first === 'th' ? 'en' : 'th';
+  // Thai is shown as karaoke first (Thai alphabet second) to English speakers
+  const line = (l: 'th' | 'en') => (l === 'th' ? `<span class="th-line">${thaiHtml(w.th, w.rom)}</span>` : `<span lang="en">${esc(w.en)}</span>`);
   return `<div class="wcard ${big ? 'big' : ''}">
-    <div class="w1" lang="${first}">${esc(w[first])} <button class="icon" data-say-w="${esc(w[first])}" data-lang="${first}">🔊</button></div>
-    <div class="w2" lang="${second}">${esc(w[second])} <button class="icon" data-say-w="${esc(w[second])}" data-lang="${second}">🔊</button></div>
+    <div class="w1">${line(first)} <button class="icon" data-say-w="${esc(w[first])}" data-lang="${first}">🔊</button></div>
+    <div class="w2">${line(second)} <button class="icon" data-say-w="${esc(w[second])}" data-lang="${second}">🔊</button></div>
   </div>`;
 }
 function scoreChips(scores: number[], seatName: (s: number) => string | null, highlight = -1) {

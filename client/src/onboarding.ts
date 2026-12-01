@@ -6,6 +6,7 @@ import { COUNTRIES } from './content';
 import type { Profile } from './storage';
 import type { Lang, Look } from '../../shared/protocol';
 import { esc } from './util';
+import type { VoiceG } from './audiokey';
 
 type Bi = { en: string; th: string };
 
@@ -20,6 +21,14 @@ const L = {
     { id: 'beginner', en: '🌱 Just starting', th: '🌱 เพิ่งเริ่ม' },
     { id: 'some', en: '🌿 I know some', th: '🌿 รู้บ้างนิดหน่อย' },
     { id: 'chat', en: '🌳 I can chat', th: '🌳 คุยได้แล้ว' },
+  ],
+  voice: {
+    en: 'Which voice is yours? In Thai, men end polite sentences with ครับ (kráp) and women with ค่ะ (kâ). I’ll use this voice and word in your phrases.',
+    th: 'เลือกเสียงของคุณ ฉันจะใช้เสียงนี้อ่านประโยคให้คุณฟัง และใช้ ครับ หรือ ค่ะ ให้ตรงกับคุณ',
+  },
+  voices: [
+    { id: 'm', en: '👨 Male voice · I say ครับ (kráp)', th: '👨 เสียงผู้ชาย · ใช้ ครับ' },
+    { id: 'f', en: '👩 Female voice · I say ค่ะ (kâ)', th: '👩 เสียงผู้หญิง · ใช้ ค่ะ' },
   ],
   goal: { en: 'Why are you learning?', th: 'คุณเรียนเพื่ออะไร' },
   goals: [
@@ -90,7 +99,7 @@ export function runOnboarding(existing?: Profile | null): Promise<Profile> {
           lang = b.dataset.lang as Lang;
           prof.native = lang;
           if (!prof.country) prof.country = lang === 'th' ? 'Thailand' : '';
-          stepLevel();
+          stepVoice();
         }),
       );
     };
@@ -106,6 +115,16 @@ export function runOnboarding(existing?: Profile | null): Promise<Profile> {
       root.querySelector('[data-back]')!.addEventListener('click', back);
     };
 
+    const stepVoice = () =>
+      choiceStep(
+        tr(L.voice),
+        L.voices,
+        (id) => {
+          prof.voice = id as VoiceG;
+          stepLevel();
+        },
+        stepLang,
+      );
     const stepLevel = () =>
       choiceStep(
         tr(L.level).replace('{L}', learnName()),
@@ -114,7 +133,7 @@ export function runOnboarding(existing?: Profile | null): Promise<Profile> {
           prof.level = id as Profile['level'];
           stepGoal();
         },
-        stepLang,
+        stepVoice,
       );
     const stepGoal = () =>
       choiceStep(
@@ -210,5 +229,27 @@ export function runOnboarding(existing?: Profile | null): Promise<Profile> {
 
     if (existing) stepChar();
     else stepLang();
+  });
+}
+
+/** One question for players whose profile was made before voices were added. */
+export function askVoice(native: Lang): Promise<VoiceG> {
+  return new Promise((resolve) => {
+    const root = document.getElementById('onboarding')!;
+    root.hidden = false;
+    const tr = (o: Bi) => o[native];
+    root.innerHTML = `
+      <div class="ob-card">
+        <div class="ob-bird"><img src="${birdDataUrl(5)}" alt="" /><div class="ob-speech">${tr({ en: 'Something new: phrases now use your own voice!', th: 'มีของใหม่! ตอนนี้ประโยคต่างๆ จะใช้เสียงที่ตรงกับคุณแล้ว' })}</div></div>
+        <h2>${tr(L.voice)}</h2>
+        <div class="ob-choices">${L.voices.map((v) => `<button data-id="${v.id}">${tr(v)}</button>`).join('')}</div>
+      </div>`;
+    root.querySelectorAll<HTMLButtonElement>('[data-id]').forEach((b) =>
+      b.addEventListener('click', () => {
+        root.hidden = true;
+        root.innerHTML = '';
+        resolve(b.dataset.id as VoiceG);
+      }),
+    );
   });
 }

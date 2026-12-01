@@ -1,0 +1,154 @@
+[
+ {
+  "key": "th-m-b2a3fb4d",
+  "text": "เผ็ดไหมครับ",
+  "voice": "ken-m (Umbriel)",
+  "heard": "เผ็ด ไหม ครับ",
+  "score": 1,
+  "sig": "6dc107a3"
+ },
+ {
+  "key": "th-m-4b89756f",
+  "text": "ยินดีต้อนรับครับ รับราเมนไหมครับ",
+  "voice": "ken-m (Umbriel)",
+  "heard": "ยินดี ต้อน รับ ครับ รับ ราเมน ไหม ครับ",
+  "score": 1,
+  "sig": "8560db13"
+ },
+ {
+  "key": "th-m-f05067f0",
+  "text": "รอสักครู่นะครับ!",
+  "voice": "ken-m (Umbriel)",
+  "heard": "รอ สัก ครู่ นะ ครับ",
+  "score": 1,
+  "sig": "cb06884c"
+ },
+ {
+  "key": "th-f-2d994e1b",
+  "text": "ได้จ้า ยี่สิบห้าบาท เอากี่ลูก",
+  "voice": "lamai-f (Laomedeia)",
+  "heard": "ได้จ้า 25 บาท เอา กี่ ลูก",
+  "score": 1,
+  "sig": "f091640b"
+ },
+ {
+  "key": "th-f-6a2825c1",
+  "text": "มะม่วงสุกๆ จ้า ลูกละสามสิบบาท",
+  "voice": "lamai-f (Laomedeia)",
+  "heard": "มะม่วงสุก ๆ จ้า ลูกละ 30 บาท",
+  "score": 1,
+  "sig": "ad158547"
+ },
+ {
+  "key": "th-f-109c399a",
+  "text": "ห้าสิบบาทจ้า ขอบคุณจ้า",
+  "voice": "lamai-f (Laomedeia)",
+  "heard": "50 บาท จ้า ขอบคุณ จ้า",
+  "score": 1,
+  "sig": "74d83998"
+ },
+ {
+  "key": "th-f-3fc7fe97",
+  "text": "กินข้าวหรือยัง",
+  "voice": "me-f (Sulafat)",
+  "heard": "กิน ข้าว หรือ ยัง",
+  "score": 1,
+  "sig": "86e7b877"
+ },
+ {
+  "key": "th-f-fcb90a4e",
+  "text": "คุณชื่ออะไร",
+  "voice": "me-f (Sulafat)",
+  "heard": "คุณ ชื่อ อะไร",
+  "score": 1,
+  "sig": "15a192bf"
+ },
+ {
+  "key": "th-f-4df9e2d6",
+  "text": "คุณมาจากไหน",
+  "voice": "me-f (Sulafat)",
+  "heard": "คุณมา จาก ไหน",
+  "score": 1,
+  "sig": "707f9808"
+ },
+ {
+  "key": "th-f-76e18079",
+  "text": "ยินดีที่ได้รู้จัก",
+  "voice": "me-f (Sulafat)",
+  "heard": "ยินดี ที่ ได้ รู้ จัก",
+  "score": 1,
+  "sig": "a54dc320"
+ },
+ {
+  "key": "th-f-d72e3342",
+  "text": "สวัสดีค่ะ",
+  "voice": "me-f (Sulafat)",
+  "heard": "สวัสดี ค่ะ",
+  "score": 1,
+  "sig": "61360167"
+ },
+ {
+  "key": "th-m-c0ef2e7c",
+  "text": "กินข้าวหรือยัง",
+  "voice": "me-m (Achird)",
+  "heard": "กิน ข้าว หรือ ยัง",
+  "score": 1,
+  "sig": "d91c8873"
+ },
+ {
+  "key": "th-m-7274e887",
+  "text": "คุณชื่ออะไร",
+  "voice": "me-m (Achird)",
+  "heard": "คุณ ชื่อ อะไร",
+  "score": 1,
+  "sig": "3856451a"
+ },
+ {
+  "key": "th-m-f8ffa137",
+  "text": "คุณมาจากไหน",
+  "voice": "me-m (Achird)",
+  "heard": "คุณ มา จาก ไหน",
+  "score": 1,
+  "sig": "b80591e2"
+ },
+ {
+  "key": "th-m-28afa4d8",
+  "text": "ยินดีที่ได้รู้จัก",
+  "voice": "me-m (Achird)",
+  "heard": "ยิน ดี ที่ ได้ รู้ จัก",
+  "score": 1,
+  "sig": "150937e6"
+ },
+ {
+  "key": "th-m-7e326887",
+  "text": "สวัสดีครับ",
+  "voice": "me-m (Achird)",
+  "heard": "สวัสดีครับ",
+  "score": 1,
+  "sig": "5798fde9"
+ },
+ {
+  "key": "th-f-84f040d4",
+  "text": "ได้เลยจ้า ห้าสิบบาทจ้า",
+  "voice": "noi-f (Gacrux)",
+  "heard": "ได้ เลย จ้า 50 บาท จ้า",
+  "score": 1,
+  "sig": "3be5d3d7"
+ },
+ {
+  "key": "th-f-1defadea",
+  "text": "สวัสดีจ้า รับอะไรดีจ๊ะ",
+  "voice": "noi-f (Gacrux)",
+  "heard": "สวัสดียจ้า รับอะไรดีจ๋า",
+  "score": 0.8636363636363636,
+  "sig": "622e2a55"
+ },
+ {
+  "key": "th-f-3c4fb035",
+  "text": "หวานปกติไหมจ๊ะ",
+  "voice": "noi-f (Gacrux)",
+  "heard": "หวาน ปกติ ไหม จ๊ะ",
+  "score": 1,
+  "sig": "dd036fd6"
+ }
+]

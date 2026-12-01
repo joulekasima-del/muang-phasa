@@ -2,6 +2,7 @@
 // (Later: profile + progress move to Supabase with Google login.)
 
 import type { Lang, Look } from '../../shared/protocol';
+import type { VoiceG } from './audiokey';
 
 export interface Profile {
   name: string;
@@ -10,6 +11,8 @@ export interface Profile {
   country: string;
   level: 'beginner' | 'some' | 'chat';
   goal: string;
+  /** Man's voice + ครับ, or woman's voice + ค่ะ. Missing on profiles made before this was asked. */
+  voice?: VoiceG;
 }
 
 export interface Settings {

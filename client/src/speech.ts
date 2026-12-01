@@ -3,29 +3,42 @@
 // Anything without a recording falls back to the browser's own voice.
 
 import type { Lang } from '../../shared/protocol';
-import { audioKey, speakable } from './audiokey';
+import { audioKey, spoken, type VoiceG } from './audiokey';
 import { bus } from './app';
 
 const BASE = `${import.meta.env.BASE_URL}audio/`;
-let recorded: Set<string> = new Set();
+/** Recording key → file. Gemini clips (.m4a) win over Microsoft ones (.mp3). */
+const recorded = new Map<string, string>();
 const ready = fetch(`${BASE}manifest.json`)
   .then((r) => (r.ok ? r.json() : []))
-  .then((keys: string[]) => {
-    recorded = new Set(keys);
+  .then((files: string[]) => {
+    for (const f of files) {
+      const m = f.match(/^(.+)\.(mp3|m4a)$/);
+      const [key, file] = m ? [m[1], f] : [f, `${f}.mp3`];
+      if (!recorded.has(key) || file.endsWith('.m4a')) recorded.set(key, file);
+    }
   })
   .catch(() => {});
 
 let current: HTMLAudioElement | null = null;
 
-export function speak(text: string, lang: Lang) {
+/** The player's own voice (from their profile): used for everything except NPC lines. */
+let myVoice: VoiceG = 'f';
+export function setMyVoice(g: VoiceG | undefined) {
+  myVoice = g ?? 'f';
+}
+
+/** Plays a sentence; `voice` picks a man's or woman's voice (defaults to the player's own). */
+export function speak(text: string, lang: Lang, voice: VoiceG = myVoice) {
   void ready.then(() => {
-    const key = audioKey(text, lang);
+    const key = audioKey(text, lang, voice);
     current?.pause();
-    if (recorded.has(key)) {
-      const a = new Audio(BASE + key + '.mp3');
+    const file = recorded.get(key);
+    if (file) {
+      const a = new Audio(BASE + file);
       current = a;
-      a.play().catch(() => browserVoice(text, lang));
-    } else browserVoice(text, lang);
+      a.play().catch(() => browserVoice(text, lang, voice));
+    } else browserVoice(text, lang, voice);
   });
 }
 
@@ -44,23 +57,26 @@ const PREFERRED: Record<Lang, RegExp> = {
   en: /Google US English|Ava|Jenny|Aria|Samantha|Alex|Daniel/i,
 };
 
-function pickVoice(lang: Lang) {
+const MALE = /Niwat|Andrew|Brian|Guy|Daniel|Alex|Fred|Male/i;
+
+function pickVoice(lang: Lang, g: VoiceG) {
   if (!voices.length) loadVoices();
   const matching = voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
-  return matching.find((v) => PREFERRED[lang].test(v.name)) ?? matching[0] ?? null;
+  const byGender = matching.filter((v) => MALE.test(v.name) === (g === 'm'));
+  return byGender.find((v) => PREFERRED[lang].test(v.name)) ?? byGender[0] ?? matching.find((v) => PREFERRED[lang].test(v.name)) ?? matching[0] ?? null;
 }
 
 let warned = false;
-function browserVoice(text: string, lang: Lang) {
+function browserVoice(text: string, lang: Lang, g: VoiceG) {
   if (!('speechSynthesis' in window)) return;
-  const voice = pickVoice(lang);
+  const voice = pickVoice(lang, g);
   if (!voice) {
     // Never let an English voice read Thai (it sounds like nonsense).
     if (!warned) bus.emit('toast', 'noVoice');
     warned = true;
     return;
   }
-  const u = new SpeechSynthesisUtterance(speakable(text));
+  const u = new SpeechSynthesisUtterance(spoken(text, g));
   u.voice = voice;
   u.lang = voice.lang;
   u.rate = 0.85;

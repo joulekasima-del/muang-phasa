@@ -3,7 +3,8 @@ import Phaser from 'phaser';
 import { SERVER_URL, type App } from './app';
 import { WorldScene } from './scene';
 import { loadProfile, saveProfile, loadSettings, saveSettings, loadSafety } from './storage';
-import { runOnboarding } from './onboarding';
+import { runOnboarding, askVoice } from './onboarding';
+import { setMyVoice } from './speech';
 import { initUI } from './ui';
 import { setUiLang } from './i18n';
 import { Net } from './net';
@@ -22,6 +23,11 @@ async function start() {
     settings.uiLang = profile.native;
     saveSettings(settings);
   }
+  if (!profile.voice) {
+    profile.voice = await askVoice(profile.native);
+    saveProfile(profile);
+  }
+  setMyVoice(profile.voice);
   setUiLang(settings.uiLang);
 
   const net = new Net(SERVER_URL);

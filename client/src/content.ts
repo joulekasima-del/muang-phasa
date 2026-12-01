@@ -4,6 +4,7 @@
 //   Thai speakers learning English see en + enPron (Thai-script reading) + th (meaning)
 
 import type { ZoneId, SignId, NpcId } from './map';
+import type { VoiceG } from './audiokey';
 
 export interface Phrase {
   lvl?: 1 | 2 | 3; // 🌱 beginner (default), 🌿 some, 🌳 can chat
@@ -131,35 +132,35 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
 };
 
 /** Conversation cards drawn at tables — always shown in both languages. */
-export const CARDS: Bi[] = [
-  { en: 'What food do you miss most when you travel?', th: 'เวลาเดินทาง คุณคิดถึงอาหารอะไรที่สุด' },
-  { en: 'Why are you learning this language?', th: 'ทำไมคุณถึงเรียนภาษานี้' },
-  { en: 'What did you do last weekend?', th: 'สุดสัปดาห์ที่แล้วคุณทำอะไร' },
-  { en: 'Tea or coffee? Why?', th: 'ชาหรือกาแฟ? เพราะอะไร' },
-  { en: 'Describe your hometown in three words.', th: 'อธิบายบ้านเกิดของคุณด้วยคำสามคำ' },
-  { en: 'Is there a word in your language that is hard to translate?', th: 'มีคำไหนในภาษาของคุณที่แปลยากบ้าง' },
-  { en: 'What is your dream trip?', th: 'ทริปในฝันของคุณคือที่ไหน' },
-  { en: 'Spicy food: love it or no thanks?', th: 'อาหารเผ็ด ชอบหรือไม่ไหว' },
-  { en: 'What festival do you love most?', th: 'เทศกาลที่คุณชอบที่สุดคืออะไร' },
-  { en: 'If you could live anywhere, where would it be?', th: 'ถ้าเลือกอยู่ที่ไหนก็ได้ คุณจะอยู่ที่ไหน' },
-  { en: 'What does your morning look like?', th: 'ตอนเช้าของคุณเป็นยังไงบ้าง' },
-  { en: 'Teach me one word you love.', th: 'สอนคำที่คุณชอบให้หนึ่งคำหน่อย' },
-  { en: 'What movie or series do you recommend?', th: 'แนะนำหนังหรือซีรีส์สักเรื่องหน่อย' },
-  { en: 'What surprised you most about the other culture?', th: 'อะไรในอีกวัฒนธรรมที่ทำให้คุณแปลกใจที่สุด' },
-  { en: 'What music are you listening to these days?', th: 'ช่วงนี้ฟังเพลงอะไรอยู่' },
-  { en: 'What is the best meal you have ever had?', th: 'มื้ออาหารที่อร่อยที่สุดที่เคยกินคืออะไร' },
-  { en: 'What do you do to relax?', th: 'คุณทำอะไรเพื่อผ่อนคลาย' },
-  { en: 'Tell me about a funny language mistake you made.', th: 'เล่าเรื่องตลกตอนพูดภาษาผิดให้ฟังหน่อย' },
-  { en: 'Beach or mountains?', th: 'ทะเลหรือภูเขา' },
-  { en: 'What is something you want to learn this year?', th: 'ปีนี้อยากเรียนรู้อะไรใหม่ๆ บ้าง' },
-  { en: 'What is your favourite Thai dish?', th: 'อาหารไทยจานโปรดของคุณคืออะไร' },
-  { en: 'What was your first job?', th: 'งานแรกของคุณคืออะไร' },
-  { en: 'Where would you take a friend visiting your city?', th: 'ถ้ามีเพื่อนมาเที่ยว คุณจะพาไปที่ไหนในเมืองของคุณ' },
-  { en: 'Do you have any pets?', th: 'คุณเลี้ยงสัตว์ไหม' },
-  { en: 'What is the hardest part of learning a language?', th: 'ส่วนที่ยากที่สุดของการเรียนภาษาคืออะไร' },
-  { en: 'What did you want to be when you were a child?', th: 'ตอนเด็กๆ อยากเป็นอะไร' },
-  { en: 'What always makes you laugh?', th: 'อะไรที่ทำให้คุณหัวเราะได้ทุกครั้ง' },
-  { en: 'Morning person or night owl?', th: 'คุณเป็นคนตื่นเช้าหรือนอนดึก' },
+export const CARDS: (Bi & { rom: string })[] = [
+  { en: 'What food do you miss most when you travel?', th: 'เวลาเดินทาง คุณคิดถึงอาหารอะไรที่สุด', rom: 'wee-laa dəən-taang, kun kít-tʉ̌ng aa-hǎan à-rai tîi-sùt' },
+  { en: 'Why are you learning this language?', th: 'ทำไมคุณถึงเรียนภาษานี้', rom: 'tam-mai kun tʉ̌ng rian paa-sǎa níi' },
+  { en: 'What did you do last weekend?', th: 'สุดสัปดาห์ที่แล้วคุณทำอะไร', rom: 'sùt-sàp-daa tîi-láew kun tam à-rai' },
+  { en: 'Tea or coffee? Why?', th: 'ชาหรือกาแฟ? เพราะอะไร', rom: 'chaa rʉ̌ʉ gaa-fae? prór à-rai' },
+  { en: 'Describe your hometown in three words.', th: 'อธิบายบ้านเกิดของคุณด้วยคำสามคำ', rom: 'à-tí-baai bâan-gə̀ət kǒng kun dûay kam sǎam kam' },
+  { en: 'Is there a word in your language that is hard to translate?', th: 'มีคำไหนในภาษาของคุณที่แปลยากบ้าง', rom: 'mii kam nǎi nai paa-sǎa kǒng kun tîi bplae yâak bâang' },
+  { en: 'What is your dream trip?', th: 'ทริปในฝันของคุณคือที่ไหน', rom: 'tríp nai fǎn kǒng kun kʉʉ tîi-nǎi' },
+  { en: 'Spicy food: love it or no thanks?', th: 'อาหารเผ็ด ชอบหรือไม่ไหว', rom: 'aa-hǎan pèt, chôp rʉ̌ʉ mâi wǎi' },
+  { en: 'What festival do you love most?', th: 'เทศกาลที่คุณชอบที่สุดคืออะไร', rom: 'têet-sà-gaan tîi kun chôp tîi-sùt kʉʉ à-rai' },
+  { en: 'If you could live anywhere, where would it be?', th: 'ถ้าเลือกอยู่ที่ไหนก็ได้ คุณจะอยู่ที่ไหน', rom: 'tâa lʉ̂ak yùu tîi-nǎi gôr dâai, kun jà yùu tîi-nǎi' },
+  { en: 'What does your morning look like?', th: 'ตอนเช้าของคุณเป็นยังไงบ้าง', rom: 'dton-cháao kǒng kun bpen yang-ngai bâang' },
+  { en: 'Teach me one word you love.', th: 'สอนคำที่คุณชอบให้หนึ่งคำหน่อย', rom: 'sǒn kam tîi kun chôp hâi nʉ̀ng kam nòi' },
+  { en: 'What movie or series do you recommend?', th: 'แนะนำหนังหรือซีรีส์สักเรื่องหน่อย', rom: 'náe-nam nǎng rʉ̌ʉ sii-rîi sàk rʉ̂ang nòi' },
+  { en: 'What surprised you most about the other culture?', th: 'อะไรในอีกวัฒนธรรมที่ทำให้คุณแปลกใจที่สุด', rom: 'à-rai nai ìik wát-tá-ná-tam tîi tam-hâi kun bplàek-jai tîi-sùt' },
+  { en: 'What music are you listening to these days?', th: 'ช่วงนี้ฟังเพลงอะไรอยู่', rom: 'chûang-níi fang pleeng à-rai yùu' },
+  { en: 'What is the best meal you have ever had?', th: 'มื้ออาหารที่อร่อยที่สุดที่เคยกินคืออะไร', rom: 'mʉ́ʉ aa-hǎan tîi à-ròi tîi-sùt tîi kəəi gin kʉʉ à-rai' },
+  { en: 'What do you do to relax?', th: 'คุณทำอะไรเพื่อผ่อนคลาย', rom: 'kun tam à-rai pʉ̂a pòn-klaai' },
+  { en: 'Tell me about a funny language mistake you made.', th: 'เล่าเรื่องตลกตอนพูดภาษาผิดให้ฟังหน่อย', rom: 'lâo rʉ̂ang dtà-lòk dton pûut paa-sǎa pìt hâi fang nòi' },
+  { en: 'Beach or mountains?', th: 'ทะเลหรือภูเขา', rom: 'tá-lee rʉ̌ʉ puu-kǎo' },
+  { en: 'What is something you want to learn this year?', th: 'ปีนี้อยากเรียนรู้อะไรใหม่ๆ บ้าง', rom: 'bpii-níi yàak rian-rúu à-rai mài-mài bâang' },
+  { en: 'What is your favourite Thai dish?', th: 'อาหารไทยจานโปรดของคุณคืออะไร', rom: 'aa-hǎan tai jaan bpròot kǒng kun kʉʉ à-rai' },
+  { en: 'What was your first job?', th: 'งานแรกของคุณคืออะไร', rom: 'ngaan râek kǒng kun kʉʉ à-rai' },
+  { en: 'Where would you take a friend visiting your city?', th: 'ถ้ามีเพื่อนมาเที่ยว คุณจะพาไปที่ไหนในเมืองของคุณ', rom: 'tâa mii pʉ̂an maa tîao, kun jà paa bpai tîi-nǎi nai mʉang kǒng kun' },
+  { en: 'Do you have any pets?', th: 'คุณเลี้ยงสัตว์ไหม', rom: 'kun líang sàt mǎi' },
+  { en: 'What is the hardest part of learning a language?', th: 'ส่วนที่ยากที่สุดของการเรียนภาษาคืออะไร', rom: 'sùan tîi yâak tîi-sùt kǒng gaan rian paa-sǎa kʉʉ à-rai' },
+  { en: 'What did you want to be when you were a child?', th: 'ตอนเด็กๆ อยากเป็นอะไร', rom: 'dton dèk-dèk yàak bpen à-rai' },
+  { en: 'What always makes you laugh?', th: 'อะไรที่ทำให้คุณหัวเราะได้ทุกครั้ง', rom: 'à-rai tîi tam-hâi kun hǔa-rór dâai túk kráng' },
+  { en: 'Morning person or night owl?', th: 'คุณเป็นคนตื่นเช้าหรือนอนดึก', rom: 'kun bpen kon dtʉ̀ʉn cháao rʉ̌ʉ non dʉ̀k' },
 ];
 
 /** Culture tips, written in the reader's own language about the culture they're learning. */
@@ -298,7 +299,7 @@ export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog
         {
           npc: { text: 'สวัสดีจ้า รับอะไรดีจ๊ะ', pron: 'sà-wàt-dee jâa, ráp à-rai dee já', mean: 'Hello dear! What would you like?' },
           options: [
-            { text: 'ขอชาเย็นหนึ่งแก้วครับ / ค่ะ', pron: 'kǒr chaa-yen nʉ̀ng gâew', mean: 'One Thai iced tea, please.', ok: true },
+            { text: 'ขอชาเย็นหนึ่งแก้วครับ / ค่ะ', pron: 'kǒr chaa-yen nʉ̀ng gâew kráp / kâ', mean: 'One Thai iced tea, please.', ok: true },
             { text: 'ไม่เผ็ด', pron: 'mâi pèt', mean: 'Not spicy.', ok: false },
             { text: 'รุกฆาต', pron: 'rúk-kâat', mean: 'Checkmate!', ok: false },
           ],
@@ -307,7 +308,7 @@ export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog
           npc: { text: 'หวานปกติไหมจ๊ะ', pron: 'wǎan bpòk-gà-tì mǎi já', mean: 'Normal sweetness?' },
           options: [
             { text: 'ตาคุณ', pron: 'taa kun', mean: 'Your turn.', ok: false },
-            { text: 'หวานน้อยครับ / ค่ะ', pron: 'wǎan nói', mean: 'Less sweet, please.', ok: true },
+            { text: 'หวานน้อยครับ / ค่ะ', pron: 'wǎan nói kráp / kâ', mean: 'Less sweet, please.', ok: true },
             { text: 'เช็คบิล', pron: 'chék bin', mean: 'The bill, please.', ok: false },
           ],
         },
@@ -346,7 +347,7 @@ export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog
           options: [
             { text: 'วันนี้อากาศดี', pron: 'wan-née aa-gàat dee', mean: 'The weather is nice today.', ok: false },
             { text: 'หวานน้อย', pron: 'wǎan nói', mean: 'Less sweet.', ok: false },
-            { text: 'ขอราเมนหนึ่งชามครับ / ค่ะ', pron: 'kǒr raa-men nʉ̀ng chaam', mean: 'One bowl of ramen, please.', ok: true },
+            { text: 'ขอราเมนหนึ่งชามครับ / ค่ะ', pron: 'kǒr raa-men nʉ̀ng chaam kráp / kâ', mean: 'One bowl of ramen, please.', ok: true },
           ],
         },
         {
@@ -384,6 +385,9 @@ export const DIALOGS: Record<'noi' | 'ken' | 'lamai', Record<'th' | 'en', Dialog
     },
   },
 };
+
+/** Who reads each NPC's lines aloud. */
+export const NPC_VOICE: Record<'noi' | 'ken' | 'lamai', VoiceG> = { noi: 'f', ken: 'm', lamai: 'f' };
 
 export const NPC_NAMES: Record<NpcId, Bi> = {
   noi: { en: 'Auntie Noi', th: 'ป้าน้อย' },
