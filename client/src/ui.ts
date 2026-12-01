@@ -9,7 +9,6 @@ import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { speak, chime } from './speech';
-const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
@@ -485,17 +484,6 @@ function renderHall(el: HTMLElement, tb: Table) {
   if (game === 'free') {
     area.innerHTML = `<div class="tp-btns"><button data-tp="card">🃏 ${t('drawCard')}</button><button data-tp="timer">⏱ ${t('halfHalf')}</button></div>
       <div class="tp-help">${t('halfHalfHelp')}</div><div id="tp-card" hidden></div><div id="tp-timer" hidden></div>`;
-  } else if (game === 'chess') {
-    activeBoard = mountBoard(area, {
-      table: tb.id,
-      getState: () => app.chess.get(tb.id) ?? { moves: [], fen: START_FEN, last: null, result: null, reason: null },
-      myColor: () => (mySeatIdx === 0 ? 'w' : mySeatIdx === 1 ? 'b' : null),
-      seatName: (seat) => app.seatName(tb.id, seat),
-      send: (msg) => {
-        app.net.send({ t: 'chess', table: tb.id, ...msg });
-        if (msg.action === 'move') progress('boardgame');
-      },
-    });
   } else if (game === 'checkers') {
     hallBoard = mountCheckers(area, {
       getState: () => {

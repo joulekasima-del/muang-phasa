@@ -48,13 +48,13 @@ export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as const
   };
 });
 
-// The Board Game Sala: a big hall east of the tea sala, door at tile (55, 18).
+// The Board Game Sala: a big hall right next to the Chess Pavilion, door at tile (27, 34).
 export const HALL_TABLE_COUNT = 12;
 const HALL = { rx: 272, ry: 2, w: 30, h: 20 };
 ROOMS.push({
   id: 'boardgames',
   ...HALL,
-  door: { x: 55 * 16 + 8, y: 19 * 16 + 10 },
+  door: { x: 27 * 16 + 8, y: 35 * 16 + 10 },
   inside: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
   exit: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
   house: 'gamehall',
@@ -495,12 +495,12 @@ export function buildWorld(): World {
     buildRoom(r);
   }
 
-  // --- Board Game Sala (outside: a big sala east of the tea sala; inside: 12 game tables)
+  // --- Board Game Sala (outside: next to the Chess Pavilion; inside: 12 game tables)
   {
     const hall = ROOMS.find((r) => r.id === 'boardgames')!;
-    decos.push({ key: 'gamehall', x: cx(55), y: bottom(18) });
-    block(52, 16, 7, 3);
-    fill(54, 19, 3, 1, TILE.PATH);
+    decos.push({ key: 'gamehall', x: cx(27), y: bottom(34) });
+    block(25, 32, 6, 3);
+    fill(26, 35, 5, 1, TILE.PATH); // little path from the door to the main north-south path
     buildRoom(hall);
   }
 
@@ -509,7 +509,6 @@ export function buildWorld(): World {
   [8, 18, 44, 54, 58].forEach((x) => lantern(x, 22));
   lantern(30, 9);
   lantern(33, 12);
-  lantern(30, 30);
   lantern(33, 34);
 
   // --- Trees: border + scattered (frangipani mixed in)
@@ -526,14 +525,12 @@ export function buildWorld(): World {
     [22, 8, 'tree'],
     [24, 12, 'tree'],
     [39, 12, 'tree2'],
-    [26, 31, 'tree2'],
     [37, 30, 'tree'],
     [60, 16, 'tree'],
     [60, 24, 'tree2'],
     [60, 31, 'tree'],
     [3, 23, 'tree'],
     [40, 33, 'tree2'],
-    [24, 35, 'tree'],
     [38, 36, 'tree'],
   ].forEach(([x, y, k]) => tree(x as number, y as number, k as 'tree' | 'tree2'));
 

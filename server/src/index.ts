@@ -13,7 +13,7 @@ export interface Env {
 const MAX_PLAYERS = 60;
 const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
 const HALL_TABLES = Array.from({ length: 12 }, (_, i) => `hall-${i + 1}`);
-const GAMES: GameId[] = ['free', 'chess', 'checkers', 'memory'];
+const GAMES: GameId[] = ['free', 'checkers', 'memory'];
 const START_FEN = new Chess().fen();
 const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
@@ -315,7 +315,7 @@ export class World implements DurableObject {
 
   private async allChess(): Promise<Record<string, ChessState>> {
     const out: Record<string, ChessState> = Object.fromEntries(CHESS_TABLES.map((t) => [t, newGame()]));
-    for (const [k, v] of await this.ctx.storage.list<ChessState>({ prefix: 'chess:' })) out[k.slice(6)] = v;
+    for (const [k, v] of await this.ctx.storage.list<ChessState>({ prefix: 'chess:' })) if (CHESS_TABLES.includes(k.slice(6))) out[k.slice(6)] = v;
     return out;
   }
 
@@ -325,7 +325,7 @@ export class World implements DurableObject {
 
   private async allMetas() {
     const out: Record<string, TableMeta> = {};
-    for (const [k, v] of await this.ctx.storage.list<TableMeta>({ prefix: 'meta:' })) out[k.slice(5)] = v;
+    for (const [k, v] of await this.ctx.storage.list<TableMeta>({ prefix: 'meta:' })) out[k.slice(5)] = GAMES.includes(v.game) ? v : { ...v, game: 'free' };
     return out;
   }
   private async allPlays() {
@@ -346,11 +346,10 @@ export class World implements DurableObject {
     const seated = this.players().filter((p) => p.a.table === table);
     const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
     if (!seated.length) {
-      if (meta || (await this.ctx.storage.get(`play:${table}`)) || (await this.ctx.storage.get(`chess:${table}`))) {
-        await this.ctx.storage.delete([`meta:${table}`, `play:${table}`, `chess:${table}`]);
+      if (meta || (await this.ctx.storage.get(`play:${table}`))) {
+        await this.ctx.storage.delete([`meta:${table}`, `play:${table}`]);
         this.broadcast({ t: 'meta', table, meta: null });
         this.broadcast({ t: 'play', table, state: null });
-        this.broadcast({ t: 'chess', table, s: newGame() });
       }
       return;
     }
@@ -375,9 +374,8 @@ export class World implements DurableObject {
     if (n.lang === 'th' || n.lang === 'en' || n.lang === 'both') next.lang = n.lang;
     if (n.game && GAMES.includes(n.game) && n.game !== meta.game) {
       next.game = n.game;
-      await this.ctx.storage.delete([`play:${table}`, `chess:${table}`]);
+      await this.ctx.storage.delete(`play:${table}`);
       this.broadcast({ t: 'play', table, state: null });
-      this.broadcast({ t: 'chess', table, s: newGame() });
       if (n.game === 'checkers') await this.savePlay(table, { game: 'checkers', s: ckNew() });
     }
     await this.ctx.storage.put(`meta:${table}`, next);
@@ -433,12 +431,7 @@ export class World implements DurableObject {
 
   private async onChess(a: Att, m: Extract<ClientMsg, { t: 'chess' }>) {
     const table = m.table;
-    if (a.table !== table) return;
-    if (!CHESS_TABLES.includes(table)) {
-      // chess at a Board Game Sala table, if the host picked chess
-      const meta = HALL_TABLES.includes(table) ? await this.ctx.storage.get<TableMeta>(`meta:${table}`) : null;
-      if (meta?.game !== 'chess') return;
-    }
+    if (a.table !== table || !CHESS_TABLES.includes(table)) return; // chess is played at the Chess Pavilion
     if (a.seat > 1) return; // at 4-seat hall tables, seats 2-3 watch
     const color = a.seat === 0 ? 'w' : 'b'; // left seat plays white
     const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat === 1 - a.seat);

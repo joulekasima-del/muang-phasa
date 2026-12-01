@@ -57,11 +57,24 @@ Ideas collected for later. Nothing here is built yet.
 - Useful on mobile, where the screen shows only a small part of the town.
 - Can be drawn from the same tile map the game already uses (a scaled-down render), so it stays correct as the world grows.
 
-## 3. Board Game Sala ✅ (first version built: hosting, lobby board, Word Match, Checkers, Chess, Chat & cards)
+## 3. Board Game Sala ✅ (first version built next to the Chess Pavilion: hosting, lobby board, Word Match, Checkers, Chat & cards)
 
 Still to do from this idea: invite-only tables, scheduled game nights, Go / makruk / Ludo / dominoes, more word games, coin rewards.
 
 A **big sala (pavilion) full of tables** for many kinds of games, bigger than the 5-table Chess Pavilion.
+
+### Popular group games to add next (shortlist)
+Chosen because they're well loved in groups (many are favourites in Thailand) and they make people *talk*:
+1. **Charades / ใบ้คำ (Heads Up style):** one player describes or acts out a word card; the team guesses before the timer runs out. Thailand's favourite party game. Cards come from our phrases, in the language being learned.
+2. **Spot the Spy / ใครคือสายลับ (Undercover):** everyone gets the same secret word except one spy, who gets a similar one. Players take turns describing their word, then vote on who the spy is. 4–8 players; great speaking practice.
+3. **Draw & Guess / วาดภาพทายคำ:** one person draws a word on a shared canvas while the others guess it out loud or by typing.
+4. **Snakes & Ladders / บันไดงู:** a dice classic for 2–4 players. Landing on special squares asks you to say or translate a phrase.
+5. **Ludo / ลูโด้:** another very popular dice race for 2–4 players.
+6. **Vocabulary Bingo:** a caller reads words in one language, and players mark the matching words on their bingo card in the other language. Works for big groups.
+7. **Five in a Row / โอเอ็กซ์ (Gomoku):** simple, quick 2-player strategy game.
+8. **Crazy Eights / Old Maid (ไพ่อีแก่):** easy card games for 2–4 players.
+9. **Two Truths and a Lie:** say three facts about yourself and the others guess the lie. Needs only a timer and a vote, and is great for getting to know people.
+10. **Quiz Night:** questions about Thai and English language and culture, with teams and a scoreboard.
 
 ### Games (ideas)
 - Classic: chess (already built), checkers, Go, Thai chess (หมากรุกไทย / makruk), Ludo, dominoes.

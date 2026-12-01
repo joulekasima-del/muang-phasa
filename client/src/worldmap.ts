@@ -49,9 +49,9 @@ const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
 const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
   garden: [11.5, 13.4],
   tea: [49.5, 12.8],
-  houses: [31.5, 11.2],
-  plaza: [32, 27.6],
-  chess: [14, 35.4],
+  houses: [31.5, 3.2],
+  plaza: [32, 22.6],
+  chess: [11.5, 24.8],
   ramen: [50.5, 35.4],
   canal: [32, 41.6],
 };
@@ -183,7 +183,7 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
   const rooms = ROOMS.map(
     (r) =>
       r.mode === 'hall'
-        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 2.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
+        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 5.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
         : `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,
   ).join('');
   const npcs = info.world.npcs.map((n) => `<span class="wm-npc" style="left:${P(n.x)}px;top:${P(n.y) - s}px">${NPC_ICON[n.id] ?? '🙂'}</span>`).join('');

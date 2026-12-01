@@ -1,7 +1,8 @@
 // Board Game Sala: table settings and the rules for checkers and Word Match.
 // Pure functions, shared by the server (which decides) and the client (which shows hints).
 
-export type GameId = 'free' | 'chess' | 'checkers' | 'memory';
+/** Games at Board Game Sala tables (chess lives at the Chess Pavilion). */
+export type GameId = 'free' | 'checkers' | 'memory';
 
 export interface TableMeta {
   title: string;

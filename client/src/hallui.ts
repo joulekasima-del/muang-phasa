@@ -9,7 +9,6 @@ export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; p
   free: { icon: '💬', en: 'Chat & cards', th: 'คุยเล่น & การ์ด', players: '1–4' },
   memory: { icon: '🃏', en: 'Word Match', th: 'จับคู่คำศัพท์', players: '1–4' },
   checkers: { icon: '⚫', en: 'Checkers', th: 'หมากฮอส', players: '2' },
-  chess: { icon: '♟️', en: 'Chess', th: 'หมากรุก', players: '2' },
 };
 export const LEVEL_TAG = ['🌈', '🌱', '🌿', '🌳'];
 export const LANG_TAG = { both: '🇹🇭 + 🇬🇧', th: '🇹🇭', en: '🇬🇧' };
