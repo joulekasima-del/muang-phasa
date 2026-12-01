@@ -57,6 +57,33 @@ Ideas collected for later. Nothing here is built yet.
 - Useful on mobile, where the screen shows only a small part of the town.
 - Can be drawn from the same tile map the game already uses (a scaled-down render), so it stays correct as the world grows.
 
+## 3. Board Game Sala
+
+A **big sala (pavilion) full of tables** for many kinds of games, bigger than the 5-table Chess Pavilion.
+
+### Games (ideas)
+- Classic: chess (already built), checkers, Go, Thai chess (หมากรุกไทย / makruk), Ludo, dominoes.
+- Word and language games that fit the language-exchange theme:
+  - a Thai–English word-matching game
+  - "guess the word" (one player describes, the others guess)
+  - a bilingual Scrabble-style game
+  - picture flashcard battles
+- Party games for groups: quiz night, charades with emotes, story-building in both languages.
+
+### Organising the tables
+- **Hosting:** players can "host" a table, then pick a game, set the number of seats, and give the table a title (for example "Beginner Thai word game 🌱", "Chess, slow and friendly").
+- **Open or invite-only:** anyone can sit, or only friends and people the host invites.
+- **Level and language tags** so people find the right group (🌱 🌿 🌳, Thai / English / both).
+- **A board at the entrance** lists every table: game, players, open seats and level, with a "Join" button that walks you there.
+- **Scheduled game nights:** a host can post a time ("Friday 8 pm, quiz night") so others can plan to come. This links with the class booking idea.
+- **Watching:** other players can watch, like the current Watch mode for chess.
+- **Voice:** each table is a private voice bubble (as at the outdoor tables), so many games can run side by side without noise.
+- **Rewards:** coins for playing or hosting, which link with the coin economy idea.
+
+### Building it
+- **Reusable game rules:** one shared "table + game rules on the server" system (chess already works this way), so each new game only needs its own rules and board.
+- **Flexible layout:** the sala could let tables be added or rearranged depending on how many groups are playing.
+
 ## Already planned elsewhere
 
 - **Google login** with progress saved across devices.
