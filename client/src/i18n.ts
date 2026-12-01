@@ -22,6 +22,8 @@ const S = {
   talk: { en: 'Talk', th: 'คุย' },
   privateTable: { en: 'Private table. Only people sitting here can hear you.', th: 'โต๊ะส่วนตัว มีแค่คนที่นั่งโต๊ะนี้ที่ได้ยินคุณ' },
   drawCard: { en: 'Conversation card', th: 'การ์ดชวนคุย' },
+  pickGame: { en: 'Pick a game above to start playing.', th: 'เลือกเกมด้านบนเพื่อเริ่มเล่น' },
+  hostPicking: { en: 'The host is choosing a game…', th: 'เจ้าของโต๊ะกำลังเลือกเกม…' },
   halfHalf: { en: 'Half-half timer', th: 'จับเวลาครึ่งๆ' },
   stopTimer: { en: 'Stop timer', th: 'หยุดจับเวลา' },
   halfHalfHelp: { en: '10 min in Thai, then 10 min in English, so everyone practises.', th: 'คุยภาษาไทย 10 นาที แล้วภาษาอังกฤษ 10 นาที ทุกคนได้ฝึก' },

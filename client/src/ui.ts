@@ -500,8 +500,8 @@ function renderHall(el: HTMLElement, tb: Table) {
   hallBoard = null;
   activeBoard = null;
   if (game === 'free') {
-    area.innerHTML = `<div class="tp-btns"><button data-tp="card">🃏 ${t('drawCard')}</button><button data-tp="timer">⏱ ${t('halfHalf')}</button></div>
-      <div class="tp-help">${t('halfHalfHelp')}</div><div id="tp-card" hidden></div><div id="tp-timer" hidden></div>`;
+    // No game yet: the sala is for games, so just point the way (cards and the timer live at the outdoor tables).
+    area.innerHTML = `<div class="tp-help">${amHost ? `👆 ${t('pickGame')}` : `⏳ ${t('hostPicking')}`}</div>`;
   } else if (game === 'checkers') {
     hallBoard = mountCheckers(area, {
       getState: () => {
