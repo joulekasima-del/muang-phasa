@@ -1,6 +1,7 @@
 // The town scene: map, players, movement, seats, and who-can-hear-whom.
 
 import Phaser from 'phaser';
+import { stats } from './rewards';
 import { bus, type App } from './app';
 import { buildWorld, zoneAt, roomAt, ROOMS, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
@@ -25,6 +26,14 @@ type Target =
   | { kind: 'lobby'; x: number; y: number };
 
 class Avatar {
+  /** Name tag: name · native language · level. */
+  static tag(i: PlayerInfo) {
+    return `${i.name} · ${i.native.toUpperCase()}${i.lvl && i.lvl > 1 ? ` · Lv${i.lvl}` : ''}`;
+  }
+  setLevel(lvl: number) {
+    this.info.lvl = lvl;
+    this.label.setText(Avatar.tag(this.info));
+  }
   sprite: Phaser.GameObjects.Sprite;
   label: Phaser.GameObjects.Text;
   icon: Phaser.GameObjects.Text;
@@ -44,7 +53,7 @@ class Avatar {
     this.key = ensureChar(scene, info.look);
     this.sprite = scene.add.sprite(info.x, info.y, this.key, `${info.dir}_0`).setOrigin(0.5, 22 / 24);
     this.label = scene.add
-      .text(info.x, info.y, `${info.name} · ${info.native.toUpperCase()}`, {
+      .text(info.x, info.y, Avatar.tag(info), {
         fontFamily: 'Mali, sans-serif',
         fontSize: '6px',
         color: isMe ? '#fff3b0' : '#ffffff',
@@ -227,6 +236,7 @@ export class WorldScene extends Phaser.Scene {
         seat: 0,
         muted: false,
         voice: false,
+        lvl: stats().level,
       },
       true,
     );
@@ -374,6 +384,11 @@ export class WorldScene extends Phaser.Scene {
       if (a) a.info.table = null;
       this.afterSeatsChanged();
     });
+    net.on('lvl', (m) => this.others.get(m.id)?.setLevel(m.lvl));
+    bus.on('levelUp', (e: { level: number }) => {
+      this.me.setLevel(e.level);
+      net.send({ t: 'lvl', lvl: e.level });
+    });
     net.on('status', (m) => {
       const a = this.others.get(m.id);
       if (a) {
@@ -405,6 +420,7 @@ export class WorldScene extends Phaser.Scene {
       x: this.me.info.x,
       y: this.me.info.y,
       dir: this.me.info.dir,
+      lvl: stats().level,
     }));
   }
 

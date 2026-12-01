@@ -8,6 +8,7 @@ import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, NPC_VOICE, ZONE_NAMES,
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
+import { stats, talkTick, rankOf, type RewardEvent } from './rewards';
 import { speak, chime, setMyVoice } from './speech';
 import { setReader, thaiHtml, th as thR, romOf } from './thai';
 import { runOnboarding } from './onboarding';
@@ -246,12 +247,23 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
       }
       case 'quests': {
         const s = questState();
-        return `<h3>${t('questsTitle')} <span class="stars">⭐ ${s.stars} ${t('stars')}</span></h3>
+        const st = stats();
+        const rank = rankOf(st.level);
+        return `<div class="progress-card">
+            <div class="pc-rank">${rank.icon} <b>${t('levelWord')} ${st.level}</b> · ${esc(bi(rank))}</div>
+            <div class="xpbar big"><i style="width:${Math.round((100 * st.into) / st.need)}%"></i></div>
+            <div class="pc-sub">${st.into} / ${st.need} XP · ${t('toNextLevel')}</div>
+            <div class="pc-stats"><span>🪙 <b>${st.coins}</b> ${t('coinsWord')}</span><span>🔥 <b>${st.streak}</b> ${t('dayStreak')}</span><span>🏆 ${t('bestStreak')} <b>${st.best}</b></span></div>
+            <div class="pc-sub">${st.freezeUsedThisWeek ? t('freezeUsed') : t('freezeReady')}</div>
+          </div>
+          <h3>${t('questsTitle')} <span class="stars">+20 🪙 ${t('each')}</span></h3>
           <ul class="quests">${QUESTS.map((q) => {
             const p = s.prog[q.id] ?? 0;
             const done = p >= q.need;
             return `<li class="${done ? 'done' : ''}"><span>${done ? '✅' : '⬜'}</span>${bi(q)}<em>${p}/${q.need}</em></li>`;
-          }).join('')}</ul>`;
+          }).join('')}</ul>
+          <h3>💡 ${t('howToEarn')}</h3>
+          <ul class="tips earn">${(['earnTalk', 'earnNpc', 'earnGame', 'earnLearn', 'earnStreak'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
       }
       case 'tips': {
         const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
@@ -884,6 +896,61 @@ function setupJoystick() {
 
 // ---------- Init ----------
 
+// ---------- Progress HUD: streak, coins, level, next quest ----------
+
+function refreshStats() {
+  const st = stats();
+  $('#stStreak').textContent = String(st.streak);
+  $('#statsBar').classList.toggle('cold', !st.practisedToday);
+  $('#stCoins').textContent = String(st.coins);
+  $('#stLevel').textContent = `Lv ${st.level}`;
+  ($('#stXp') as HTMLElement).style.width = `${Math.round((100 * st.into) / st.need)}%`;
+  // The next unfinished quest, as a small reminder under the bar
+  const q = questState();
+  const next = QUESTS.find((x) => (q.prog[x.id] ?? 0) < x.need);
+  const track = $('#questTrack');
+  track.hidden = !next;
+  if (next) track.innerHTML = `🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em>`;
+}
+
+/** "+5 🪙" floating up from the stats bar. */
+function rewardPop(text: string, small = false) {
+  const el = document.createElement('div');
+  el.className = `reward-pop${small ? ' small' : ''}`;
+  el.textContent = text;
+  $('#statsRow').appendChild(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
+/** Level-up screen with confetti and Khun Thong. */
+function celebrate(e: { level: number; bonus: number; rank: { icon: string; en: string; th: string }; newRank: boolean }) {
+  const el = $('#celebrate');
+  const colors = ['#e8553e', '#f2c14e', '#6aa84f', '#4f86c6', '#c9483b', '#ffb35c'];
+  const confetti = Array.from({ length: 60 }, (_, i) => {
+    const left = Math.random() * 100;
+    const delay = Math.random() * 0.6;
+    const dur = 1.8 + Math.random() * 1.4;
+    return `<i style="left:${left}%;background:${colors[i % colors.length]};animation-delay:${delay}s;animation-duration:${dur}s;transform:rotate(${Math.random() * 360}deg)"></i>`;
+  }).join('');
+  el.innerHTML = `<div class="confetti">${confetti}</div>
+    <div class="cel-card">
+      <img src="${bird}" alt="" />
+      <div class="cel-up">${t('levelUp')}</div>
+      <div class="cel-level">${t('levelWord')} ${e.level}</div>
+      ${e.newRank ? `<div class="cel-rank">${e.rank.icon} ${t('newTitle')}: <b>${esc(bi(e.rank))}</b></div>` : ''}
+      <div class="cel-bonus">+${e.bonus} 🪙</div>
+      <button class="primary" data-close>${t('yay')}</button>
+    </div>`;
+  el.hidden = false;
+  app.sound.fanfare();
+  const close = () => {
+    el.hidden = true;
+    el.innerHTML = '';
+  };
+  el.querySelector('[data-close]')!.addEventListener('click', close);
+  setTimeout(close, 9000);
+}
+
 /** Tells thai.ts how this player reads Thai (karaoke first for English speakers). */
 function syncReader() {
   setReader({ learnTh: app.learning === 'th', voice: app.profile.voice, script: app.settings.pron });
@@ -904,6 +971,15 @@ export function initUI(a: App) {
       <button class="round" id="btnSettings" title="Settings">⚙️</button>
     </div>
     <div id="tablePanel" class="panel" hidden></div>
+    <div id="statsRow">
+      <button id="statsBar" title="Progress">
+        <span class="st-streak" title="Daily streak">🔥 <b id="stStreak">0</b></span>
+        <span class="st-coins" title="Coins">🪙 <b id="stCoins">0</b></span>
+        <span class="st-level"><b id="stLevel">Lv 1</b><i class="xpbar"><i id="stXp"></i></i></span>
+      </button>
+      <button id="questTrack" hidden></button>
+    </div>
+    <div id="celebrate" hidden></div>
     <div id="toast" hidden></div>
     <div id="emoteTray" class="panel" hidden></div>
     <div class="bottom">
@@ -928,6 +1004,34 @@ export function initUI(a: App) {
   $('#btnMap').addEventListener('click', toggleMap);
   bus.on('toggleMap', toggleMap);
   $('#btnSettings').addEventListener('click', openSettings);
+  document.body.appendChild($('#celebrate')); // above every window, including the guide
+  $('#statsBar').addEventListener('click', () => openGuide('quests'));
+  bus.on('questProgress', () => refreshStats());
+  $('#questTrack').addEventListener('click', () => openGuide('quests'));
+  refreshStats();
+  bus.on('reward', (e: RewardEvent) => {
+    refreshStats();
+    if (e.coins) rewardPop(`+${e.coins} 🪙`);
+    else if (e.xp >= 3) rewardPop(`+${e.xp} XP`, true);
+    if (e.coins) app.sound.coin();
+  });
+  bus.on('streak', (e: { streak: number; bonus: number; froze: boolean }) => {
+    refreshStats();
+    if (e.streak > 1 || e.froze) {
+      toast(`🔥 <b>${t('streakToast').replace('{n}', String(e.streak))}</b> +${e.bonus} 🪙<br/>${e.froze ? t('streakFroze') : t('streakKeep')}`, 6000);
+      app.sound.chime();
+    }
+  });
+  bus.on('levelUp', (e: { level: number; bonus: number; rank: { icon: string; en: string; th: string }; newRank: boolean }) => {
+    refreshStats();
+    celebrate(e);
+  });
+  // A minute of real conversation (voice on, someone connected, somebody speaking) earns coins.
+  setInterval(() => {
+    const v = app.voice;
+    if (!v.enabled || v.deafened || !v.connectedIds().length) return talkTick(false);
+    talkTick([...v.levels().values()].some((l) => l > 0.035));
+  }, 1000);
   $('#btnAction').addEventListener('click', () => bus.emit('action'));
   $('#btnVoice').addEventListener('click', async () => {
     const err = await app.voice.enable();
@@ -1066,8 +1170,9 @@ export function initUI(a: App) {
   bus.on('toast', (k: StrKey) => toast(t(k)));
   bus.on('hintNoVoice', (name: string) => toast(`${esc(name)} ${t('noVoiceYet')}`));
   bus.on('questDone', (q: { en: string; th: string }) => {
-    toast(`⭐ <b>${t('questDone')}</b><br/>${esc(bi(q))}`, 5000);
+    toast(`🎯 <b>${t('questDone')}</b> +20 🪙<br/>${esc(bi(q))}`, 5000);
     app.sound.chime();
+    refreshStats();
   });
   bus.on('zone', (z: ZoneId | null) => {
     currentZone = z;

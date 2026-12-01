@@ -280,6 +280,22 @@ export class Sound {
     [72, 76, 79, 84].forEach((n, i) => this.pluck(hz(n), t + i * 0.09, 0.1, this.sfx, 1));
   }
 
+  /** A bright little "ting-ting" for coins. */
+  coin() {
+    if (!this.ready) return;
+    const t = this.ctx!.currentTime;
+    this.pluck(hz(88), t, 0.07, this.sfx, 0.7);
+    this.pluck(hz(95), t + 0.07, 0.12, this.sfx, 0.7);
+  }
+
+  /** A short rising fanfare for a level up. */
+  fanfare() {
+    if (!this.ready) return;
+    const t = this.ctx!.currentTime;
+    [67, 72, 76, 79, 84, 88].forEach((n, i) => this.pluck(hz(n), t + i * 0.08, i === 5 ? 0.5 : 0.12, this.sfx, 1));
+    [72, 76, 79].forEach((n) => this.pluck(hz(n), t + 0.5, 0.6, this.sfx, 0.6));
+  }
+
   bird() {
     if (!this.ready || !this.sfxOn) return;
     const t = this.ctx!.currentTime;

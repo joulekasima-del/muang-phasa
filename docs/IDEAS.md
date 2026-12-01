@@ -99,6 +99,19 @@ Chosen because they're well loved in groups (many are favourites in Thailand) an
 - **Reusable game rules:** one shared "table + game rules on the server" system (chess already works this way), so each new game only needs its own rules and board.
 - **Flexible layout:** the sala could let tables be added or rearranged depending on how many groups are playing.
 
+## 4. Gamification
+
+**Stage 1 ✅ (built): make effort count.**
+- Coins 🪙 for quests, conversation minutes, NPC talks, games and reviewing; daily limits so effort counts, not grinding.
+- XP levels with titles (Visitor → New Neighbour → Friendly Neighbour → Town Regular → Lantern Keeper); level on the name tag.
+- Daily streak 🔥 with one free missed day a week, and a bonus that grows each day.
+- Feedback: coin pops and sounds, level-up celebration with confetti, quest tracker under the top bar.
+- Saved in the browser for now; moves to the server with Google login before coins can buy classes.
+
+**Stage 2 (next): something to spend coins on.** A market shop for clothes, hats, accessories, bird colours and room decorations (cosmetic, seen by others); a phrase collection book with map stamps.
+
+**Stage 3: a living town.** Story quests over several days, night market and festival events, surprise NPC visitors, and "Thank you 🙏" after a conversation so both people earn coins.
+
 ## Already planned elsewhere
 
 - **Google login** with progress saved across devices.

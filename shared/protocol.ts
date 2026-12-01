@@ -31,6 +31,7 @@ export interface PlayerInfo {
   seat: number;
   muted: boolean;
   voice: boolean; // has turned voice on
+  lvl?: number; // game level (XP), shown on the name tag
 }
 
 /** One chess game, stored per chess table on the server. */
@@ -48,7 +49,7 @@ export type ChessAction =
   | { action: 'new' };
 
 export type ClientMsg =
-  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number }
+  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number; lvl?: number }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
   | { t: 'sit'; table: string; seat: number }
   | { t: 'stand' }
@@ -57,6 +58,7 @@ export type ClientMsg =
   | { t: 'table'; data: unknown } // table event (conversation card, timer), relayed to the same table
   | ({ t: 'chess'; table: string } & ChessAction)
   | { t: 'emote'; e: number }
+  | { t: 'lvl'; lvl: number } // my level went up
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
   | PlayMsg;
 
@@ -95,6 +97,7 @@ export type ServerMsg =
   | { t: 'table'; from: string; data: unknown }
   | { t: 'chess'; table: string; s: ChessState }
   | { t: 'emote'; id: string; e: number }
+  | { t: 'lvl'; id: string; lvl: number }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

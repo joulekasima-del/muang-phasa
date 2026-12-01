@@ -1556,3 +1556,214 @@ canvas.lad {
 .opt small[lang='th'] {
   font-style: normal;
 }
+
+/* ---------- Progress HUD: streak, coins, level (rewards.ts) ---------- */
+#statsRow {
+  position: absolute;
+  top: calc(var(--safe-t) + 58px);
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  z-index: 5;
+}
+#statsBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 244, 220, 0.94);
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brown);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+#statsBar b {
+  font-weight: 800;
+}
+#statsBar.cold .st-streak {
+  filter: grayscale(1);
+  opacity: 0.6; /* not practised yet today */
+}
+.st-level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xpbar {
+  display: inline-block;
+  width: 64px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cream2);
+  border: 1.5px solid var(--brown);
+  overflow: hidden;
+}
+.xpbar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f2c14e, #e8853e);
+  transition: width 0.6s ease;
+}
+.xpbar.big {
+  width: 100%;
+  height: 14px;
+  margin: 6px 0 2px;
+}
+#questTrack {
+  background: rgba(58, 38, 24, 0.78);
+  color: #fff3d6;
+  border: 0;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  max-width: min(320px, 70vw);
+  text-align: left;
+  cursor: pointer;
+}
+#questTrack em {
+  font-style: normal;
+  font-weight: 700;
+  color: #f2c14e;
+  margin-left: 4px;
+}
+.reward-pop {
+  position: absolute;
+  left: 70px;
+  top: 0;
+  font-weight: 800;
+  font-size: 18px;
+  color: #f2c14e;
+  -webkit-text-stroke: 1px var(--brown);
+  text-shadow: 0 2px 0 rgba(58, 38, 24, 0.4);
+  pointer-events: none;
+  animation: rewardUp 1.3s ease-out forwards;
+}
+.reward-pop.small {
+  font-size: 14px;
+  color: #bfe3a5;
+}
+@keyframes rewardUp {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  20% { transform: translateY(0) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-34px) scale(1); opacity: 0; }
+}
+/* The table panel covers the top of a phone screen: hide the stats while seated there */
+@media (max-width: 700px) {
+  #tablePanel:not([hidden]) ~ #statsRow {
+    display: none;
+  }
+  #statsRow {
+    top: calc(var(--safe-t) + 54px);
+    left: 10px;
+  }
+  #statsBar {
+    font-size: 13px;
+    gap: 8px;
+    padding: 3px 10px;
+  }
+  .xpbar {
+    width: 44px;
+  }
+}
+
+/* Progress tab */
+.progress-card {
+  background: #fff;
+  border: 2px solid var(--cream2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0 14px;
+}
+.pc-rank {
+  font-size: 16px;
+}
+.pc-sub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.pc-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 8px 0 4px;
+  font-size: 14px;
+}
+
+/* Level-up celebration */
+#celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 20, 10, 0.45);
+  overflow: hidden;
+}
+#celebrate[hidden] {
+  display: none;
+}
+.confetti i {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation-name: confettiFall;
+  animation-timing-function: linear;
+  animation-iteration-count: 2;
+}
+@keyframes confettiFall {
+  to { top: 105%; transform: rotate(720deg) translateX(40px); }
+}
+.cel-card {
+  position: relative;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 18px;
+  padding: 18px 26px 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: celPop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+  max-width: calc(100vw - 32px);
+}
+.cel-card img {
+  width: 64px;
+  image-rendering: pixelated;
+  animation: celHop 0.6s ease-in-out 3;
+}
+.cel-up {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cel-level {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--brown);
+  line-height: 1.1;
+}
+.cel-rank {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.cel-bonus {
+  font-size: 22px;
+  font-weight: 800;
+  color: #d9a21b;
+  margin: 6px 0 12px;
+}
+@keyframes celPop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes celHop {
+  50% { transform: translateY(-10px); }
+}

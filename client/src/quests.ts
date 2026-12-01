@@ -1,7 +1,11 @@
-// Daily quests from Khun Thong. They reset every day and give stars.
+// Daily quests from Khun Thong. They reset every day and give coins and XP (rewards.ts).
 
 import { bus } from './app';
 import { loadQuests, saveQuests, type QuestState } from './storage';
+import { earn, type Reason } from './rewards';
+
+/** Actions that also earn a small reward each time (not only when the quest is done). */
+const EACH: Partial<Record<string, Reason>> = { listen: 'listen', save: 'save', review: 'review', sign: 'sign', npc: 'npc', boardgame: 'game', chess: 'game' };
 
 export const QUESTS = [
   { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
@@ -34,6 +38,8 @@ export function questState() {
 }
 
 export function progress(id: QuestId, n = 1) {
+  const each = EACH[id];
+  if (each) earn(each, n);
   const s = state();
   const q = QUESTS.find((x) => x.id === id)!;
   const before = s.prog[id] ?? 0;
@@ -41,7 +47,11 @@ export function progress(id: QuestId, n = 1) {
   s.prog[id] = Math.min(q.need, before + n);
   if (s.prog[id] >= q.need) {
     s.stars += 1;
+    saveQuests(s);
     bus.emit('questDone', q);
+    earn('quest');
+    return;
   }
   saveQuests(s);
+  bus.emit('questProgress');
 }

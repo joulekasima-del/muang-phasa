@@ -216,6 +216,7 @@ export class World implements DurableObject {
       a.look = cleanLook(m.look);
       a.native = m.native === 'th' ? 'th' : 'en';
       a.country = String(m.country || '').slice(0, 24);
+      a.lvl = int(m.lvl ?? 1, 1, 99);
       a.x = num(m.x);
       a.y = num(m.y);
       a.dir = int(m.dir, 0, 3);
@@ -287,6 +288,14 @@ export class World implements DurableObject {
       case 'signal': {
         const target = this.players().find((p) => p.a.id === m.to);
         if (target) this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
+        return;
+      }
+      case 'lvl': {
+        const lvl = int(m.lvl, 1, 99);
+        if (lvl === a.lvl) return;
+        a.lvl = lvl;
+        ws.serializeAttachment(a);
+        this.broadcast({ t: 'lvl', id: a.id, lvl }, a.id);
         return;
       }
       case 'emote': {
