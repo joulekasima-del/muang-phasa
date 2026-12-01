@@ -1,4 +1,4 @@
-// Muang Phasa world server — a Cloudflare Worker + one Durable Object per world.
+// Sanuk Lands world server — a Cloudflare Worker + one Durable Object per world.
 // Runs on the Cloudflare free plan. It only relays small JSON messages:
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
@@ -24,7 +24,7 @@ export default {
       const room = (url.searchParams.get('room') || 'main').slice(0, 32);
       return env.WORLD.get(env.WORLD.idFromName(room)).fetch(req);
     }
-    return new Response('Muang Phasa server is running 🐦', {
+    return new Response('Sanuk Lands server is running 🐦', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
   },

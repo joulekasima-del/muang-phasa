@@ -1,5 +1,5 @@
 // Day and night. Everyone shares the same sky, because the time of day is
-// worked out from the real clock: one full day in Muang Phasa = 40 minutes.
+// worked out from the real clock: one full day in Sanuk Lands = 40 minutes.
 
 import Phaser from 'phaser';
 import { ROOMS, type World } from './map';

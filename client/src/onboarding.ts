@@ -45,7 +45,7 @@ const L = {
   hair: { en: 'Hair style', th: 'ทรงผม' },
   hairColor: { en: 'Hair colour', th: 'สีผม' },
   outfit: { en: 'Outfit', th: 'ชุด' },
-  rulesTitle: { en: 'How Muang Phasa works', th: 'เมืองภาษาเล่นยังไง' },
+  rulesTitle: { en: 'How Sanuk Lands works', th: 'สนุกแลนด์เล่นยังไง' },
   rules: [
     { icon: '🚶', en: 'Walk around the town. Mobile: drag anywhere on the screen.', th: 'เดินเที่ยวในเมือง มือถือ: ลากนิ้วบนจอได้เลย' },
     { icon: '🎙️', en: 'Turn on voice. People close to you can hear you, and you hear them.', th: 'เปิดเสียงคุย คนที่อยู่ใกล้จะได้ยินคุณ และคุณได้ยินเขา' },
@@ -86,7 +86,7 @@ export function runOnboarding(existing?: Profile | null): Promise<Profile> {
       </div>`;
 
     const stepLang = () => {
-      root.innerHTML = card(
+      root.innerHTML = `<div class="ob-brand">Sanuk Lands<small>สนุกแลนด์ · Thai ⇄ English</small></div>` + card(
         `${L.hello.en}<br/><span class="sub">${L.hello.th}</span>`,
         `<h2>${L.whichLang.en}<br/><span class="sub">${L.whichLang.th}</span></h2>
          <div class="ob-choices big">

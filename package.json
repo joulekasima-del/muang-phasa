@@ -2,7 +2,7 @@
   "name": "muang-phasa",
   "private": true,
   "version": "0.1.0",
-  "description": "Muang Phasa (เมืองภาษา) — a cozy pixel-art town for Thai ⇄ English language exchange",
+  "description": "Sanuk Lands (สนุกแลนด์) — a cozy pixel-art RPG world for Thai ⇄ English language exchange",
   "workspaces": [
     "client",
     "server"

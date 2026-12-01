@@ -1460,8 +1460,8 @@ export function initUI(a: App) {
     const learnTh = app.learning === 'th';
     toast(
       (learnTh
-        ? `Welcome, <b>${esc(app.profile.name)}</b>! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone.`
-        : `ยินดีต้อนรับ คุณ<b>${esc(app.profile.name)}</b>! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b>`) +
+        ? `Welcome to <b>Sanuk Lands</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone.`
+        : `ยินดีต้อนรับสู่ <b>สนุกแลนด์</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b>`) +
         `<div class="wod"><b>🌟 ${t('wordOfDay')}</b>${phraseHtml(wordOfTheDay(), true)}</div>`,
       10000,
     );

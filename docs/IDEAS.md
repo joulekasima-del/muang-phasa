@@ -1,4 +1,4 @@
-# Muang Phasa — future ideas
+# Sanuk Lands — future ideas
 
 Ideas collected for later. Nothing here is built yet.
 
@@ -43,7 +43,7 @@ Ideas collected for later. Nothing here is built yet.
 - Needs Google login + a database (Supabase free plan) so coins, crops and items are saved per player and can't be cheated client-side. The server must own all coin changes.
 
 ### Story and vibe
-- Muang Phasa should have its own story and lore, not only places. For example:
+- Sanuk Lands should have its own story and lore, not only places. For example:
   - why the Spirit Tree understands every language
   - who built the Lantern Houses
   - the floating market's history

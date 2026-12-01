@@ -1,4 +1,4 @@
-// The town of Muang Phasa, laid out in tile coordinates (1 tile = 16px).
+// Muang Phasa, the first town of Sanuk Lands, laid out in tile coordinates (1 tile = 16px).
 // Later this can move to the Tiled map editor; for now it's plain code so it's easy to tweak.
 
 import { TILE, TS } from './art';

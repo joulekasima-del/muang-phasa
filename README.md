@@ -1,10 +1,11 @@
-# Muang Phasa · เมืองภาษา
+# Sanuk Lands · สนุกแลนด์
 
-A cozy top-down pixel town for **Thai ⇄ English language exchange**.
+A cozy top-down pixel RPG world for **Thai ⇄ English language exchange**.
+The first town is **Muang Phasa (เมืองภาษา)**; more lands can be added later.
 Walk around, talk with people near you by voice, sit at tables for private chats,
 and learn with **Khun Thong (ขุนทอง)**, a hill myna who helps you along the way.
 
-เมืองพิกเซลแสนอบอุ่นสำหรับแลกเปลี่ยนภาษาไทย ⇄ อังกฤษ เดินเล่น คุยกับคนที่อยู่ใกล้ๆ
+โลกพิกเซลแสนสนุกสำหรับแลกเปลี่ยนภาษาไทย ⇄ อังกฤษ เดินเล่น คุยกับคนที่อยู่ใกล้ๆ
 นั่งโต๊ะคุยแบบส่วนตัว และเรียนไปกับ "ขุนทอง" นกขุนทองผู้ช่วยฝึกภาษา
 
 ## What's in the prototype (phase 1)
