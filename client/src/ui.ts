@@ -12,7 +12,8 @@ import { speak, chime } from './speech';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
-import { mountCheckers, mountMemory, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
+import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
+import type { PlayState } from '../../shared/protocol';
 import { HALL_TABLE_COUNT } from './map';
 import type { GameId, TableMeta, CkState } from '../../shared/games';
 
@@ -497,6 +498,23 @@ function renderHall(el: HTMLElement, tb: Table) {
         if (msg.action === 'move') progress('boardgame');
       },
     });
+  } else if (game === 'charades' || game === 'spy' || game === 'ladders') {
+    const opts = {
+      getView: () => {
+        const p = app.plays.get(tb.id) as PlayState | undefined;
+        return p?.game === game ? (p.s as never) : undefined;
+      },
+      mySeat: () => mySeatIdx,
+      seatName: (seat: number) => app.seatName(tb.id, seat),
+      seated: () => [0, 1, 2, 3].filter((s) => app.seatName(tb.id, s)),
+      lang: () => app.metas.get(tb.id)?.lang ?? 'both',
+      send: (action: string, extra?: { arg?: number }) => {
+        app.net.send({ t: 'play', table: tb.id, action: action as never, ...extra });
+        if (['got', 'done', 'vote', 'roll'].includes(action)) progress('boardgame');
+      },
+      speak: (text: string, lang: 'th' | 'en') => speak(text, lang),
+    };
+    hallBoard = game === 'charades' ? mountCharades(area, opts) : game === 'spy' ? mountSpy(area, opts) : mountLadders(area, opts);
   } else {
     hallBoard = mountMemory(area, {
       getView: () => {

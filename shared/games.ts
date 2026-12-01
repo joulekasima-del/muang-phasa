@@ -1,8 +1,10 @@
-// Board Game Sala: table settings and the rules for checkers and Word Match.
+import { WORDS, SPY_PAIRS, type Word } from './words.ts';
+
+// Board Game Sala: table settings and the rules for every game at the sala.
 // Pure functions, shared by the server (which decides) and the client (which shows hints).
 
 /** Games at Board Game Sala tables (chess lives at the Chess Pavilion). */
-export type GameId = 'free' | 'checkers' | 'memory';
+export type GameId = 'free' | 'checkers' | 'memory' | 'charades' | 'spy' | 'ladders';
 
 export interface TableMeta {
   title: string;
@@ -175,4 +177,211 @@ export function memFlip(s: MemState, seat: number, i: number, seats: number[]): 
     }
   }
   return next;
+}
+
+// ---------------- Helpers
+
+const rnd = (n: number) => Math.floor(Math.random() * n);
+/** The next seat after `seat` among `seats` (seats sorted ascending). */
+function nextSeat(seats: number[], seat: number) {
+  const after = seats.filter((s) => s > seat);
+  return after.length ? after[0] : seats[0];
+}
+
+// ---------------- Charades (ใบ้คำ): describe the secret word without saying it
+
+export const CHARADES_MS = 60_000;
+export interface ChState {
+  phase: 'round' | 'between';
+  describer: number;
+  word: number; // index into WORDS (secret, describer only)
+  endAt: number;
+  scores: number[];
+  round: number;
+  got: number; // words guessed this round
+  lastWord: number | null; // revealed when the round ends
+  used: number[];
+}
+export interface ChView {
+  phase: 'round' | 'between';
+  describer: number;
+  left: number; // ms left in the round
+  scores: number[];
+  round: number;
+  got: number;
+  lastWord: Word | null;
+  word?: Word; // only for the describer
+}
+
+function chPick(used: number[]) {
+  const free = WORDS.map((_, i) => i).filter((i) => !used.includes(i));
+  const pool = free.length ? free : WORDS.map((_, i) => i);
+  return pool[rnd(pool.length)];
+}
+
+export function chNew(seats: number[], now: number): ChState {
+  const word = chPick([]);
+  return { phase: 'round', describer: seats[0] ?? 0, word, endAt: now + CHARADES_MS, scores: [0, 0, 0, 0], round: 1, got: 0, lastWord: null, used: [word] };
+}
+
+/** Round over? (time runs out on its own; the server notices on the next action or view) */
+function chTick(s: ChState, now: number): ChState {
+  return s.phase === 'round' && now > s.endAt ? { ...s, phase: 'between', lastWord: s.word } : s;
+}
+
+export function chAction(s0: ChState, action: string, seat: number, seats: number[], now: number, arg?: number): ChState | null {
+  const s = chTick(s0, now);
+  if (action === 'got' || action === 'skip') {
+    if (s.phase !== 'round' || seat !== s.describer) return null;
+    const next = { ...s, scores: [...s.scores] };
+    if (action === 'got') {
+      if (arg === undefined || arg === seat || !seats.includes(arg)) return null;
+      next.scores[seat]++;
+      next.scores[arg]++;
+      next.got++;
+    }
+    next.lastWord = s.word;
+    next.word = chPick(s.used);
+    next.used = [...s.used, next.word];
+    return next;
+  }
+  if (action === 'next') {
+    if (s.phase !== 'between' || !seats.length) return null;
+    const word = chPick(s.used);
+    return { ...s, phase: 'round', describer: nextSeat(seats, s.describer), word, used: [...s.used, word], endAt: now + CHARADES_MS, round: s.round + 1, got: 0, lastWord: null };
+  }
+  return null;
+}
+
+export function chView(s0: ChState, seat: number, now: number): ChView {
+  const s = chTick(s0, now);
+  return {
+    phase: s.phase,
+    describer: s.describer,
+    left: Math.max(0, s.endAt - now),
+    scores: s.scores,
+    round: s.round,
+    got: s.got,
+    lastWord: s.lastWord !== null ? WORDS[s.lastWord] : null,
+    word: seat === s.describer && s.phase === 'round' ? WORDS[s.word] : undefined,
+  };
+}
+
+// ---------------- Spot the Spy (ใครคือสายลับ): everyone has the same word except the spy
+
+export interface SpyState {
+  phase: 'describe' | 'decide' | 'vote' | 'reveal';
+  pair: number;
+  spy: number; // seat
+  players: number[]; // seats in this game
+  speaker: number; // seat whose turn it is to describe
+  round: number;
+  votes: Record<number, number>; // voter seat -> suspect seat
+  votedOut: number | null;
+  scores: number[];
+}
+export interface SpyView {
+  phase: SpyState['phase'];
+  players: number[];
+  speaker: number;
+  round: number;
+  voted: number[]; // who has voted (not who they chose, until the reveal)
+  scores: number[];
+  myWord?: Word; // your secret word
+  reveal?: { spy: number; common: Word; spyWord: Word; votedOut: number | null; caught: boolean; votes: Record<number, number> };
+}
+
+export const SPY_MIN_PLAYERS = 3;
+
+export function spyNew(seats: number[], scores?: number[]): SpyState | null {
+  if (seats.length < SPY_MIN_PLAYERS) return null;
+  return { phase: 'describe', pair: rnd(SPY_PAIRS.length), spy: seats[rnd(seats.length)], players: [...seats], speaker: seats[0], round: 1, votes: {}, votedOut: null, scores: scores ?? [0, 0, 0, 0] };
+}
+
+export function spyAction(s: SpyState, action: string, seat: number, seats: number[], arg?: number): SpyState | null {
+  const here = s.players.filter((p) => seats.includes(p)); // players still at the table
+  if (!here.includes(seat)) return null;
+  if (action === 'done') {
+    if (s.phase !== 'describe' || seat !== s.speaker) return null;
+    const later = here.filter((p) => p > seat);
+    return later.length ? { ...s, speaker: later[0] } : { ...s, phase: 'decide' };
+  }
+  if (action === 'more') {
+    if (s.phase !== 'decide') return null;
+    return { ...s, phase: 'describe', speaker: here[0], round: s.round + 1 };
+  }
+  if (action === 'votenow') {
+    if (s.phase !== 'decide') return null;
+    return { ...s, phase: 'vote', votes: {} };
+  }
+  if (action === 'vote') {
+    if (s.phase !== 'vote' || arg === undefined || arg === seat || !here.includes(arg)) return null;
+    const votes = { ...s.votes, [seat]: arg };
+    if (!here.every((p) => votes[p] !== undefined)) return { ...s, votes };
+    // everyone voted: whoever has the most votes is out (a tie lets the spy escape)
+    const count = new Map<number, number>();
+    for (const p of here) count.set(votes[p], (count.get(votes[p]) ?? 0) + 1);
+    const best = Math.max(...count.values());
+    const top = [...count.entries()].filter(([, c]) => c === best).map(([p]) => p);
+    const votedOut = top.length === 1 ? top[0] : null;
+    const caught = votedOut === s.spy;
+    const scores = [...s.scores];
+    if (caught) for (const p of here) if (p !== s.spy) scores[p]++;
+    if (!caught) scores[s.spy] += 2;
+    return { ...s, phase: 'reveal', votes, votedOut, scores };
+  }
+  return null;
+}
+
+export function spyView(s: SpyState, seat: number): SpyView {
+  const pair = SPY_PAIRS[s.pair];
+  const inGame = s.players.includes(seat);
+  return {
+    phase: s.phase,
+    players: s.players,
+    speaker: s.speaker,
+    round: s.round,
+    voted: Object.keys(s.votes).map(Number),
+    scores: s.scores,
+    myWord: inGame && s.phase !== 'reveal' ? (seat === s.spy ? pair.b : pair.a) : undefined,
+    reveal: s.phase === 'reveal' ? { spy: s.spy, common: pair.a, spyWord: pair.b, votedOut: s.votedOut, caught: s.votedOut === s.spy, votes: s.votes } : undefined,
+  };
+}
+
+// ---------------- Snakes & Ladders (บันไดงู)
+
+export const LADDERS: Record<number, number> = { 1: 38, 4: 14, 9: 31, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 80: 100 };
+export const SNAKES: Record<number, number> = { 16: 6, 47: 26, 49: 11, 56: 53, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78 };
+export const STARS = [7, 18, 33, 45, 58, 69, 77, 89]; // say-it-aloud challenge squares
+
+export interface LadView {
+  players: number[];
+  pos: number[]; // per seat, 0 = not started
+  turn: number;
+  last: { seat: number; roll: number; from: number; to: number; event: 'ladder' | 'snake' | 'star' | null } | null;
+  challenge: Word | null;
+  winner: number; // seat or -1
+}
+
+export function ladNew(seats: number[]): LadView | null {
+  if (!seats.length) return null;
+  return { players: [...seats], pos: [0, 0, 0, 0], turn: seats[0], last: null, challenge: null, winner: -1 };
+}
+
+export function ladRoll(s: LadView, seat: number, seats: number[], roll = 1 + rnd(6)): LadView | null {
+  const here = s.players.filter((p) => seats.includes(p));
+  if (s.winner >= 0 || !here.length) return null;
+  const turn = here.includes(s.turn) ? s.turn : here[0];
+  if (seat !== turn) return null;
+  const from = s.pos[seat];
+  let to = from + roll;
+  if (to > 100) to = 100 - (to - 100); // bounce back from the end
+  let event: 'ladder' | 'snake' | 'star' | null = null;
+  let challenge: Word | null = null;
+  if (LADDERS[to]) (to = LADDERS[to]), (event = 'ladder');
+  else if (SNAKES[to]) (to = SNAKES[to]), (event = 'snake');
+  else if (STARS.includes(to)) (event = 'star'), (challenge = WORDS[rnd(WORDS.length)]);
+  const pos = [...s.pos];
+  pos[seat] = to;
+  return { ...s, pos, last: { seat, roll, from, to, event }, challenge, winner: to === 100 ? seat : -1, turn: nextSeat(here, seat) };
 }

@@ -1,7 +1,7 @@
 // Messages exchanged between the game client and the world server.
 // Shared by client/ and server/ so both sides agree on the shapes.
 
-import type { TableMeta, CkState, MemView } from './games';
+import type { TableMeta, CkState, MemView, ChView, SpyView, LadView } from './games';
 
 export type Lang = 'th' | 'en';
 
@@ -58,13 +58,29 @@ export type ClientMsg =
   | ({ t: 'chess'; table: string } & ChessAction)
   | { t: 'emote'; e: number }
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
-  | { t: 'play'; table: string; action: 'move'; from: number; to: number } // checkers
-  | { t: 'play'; table: string; action: 'flip'; i: number } // word match
-  | { t: 'play'; table: string; action: 'resign' }
-  | { t: 'play'; table: string; action: 'new'; pairs?: { th: string; en: string }[] }; // Word Match: the starter sends the word pairs
+  | PlayMsg;
+
+/** A move in a Board Game Sala game. Which fields matter depends on the game and action:
+ *  checkers: move(from,to) resign new · memory: new(pairs) flip(i) · charades: new got(arg=guesser) skip next tick
+ *  spy: new done more votenow vote(arg=suspect) · ladders: new roll */
+export interface PlayMsg {
+  t: 'play';
+  table: string;
+  action: 'new' | 'move' | 'resign' | 'flip' | 'got' | 'skip' | 'next' | 'tick' | 'done' | 'more' | 'votenow' | 'vote' | 'roll';
+  from?: number;
+  to?: number;
+  i?: number;
+  arg?: number;
+  pairs?: { th: string; en: string }[];
+}
 
 /** A Board Game Sala table's current game (checkers or Word Match). */
-export type PlayState = { game: 'checkers'; s: CkState } | { game: 'memory'; s: MemView };
+export type PlayState =
+  | { game: 'checkers'; s: CkState }
+  | { game: 'memory'; s: MemView }
+  | { game: 'charades'; s: ChView }
+  | { game: 'spy'; s: SpyView }
+  | { game: 'ladders'; s: LadView };
 
 export type ServerMsg =
   | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState> }

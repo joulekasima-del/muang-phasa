@@ -1,6 +1,8 @@
 // Board Game Sala: game names, the checkers board and the Word Match board.
 
-import { ckMoves, type CkState, type GameId, type MemView } from '../../shared/games';
+import { ckMoves, LADDERS, SNAKES, STARS, SPY_MIN_PLAYERS, type CkState, type GameId, type MemView, type ChView, type SpyView, type LadView } from '../../shared/games';
+import type { Word } from '../../shared/words';
+import { getUiLang } from './i18n';
 import { t, bi } from './i18n';
 import { esc } from './util';
 import { PHRASES, phraseLevel } from './content';
@@ -8,6 +10,9 @@ import { PHRASES, phraseLevel } from './content';
 export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; players: string }> = {
   free: { icon: '💬', en: 'Chat & cards', th: 'คุยเล่น & การ์ด', players: '1–4' },
   memory: { icon: '🃏', en: 'Word Match', th: 'จับคู่คำศัพท์', players: '1–4' },
+  charades: { icon: '🎭', en: 'Charades', th: 'ใบ้คำ', players: '2–4' },
+  spy: { icon: '🕵️', en: 'Spot the Spy', th: 'ใครคือสายลับ', players: '3–4' },
+  ladders: { icon: '🐍', en: 'Snakes & Ladders', th: 'บันไดงู', players: '1–4' },
   checkers: { icon: '⚫', en: 'Checkers', th: 'หมากฮอส', players: '2' },
 };
 export const LEVEL_TAG = ['🌈', '🌱', '🌿', '🌳'];
@@ -181,3 +186,308 @@ export function tableTitle(id: string, title?: string) {
   return title?.trim() || `${t('tableWord')} ${id.split('-')[1]}`;
 }
 export const gameName = (g: GameId) => `${GAME_INFO[g].icon} ${bi(GAME_INFO[g])}`;
+
+// ---------- shared bits for the party games ----------
+
+/** A word card in both languages (the table's language first), with 🔊 buttons. */
+function wordCard(w: Word, lang: 'both' | 'th' | 'en', big = true) {
+  const first: 'th' | 'en' = lang === 'th' ? 'th' : lang === 'en' ? 'en' : getUiLang() === 'th' ? 'en' : 'th';
+  const second = first === 'th' ? 'en' : 'th';
+  return `<div class="wcard ${big ? 'big' : ''}">
+    <div class="w1" lang="${first}">${esc(w[first])} <button class="icon" data-say-w="${esc(w[first])}" data-lang="${first}">🔊</button></div>
+    <div class="w2" lang="${second}">${esc(w[second])} <button class="icon" data-say-w="${esc(w[second])}" data-lang="${second}">🔊</button></div>
+  </div>`;
+}
+function scoreChips(scores: number[], seatName: (s: number) => string | null, highlight = -1) {
+  return [0, 1, 2, 3]
+    .filter((s) => seatName(s) || scores[s] > 0)
+    .map((s) => `<span class="mscore ${s === highlight ? 'turn' : ''}" style="border-color:${SEAT_COLORS[s]}">${esc(seatName(s) ?? '—')}: <b>${scores[s]}</b></span>`)
+    .join('');
+}
+function wireSay(el: HTMLElement, speak: (t: string, l: 'th' | 'en') => void) {
+  el.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-say-w]');
+    if (b) speak(b.dataset.sayW!, b.dataset.lang as 'th' | 'en');
+  });
+}
+
+interface PartyOpts<V> {
+  getView: () => V | undefined;
+  mySeat: () => number;
+  seatName: (seat: number) => string | null;
+  seated: () => number[]; // occupied seats
+  lang: () => 'both' | 'th' | 'en';
+  send: (action: string, extra?: { arg?: number }) => void;
+  speak: (text: string, lang: 'th' | 'en') => void;
+}
+
+// ---------- Charades ----------
+
+let chInterval = 0;
+const seenAt = new WeakMap<object, number>();
+
+export function mountCharades(el: HTMLElement, o: PartyOpts<ChView>) {
+  clearInterval(chInterval);
+  let tickSent: object | null = null;
+  const render = () => {
+    const v = o.getView();
+    el.className = 'party';
+    if (!v) {
+      el.innerHTML = `<p class="tp-help">${t('chIntro')}</p><button class="primary small" data-act="new">🎭 ${t('memStart')}</button>`;
+      return;
+    }
+    if (!seenAt.has(v)) seenAt.set(v, Date.now());
+    const left = Math.max(0, v.left - (Date.now() - seenAt.get(v)!));
+    const timeUp = v.phase === 'between' || left <= 0;
+    if (v.phase === 'round' && left <= 0 && tickSent !== v) {
+      tickSent = v;
+      o.send('tick');
+    }
+    const me = o.mySeat();
+    const desc = o.seatName(v.describer) ?? '?';
+    const secs = Math.ceil(left / 1000);
+    let body: string;
+    if (!timeUp && v.word) {
+      const others = o.seated().filter((s) => s !== me);
+      body = `<div class="tp-help">${t('chYouDescribe')}</div>${wordCard(v.word, o.lang())}
+        <div class="tp-help">${t('chWhoGuessed')}</div>
+        <div class="chip-btns">${others.map((s) => `<button class="primary small" data-got="${s}">✓ ${esc(o.seatName(s) ?? '')}</button>`).join('')}
+        <button class="ghost small" data-act="skip">⏭ ${t('chSkip')}</button></div>`;
+    } else if (!timeUp) {
+      body = `<div class="big-msg">🎭 ${t('chGuess').replace('{name}', esc(desc))}</div>`;
+    } else {
+      const nextName = o.seatName(o.seated().filter((s) => s > v.describer)[0] ?? o.seated()[0]) ?? '';
+      body = `<div class="big-msg">⏰ ${t('chTimeUp')}</div>${v.lastWord ? `<div class="tp-help">${t('chLastWord')}</div>${wordCard(v.lastWord, o.lang(), false)}` : ''}
+        <button class="primary small" data-act="next">▶ ${t('chNext').replace('{name}', esc(nextName))}</button>`;
+    }
+    el.innerHTML = `<div class="mscores">${scoreChips(v.scores, o.seatName, v.describer)}</div>
+      <div class="party-top"><span>${t('chRound')} ${v.round} · 🎭 ${esc(desc)}</span>${timeUp ? '' : `<span class="countdown ${secs <= 10 ? 'hurry' : ''}">⏱ ${secs}s</span>`}</div>
+      ${body}<div class="tp-help">${t('chHelp')} ${v.got ? `· ✓ ${v.got}` : ''}</div>
+      <div class="chess-btns"><button class="ghost small" data-act="new">🔄 ${t('memStart')}</button></div>`;
+  };
+  el.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.got) o.send('got', { arg: Number(b.dataset.got) });
+    else if (b.dataset.act) o.send(b.dataset.act);
+  };
+  wireSay(el, o.speak);
+  render();
+  chInterval = window.setInterval(() => {
+    if (!el.isConnected) return clearInterval(chInterval);
+    const v = o.getView();
+    if (v && v.phase === 'round') render();
+  }, 1000);
+  return { render };
+}
+
+// ---------- Spot the Spy ----------
+
+export function mountSpy(el: HTMLElement, o: PartyOpts<SpyView>) {
+  const render = () => {
+    const v = o.getView();
+    el.className = 'party';
+    const enough = o.seated().length >= SPY_MIN_PLAYERS;
+    if (!v) {
+      el.innerHTML = `<p class="tp-help">${t('spyIntro')}</p>${
+        enough ? `<button class="primary small" data-act="new">🕵️ ${t('memStart')}</button>` : `<p class="tp-help">⏳ ${t('spyNeed')}</p>`
+      }`;
+      return;
+    }
+    const me = o.mySeat();
+    const name = (s: number) => esc(o.seatName(s) ?? '?');
+    const order = v.players.map((p) => `<span class="mscore ${v.phase === 'describe' && p === v.speaker ? 'turn' : ''}" style="border-color:${SEAT_COLORS[p]}">${name(p)}${v.voted.includes(p) && v.phase === 'vote' ? ' ✓' : ''}</span>`).join('');
+    let body = '';
+    if (v.myWord) body += `<div class="tp-help">🤫 ${t('spyYourWord')}</div>${wordCard(v.myWord, o.lang())}`;
+    if (v.phase === 'describe') {
+      body += v.speaker === me
+        ? `<div class="big-msg">🗣 ${t('spyYourTurn')}</div><button class="primary small" data-act="done">✓ ${t('spyDone')}</button>`
+        : `<div class="big-msg">🗣 ${t('spyListening').replace('{name}', name(v.speaker))}</div>`;
+    } else if (v.phase === 'decide') {
+      body += `<div class="big-msg">${t('spyDecide')}</div><div class="chip-btns"><button class="primary small" data-act="votenow">🗳 ${t('spyVoteNow')}</button><button class="ghost small" data-act="more">🔁 ${t('spyMore')}</button></div>`;
+    } else if (v.phase === 'vote') {
+      const iVoted = v.voted.includes(me);
+      body += iVoted
+        ? `<div class="big-msg">⏳ ${t('spyWaitVotes')}</div>`
+        : `<div class="big-msg">🗳 ${t('spyWho')}</div><div class="chip-btns">${v.players
+            .filter((p) => p !== me && o.seated().includes(p))
+            .map((p) => `<button class="primary small" data-vote="${p}">${name(p)}</button>`)
+            .join('')}</div>`;
+    } else if (v.reveal) {
+      const r = v.reveal;
+      body += `<div class="big-msg">${r.caught ? `🎉 ${t('spyCaught').replace('{name}', name(r.spy))}` : `🕵️ ${t('spyEscaped').replace('{name}', name(r.spy))}`}</div>
+        <div class="spy-words"><div><small>${t('spyCommon')}</small>${wordCard(r.common, o.lang(), false)}</div><div><small>${t('spySpyWord')}</small>${wordCard(r.spyWord, o.lang(), false)}</div></div>
+        ${enough ? `<button class="primary small" data-act="new">🔄 ${t('spyAgain')}</button>` : ''}`;
+    }
+    el.innerHTML = `<div class="party-top"><span>${t('chRound')} ${v.round}</span></div><div class="mscores">${order}</div>${body}
+      <div class="mscores">${scoreChips(v.scores, o.seatName)}</div><div class="tp-help">${t('spyHelp')}</div>`;
+  };
+  el.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.vote) o.send('vote', { arg: Number(b.dataset.vote) });
+    else if (b.dataset.act) o.send(b.dataset.act);
+  };
+  wireSay(el, o.speak);
+  render();
+  return { render };
+}
+
+// ---------- Snakes & Ladders ----------
+
+function squareXY(n: number, cell: number) {
+  const row = Math.floor((n - 1) / 10);
+  const col = row % 2 === 0 ? (n - 1) % 10 : 9 - ((n - 1) % 10);
+  return { x: col * cell + cell / 2, y: (9 - row) * cell + cell / 2 };
+}
+
+function drawLadderBoard(cv: HTMLCanvasElement, v: LadView | undefined, size: number) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = size * dpr;
+  cv.height = size * dpr;
+  cv.style.width = `${size}px`;
+  cv.style.height = `${size}px`;
+  const c = cv.getContext('2d')!;
+  c.scale(dpr, dpr);
+  const cell = size / 10;
+  for (let n = 1; n <= 100; n++) {
+    const { x, y } = squareXY(n, cell);
+    c.fillStyle = n % 2 ? '#f6e7c4' : '#cfe3b0';
+    if (STARS.includes(n)) c.fillStyle = '#fff3a6';
+    c.fillRect(x - cell / 2, y - cell / 2, cell, cell);
+    c.fillStyle = 'rgba(58,38,24,0.55)';
+    c.font = `${Math.max(7, cell * 0.24)}px Mali, sans-serif`;
+    c.fillText(String(n), x - cell / 2 + 2, y - cell / 2 + cell * 0.28);
+    if (STARS.includes(n)) {
+      c.font = `${cell * 0.42}px sans-serif`;
+      c.fillText('⭐', x - cell * 0.2, y + cell * 0.3);
+    }
+  }
+  // ladders: two rails and rungs
+  for (const [a, b] of Object.entries(LADDERS)) {
+    const p = squareXY(Number(a), cell),
+      q = squareXY(b, cell);
+    const dx = q.x - p.x,
+      dy = q.y - p.y,
+      len = Math.hypot(dx, dy);
+    const nx = (-dy / len) * cell * 0.14,
+      ny = (dx / len) * cell * 0.14;
+    c.strokeStyle = '#8a5634';
+    c.lineWidth = Math.max(2, cell * 0.07);
+    for (const s of [-1, 1]) {
+      c.beginPath();
+      c.moveTo(p.x + nx * s, p.y + ny * s);
+      c.lineTo(q.x + nx * s, q.y + ny * s);
+      c.stroke();
+    }
+    const rungs = Math.max(2, Math.floor(len / (cell * 0.45)));
+    for (let i = 1; i < rungs; i++) {
+      const f = i / rungs;
+      c.beginPath();
+      c.moveTo(p.x + dx * f - nx, p.y + dy * f - ny);
+      c.lineTo(p.x + dx * f + nx, p.y + dy * f + ny);
+      c.stroke();
+    }
+  }
+  // snakes: wavy green bodies with a head at the top
+  for (const [a, b] of Object.entries(SNAKES)) {
+    const h = squareXY(Number(a), cell),
+      tl = squareXY(b, cell);
+    const dx = tl.x - h.x,
+      dy = tl.y - h.y,
+      len = Math.hypot(dx, dy);
+    const nx = -dy / len,
+      ny = dx / len;
+    c.strokeStyle = '#4f9145';
+    c.lineWidth = Math.max(3, cell * 0.16);
+    c.lineCap = 'round';
+    c.beginPath();
+    const steps = 24;
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      const wave = Math.sin(f * Math.PI * 3) * cell * 0.22 * (1 - f * 0.5);
+      const x = h.x + dx * f + nx * wave,
+        y = h.y + dy * f + ny * wave;
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.stroke();
+    c.fillStyle = '#3f7a39';
+    c.beginPath();
+    c.arc(h.x, h.y, cell * 0.17, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#fff';
+    c.fillRect(h.x - cell * 0.08, h.y - cell * 0.06, 2, 2);
+    c.fillRect(h.x + cell * 0.05, h.y - cell * 0.06, 2, 2);
+  }
+  // players
+  if (v)
+    v.players.forEach((seat, k) => {
+      const n = v.pos[seat];
+      const base = n > 0 ? squareXY(n, cell) : { x: cell * (0.3 + k * 0.35), y: size - cell * 0.25 };
+      const off = [
+        [-0.2, -0.15],
+        [0.2, -0.15],
+        [-0.2, 0.2],
+        [0.2, 0.2],
+      ][k % 4];
+      const x = n > 0 ? base.x + off[0] * cell : base.x,
+        y = n > 0 ? base.y + off[1] * cell : base.y;
+      c.fillStyle = SEAT_COLORS[seat];
+      c.strokeStyle = '#fff';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(x, y, cell * 0.19, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    });
+}
+
+export function mountLadders(el: HTMLElement, o: PartyOpts<LadView>) {
+  let reveal = false;
+  let lastChallenge: Word | null = null;
+  const render = () => {
+    const v = o.getView();
+    el.className = 'party';
+    const size = Math.min(340, Math.max(220, window.innerWidth - 70));
+    if (!v) {
+      el.innerHTML = `<p class="tp-help">${t('ladIntro')}</p><canvas class="lad"></canvas><button class="primary small" data-act="new">🐍 ${t('memStart')}</button>`;
+      drawLadderBoard(el.querySelector('canvas')!, undefined, size);
+      return;
+    }
+    if (v.challenge !== lastChallenge) (reveal = false), (lastChallenge = v.challenge);
+    const me = o.mySeat();
+    const name = (s: number) => esc(o.seatName(s) ?? '?');
+    const here = v.players.filter((p) => o.seated().includes(p));
+    const turn = here.includes(v.turn) ? v.turn : here[0];
+    let msg = '';
+    if (v.last) {
+      const ev = v.last.event === 'ladder' ? `🪜 ${t('ladLadder')}` : v.last.event === 'snake' ? `🐍 ${t('ladSnake')}` : v.last.event === 'star' ? '⭐' : '';
+      msg = `🎲 ${name(v.last.seat)} ${t('ladRolled')} <b>${v.last.roll}</b> → ${v.last.to} ${ev}`;
+    }
+    const challenge = v.challenge
+      ? `<div class="challenge"><b>⭐ ${t('ladChallenge').replace('{name}', name(v.last!.seat))}</b>
+          <div class="w1">${esc(getUiLang() === 'th' ? v.challenge.th : v.challenge.en)}</div>
+          ${reveal ? wordCard(v.challenge, o.lang(), false) : `<button class="ghost small" data-reveal>👀 ${t('showAnswer')}</button>`}</div>`
+      : '';
+    const status = v.winner >= 0 ? `🏆 ${name(v.winner)} ${t('ckWins')}` : turn === me ? `👉 ${t('ladYourTurn')}` : `⏳ ${t('chessToMove').replace('{name}', name(turn))}`;
+    el.innerHTML = `<div class="mscores">${v.players
+      .map((p) => `<span class="mscore ${p === turn && v.winner < 0 ? 'turn' : ''}" style="border-color:${SEAT_COLORS[p]}"><i class="dotc" style="background:${SEAT_COLORS[p]}"></i>${name(p)}: ${v.pos[p] || '–'}</span>`)
+      .join('')}</div>
+      <canvas class="lad"></canvas>
+      <div class="chess-status">${status}</div>${msg ? `<div class="tp-help">${msg}</div>` : ''}${challenge}
+      <div class="chess-btns">${turn === me && v.winner < 0 ? `<button class="primary small" data-act="roll">🎲 ${t('ladRoll')}</button>` : ''}<button class="ghost small" data-act="new">🔄 ${t('memStart')}</button></div>
+      <div class="tp-help">${t('ladHelp')}</div>`;
+    drawLadderBoard(el.querySelector('canvas')!, v, size);
+  };
+  el.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.reveal !== undefined) {
+      reveal = true;
+      render();
+    } else if (b.dataset.act) o.send(b.dataset.act);
+  };
+  wireSay(el, o.speak);
+  render();
+  return { render };
+}

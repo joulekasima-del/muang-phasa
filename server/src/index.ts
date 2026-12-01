@@ -4,7 +4,7 @@
 
 import { Chess } from 'chess.js';
 import type { ChessState, ClientMsg, Look, PlayerInfo, PlayState, ServerMsg } from '../../shared/protocol';
-import { ckNew, ckApply, memNew, memFlip, memView, type TableMeta, type CkState, type MemState, type GameId } from '../../shared/games';
+import { ckNew, ckApply, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
 export interface Env {
   WORLD: DurableObjectNamespace;
@@ -13,7 +13,7 @@ export interface Env {
 const MAX_PLAYERS = 60;
 const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
 const HALL_TABLES = Array.from({ length: 12 }, (_, i) => `hall-${i + 1}`);
-const GAMES: GameId[] = ['free', 'checkers', 'memory'];
+const GAMES: GameId[] = ['free', 'checkers', 'memory', 'charades', 'spy', 'ladders'];
 const START_FEN = new Chess().fen();
 const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
@@ -65,8 +65,25 @@ async function publicId(key: string) {
     .join('');
 }
 
-type StoredPlay = { game: 'checkers'; s: CkState } | { game: 'memory'; s: MemState };
-const viewOf = (p: StoredPlay): PlayState => (p.game === 'memory' ? { game: 'memory', s: memView(p.s) } : p);
+type StoredPlay =
+  | { game: 'checkers'; s: CkState }
+  | { game: 'memory'; s: MemState }
+  | { game: 'charades'; s: ChState }
+  | { game: 'spy'; s: SpyState }
+  | { game: 'ladders'; s: LadView };
+/** What one player may see: secret words only go to the player they belong to (seat -1 = not at the table). */
+function viewOf(p: StoredPlay, seat = -1): PlayState {
+  switch (p.game) {
+    case 'memory':
+      return { game: 'memory', s: memView(p.s) };
+    case 'charades':
+      return { game: 'charades', s: chView(p.s, seat, Date.now()) };
+    case 'spy':
+      return { game: 'spy', s: spyView(p.s, seat) };
+    default:
+      return p;
+  }
+}
 
 export class World implements DurableObject {
   private lastEmote = new Map<string, number>();
@@ -246,6 +263,9 @@ export class World implements DurableObject {
         this.broadcast({ t: 'sit', id: a.id, table, seat });
         if (prev && prev !== table) await this.tableChanged(prev);
         await this.tableChanged(table, a);
+        // joining a game in progress: send this player their own view
+        const cur = HALL_TABLES.includes(table) ? await this.ctx.storage.get<StoredPlay>(`play:${table}`) : undefined;
+        if (cur) this.send(ws, { t: 'play', table, state: viewOf(cur, seat) });
         return;
       }
       case 'stand': {
@@ -384,7 +404,8 @@ export class World implements DurableObject {
 
   private async savePlay(table: string, p: StoredPlay) {
     await this.ctx.storage.put(`play:${table}`, p);
-    this.broadcast({ t: 'play', table, state: viewOf(p) });
+    // each player gets their own view (with their secret word, if any)
+    for (const { ws, a } of this.players()) this.send(ws, { t: 'play', table, state: viewOf(p, a.table === table ? a.seat : -1) });
   }
 
   private async onPlay(a: Att, m: Extract<ClientMsg, { t: 'play' }>) {
@@ -425,6 +446,44 @@ export class World implements DurableObject {
       if (m.action === 'flip' && cur?.game === 'memory') {
         const next = memFlip(cur.s, a.seat, int(m.i, 0, 63), seats);
         if (next) return this.savePlay(table, { game: 'memory', s: next });
+      }
+      return;
+    }
+
+    const arg = m.arg === undefined ? undefined : int(m.arg, 0, 3);
+    if (meta.game === 'charades') {
+      const now = Date.now();
+      if (m.action === 'new') return seats.length ? this.savePlay(table, { game: 'charades', s: chNew(seats, now) }) : undefined;
+      if (cur?.game !== 'charades') return;
+      if (m.action === 'tick') {
+        // a player's timer ran out: if the round really is over, tell everyone (reveals the word)
+        if (cur.s.phase === 'round' && now > cur.s.endAt) return this.savePlay(table, { game: 'charades', s: { ...cur.s, phase: 'between', lastWord: cur.s.word } });
+        return;
+      }
+      const next = chAction(cur.s, m.action, a.seat, seats, now, arg);
+      if (next) return this.savePlay(table, { game: 'charades', s: next });
+      return;
+    }
+
+    if (meta.game === 'spy') {
+      if (m.action === 'new') {
+        const s = spyNew(seats, cur?.game === 'spy' ? cur.s.scores : undefined);
+        return s ? this.savePlay(table, { game: 'spy', s }) : undefined;
+      }
+      if (cur?.game !== 'spy') return;
+      const next = spyAction(cur.s, m.action, a.seat, seats, arg);
+      if (next) return this.savePlay(table, { game: 'spy', s: next });
+      return;
+    }
+
+    if (meta.game === 'ladders') {
+      if (m.action === 'new') {
+        const s = ladNew(seats);
+        return s ? this.savePlay(table, { game: 'ladders', s }) : undefined;
+      }
+      if (m.action === 'roll' && cur?.game === 'ladders') {
+        const next = ladRoll(cur.s, a.seat, seats);
+        if (next) return this.savePlay(table, { game: 'ladders', s: next });
       }
     }
   }

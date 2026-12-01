@@ -2,6 +2,7 @@
 //   node --experimental-strip-types scripts/audio-list.ts > list.json
 import { PHRASES, DIALOGS, CARDS, SIGNS } from '../client/src/content.ts';
 import { audioKey, speakable } from '../client/src/audiokey.ts';
+import { WORDS, SPY_PAIRS } from '../shared/words.ts';
 
 type Lang = 'th' | 'en';
 const out = new Map<string, { key: string; lang: Lang; text: string }>();
@@ -32,4 +33,13 @@ for (const s of Object.values(SIGNS)) {
   add(s.title.en, 'en');
   add(s.title.th, 'th');
 }
+for (const w of WORDS) {
+  add(w.en, 'en');
+  add(w.th, 'th');
+}
+for (const p of SPY_PAIRS)
+  for (const w of [p.a, p.b]) {
+    add(w.en, 'en');
+    add(w.th, 'th');
+  }
 console.log(JSON.stringify([...out.values()], null, 1));
