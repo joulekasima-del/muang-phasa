@@ -5,7 +5,7 @@ import { loadQuests, saveQuests, type QuestState } from './storage';
 import { earn, type Reason } from './rewards';
 
 /** Actions that also earn a small reward each time (not only when the quest is done). */
-const EACH: Partial<Record<string, Reason>> = { listen: 'listen', save: 'save', review: 'review', sign: 'sign', npc: 'npc', boardgame: 'game', chess: 'game' };
+const EACH: Partial<Record<string, Reason>> = { speak: 'speak', listen: 'listen', save: 'save', review: 'review', sign: 'sign', npc: 'npc', boardgame: 'game', chess: 'game' };
 
 export const QUESTS = [
   { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
@@ -15,6 +15,7 @@ export const QUESTS = [
   { id: 'room', need: 1, en: 'Visit a Lantern House', th: 'แวะเข้าบ้านโคมไฟ' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
   { id: 'card', need: 1, en: 'Draw a conversation card', th: 'จั่วการ์ดชวนคุย' },
+  { id: 'speak', need: 3, en: 'Say 3 phrases out loud 🎤 (⭐⭐ or better)', th: 'พูดออกเสียง 3 ประโยค 🎤 (⭐⭐ ขึ้นไป)' },
   { id: 'listen', need: 3, en: 'Listen to 3 phrases 🔊', th: 'กดฟังประโยค 3 ครั้ง 🔊' },
   { id: 'review', need: 5, en: 'Review 5 flashcards', th: 'ทบทวนแฟลชการ์ด 5 ใบ' },
   { id: 'save', need: 3, en: 'Save 3 phrases to your notebook', th: 'เก็บ 3 ประโยคลงสมุดจด' },

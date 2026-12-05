@@ -10,6 +10,8 @@ import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, sav
 import { QUESTS, progress, questState } from './quests';
 import { stats, talkTick, rankOf, earn, grant, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
+import { canListen, hear, hearChoice, type Heard } from './listen';
+import { speakable } from './audiokey';
 import { LOY_KRATHONG, storyNow, storyHint, storyAdvance, storyDone, type Step } from './story';
 import { VISITORS, VISITOR_THANKS } from './visitors';
 import { gendered, type VoiceG } from './audiokey';
@@ -53,13 +55,14 @@ function phraseHtml(id: string, compact = false) {
   const head = learnTh
     ? `<div class="p-main kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
     : `<div class="p-main" lang="en">${esc(p.en)}</div>${app.settings.pron ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}`;
-  return `<div class="phrase${compact ? ' compact' : ''}">
+  return `<div class="phrase${compact ? ' compact' : ''}"><div class="say-result" hidden></div>
     <div class="p-text">
       ${head}
       <div class="p-mean"><span class="lvl" title="level">${LEVEL_ICON[phraseLevel(p)]}</span> ${esc(mean)}</div>
     </div>
     <div class="p-actions">
       <button class="icon" data-say="${id}" title="Listen">🔊</button>
+      ${canListen() ? `<button class="icon" data-mic="${id}" title="Say it">🎤</button>` : ''}
       <button class="icon" data-save="${id}" title="Save">${saved ? '⭐' : '☆'}</button>
     </div>
   </div>`;
@@ -130,10 +133,76 @@ function wirePhraseButtons(el: HTMLElement) {
       }
       saveNotebook(nb);
       b.textContent = i >= 0 ? '☆' : '⭐';
+    } else if (b.dataset.mic) {
+      const id = b.dataset.mic;
+      const p = phraseById(id);
+      if (!p) return;
+      const target = app.learning === 'th' ? speakable(thR(p.th)) : p.en;
+      void sayIt(b as HTMLButtonElement, target, resultSlot(b)).then((r) => {
+        if (r.stars >= 2) collect(id); // saying it well also collects it in the book
+      });
     } else if (b.dataset.speak) {
       speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning);
     }
   });
+}
+
+// ---------- Speaking challenges (listen.ts): say it, the game listens ----------
+
+/** The result line that belongs to a 🎤 button. */
+const resultSlot = (b: Element) => b.closest('.phrase, .flash, .story-word, .npc')?.querySelector<HTMLElement>('.say-result') ?? null;
+
+function sayResultHtml(r: Heard) {
+  if (r.error === 'denied') return `🎤 ${t('micBlocked')}`;
+  if (r.error) return `🎤 ${t('sayNothing')}`;
+  const msg = t(r.stars === 3 ? 'say3' : r.stars === 2 ? 'say2' : r.stars === 1 ? 'say1' : 'say0');
+  return `<b>${'⭐'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</b> ${msg} <small>${t('heard')}: “${esc(r.heard)}”</small>`;
+}
+
+/** Listens to the player say `target` (in the language they are learning), shows stars and rewards it. */
+async function sayIt(btn: HTMLButtonElement, target: string, slot: HTMLElement | null): Promise<Heard> {
+  const label = btn.innerHTML;
+  btn.classList.add('listening');
+  btn.innerHTML = '⏺';
+  if (slot) {
+    slot.hidden = false;
+    slot.className = 'say-result';
+    slot.innerHTML = `🎤 ${t('sayNow')}`;
+  }
+  const r = await hear(target, app.learning);
+  btn.classList.remove('listening');
+  btn.innerHTML = label;
+  if (slot) {
+    slot.className = `say-result s${r.stars}`;
+    slot.innerHTML = sayResultHtml(r);
+  }
+  if (r.stars >= 2) {
+    progress('speak'); // coins + XP, and the daily quest
+    app.sound.coin();
+  } else if (r.stars === 1) earn('speak', 1, { coins: 0, xp: 2 });
+  return r;
+}
+
+/** Answer an NPC or a traveller by voice: picks the option you said. */
+async function sayAnswer(btn: HTMLButtonElement, options: string[], pick: (index: number) => void) {
+  const slot = resultSlot(btn);
+  const label = btn.innerHTML;
+  btn.classList.add('listening');
+  btn.innerHTML = `⏺ ${t('sayNow')}`;
+  const r = await hearChoice(options, app.learning);
+  btn.classList.remove('listening');
+  btn.innerHTML = label;
+  if (r.index < 0) {
+    if (slot) {
+      slot.hidden = false;
+      slot.className = 'say-result s0';
+      slot.innerHTML = r.error === 'denied' ? `🎤 ${t('micBlocked')}` : r.heard ? `🤔 ${t('sayNoMatch')} <small>${t('heard')}: “${esc(r.heard)}”</small>` : `🎤 ${t('sayNothing')}`;
+    }
+    return;
+  }
+  progress('speak');
+  app.sound.coin();
+  pick(r.index);
 }
 
 // ---------- Toast from Khun Thong ----------
@@ -260,7 +329,8 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
                 ? `<div class="p-main big kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
                 : `<div class="p-main big" lang="en">${esc(p.en)}</div>`
             }
-            <button class="icon" data-say="${id}">🔊</button>
+            <div class="flash-btns-row"><button class="icon" data-say="${id}">🔊</button>${canListen() ? `<button class="icon" data-mic="${id}" title="Say it">🎤</button>` : ''}</div>
+            <div class="say-result" hidden></div>
             ${
               revealed
                 ? `${app.settings.pron && !learnTh ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}
@@ -458,6 +528,7 @@ function openNpc(id: NpcId) {
             : `<button class="opt" data-opt="${i}"><span lang="en">${esc(o.text)}</span>${app.settings.pron ? `<small>${esc(o.pron)}</small>` : ''}</button>`,
         )
         .join('')}</div>
+      ${canListen() ? `<button class="ghost small say-answer" data-say-answer>🎤 ${t('sayAnswer')}</button><div class="say-result" hidden></div>` : ''}
       ${feedback ? `<p class="bad">${feedback}</p>` : ''}</div>`;
     speak(s.npc.text, app.learning, npcVoice);
   };
@@ -465,6 +536,11 @@ function openNpc(id: NpcId) {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
     if (b.dataset.speak) speak(b.dataset.speak, app.learning, npcVoice);
+    if (b.dataset.sayAnswer !== undefined) {
+      const opts = d.steps[step].options.map((o) => (learnTh ? speakable(thR(o.text)) : o.text));
+      void sayAnswer(b as HTMLButtonElement, opts, (i) => body.querySelector<HTMLButtonElement>(`[data-opt="${i}"]`)?.click());
+      return;
+    }
     if (b.dataset.again) {
       step = 0;
       feedback = '';
@@ -1001,7 +1077,9 @@ function openStory(step: Step, index: number) {
       <div class="story-head">📜 ${esc(bi(LOY_KRATHONG.title))} <em>${index + 1}/${total}</em></div>
       <h3>${esc(who)}</h3>
       ${step.lines.map(storyLineHtml).join('')}
-      <div class="story-word"><small>${t('storyWord')}</small>${storyLineHtml(w)}</div>
+      <div class="story-word"><small>${t('storyWord')}</small>${storyLineHtml(w)}${
+        canListen() ? `<button class="ghost small" data-mic-text="${esc(app.learning === 'th' ? w.th : w.en)}">🎤 ${t('sayIt')}</button><div class="say-result" hidden></div>` : ''
+      }</div>
       ${last ? `<div class="story-reward">🎁 ${t('storyReward')}: <b class="th-line">${thaiHtml(LOY_KRATHONG.reward.item.th, LOY_KRATHONG.reward.item.rom)}</b> ${esc(LOY_KRATHONG.reward.item.en)} + ${LOY_KRATHONG.reward.coins} 🪙</div>` : ''}
       <div class="ob-nav"><button class="primary" data-go>${last ? t('floatIt') + ' 🏮' : t('storyOk')}</button></div>
     </div>`);
@@ -1011,6 +1089,7 @@ function openStory(step: Step, index: number) {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
     if (b.dataset.speak) speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, voice);
+    if (b.dataset.micText) return void sayIt(b, b.dataset.micText, resultSlot(b));
     if (b.dataset.go === undefined) return;
     storyAdvance();
     earn('story');
@@ -1052,6 +1131,7 @@ function openVisitor(idx: number, g: VoiceG) {
             : `<button class="opt" data-c="${i}"><span lang="en">${esc(c.en)}</span><small>${esc(c.th)}</small></button>`,
         )
         .join('')}</div>
+      ${canListen() ? `<button class="ghost small say-answer" data-say-answer>🎤 ${t('sayAnswer')}</button><div class="say-result" hidden></div>` : ''}
       ${wrong ? `<p class="bad">${wrong}</p>` : ''}
       <p class="tp-help">${t('visitorHelp')}</p></div>`;
   };
@@ -1061,6 +1141,10 @@ function openVisitor(idx: number, g: VoiceG) {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
     if (b.dataset.speak) return speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, g);
+    if (b.dataset.sayAnswer !== undefined) {
+      const opts = v.choices.map((c) => (learnTh ? c.th : c.en));
+      return void sayAnswer(b, opts, (i) => body.querySelector<HTMLButtonElement>(`[data-c="${i}"]`)?.click());
+    }
     if (b.dataset.c === undefined) return;
     const c = v.choices[Number(b.dataset.c)];
     if (!c.ok) {

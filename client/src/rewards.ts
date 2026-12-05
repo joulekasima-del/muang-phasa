@@ -15,6 +15,7 @@ export type Reason =
   | 'npc' // finished a talk with Auntie Noi, Chef Ken or Auntie Lamai
   | 'game' // a move or turn in a board game or chess
   | 'listen' // 🔊 a phrase
+  | 'speak' // said a phrase out loud and the game heard it (🎤)
   | 'review' // a flashcard
   | 'save' // a phrase saved to the notebook
   | 'sign' // read a sign
@@ -31,6 +32,7 @@ const TABLE: Record<Reason, { coins: number; xp: number; dailyCoins: number; dai
   npc: { coins: 10, xp: 20, dailyCoins: 60, dailyXp: 120 },
   game: { coins: 1, xp: 3, dailyCoins: 40, dailyXp: 120 },
   listen: { coins: 0, xp: 2, dailyCoins: 0, dailyXp: 40 },
+  speak: { coins: 2, xp: 6, dailyCoins: 40, dailyXp: 150 },
   review: { coins: 1, xp: 4, dailyCoins: 30, dailyXp: 120 },
   save: { coins: 0, xp: 3, dailyCoins: 0, dailyXp: 30 },
   sign: { coins: 1, xp: 3, dailyCoins: 10, dailyXp: 30 },
