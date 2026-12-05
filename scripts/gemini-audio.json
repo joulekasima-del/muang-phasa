@@ -96,12 +96,148 @@
   "sig": "d91c8873"
  },
  {
+  "key": "th-m-18d35d53",
+  "text": "กินที่นี่หรือกลับบ้าน",
+  "voice": "me-m (Achird)",
+  "heard": "กิน ที่ นี่ หรือ กลับ บ้าน",
+  "score": 1,
+  "sig": "daa827cb"
+ },
+ {
+  "key": "th-m-dffd6473",
+  "text": "เกือบแพ้แล้ว",
+  "voice": "me-m (Achird)",
+  "heard": "เกือบ แพ้ แล้ว",
+  "score": 1,
+  "sig": "5dd6f3d1"
+ },
+ {
+  "key": "th-m-1360d713",
+  "text": "ขอข้าวเหนียวด้วย",
+  "voice": "me-m (Achird)",
+  "heard": "ขอข้าวเหนียวด้วย",
+  "score": 1,
+  "sig": "d7639651"
+ },
+ {
+  "key": "th-m-d6650d1a",
+  "text": "ขอชาเย็นหนึ่งแก้ว",
+  "voice": "me-m (Achird)",
+  "heard": "ขอชาเย็น 1 แก้ว",
+  "score": 1,
+  "sig": "136fa77e"
+ },
+ {
+  "key": "th-m-33a4a38c",
+  "text": "ขอชาเย็นหนึ่งแก้วครับ",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ ชา เย็น 1 แก้ว ครับ",
+  "score": 1,
+  "sig": "9c38bd90"
+ },
+ {
+  "key": "th-m-544394e6",
+  "text": "ขอเดินใหม่ได้ไหม",
+  "voice": "me-m (Achird)",
+  "heard": "ขอเดินใหม่ได้ไหม",
+  "score": 1,
+  "sig": "2379d69e"
+ },
+ {
+  "key": "th-m-4003449b",
+  "text": "ขอไม่ใส่น้ำแข็ง",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ ไม่ ใส่ น้ำ แข็ง",
+  "score": 1,
+  "sig": "f100a008"
+ },
+ {
+  "key": "th-m-0f0cdb3e",
+  "text": "ขอราเมนหนึ่งชาม",
+  "voice": "me-m (Achird)",
+  "heard": "ขอราเมน 1 ชาม",
+  "score": 1,
+  "sig": "3170b4a9"
+ },
+ {
+  "key": "th-m-59375b58",
+  "text": "ขอราเมนหนึ่งชามครับ",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ รา เม็ง หนึ่ง ชาม ครับ",
+  "score": 0.9,
+  "sig": "75210a09"
+ },
+ {
+  "key": "th-m-46387c00",
+  "text": "ขอเล่นด้วยได้ไหม",
+  "voice": "me-m (Achird)",
+  "heard": "ขอเล่นด้วยได้ไหม",
+  "score": 1,
+  "sig": "c32bea93"
+ },
+ {
+  "key": "th-m-aea8530c",
+  "text": "ขอสามไม้",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ สาม ไม้",
+  "score": 1,
+  "sig": "c2eaf906"
+ },
+ {
+  "key": "th-m-b9eaaf78",
+  "text": "ขอเส้นเพิ่ม",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ เซ็น เพิ่ม",
+  "score": 0.8181818181818181,
+  "sig": "45cb342f"
+ },
+ {
+  "key": "th-m-375057cb",
+  "text": "ขอหนึ่งอัน",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ หนึ่ง อัน",
+  "score": 1,
+  "sig": "6c2571e2"
+ },
+ {
+  "key": "th-m-6be56d01",
+  "text": "ขออันนี้สองไม้",
+  "voice": "me-m (Achird)",
+  "heard": "ขอ อัน นี้ 2 ไม้",
+  "score": 1,
+  "sig": "de09f53b"
+ },
+ {
+  "key": "th-m-7ac30f8e",
+  "text": "ข้าวเหนียวมะม่วง",
+  "voice": "me-m (Achird)",
+  "heard": "ข้าวเหนียว มะม่วง",
+  "score": 1,
+  "sig": "aca913ca"
+ },
+ {
+  "key": "th-m-1c02371e",
+  "text": "คุณชอบทำอะไร",
+  "voice": "me-m (Achird)",
+  "heard": "คุณ ชอบ ทํา อะไร",
+  "score": 0.8461538461538461,
+  "sig": "bbc684e4"
+ },
+ {
   "key": "th-m-7274e887",
   "text": "คุณชื่ออะไร",
   "voice": "me-m (Achird)",
   "heard": "คุณ ชื่อ อะไร",
   "score": 1,
   "sig": "3856451a"
+ },
+ {
+  "key": "th-m-10ea2745",
+  "text": "คุณพูดเก่งมากเลย",
+  "voice": "me-m (Achird)",
+  "heard": "คุณ พูด เก่ง มาก เลย",
+  "score": 1,
+  "sig": "4b384f83"
  },
  {
   "key": "th-m-f8ffa137",
@@ -112,6 +248,230 @@
   "sig": "b80591e2"
  },
  {
+  "key": "th-m-c0a77e48",
+  "text": "คุยกันหน่อย",
+  "voice": "me-m (Achird)",
+  "heard": "คุย กัน หน่อย",
+  "score": 1,
+  "sig": "7c5dfca6"
+ },
+ {
+  "key": "th-m-7f5d7f80",
+  "text": "เคยไปเมืองไทยไหม",
+  "voice": "me-m (Achird)",
+  "heard": "เคย ไป เมือง ไทย ไหม",
+  "score": 1,
+  "sig": "36758d5a"
+ },
+ {
+  "key": "th-m-af60d8ec",
+  "text": "ฉันชนะแล้ว",
+  "voice": "me-m (Achird)",
+  "heard": "ฉัน ชนะ แล้ว",
+  "score": 1,
+  "sig": "55594a98"
+ },
+ {
+  "key": "th-m-5cccb84a",
+  "text": "ชอบราเมนหรือก๋วยเตี๋ยวมากกว่ากัน",
+  "voice": "me-m (Achird)",
+  "heard": "ชอบ ราเมン หรือ ก๋วยเตี๋ยว มาก กว่า กัน",
+  "score": 0.96875,
+  "sig": "ccdb05de"
+ },
+ {
+  "key": "th-m-2b113255",
+  "text": "ชาหรือกาแฟ? เพราะอะไร",
+  "voice": "me-m (Achird)",
+  "heard": "ชา หรือ กาแฟ เพราะ อะไร",
+  "score": 1,
+  "sig": "b25014bb"
+ },
+ {
+  "key": "th-m-b8154030",
+  "text": "เช็คบิล",
+  "voice": "me-m (Achird)",
+  "heard": "เช็คบิล",
+  "score": 1,
+  "sig": "ff254cf1"
+ },
+ {
+  "key": "th-m-f06de04a",
+  "text": "เช็คบิลครับ",
+  "voice": "me-m (Achird)",
+  "heard": "เช็คบิล ครับ",
+  "score": 1,
+  "sig": "d86d659d"
+ },
+ {
+  "key": "th-m-5ddd0aef",
+  "text": "ดอกไม้สวยจัง",
+  "voice": "me-m (Achird)",
+  "heard": "ดอก ไม้ สวย จัง",
+  "score": 1,
+  "sig": "ab8b2cff"
+ },
+ {
+  "key": "th-m-f13727f4",
+  "text": "เดินดีมาก",
+  "voice": "me-m (Achird)",
+  "heard": "เดิน ดี มาก",
+  "score": 1,
+  "sig": "15dd1ace"
+ },
+ {
+  "key": "th-m-31289cb8",
+  "text": "ตลาดกลางคืนคึกคักจัง",
+  "voice": "me-m (Achird)",
+  "heard": "ตลาดกลางคืนคึกคักจัง",
+  "score": 1,
+  "sig": "85021270"
+ },
+ {
+  "key": "th-m-0aa8ff52",
+  "text": "ตาคุณ",
+  "voice": "me-m (Achird)",
+  "heard": "ตา คุณ",
+  "score": 1,
+  "sig": "6b862bbf"
+ },
+ {
+  "key": "th-m-68311a19",
+  "text": "ตามสบายนะ",
+  "voice": "me-m (Achird)",
+  "heard": "ตามสบายนะ",
+  "score": 1,
+  "sig": "7ed45e94"
+ },
+ {
+  "key": "th-m-2a67e235",
+  "text": "ถ่ายรูปกันเถอะ",
+  "voice": "me-m (Achird)",
+  "heard": "ถ่าย รูป กัน เถอะ",
+  "score": 1,
+  "sig": "63a81513"
+ },
+ {
+  "key": "th-m-c0be7d5f",
+  "text": "ทริปในฝันของคุณคือที่ไหน",
+  "voice": "me-m (Achird)",
+  "heard": "ทริป ใน ฝัน ของ คุณ คือ ที่ ไหน",
+  "score": 1,
+  "sig": "0e064be9"
+ },
+ {
+  "key": "th-m-3c828db4",
+  "text": "ทำงานอะไร",
+  "voice": "me-m (Achird)",
+  "heard": "ทำงาน อะไร",
+  "score": 1,
+  "sig": "efc1056a"
+ },
+ {
+  "key": "th-m-0f721824",
+  "text": "ทำไมคุณถึงเรียนภาษานี้",
+  "voice": "me-m (Achird)",
+  "heard": "ทำไมคุณถึงเรียนภาษานี้",
+  "score": 1,
+  "sig": "c6d32ba4"
+ },
+ {
+  "key": "th-m-671db799",
+  "text": "ที่ที่คุณอยู่อากาศเป็นยังไง",
+  "voice": "me-m (Achird)",
+  "heard": "ที ที่ คุณ อยู่ อากาศ เป็น ยัง ไง",
+  "score": 0.962962962962963,
+  "sig": "13e67a40"
+ },
+ {
+  "key": "th-m-eeec893c",
+  "text": "ที่นี่สงบดีจัง",
+  "voice": "me-m (Achird)",
+  "heard": "ที่ นี่ สงบ ดี จัง",
+  "score": 1,
+  "sig": "170c8df6"
+ },
+ {
+  "key": "th-m-92264811",
+  "text": "เท่าไหร่ครับ",
+  "voice": "me-m (Achird)",
+  "heard": "เท่าไหร่ ครับ",
+  "score": 1,
+  "sig": "54d05e67"
+ },
+ {
+  "key": "th-m-942a7817",
+  "text": "เผ็ดนิดหน่อย",
+  "voice": "me-m (Achird)",
+  "heard": "เผ็ดนิดหน่อย",
+  "score": 1,
+  "sig": "276f78f6"
+ },
+ {
+  "key": "th-m-b4762ebb",
+  "text": "พูดช้าๆ หน่อย",
+  "voice": "me-m (Achird)",
+  "heard": "พูด ช้า ๆ หน่อย",
+  "score": 1,
+  "sig": "61e3715c"
+ },
+ {
+  "key": "th-m-14c1d9bb",
+  "text": "พูดอีกทีได้ไหม",
+  "voice": "me-m (Achird)",
+  "heard": "พูด อีก ที ได้ ไหม",
+  "score": 1,
+  "sig": "66de093d"
+ },
+ {
+  "key": "th-m-53fb5a9f",
+  "text": "เพลงโปรดของคุณคือเพลงอะไร",
+  "voice": "me-m (Achird)",
+  "heard": "เพลง โปรด ของ คุณ คือ เพลง อะไร",
+  "score": 1,
+  "sig": "3dd0b193"
+ },
+ {
+  "key": "th-m-6fb2fcb0",
+  "text": "แพงไปหน่อย ห้าสิบบาทได้ไหม",
+  "voice": "me-m (Achird)",
+  "heard": "แพง ไป หน่อย 50 บาท ได้ ไหม",
+  "score": 1,
+  "sig": "cac2aaa2"
+ },
+ {
+  "key": "th-m-7546fcaf",
+  "text": "มีคำไหนในภาษาของคุณที่แปลยากบ้าง",
+  "voice": "me-m (Achird)",
+  "heard": "มี คํา ไหน ใน ภาษา ของ คุณ ที่ แปล ยาก บ้าง",
+  "score": 0.9393939393939394,
+  "sig": "7ea76806"
+ },
+ {
+  "key": "th-m-d06b9a61",
+  "text": "ไม่เข้าใจ",
+  "voice": "me-m (Achird)",
+  "heard": "ไม่ เข้าใจ",
+  "score": 1,
+  "sig": "319def21"
+ },
+ {
+  "key": "th-m-e995f700",
+  "text": "ไม่เผ็ด",
+  "voice": "me-m (Achird)",
+  "heard": "ไม่ เผ็ด",
+  "score": 1,
+  "sig": "5bd14c1c"
+ },
+ {
+  "key": "th-m-9387542e",
+  "text": "ไม่ใส่",
+  "voice": "me-m (Achird)",
+  "heard": "ไม่ ใส่",
+  "score": 1,
+  "sig": "1c356371"
+ },
+ {
   "key": "th-m-28afa4d8",
   "text": "ยินดีที่ได้รู้จัก",
   "voice": "me-m (Achird)",
@@ -120,12 +480,244 @@
   "sig": "150937e6"
  },
  {
+  "key": "th-m-d20fef31",
+  "text": "ร้องเพลงเพราะมาก",
+  "voice": "me-m (Achird)",
+  "heard": "ร้องเพลงเพราะมาก",
+  "score": 1,
+  "sig": "23a1ef09"
+ },
+ {
+  "key": "th-m-20bacd73",
+  "text": "รุกฆาต",
+  "voice": "me-m (Achird)",
+  "heard": "รุก ฆาต",
+  "score": 1,
+  "sig": "977b3f1a"
+ },
+ {
+  "key": "th-m-c74094ed",
+  "text": "เรียนมานานแค่ไหนแล้ว",
+  "voice": "me-m (Achird)",
+  "heard": "เรียน มา นาน แค่ ไหน แล้ว",
+  "score": 1,
+  "sig": "686818a7"
+ },
+ {
+  "key": "th-m-2f379403",
+  "text": "ลดหน่อยได้ไหม",
+  "voice": "me-m (Achird)",
+  "heard": "ลด หน่อย ได้ ไหม",
+  "score": 1,
+  "sig": "069bb7b7"
+ },
+ {
+  "key": "th-m-a60771ee",
+  "text": "เล่นเก่งมาก",
+  "voice": "me-m (Achird)",
+  "heard": "เล่นเก่งมาก",
+  "score": 1,
+  "sig": "ae61e533"
+ },
+ {
+  "key": "th-m-d7df3865",
+  "text": "เล่นอีกรอบไหม",
+  "voice": "me-m (Achird)",
+  "heard": "เล่น อีก รอบ ไหม",
+  "score": 1,
+  "sig": "2a6208f6"
+ },
+ {
+  "key": "th-m-ad4303d5",
+  "text": "วันนี้อากาศดี",
+  "voice": "me-m (Achird)",
+  "heard": "วันนี้อากาศดี",
+  "score": 1,
+  "sig": "d42928f7"
+ },
+ {
+  "key": "th-m-7c110d0c",
+  "text": "เวลาเดินทาง คุณคิดถึงอาหารอะไรที่สุด",
+  "voice": "me-m (Achird)",
+  "heard": "เวลา เดิน ทาง คุณ คิด ถึง อาหาร อะไร ที่ สุด",
+  "score": 1,
+  "sig": "8897c3fc"
+ },
+ {
+  "key": "th-m-9494d892",
+  "text": "สนุกมาก",
+  "voice": "me-m (Achird)",
+  "heard": "สนุก มาก",
+  "score": 1,
+  "sig": "14f9a61b"
+ },
+ {
   "key": "th-m-7e326887",
   "text": "สวัสดีครับ",
   "voice": "me-m (Achird)",
   "heard": "สวัสดีครับ",
   "score": 1,
   "sig": "5798fde9"
+ },
+ {
+  "key": "th-m-3ab6a666",
+  "text": "สั่งขนมมากินด้วยกันไหม",
+  "voice": "me-m (Achird)",
+  "heard": "สั่ง ขนม มา กิน ด้วย กัน ไหม",
+  "score": 1,
+  "sig": "7332b923"
+ },
+ {
+  "key": "th-m-54e2f5b2",
+  "text": "สุดสัปดาห์ที่แล้วคุณทำอะไร",
+  "voice": "me-m (Achird)",
+  "heard": "สุด สัปดาห์ ที่ แล้ว คุณ ทำ อะไร",
+  "score": 1,
+  "sig": "b36aada7"
+ },
+ {
+  "key": "th-m-fce8e8c0",
+  "text": "ใส่นมข้นเยอะๆ",
+  "voice": "me-m (Achird)",
+  "heard": "ใส่ นม ข้น เยอะ ๆ",
+  "score": 1,
+  "sig": "52bbca83"
+ },
+ {
+  "key": "th-m-72cf4933",
+  "text": "ใส่เยอะๆ เลย",
+  "voice": "me-m (Achird)",
+  "heard": "ใส่ เยอะ ๆ เลย",
+  "score": 1,
+  "sig": "5012adf9"
+ },
+ {
+  "key": "th-m-65f95030",
+  "text": "หมูปิ้งไม้ละเท่าไหร่",
+  "voice": "me-m (Achird)",
+  "heard": "หมู ปิ้ง ไม้ ละ เท่า ไหร่",
+  "score": 1,
+  "sig": "934cbf86"
+ },
+ {
+  "key": "th-m-e69b48dc",
+  "text": "หวานน้อย",
+  "voice": "me-m (Achird)",
+  "heard": "หวาน น้อย",
+  "score": 1,
+  "sig": "ff9b7a3c"
+ },
+ {
+  "key": "th-m-5f75146e",
+  "text": "หวานน้อยครับ",
+  "voice": "me-m (Achird)",
+  "heard": "หวานน้อยครับ",
+  "score": 1,
+  "sig": "855c21dc"
+ },
+ {
+  "key": "th-m-1a9b3803",
+  "text": "หวานไหม",
+  "voice": "me-m (Achird)",
+  "heard": "หวา ไหม",
+  "score": 0.8571428571428572,
+  "sig": "8e98d68f"
+ },
+ {
+  "key": "th-m-d291fa14",
+  "text": "อธิบายบ้านเกิดของคุณด้วยคำสามคำ",
+  "voice": "me-m (Achird)",
+  "heard": "อธิบาย บ้าน เกิด ของ คุณ ด้วย คำ 3 คำ",
+  "score": 1,
+  "sig": "abc3a91a"
+ },
+ {
+  "key": "th-m-00afe071",
+  "text": "อยากเล่นด้วยกันไหม",
+  "voice": "me-m (Achird)",
+  "heard": "อยาก เล่น ด้วย กัน ไหม",
+  "score": 1,
+  "sig": "bc379a4c"
+ },
+ {
+  "key": "th-m-dbf81ba1",
+  "text": "อร่อยมาก",
+  "voice": "me-m (Achird)",
+  "heard": "อร่อย มาก",
+  "score": 1,
+  "sig": "dbea273c"
+ },
+ {
+  "key": "th-m-2d537a3d",
+  "text": "อันนี้เท่าไหร่",
+  "voice": "me-m (Achird)",
+  "heard": "อัน นี้ เท่า ไหร่",
+  "score": 1,
+  "sig": "d4eda6e5"
+ },
+ {
+  "key": "th-m-33dc9b85",
+  "text": "อันนี้เผ็ดไหม",
+  "voice": "me-m (Achird)",
+  "heard": "อัน นี้ เผ็ด ไหม ?",
+  "score": 1,
+  "sig": "afb1bc81"
+ },
+ {
+  "key": "th-m-daa07259",
+  "text": "อันนี้พูดว่ายังไง",
+  "voice": "me-m (Achird)",
+  "heard": "อันนี้ พูด ว่า ยัง ไง",
+  "score": 1,
+  "sig": "ac8b11f1"
+ },
+ {
+  "key": "th-m-63857078",
+  "text": "อันไหนขายดีที่สุด",
+  "voice": "me-m (Achird)",
+  "heard": "อัน ไหน ขาย ดี ที่ สุด ?",
+  "score": 1,
+  "sig": "50f54851"
+ },
+ {
+  "key": "th-m-27b9ee84",
+  "text": "อาหารเผ็ด ชอบหรือไม่ไหว",
+  "voice": "me-m (Achird)",
+  "heard": "อาหารเผ็ดชอบหรือไม่ไหว",
+  "score": 1,
+  "sig": "e684e7e9"
+ },
+ {
+  "key": "th-m-657d2a14",
+  "text": "เอาครับ ขอข้าวเหนียวด้วย",
+  "voice": "me-m (Achird)",
+  "heard": "เอา ครับ ขอ ข้าว เหนียว ด้วย",
+  "score": 1,
+  "sig": "4f0ef075"
+ },
+ {
+  "key": "th-m-d5e236c6",
+  "text": "เอาสองลูก",
+  "voice": "me-m (Achird)",
+  "heard": "เขา สอง ลูก",
+  "score": 0.8888888888888888,
+  "sig": "2fa47cbf"
+ },
+ {
+  "key": "th-m-bc0207be",
+  "text": "เอาสองอัน",
+  "voice": "me-m (Achird)",
+  "heard": "เอาสองอัน",
+  "score": 1,
+  "sig": "f46ef6a7"
+ },
+ {
+  "key": "th-m-ff2dc59b",
+  "text": "เอาอันนี้",
+  "voice": "me-m (Achird)",
+  "heard": "เอา อัน นี้",
+  "score": 1,
+  "sig": "4d2013ad"
  },
  {
   "key": "th-f-84f040d4",
