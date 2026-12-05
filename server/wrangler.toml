@@ -10,3 +10,8 @@ class_name = "World"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["World"]
+
+# Workers AI (free daily allowance): speech-to-text for the 🎤 speaking challenges in
+# browsers without working speech recognition (Brave, Firefox).
+[ai]
+binding = "AI"

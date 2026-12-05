@@ -32,6 +32,7 @@ const S = {
   say0: { en: 'Not quite. Listen 🔊 and try again.', th: 'ยังไม่ใช่ กดฟัง 🔊 แล้วลองอีกที' },
   heard: { en: 'heard', th: 'ได้ยินว่า' },
   sayNothing: { en: "I didn't hear anything. Tap 🎤 and speak right away.", th: 'ไม่ได้ยินเสียงเลย กด 🎤 แล้วพูดทันทีนะ' },
+  sayFailed: { en: "Couldn't check your voice just now. Try again in a moment.", th: 'ตรวจเสียงไม่ได้ตอนนี้ ลองใหม่อีกสักครู่นะ' },
   sayNoMatch: { en: "That didn't match any answer. Try again!", th: 'ไม่ตรงกับคำตอบไหนเลย ลองอีกทีนะ!' },
   micBlocked: { en: 'The microphone is blocked. Allow it in your browser settings to practise speaking.', th: 'ไมค์ถูกปิดอยู่ อนุญาตไมค์ในเบราว์เซอร์เพื่อฝึกพูด' },
   tryThis: { en: 'try saying:', th: 'ลองพูด:' },

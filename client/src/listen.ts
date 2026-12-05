@@ -1,7 +1,10 @@
 // Speaking challenges: the game listens to you say a phrase and scores it.
-// Uses the browser's own speech recognition (free, no key). Chrome and Edge send the
-// audio to their speech service; Safari may recognise on the device. Firefox has none,
-// so the 🎤 buttons are hidden there.
+// Chrome, Edge and Safari: the browser's own speech recognition (free, no key).
+// Brave has the feature but no speech service behind it (it stops at once), and Firefox
+// has none, so there the game records the clip itself and our server turns it into
+// words with Whisper (Workers AI, free daily allowance).
+
+import { SERVER_URL } from './app';
 
 type Rec = {
   lang: string;
@@ -22,8 +25,12 @@ const getCtor = (): RecCtor | undefined => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 };
 
+const STT_URL = SERVER_URL.replace(/^ws/, 'http').replace(/\/ws$/, '/stt');
+/** Set once the browser's recognizer turns out not to work; from then on we record instead. */
+let nativeBroken = !!(navigator as unknown as { brave?: unknown }).brave;
+
 /** Can this browser listen? */
-export const canListen = () => !!getCtor();
+export const canListen = () => !!getCtor() || !!navigator.mediaDevices?.getUserMedia;
 
 export interface Heard {
   heard: string; // what the browser heard (best match)
@@ -95,11 +102,24 @@ export const starsFor = (score: number): Heard['stars'] => (score >= 0.85 ? 3 : 
 
 let active: Rec | null = null;
 
-/** Listens once (up to ~7 s) and returns every alternative the browser heard. */
-export function listen(lang: 'th' | 'en'): Promise<{ alts: string[]; error?: Heard['error'] }> {
+type Got = { alts: string[]; error?: Heard['error'] };
+
+/** Listens once (up to ~7 s) and returns every alternative heard. */
+export async function listen(lang: 'th' | 'en'): Promise<Got> {
+  if (!getCtor() || nativeBroken) return recordAndTranscribe(lang);
+  const t0 = performance.now();
+  const r = await listenNative(lang);
+  // A recognizer with no service behind it gives up within a moment (or says "network").
+  if (r.broken || (r.error === 'no-speech' && performance.now() - t0 < 1500)) {
+    nativeBroken = true;
+    return recordAndTranscribe(lang);
+  }
+  return r;
+}
+
+function listenNative(lang: 'th' | 'en'): Promise<Got & { broken?: boolean }> {
   return new Promise((resolve) => {
-    const Ctor = getCtor();
-    if (!Ctor) return resolve({ alts: [], error: 'failed' });
+    const Ctor = getCtor()!;
     active?.abort();
     const rec = new Ctor();
     active = rec;
@@ -108,7 +128,7 @@ export function listen(lang: 'th' | 'en'): Promise<{ alts: string[]; error?: Hea
     rec.maxAlternatives = 5;
     rec.continuous = false;
     let done = false;
-    const finish = (r: { alts: string[]; error?: Heard['error'] }) => {
+    const finish = (r: Got & { broken?: boolean }) => {
       if (done) return;
       done = true;
       clearTimeout(timer);
@@ -125,14 +145,120 @@ export function listen(lang: 'th' | 'en'): Promise<{ alts: string[]; error?: Hea
       for (let i = 0; i < (res?.length ?? 0); i++) alts.push(res[i].transcript);
       finish({ alts });
     };
-    rec.onerror = (e) => finish({ alts: [], error: e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'denied' : e.error === 'no-speech' ? 'no-speech' : 'failed' });
+    rec.onerror = (e) =>
+      e.error === 'not-allowed'
+        ? finish({ alts: [], error: 'denied' })
+        : e.error === 'no-speech' || e.error === 'aborted'
+          ? finish({ alts: [], error: 'no-speech' })
+          : finish({ alts: [], error: 'failed', broken: true }); // network, service-not-allowed, …
     rec.onend = () => finish({ alts: [], error: 'no-speech' });
     try {
       rec.start();
     } catch {
-      finish({ alts: [], error: 'failed' });
+      finish({ alts: [], error: 'failed', broken: true });
     }
   });
+}
+
+// ---------- recording fallback (Brave, Firefox) ----------
+
+let stopRec: (() => void) | null = null;
+
+/** Records until you stop talking (or ~7 s), then asks the server what was said. */
+async function recordAndTranscribe(lang: 'th' | 'en'): Promise<Got> {
+  stopRec?.();
+  let stream: MediaStream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (e) {
+    return { alts: [], error: (e as DOMException)?.name === 'NotAllowedError' ? 'denied' : 'failed' };
+  }
+  const ctx = new AudioContext();
+  await ctx.resume().catch(() => {});
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const chunks: Float32Array[] = [];
+  const chunkMs = (4096 / ctx.sampleRate) * 1000;
+  let elapsed = 0;
+  let floor = 0;
+  let spoke = false;
+  let quiet = 0;
+  const pcm = await new Promise<Float32Array[] | null>((resolve) => {
+    let done = false;
+    const end = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      stopRec = null;
+      proc.disconnect();
+      src.disconnect();
+      stream.getTracks().forEach((t) => t.stop());
+      void ctx.close();
+      resolve(ok && spoke ? chunks : null);
+    };
+    stopRec = () => end(false);
+    proc.onaudioprocess = (e) => {
+      const d = new Float32Array(e.inputBuffer.getChannelData(0));
+      chunks.push(d);
+      elapsed += chunkMs;
+      let sum = 0;
+      for (const v of d) sum += v * v;
+      const rms = Math.sqrt(sum / d.length);
+      if (elapsed < 300) floor = Math.max(floor, rms); // room noise
+      else if (rms > Math.max(0.015, floor * 2.5)) {
+        spoke = true;
+        quiet = 0;
+      } else if (spoke) quiet += chunkMs;
+      if ((spoke && quiet > 1100) || elapsed > 7000 || (!spoke && elapsed > 4500)) end(true);
+    };
+    src.connect(proc);
+    proc.connect(ctx.destination); // ScriptProcessor only runs while connected (it outputs silence)
+  });
+  if (!pcm) return { alts: [], error: 'no-speech' };
+  try {
+    const res = await fetch(`${STT_URL}?lang=${lang}`, { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: toWav(pcm, ctx.sampleRate) });
+    const j = (await res.json()) as { text?: string };
+    return j.text ? { alts: [j.text] } : { alts: [], error: res.ok ? 'no-speech' : 'failed' };
+  } catch {
+    return { alts: [], error: 'failed' };
+  }
+}
+
+/** Joins the chunks, downsamples to 16 kHz mono and wraps it as a 16-bit WAV file. */
+function toWav(chunks: Float32Array[], rate: number): Blob {
+  const total = chunks.reduce((n, c) => n + c.length, 0);
+  const all = new Float32Array(total);
+  let o = 0;
+  for (const c of chunks) {
+    all.set(c, o);
+    o += c.length;
+  }
+  const step = rate / 16000;
+  const n = Math.floor(total / step);
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const str = (at: number, s: string) => [...s].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));
+  str(0, 'RIFF');
+  v.setUint32(4, 36 + n * 2, true);
+  str(8, 'WAVE');
+  str(12, 'fmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM
+  v.setUint16(22, 1, true); // mono
+  v.setUint32(24, 16000, true);
+  v.setUint32(28, 32000, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  str(36, 'data');
+  v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const a = Math.floor(i * step);
+    const b = Math.min(total, Math.floor((i + 1) * step));
+    let s = 0;
+    for (let j = a; j < b; j++) s += all[j];
+    const x = Math.max(-1, Math.min(1, s / Math.max(1, b - a)));
+    v.setInt16(44 + i * 2, x * 0x7fff, true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
 }
 
 /** Listens and scores against one target sentence (the best of the alternatives). */

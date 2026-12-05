@@ -154,6 +154,7 @@ const resultSlot = (b: Element) => b.closest('.phrase, .flash, .story-word, .npc
 
 function sayResultHtml(r: Heard) {
   if (r.error === 'denied') return `🎤 ${t('micBlocked')}`;
+  if (r.error === 'failed') return `🎤 ${t('sayFailed')}`;
   if (r.error) return `🎤 ${t('sayNothing')}`;
   const msg = t(r.stars === 3 ? 'say3' : r.stars === 2 ? 'say2' : r.stars === 1 ? 'say1' : 'say0');
   return `<b>${'⭐'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</b> ${msg} <small>${t('heard')}: “${esc(r.heard)}”</small>`;

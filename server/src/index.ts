@@ -8,6 +8,28 @@ import { ckNew, ckApply, memNew, memFlip, memView, chNew, chAction, chView, spyN
 
 export interface Env {
   WORLD: DurableObjectNamespace;
+  AI: Ai;
+}
+
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
+
+/** Speech-to-text for the 🎤 challenges: a short WAV clip in, the words out (Whisper on Workers AI). */
+async function stt(req: Request, env: Env, url: URL): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+  const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json' } });
+  if (req.method !== 'POST') return json({ error: 'post' }, 405);
+  const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'th';
+  const buf = await req.arrayBuffer();
+  if (buf.byteLength < 2000 || buf.byteLength > 400_000) return json({ error: 'size' }, 413); // ≤ ~12 s of 16 kHz audio
+  let bin = '';
+  const b = new Uint8Array(buf);
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  try {
+    const r = (await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin), language: lang, task: 'transcribe' })) as { text?: string };
+    return json({ text: (r.text ?? '').trim() });
+  } catch {
+    return json({ error: 'busy' }, 503); // e.g. the free daily allowance is used up
+  }
 }
 
 const MAX_PLAYERS = 60;
@@ -24,6 +46,7 @@ export default {
       const room = (url.searchParams.get('room') || 'main').slice(0, 32);
       return env.WORLD.get(env.WORLD.idFromName(room)).fetch(req);
     }
+    if (url.pathname === '/stt') return stt(req, env, url);
     return new Response('Sanuk Lands server is running 🐦', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
