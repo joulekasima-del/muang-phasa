@@ -10,8 +10,10 @@ import { setUiLang } from './i18n';
 import { Net } from './net';
 import { Voice } from './voice';
 import { Sound } from './sound';
+import { watchThaiSpacing } from './thai';
 
 async function start() {
+  watchThaiSpacing(); // Thai text always gets room for its stacked marks
   // Wait (briefly) for the Thai-friendly font so names render nicely.
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
 

@@ -1,6 +1,7 @@
 // The town scene: map, players, movement, seats, and who-can-hear-whom.
 
 import Phaser from 'phaser';
+import { thaiMetrics } from './thai';
 import { stats } from './rewards';
 import { storyNow } from './story';
 import { VISITORS, VISITOR_SPOTS } from './visitors';
@@ -62,6 +63,7 @@ class Avatar {
     this.label = scene.add
       .text(info.x, info.y, Avatar.tag(info), {
         fontFamily: 'Mali, sans-serif',
+        metrics: thaiMetrics(6),
         fontSize: '6px',
         color: isMe ? '#fff3b0' : '#ffffff',
         stroke: '#3a2618',
@@ -165,6 +167,7 @@ class Avatar {
     this.bubble = scene.add
       .text(this.info.x, this.info.y - 28, text, {
         fontFamily: 'Mali, sans-serif',
+        metrics: thaiMetrics(7),
         fontSize: '7px',
         color: '#3a2618',
         backgroundColor: '#fff4dc',
@@ -272,6 +275,7 @@ export class WorldScene extends Phaser.Scene {
       const label = this.add
         .text(r.door.x, r.door.y - (r.mode === 'hall' ? 92 : 74), '', {
           fontFamily: 'Mali, sans-serif',
+        metrics: thaiMetrics(6),
           fontSize: '6px',
           color: '#fff3b0',
           stroke: '#3a2618',

@@ -71,3 +71,41 @@ export function thaiHtml(text: string, rom?: string) {
   if (!r) return `<span lang="th">${esc(th(text))}</span>`;
   return `<span class="kara">${esc(r)}</span>${showScript ? `<span class="th-script" lang="th">${esc(th(text))}</span>` : ''}`;
 }
+
+// ---------- Thai spacing rule ----------
+// Thai stacks up to three layers on a letter (vowel + tone mark above, vowel below):
+// in Mali, ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, while the
+// font's normal line box is only 1.3 em tall. So any element showing Thai gets the
+// taller Thai line height (CSS: [data-th] / [lang='th'] → var(--lh-th)), whoever
+// rendered it. See docs/thai-text.md.
+
+const THAI = /[฀-๿]/;
+
+function tagThai(root: Node) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (el && !el.hasAttribute('data-th') && THAI.test(n.nodeValue ?? '')) el.setAttribute('data-th', '');
+  }
+}
+
+/** Marks every element that shows Thai text (now and later) with data-th. */
+export function watchThaiSpacing() {
+  tagThai(document.body);
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === 'characterData') {
+        const el = m.target.parentElement;
+        if (el && THAI.test(m.target.nodeValue ?? '')) el.setAttribute('data-th', '');
+      } else m.addedNodes.forEach((n) => (n.nodeType === 3 ? tagThai(n.parentNode ?? n) : tagThai(n)));
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+/** For Phaser text: fixed Thai-safe metrics (ascent 1.4 em, descent 0.45 em), so the
+ *  stacked marks are never clipped, even if the text is made before Mali has loaded. */
+export function thaiMetrics(px: number) {
+  const ascent = Math.ceil(px * 1.4);
+  const descent = Math.ceil(px * 0.45);
+  return { ascent, descent, fontSize: ascent + descent };
+}
