@@ -24,6 +24,7 @@ const S = {
   drawCard: { en: 'Conversation card', th: 'การ์ดชวนคุย' },
   levelWord: { en: 'Level', th: 'เลเวล' },
   sayIt: { en: 'Say it', th: 'พูดเลย' },
+  lookAt: { en: 'Look', th: 'ดู' },
   sayNow: { en: 'Listening… say it now!', th: 'กำลังฟัง… พูดเลย!' },
   sayAnswer: { en: 'Say your answer', th: 'พูดคำตอบ' },
   say3: { en: 'Excellent!', th: 'เยี่ยมมาก!' },

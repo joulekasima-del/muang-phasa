@@ -15,6 +15,7 @@ const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPa
 import { speak, setMyVoice } from './speech';
 import { canListen, hear } from './listen';
 import { esc } from './util';
+import { startTour } from './words';
 
 type Bi = { en: string; th: string };
 /** An officer line: what they say (in the language you learn) and its meaning. */
@@ -611,6 +612,7 @@ export function runArrival(): Promise<Profile> {
         th: 'หนังสือเดินทางพร้อมแล้ว! แตะฉันเมื่อไหร่ก็ดูได้นะ ไปเข้าเมืองกันเลย ฉันจะพาเที่ยวทีละที่',
       });
 
+      startTour(); // the town opens one district at a time
       stage.stop();
       root.hidden = true;
       root.className = '';

@@ -8,7 +8,7 @@ import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, NPC_VOICE, ZONE_NAMES,
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
 import { QUESTS, progress, questState } from './quests';
-import { stats, talkTick, rankOf, earn, grant, type RewardEvent } from './rewards';
+import { stats, talkTick, rankOf, earn, grant, bonus, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
 import { canListen, hear, hearChoice, type Heard } from './listen';
 import { speakable } from './audiokey';
@@ -27,6 +27,8 @@ import { HALL_TABLE_COUNT } from './map';
 import type { GameId, TableMeta, CkState } from '../../shared/games';
 
 import { esc } from './util';
+import { mountPassport, wordCardHtml, wordHtml, wordMeaning, sayWord, type PassportTab } from './passport';
+import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, type Word } from './words';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -449,6 +451,45 @@ function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza
       render();
     }
   });
+}
+
+// ---------- Passport and words ----------
+
+function openPassport(tab: PassportTab = 'passport') {
+  const { body } = openModal('');
+  body.classList.add('pp-modal');
+  mountPassport({ app, body, bird, sayIt: (b, tgt, slot) => void sayIt(b, tgt, slot), canMic: canListen() }, tab);
+}
+
+/** You tapped a ✨ thing: show its word, say it, collect it. */
+function openWordCard(w: Word) {
+  const learnTh = app.learning === 'th';
+  const isNew = !hasWord(w.id);
+  const { body, close } = openModal(wordCardHtml(w, learnTh, isNew, canListen()));
+  sayWord(w, learnTh);
+  if (isNew) {
+    collectWord(w.id);
+    progress('words');
+    earn('word');
+    app.sound.coin();
+  }
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.wsay !== undefined) sayWord(w, learnTh);
+    if (b.dataset.wmic !== undefined) void sayIt(b, learnTh ? w.th : w.en, body.querySelector<HTMLElement>('.say-result'));
+  });
+  void close;
+}
+
+const zn = (z: ZoneId) => bi(ZONE_NAMES[z]);
+const native = () => app.profile.native;
+const trn = (o: { en: string; th: string }) => o[native()];
+
+/** How far along a district is, for the toast. */
+function districtLine(z: ZoneId) {
+  const p = districtWords(z);
+  return `✨ ${p.got}/${p.total} ${trn({ en: 'words found', th: 'คำที่หาเจอ' })}`;
 }
 
 // ---------- Signs ----------
@@ -1293,7 +1334,7 @@ export function initUI(a: App) {
       <button id="btnAction" class="action" hidden></button>
     </div>`;
 
-  $('#btnGuide').addEventListener('click', () => openGuide());
+  $('#btnGuide').addEventListener('click', () => openPassport());
   let closeMap: (() => void) | null = null;
   const toggleMap = () => {
     if (closeMap && !$('#modal').hidden) {
@@ -1313,7 +1354,7 @@ export function initUI(a: App) {
   const measure = () => document.documentElement.style.setProperty('--hud-bottom', `${Math.round(card.getBoundingClientRect().bottom)}px`);
   new ResizeObserver(measure).observe(card);
   window.addEventListener('resize', measure);
-  $('#statsBar').addEventListener('click', () => openGuide('quests'));
+  $('#statsBar').addEventListener('click', () => openPassport());
   bus.on('questProgress', () => refreshStats());
   bus.on('story', () => refreshStats());
   bus.on('pier', () => {
@@ -1334,7 +1375,7 @@ export function initUI(a: App) {
   setInterval(thanksTick, 1000);
   $('#questTrack').addEventListener('click', (e) => {
     // first tap opens the chip, a tap on "all quests" (or a second tap) opens the Progress page
-    if (questOpen && (e.target as HTMLElement).closest('small')) return openGuide('quests');
+    if (questOpen && (e.target as HTMLElement).closest('small')) return openPassport();
     questOpen = !questOpen;
     clearTimeout(questTimer);
     if (questOpen) questTimer = window.setTimeout(() => ((questOpen = false), refreshStats()), 8000);
@@ -1442,7 +1483,39 @@ export function initUI(a: App) {
     bus.emit('myStatus');
     refreshHud();
   });
-  bus.on('openGuide', () => openGuide());
+  bus.on('openGuide', () => openPassport());
+  bus.on('wordTap', (w: Word) => openWordCard(w));
+  bus.on('districtOpen', (z: ZoneId) => {
+    app.sound.chime();
+    toast(
+      `🔓 <b>${trn({ en: 'A new place is open!', th: 'เปิดที่ใหม่แล้ว!' })}</b><br/>📍 ${esc(zn(z))}<br/><small>${trn({ en: 'Go and find its ✨ words.', th: 'ไปหาคำ ✨ ที่นั่นกัน' })}</small>`,
+      8000,
+      [{ label: `🗺️ ${trn({ en: 'Map', th: 'แผนที่' })}`, onClick: () => openWorldMap(app, openModal) }],
+    );
+  });
+  bus.on('districtLocked', (z: ZoneId | null) => {
+    const d = districtOf(z);
+    const nw = newestDistrict();
+    if (!d) return;
+    const p = nw ? districtWords(nw) : null;
+    const left = p ? Math.max(0, Math.min(TO_OPEN, p.total) - p.got) : 0;
+    toast(
+      `🔒 <b>${esc(zn(d))}</b> ${trn({ en: 'opens soon.', th: 'ยังไม่เปิดนะ' })}<br/><small>${
+        nw && d === nextDistrict()
+          ? trn({ en: `Find ${left} more ✨ words in ${ZONE_NAMES[nw].en} first.`, th: `หาคำ ✨ ใน${ZONE_NAMES[nw].th}อีก ${left} คำก่อนนะ` })
+          : trn({ en: 'Places open one at a time. Follow the ✨!', th: 'ที่ต่างๆ จะเปิดทีละที่ ตาม ✨ ไปเลย!' })
+      }</small>`,
+      4500,
+      [],
+      'zone',
+    );
+  });
+  bus.on('districtDone', (z: ZoneId) => {
+    bonus(50);
+    toast(`🏅 <b>${trn({ en: 'Stamp!', th: 'ได้ตราประทับ!' })}</b> ${esc(zn(z))}<br/><small>${trn({ en: 'You found every word here.', th: 'คุณหาคำที่นี่ครบทุกคำแล้ว' })}</small>`, 6000, [
+      { label: `🛂 ${trn({ en: 'Passport', th: 'พาสปอร์ต' })}`, onClick: () => openPassport() },
+    ]);
+  });
   bus.on('count', (n: number) => setCount(n));
   bus.on('interact', (k: string | null) => {
     interactKind = k;
@@ -1521,16 +1594,24 @@ export function initUI(a: App) {
     if (!z) return;
     if (z === 'tea') progress('visit_tea');
     if (z === 'reading' || z === 'karaoke' || z === 'lounge' || z === 'study') progress('room');
-    const last = zoneGreeted.get(z) ?? 0;
+    const d = districtOf(z);
+    if (!d || !WORDS[d] || !isOpen(d)) return;
+    // The first time in a district: Khun Thong introduces it (one short line)
+    if (firstVisit(d)) {
+      const first = WORDS[d]![0];
+      toast(
+        `🐦 <b>${esc(zn(d))}</b><br/>${trn({ en: 'Welcome! Things with ✨ have a name to learn. Walk up and tap them.', th: 'ยินดีต้อนรับ! อะไรที่มี ✨ มีชื่อให้เรียน เดินไปแล้วแตะเลย' })}<br/><small>${districtLine(d)} · ${trn({ en: 'e.g.', th: 'เช่น' })} ${first.icon}</small>`,
+        9000,
+        [],
+        'zone',
+      );
+      zoneGreeted.set(d, Date.now());
+      return;
+    }
+    const last = zoneGreeted.get(d) ?? 0;
     if (Date.now() - last < 3 * 60 * 1000) return;
-    zoneGreeted.set(z, Date.now());
-    const ids = (z in PHRASES ? zonePhrasesForMe(z) : []).slice(0, 1);
-    toast(
-      `<b>📍 ${bi(ZONE_NAMES[z])}</b> · ${t('tryThis')}${ids.map((id) => phraseHtml(id, true)).join('')}`,
-      6500,
-      ids.length ? [{ label: `📖 ${t('seePhrases')}`, onClick: () => openGuide('phrases', z) }] : [],
-      'zone',
-    );
+    zoneGreeted.set(d, Date.now());
+    toast(`<b>📍 ${esc(zn(d))}</b> · ${districtLine(d)}`, 4000, [], 'zone');
   });
 
   setupJoystick();
@@ -1542,11 +1623,14 @@ export function initUI(a: App) {
   setTimeout(() => {
     const learnTh = app.learning === 'th';
     toast(
-      (learnTh
-        ? `Welcome to <b>Sanuk Lands</b>, ${esc(app.profile.name)}! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone.`
-        : `ยินดีต้อนรับสู่ <b>สนุกแลนด์</b> คุณ${esc(app.profile.name)}! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b>`) +
-        `<div class="wod"><b>🌟 ${t('wordOfDay')}</b>${phraseHtml(wordOfTheDay(), true)}</div>`,
-      10000,
+      touring()
+        ? learnTh
+          ? `🐦 Welcome to town, <b>${esc(app.profile.name)}</b>! See the ✨ sparkles? Walk up to them and tap to learn their names. Find ${TO_OPEN} here and the next place opens!`
+          : `🐦 ยินดีต้อนรับเข้าเมือง <b>${esc(app.profile.name)}</b>! เห็น ✨ ไหม เดินไปแตะเพื่อเรียนชื่อของมัน หาให้ได้ ${TO_OPEN} คำ ที่ใหม่จะเปิด!`
+        : learnTh
+          ? `Welcome back, <b>${esc(app.profile.name)}</b>! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone. ✨ things around town have words to collect.`
+          : `ยินดีต้อนรับกลับ คุณ<b>${esc(app.profile.name)}</b>! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b> ของที่มี ✨ ในเมืองมีคำให้เก็บนะ`,
+      touring() ? 14000 : 9000,
     );
   }, 800);
 }

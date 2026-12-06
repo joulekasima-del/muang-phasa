@@ -2,11 +2,12 @@
 
 import Phaser from 'phaser';
 import { thaiMetrics } from './thai';
+import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
 import { VISITORS, VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { buildWorld, zoneAt, roomAt, ROOMS, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
+import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
 import type { Surface } from './sound';
@@ -28,7 +29,8 @@ type Target =
   | { kind: 'exit'; room: Room; x: number; y: number }
   | { kind: 'lobby'; x: number; y: number }
   | { kind: 'visitor'; x: number; y: number }
-  | { kind: 'pier'; x: number; y: number };
+  | { kind: 'pier'; x: number; y: number }
+  | { kind: 'word'; word: Word; x: number; y: number };
 
 class Avatar {
   /** Name tag: name · native language · level. */
@@ -222,6 +224,11 @@ export class WorldScene extends Phaser.Scene {
   private bird!: Phaser.GameObjects.Image;
   private locks = new Map<string, Phaser.GameObjects.Text>();
   private hintedNear = 0;
+  private decoImgs: { key: string; x: number; y: number; h: number }[] = [];
+  /** Words to find: a ✨ over the thing, and where to stand to look at it. */
+  private wordSpots: { word: Word; mark: Phaser.GameObjects.Text; x: number; y: number }[] = [];
+  private fogs = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
+  private lockedHintAt = 0;
 
   constructor(private app: App) {
     super('world');
@@ -243,6 +250,7 @@ export class WorldScene extends Phaser.Scene {
     // Decorations
     for (const d of w.decos) {
       const img = this.add.image(d.x, d.y, d.key).setOrigin(0.5, 1).setDepth(d.depth ?? d.y);
+      this.decoImgs.push({ key: d.key, x: d.x, y: d.y, h: img.height });
       if (d.flip) img.setFlipX(true);
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -292,6 +300,7 @@ export class WorldScene extends Phaser.Scene {
     // ✨ at the canal pier when the Loy Krathong story is ready to finish
     this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
     this.tweens.add({ targets: this.pierMark, y: PIER.y - 9, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.setupWords();
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
     bus.on('floatKrathong', () => this.floatKrathong());
@@ -564,6 +573,7 @@ export class WorldScene extends Phaser.Scene {
     for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
     if (this.visitor) consider({ kind: 'visitor', x: this.visitor.x, y: this.visitor.y }, 26);
     if (this.pierMark.visible) consider({ kind: 'pier', x: PIER.x, y: PIER.y }, 30);
+    for (const s of this.wordSpots) if (s.mark.visible) consider({ kind: 'word', word: s.word, x: s.x, y: s.y }, 30);
     return best;
   }
 
@@ -587,6 +597,7 @@ export class WorldScene extends Phaser.Scene {
     }
     else if (t.kind === 'visitor') bus.emit('visitor', { idx: this.visitor!.idx, g: this.visitor!.g });
     else if (t.kind === 'pier') bus.emit('pier');
+    else if (t.kind === 'word') bus.emit('wordTap', t.word);
     else bus.emit('npc', t.npc.id);
   }
 
@@ -652,6 +663,10 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private enterRoom(room: Room) {
+    if (!isOpen(room.id)) {
+      bus.emit('districtLocked', room.id);
+      return;
+    }
     if (this.peopleIn(room) >= room.capacity) {
       bus.emit('toast', 'roomFull');
       return;
@@ -747,6 +762,84 @@ export class WorldScene extends Phaser.Scene {
     this.afterSeatsChanged();
   }
 
+  // ---------- Words to find, and districts that open one by one ----------
+
+  private setupWords() {
+    const w = this.world;
+    for (const [zone, list] of Object.entries(WORDS) as [ZoneId, Word[]][]) {
+      const decos = this.decoImgs.filter((d) => zoneAt(d.x, d.y - 4) === zone);
+      for (const word of list) {
+        let at: { x: number; y: number; top: number } | null = null;
+        if (word.on) {
+          const d = decos.filter((x) => x.key === word.on)[word.nth ?? 0];
+          if (d) at = { x: d.x, y: d.y + 6, top: d.y - d.h - 2 };
+        } else if (word.npc) {
+          const n = w.npcs.find((x) => x.id === word.npc);
+          if (n) at = { x: n.ix + 10, y: n.iy, top: n.y - 24 };
+        } else if (word.table) {
+          const t = w.tables.find((x) => x.id === word.table);
+          if (t) at = { x: t.x, y: t.y + 12, top: t.y - 12 };
+        }
+        if (!at) continue;
+        const markX = word.npc ? at.x : at.x;
+        const mark = this.add.text(markX, at.top, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
+        this.tweens.add({ targets: mark, y: at.top - 3, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        mark.setInteractive({ useHandCursor: true }).on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, ev: { stopPropagation: () => void }) => {
+          ev.stopPropagation();
+          bus.emit('wordTap', word);
+        });
+        this.wordSpots.push({ word, mark, x: at.x, y: at.y });
+      }
+    }
+    this.refreshWords();
+    // Mist over the districts that aren't open yet
+    for (const z of ZONES) {
+      if (!DISTRICTS.includes(z.id) || isOpen(z.id)) continue;
+      const [tx, ty, tw, th] = z.rect;
+      const g = this.add.graphics().setDepth(99000);
+      g.fillStyle(0xf4f7fb, 0.78);
+      g.fillRoundedRect(tx * TS + 2, ty * TS + 2, tw * TS - 4, th * TS - 4, 14);
+      const name = ZONE_NAMES[z.id];
+      const label = this.add
+        .text((tx + tw / 2) * TS, (ty + th / 2) * TS, `🔒\n${this.app.profile.native === 'th' ? name.th : name.en}`, {
+          fontFamily: 'Mali, sans-serif',
+          metrics: thaiMetrics(8),
+          fontSize: '8px',
+          color: '#6b5a48',
+          align: 'center',
+          resolution: 6,
+        })
+        .setOrigin(0.5)
+        .setDepth(99001);
+      this.fogs.set(z.id, [g, label]);
+    }
+    bus.on('word', () => this.refreshWords());
+    bus.on('wordTap', (word: Word) => collectWord(word.id));
+    bus.on('districtOpen', (z: ZoneId) => {
+      const fog = this.fogs.get(z);
+      if (!fog) return;
+      this.fogs.delete(z);
+      this.tweens.add({ targets: fog, alpha: 0, duration: 1400, onComplete: () => fog.forEach((o) => o.destroy()) });
+      this.refreshWords();
+    });
+  }
+
+  /** ✨ only over words you haven't collected, in districts that are open. */
+  private refreshWords() {
+    for (const s of this.wordSpots) s.mark.setVisible(!hasWord(s.word.id) && isOpen(s.word.id.split('.')[0] as ZoneId));
+  }
+
+  /** Closed districts are misty and you can't walk in (yet). */
+  private mayEnter(x: number, y: number) {
+    const z = zoneAt(x, y);
+    if (isOpen(z)) return true;
+    if (Date.now() - this.lockedHintAt > 4000) {
+      this.lockedHintAt = Date.now();
+      bus.emit('districtLocked', z);
+    }
+    return false;
+  }
+
   // ---------- Movement ----------
 
   private blockedAt(px: number, py: number) {
@@ -782,8 +875,8 @@ export class WorldScene extends Phaser.Scene {
       const n = Math.min(1, mag);
       vx = (vx / mag) * n * SPEED * dt;
       vy = (vy / mag) * n * SPEED * dt;
-      if (!this.collides(i.x + vx, i.y)) i.x += vx;
-      if (!this.collides(i.x, i.y + vy)) i.y += vy;
+      if (!this.collides(i.x + vx, i.y) && this.mayEnter(i.x + vx, i.y)) i.x += vx;
+      if (!this.collides(i.x, i.y + vy) && this.mayEnter(i.x, i.y + vy)) i.y += vy;
       i.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 1 : 2) : vy < 0 ? 3 : 0;
       i.moving = true;
     } else {
@@ -821,7 +914,7 @@ export class WorldScene extends Phaser.Scene {
     const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
-      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt' };
+      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt', word: 'lookAt' };
       bus.emit('interact', labels[tk] ?? null);
     }
 

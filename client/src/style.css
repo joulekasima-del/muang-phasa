@@ -2322,6 +2322,170 @@ button.listening {
   font-weight: 700;
 }
 
+/* ---------- Words you find, the passport window ---------- */
+.word-card {
+  text-align: center;
+  padding: 6px 4px 2px;
+}
+.wc-new {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--brown);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 12px;
+  animation: stampIn 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.wc-icon {
+  font-size: 64px;
+  line-height: 1.2;
+}
+.wc-word {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--brown);
+}
+.wc-word .th-script {
+  font-size: 0.7em;
+}
+.wc-mean {
+  font-size: 17px;
+  color: var(--brown2);
+  margin-top: 2px;
+}
+.wc-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+.wc-btns .icon {
+  font-size: 22px;
+  width: 52px;
+  height: 52px;
+}
+.passport.mine {
+  margin-bottom: 10px;
+}
+.passport.mine .pp-page {
+  align-items: flex-start;
+}
+.passport.mine .pp-lines {
+  flex: 1;
+}
+.pp-mini {
+  font-size: 13px;
+}
+.pp-next {
+  background: #fff4dc;
+  border: 2px dashed var(--orange, #e8834a);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.pp-stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
+}
+.pp-st {
+  border: 2px solid #d9c7a3;
+  border-radius: 12px;
+  padding: 6px 4px;
+  text-align: center;
+  opacity: 0.55;
+  background: #fff;
+}
+.pp-st.open,
+.pp-st.done {
+  opacity: 1;
+}
+.pp-st.done {
+  border-color: #c9483b;
+  background: #fff4f0;
+}
+.pp-st span {
+  font-size: 22px;
+  display: block;
+}
+.pp-st small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pp-st em {
+  font-size: 11px;
+  font-style: normal;
+  opacity: 0.7;
+}
+.wb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 6px;
+}
+.wb-tile {
+  border: 2px solid #d9c7a3;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.wb-tile.got {
+  border-color: var(--brown);
+  cursor: pointer;
+}
+.wb-tile.got:hover {
+  background: var(--gold);
+}
+.wb-icon {
+  font-size: 26px;
+}
+.wb-tile:not(.got) {
+  opacity: 0.5;
+}
+.practice {
+  text-align: center;
+}
+.pr-listen {
+  font-size: 18px;
+  padding: 10px 20px;
+}
+.pr-opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+.pr-opt {
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 4px;
+  display: grid;
+  gap: 4px;
+  font: inherit;
+}
+.pr-opt span {
+  font-size: 40px;
+}
+.pr-opt.right {
+  background: #d9f2c7;
+  border-color: var(--green);
+}
+.pr-opt.wrong {
+  background: #fbd5d0;
+}
+.pr-result {
+  min-height: 2em;
+  font-weight: 700;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Mali,
    ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, so Thai lines need

@@ -24,7 +24,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   garden: { en: 'Lotus Temple Garden', th: 'สวนบัววัดเก่า' },
   tea: { en: 'Afternoon Tea Sala', th: 'ศาลาน้ำชายามบ่าย' },
   chess: { en: 'Chess Pavilion', th: 'ศาลาหมากรุก' },
-  ramen: { en: 'Night Ramen Stall', th: 'ร้านราเมนริมคลอง' },
+  ramen: { en: 'Canal Ramen Stall', th: 'ร้านราเมนริมคลอง' },
   canal: { en: 'Floating Market Canal', th: 'คลองตลาดน้ำ' },
   houses: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
   reading: { en: 'Lantern Library', th: 'ห้องสมุดโคมไฟ' },
@@ -32,7 +32,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
   study: { en: 'Study Room', th: 'ห้องติวหนังสือ' },
   boardgames: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
-  market: { en: 'Night Market', th: 'ตลาดกลางคืน' },
+  market: { en: 'Market Street', th: 'ถนนตลาด' },
 };
 
 export const PHRASES: Record<ZoneId, Phrase[]> = {

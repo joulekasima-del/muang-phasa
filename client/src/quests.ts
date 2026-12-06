@@ -14,11 +14,9 @@ export const QUESTS = [
   { id: 'npc', need: 1, en: 'Order from Auntie Noi or Chef Ken', th: 'สั่งของจากป้าน้อยหรือเชฟเคน' },
   { id: 'room', need: 1, en: 'Visit a Lantern House', th: 'แวะเข้าบ้านโคมไฟ' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
-  { id: 'card', need: 1, en: 'Draw a conversation card', th: 'จั่วการ์ดชวนคุย' },
-  { id: 'speak', need: 3, en: 'Say 3 phrases out loud 🎤 (⭐⭐ or better)', th: 'พูดออกเสียง 3 ประโยค 🎤 (⭐⭐ ขึ้นไป)' },
-  { id: 'listen', need: 3, en: 'Listen to 3 phrases 🔊', th: 'กดฟังประโยค 3 ครั้ง 🔊' },
-  { id: 'review', need: 5, en: 'Review 5 flashcards', th: 'ทบทวนแฟลชการ์ด 5 ใบ' },
-  { id: 'save', need: 3, en: 'Save 3 phrases to your notebook', th: 'เก็บ 3 ประโยคลงสมุดจด' },
+  { id: 'words', need: 5, en: 'Find 5 ✨ words around town', th: 'หาคำ ✨ ในเมือง 5 คำ' },
+  { id: 'speak', need: 3, en: 'Say 3 words out loud 🎤 (⭐⭐ or better)', th: 'พูดออกเสียง 3 คำ 🎤 (⭐⭐ ขึ้นไป)' },
+  { id: 'review', need: 5, en: 'Practise 5 words in your passport 🎯', th: 'ฝึกคำศัพท์ 5 คำในพาสปอร์ต 🎯' },
   { id: 'chess', need: 1, en: 'Play a move at the Chess Pavilion', th: 'เดินหมากรุกที่ศาลาหมากรุก' },
   { id: 'boardgame', need: 3, en: 'Play 3 moves at the Board Game Sala', th: 'เล่น 3 ตาที่ศาลาบอร์ดเกม' },
   { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
@@ -40,11 +38,12 @@ export function questState() {
   return state();
 }
 
-export function progress(id: QuestId, n = 1) {
+export function progress(id: QuestId | 'card' | 'listen' | 'save', n = 1) {
   const each = EACH[id];
   if (each) earn(each, n);
   const s = state();
-  const q = QUESTS.find((x) => x.id === id)!;
+  const q = QUESTS.find((x) => x.id === id);
+  if (!q) return;
   const before = s.prog[id] ?? 0;
   if (before >= q.need) return;
   s.prog[id] = Math.min(q.need, before + n);
