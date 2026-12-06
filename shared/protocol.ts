@@ -67,6 +67,7 @@ export type ClientMsg =
   | { t: 'lvl'; lvl: number } // my level went up
   | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'thanks'; to: string } // thank someone after a conversation
+  | ({ t: 'kara' } & KaraAction) // the Karaoke Hall's mic, queue and song
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
   | PlayMsg;
 
@@ -92,8 +93,18 @@ export type PlayState =
   | { game: 'spy'; s: SpyView }
   | { game: 'ladders'; s: LadView };
 
+/** The Karaoke Hall: one microphone, a queue, and the song everyone watches in sync. */
+export interface KaraState {
+  singer: string | null; // player id on the mic (everyone else in the hall is muted)
+  singerName: string;
+  queue: { id: string; name: string }[];
+  video: { id: string; title: string } | null;
+  startedAt: number; // server time the song started (ms)
+}
+export type KaraAction = { action: 'mic' | 'drop' | 'unqueue' | 'stop' } | { action: 'play'; video: { id: string; title: string } };
+
 export type ServerMsg =
-  | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState> }
+  | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; now?: number }
   | { t: 'add'; p: PlayerInfo }
   | { t: 'remove'; id: string }
   | { t: 'move'; id: string; x: number; y: number; dir: number; moving: boolean }
@@ -108,6 +119,7 @@ export type ServerMsg =
   | { t: 'lvl'; id: string; lvl: number }
   | { t: 'look'; id: string; look: Look }
   | { t: 'thanks'; from: string; name: string }
+  | { t: 'kara'; s: KaraState; now: number }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

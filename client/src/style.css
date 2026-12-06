@@ -2700,6 +2700,112 @@ body.camera-flash::after {
   pointer-events: none;
 }
 
+/* ---------- Karaoke Hall ---------- */
+#karaPanel {
+  position: absolute;
+  top: calc(var(--safe-t, 0px) + 70px);
+  right: 12px;
+  width: min(380px, calc(100vw - 24px));
+  padding: 10px 12px;
+  font-size: 14px;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+.kp-head {
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+#karaVideo {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+#karaVideo iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.kp-now {
+  font-size: 14px;
+}
+.kp-singer {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--brown2);
+}
+.kp-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.kp-queue {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.kp-search {
+  display: flex;
+  gap: 6px;
+}
+.kp-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border: 2px solid var(--brown);
+  border-radius: 8px;
+}
+.kp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.kp-results {
+  display: grid;
+  gap: 6px;
+  max-height: 46vh;
+  overflow: auto;
+}
+.kp-song {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  border: 2px solid #d9c7a3;
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px;
+  font: inherit;
+}
+.kp-song:hover {
+  background: var(--gold);
+}
+.kp-song img {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.kp-song small {
+  display: block;
+  opacity: 0.7;
+}
+@media (max-width: 640px) {
+  #karaPanel {
+    top: auto;
+    bottom: calc(var(--safe-b, 0px) + 84px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Mali,
    ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, so Thai lines need

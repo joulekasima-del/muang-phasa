@@ -9,6 +9,7 @@ import { VISITORS, VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
 import { thingLabel } from './solo';
+import { setKara, karaSinger } from './karaoke';
 import { RIDES } from './regionart';
 import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
@@ -469,6 +470,7 @@ export class WorldScene extends Phaser.Scene {
       m.players.forEach((p) => this.addOther(p));
       this.app.metas = new Map(Object.entries(m.metas ?? {}));
       this.app.plays = new Map(Object.entries(m.plays ?? {}));
+      if (m.kara) setKara(m.kara, m.now ?? Date.now());
       this.app.chess.clear();
       for (const [id, s] of Object.entries(m.chess ?? {})) this.app.chess.set(id, s);
       bus.emit('chess', null);
@@ -537,6 +539,12 @@ export class WorldScene extends Phaser.Scene {
       if (m.meta) this.app.metas.set(m.table, m.meta);
       else this.app.metas.delete(m.table);
       bus.emit('meta', m.table);
+    });
+    net.on('kara', (m) => setKara(m.s, m.now));
+    // you got the mic: step up onto the stage
+    bus.on('toStage', () => {
+      const r = ROOMS.find((x) => x.id === 'karaoke')!;
+      this.teleport((r.rx + 7) * TS + 8, (r.ry + 4) * TS + 10, 0);
     });
     net.on('play', (m) => {
       if (m.state) this.app.plays.set(m.table, m.state);
@@ -1069,8 +1077,10 @@ export class WorldScene extends Phaser.Scene {
       const theirRoom = roomAt(o.x, o.y)?.id ?? null;
       if (myRoom !== theirRoom) {
         // walls: people in different rooms (or inside vs outside) can't hear each other
+      } else if (myRoom === 'karaoke' && karaSinger()) {
+        vol = o.id === karaSinger() ? 1 : 0; // a song is on: only the singer is heard
       } else if (myRoom && myRoomObj?.mode === 'room') {
-        vol = 1; // everyone inside the same Lantern House hears everyone
+        vol = 1; // everyone inside the same room hears everyone
       } else if (me.table || o.table) {
         // Tables are private bubbles: only people at the same table hear each other.
         if (me.table && me.table === o.table) vol = 1;

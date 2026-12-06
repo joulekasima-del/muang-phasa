@@ -3,12 +3,36 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
-import type { ChessState, ClientMsg, Look, PlayerInfo, PlayState, ServerMsg } from '../../shared/protocol';
+import type { ChessState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg } from '../../shared/protocol';
 import { ckNew, ckApply, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
 export interface Env {
   WORLD: DurableObjectNamespace;
   AI: Ai;
+  /** YouTube Data API key (free), set with `npx wrangler secret put YT_KEY`. Optional. */
+  YT_KEY?: string;
+}
+
+/** Karaoke song search: YouTube videos for "<q> karaoke", cached for a day (the free quota is small). */
+async function yt(req: Request, env: Env, url: URL): Promise<Response> {
+  const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } });
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+  const q = (url.searchParams.get('q') ?? '').trim().slice(0, 80);
+  if (!q) return json({ items: [] });
+  if (!env.YT_KEY) return json({ error: 'nokey', items: [] }, 503);
+  const cache = caches.default;
+  const key = new Request(`https://cache.sanuklands/yt?q=${encodeURIComponent(q.toLowerCase())}`);
+  const hit = await cache.match(key);
+  if (hit) return new Response(hit.body, { headers: { ...CORS, 'content-type': 'application/json' } });
+  const api = new URL('https://www.googleapis.com/youtube/v3/search');
+  api.search = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', maxResults: '12', safeSearch: 'strict', q: /karaoke|คาราโอเกะ/i.test(q) ? q : `${q} karaoke`, key: env.YT_KEY }).toString();
+  const r = await fetch(api);
+  if (!r.ok) return json({ error: r.status === 403 ? 'quota' : 'failed', items: [] }, 503);
+  const data = (await r.json()) as { items?: { id: { videoId: string }; snippet: { title: string; channelTitle: string; thumbnails: { medium?: { url: string } } } }[] };
+  const items = (data.items ?? []).map((v) => ({ id: v.id.videoId, title: v.snippet.title, channel: v.snippet.channelTitle, thumb: v.snippet.thumbnails.medium?.url ?? '' }));
+  const res = json({ items });
+  await cache.put(key, res.clone());
+  return res;
 }
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
@@ -47,6 +71,7 @@ export default {
       return env.WORLD.get(env.WORLD.idFromName(room)).fetch(req);
     }
     if (url.pathname === '/stt') return stt(req, env, url);
+    if (url.pathname === '/yt') return yt(req, env, url);
     return new Response('Sanuk Lands server is running 🐦', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
@@ -265,7 +290,7 @@ export class World implements DurableObject {
       const others = this.players()
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));
-      this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays() });
+      this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays(), kara: await this.getKara(), now: Date.now() });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
       return;
     }
@@ -331,6 +356,10 @@ export class World implements DurableObject {
         a.look = cleanLook(m.look);
         ws.serializeAttachment(a);
         this.broadcast({ t: 'look', id: a.id, look: a.look }, a.id);
+        return;
+      }
+      case 'kara': {
+        await this.onKara(a, m);
         return;
       }
       case 'thanks': {
@@ -623,6 +652,71 @@ export class World implements DurableObject {
     this.leave(ws);
   }
 
+  // ---------- Karaoke Hall ----------
+  // One microphone: the singer picks the song, everyone in the hall watches it in sync
+  // (the clients mute everyone but the singer). Others queue for the mic.
+
+  private async getKara(): Promise<KaraState> {
+    return (await this.ctx.storage.get<KaraState>('kara')) ?? { singer: null, singerName: '', queue: [], video: null, startedAt: 0 };
+  }
+  private async putKara(k: KaraState) {
+    await this.ctx.storage.put('kara', k);
+    this.broadcast({ t: 'kara', s: k, now: Date.now() });
+  }
+  private async onKara(a: Att, m: Extract<ClientMsg, { t: 'kara' }>) {
+    const k = await this.getKara();
+    const nextSinger = () => {
+      const n = k.queue.shift();
+      k.singer = n?.id ?? null;
+      k.singerName = n?.name ?? '';
+      k.video = null;
+    };
+    switch (m.action) {
+      case 'mic':
+        if (!k.singer) {
+          k.singer = a.id;
+          k.singerName = a.name;
+          k.video = null;
+        } else if (k.singer !== a.id && !k.queue.some((q) => q.id === a.id) && k.queue.length < 20) k.queue.push({ id: a.id, name: a.name });
+        else return;
+        break;
+      case 'drop':
+        if (k.singer === a.id) nextSinger();
+        else return;
+        break;
+      case 'unqueue':
+        k.queue = k.queue.filter((q) => q.id !== a.id);
+        break;
+      case 'stop':
+        if (k.singer !== a.id) return;
+        k.video = null;
+        break;
+      case 'play': {
+        const id = String(m.video?.id ?? '');
+        if (k.singer !== a.id || !/^[\w-]{11}$/.test(id)) return;
+        k.video = { id, title: String(m.video.title ?? '').slice(0, 120) };
+        k.startedAt = Date.now();
+        break;
+      }
+      default:
+        return;
+    }
+    await this.putKara(k);
+  }
+  /** Someone left the game: off the mic and out of the queue. */
+  private async karaLeft(id: string) {
+    const k = await this.getKara();
+    if (k.singer !== id && !k.queue.some((q) => q.id === id)) return;
+    k.queue = k.queue.filter((q) => q.id !== id);
+    if (k.singer === id) {
+      const n = k.queue.shift();
+      k.singer = n?.id ?? null;
+      k.singerName = n?.name ?? '';
+      k.video = null;
+    }
+    await this.putKara(k);
+  }
+
   private leave(ws: WebSocket) {
     const a = ws.deserializeAttachment() as Att | null;
     if (a?.joined) {
@@ -635,6 +729,7 @@ export class World implements DurableObject {
       this.lastEmote.delete('thanks:' + a.id);
       this.broadcast({ t: 'remove', id: a.id }, a.id);
       if (prev) this.ctx.waitUntil?.(this.tableChanged(prev));
+      this.ctx.waitUntil?.(this.karaLeft(a.id));
     }
   }
 }

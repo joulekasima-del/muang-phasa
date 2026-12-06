@@ -92,6 +92,7 @@ for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_
   });
 }
 export const isRegion = (r: Room | null | undefined) => r?.mode === 'region';
+ROOMS.find((r) => r.id === 'karaoke')!.capacity = 16; // the Karaoke Hall: room for an audience
 
 export function roomAt(px: number, py: number): Room | null {
   const tx = Math.floor(px / 16),

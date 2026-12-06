@@ -30,6 +30,7 @@ import { esc } from './util';
 import { VENDORS, isVendor, type VendorId } from './vendors';
 import { initSolo, openHarvest, openPhotos, onThing } from './solo';
 import { runRoadTrip } from './roadtrip';
+import { initKaraoke } from './karaoke';
 import { RIDES } from './regionart';
 import { buy, owns } from './rewards';
 import type { Thing } from './map';
@@ -1597,6 +1598,7 @@ export function initUI(a: App) {
   bus.on('openGuide', () => openPassport());
   bus.on('wordTap', (w: Word) => openWordCard(w));
   initSolo({ app, openModal, toast: (h, ms) => toast(h, ms), wordCard: (w) => openWordCard(w) });
+  initKaraoke(app, openModal);
   bus.on('thing', (t: Thing) => onThing(t));
   bus.on('districtOpen', (z: ZoneId) => {
     app.sound.chime();
