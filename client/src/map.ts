@@ -3,13 +3,15 @@
 
 import { TILE, TS } from './art';
 import type { Look } from '../../shared/protocol';
+import { VENDORS, type VendorId } from './vendors';
 
-export const OUT_W = 52; // the outdoor town (compact: every place a short walk from the plaza)
-export const MAP_W = 320; // + the Lantern House and Board Game Sala interiors, far off to the east (never on screen together)
-export const MAP_H = 38;
+export const OUT_W = 72; // the outdoor town
+export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
+export const MAP_H = 44;
 
-export type RoomId = 'reading' | 'karaoke' | 'lounge' | 'study' | 'boardgames';
-export type ZoneId = 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | RoomId;
+export type RoomId = 'karaoke' | 'lounge' | 'boardgames';
+/** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
+export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
 export interface Room {
@@ -29,8 +31,8 @@ export interface Room {
 export const ROOM_CAPACITY = 8;
 const ROOM_W = 14;
 const ROOM_H = 11;
-const DOORS: Record<Exclude<RoomId, 'boardgames'>, number> = { reading: 19, karaoke: 23, lounge: 29, study: 33 };
-export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as const).map((id, i) => {
+const DOORS: Record<Exclude<RoomId, 'boardgames'>, number> = { karaoke: 22, lounge: 28 };
+export const ROOMS: Room[] = (['karaoke', 'lounge'] as const).map((id, i) => {
   const rx = 80 + i * 48;
   const ry = 3;
   return {
@@ -48,13 +50,13 @@ export const ROOMS: Room[] = (['reading', 'karaoke', 'lounge', 'study'] as const
   };
 });
 
-// The Board Game Sala: a big hall right next to the Chess Pavilion, door at tile (20, 28).
+// The Board Game Sala: a big hall in the south-west courtyard, door at tile (10, 29).
 export const HALL_TABLE_COUNT = 12;
 const HALL = { rx: 272, ry: 2, w: 30, h: 20 };
 ROOMS.push({
   id: 'boardgames',
   ...HALL,
-  door: { x: 20 * 16 + 8, y: 28 * 16 + 10 },
+  door: { x: 10 * 16 + 8, y: 29 * 16 + 10 },
   inside: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
   exit: { x: (HALL.rx + HALL.w / 2) * 16, y: (HALL.ry + HALL.h - 2) * 16 + 10 },
   house: 'gamehall',
@@ -96,13 +98,13 @@ export interface Deco {
   /** Shown only by day ('day') or only at night ('night'), e.g. the night market stalls. */
   when?: 'day' | 'night';
 }
-export type SignId = Exclude<ZoneId, RoomId | 'houses'> | 'rooms';
+export type SignId = Exclude<ZoneId, RoomId | 'houses' | 'gateway' | 'study'> | 'rooms';
 export interface Sign {
   id: SignId;
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit';
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -129,18 +131,22 @@ export interface World {
 }
 
 export const ZONES: { id: ZoneId; rect: [number, number, number, number] }[] = [
-  { id: 'garden', rect: [2, 2, 15, 9] },
-  { id: 'tea', rect: [35, 2, 15, 9] },
-  { id: 'chess', rect: [2, 18, 15, 11] },
-  { id: 'ramen', rect: [35, 23, 14, 9] },
-  { id: 'plaza', rect: [19, 11, 14, 11] },
-  { id: 'canal', rect: [0, 32, 52, 6] },
-  { id: 'houses', rect: [17, 2, 18, 9] },
-  { id: 'market', rect: [34, 11, 15, 12] },
-]
+  { id: 'gateway', rect: [24, 27, 18, 10] },
+  { id: 'plaza', rect: [26, 12, 14, 12] },
+  { id: 'market', rect: [41, 11, 30, 15] },
+  { id: 'tea', rect: [44, 2, 15, 9] },
+  { id: 'garden', rect: [2, 2, 15, 10] },
+  { id: 'houses', rect: [18, 2, 22, 9] },
+  { id: 'chess', rect: [2, 21, 17, 12] },
+  { id: 'ramen', rect: [44, 28, 13, 9] },
+  { id: 'study', rect: [58, 28, 13, 9] },
+  { id: 'canal', rect: [0, 37, 72, 7] },
+];
 
-/** The canal pier where the Loy Krathong story ends (a krathong is floated here at night). */
-export const PIER = { x: 26 * TS, y: 32 * TS + 8 };
+/** The dock's edge, where the Loy Krathong story ends (a krathong is floated here). */
+export const PIER = { x: 37 * TS, y: 37 * TS + 8 };
+/** Where everyone arrives: the Sky Ferry dock. */
+export const DOCK = { x: 33 * TS, y: 32 * TS + 8 };
 
 export function zoneAt(px: number, py: number): ZoneId | null {
   const room = roomAt(px, py);
@@ -298,20 +304,7 @@ export function buildWorld(): World {
       block(rx + tx, ry + ty);
     };
 
-    if (r.id === 'reading') {
-      for (const t of [2, 5, 9]) {
-        decos.push({ key: 'bookshelf', x: X(t) + 16, y: Y(3) - 2 });
-        block(rx + t, ry + 2, 2, 1);
-      }
-      wall('window', 7.5);
-      decos.push({ key: 'rug', x: X(7), y: Y(8) + 4, depth: -6 });
-      roundTable(4, 6, 'armchair');
-      roundTable(10, 6, 'armchair');
-      thing('floorlamp', 1, 3);
-      thing('pot', 12, 3);
-      thing('pot', 1, 8);
-      thing('pot', 12, 8);
-    } else if (r.id === 'karaoke') {
+    if (r.id === 'karaoke') {
       fill(rx + 4, ry + 2, 7, 3, TILE.CARPET);
       wall('tvscreen', 7, -2);
       wall('hanglantern', 2.5);
@@ -371,61 +364,114 @@ export function buildWorld(): World {
       thing('pot', 28, 3);
       thing('pot', 1, 17);
       thing('pot', 28, 17);
-    } else {
-      wall('whiteboard', 7);
-      desk(7, 3, true);
-      for (const ty of [5, 7]) for (const tx of [3, 7, 11]) desk(tx, ty);
-      thing('pot', 1, 3);
-      thing('pot', 12, 3);
     }
+    void desk;
   }
 
-  // The town is a compact cross around the Spirit Tree Plaza: the main street runs west–east
-  // (garden/chess crossroads → plaza → night market), the north–south street runs from the
-  // Lantern Houses to the canal pier. Every road ends at a place.
+  // The town: the Sky Ferry dock in the south, the Spirit Tree Plaza in the middle, the long
+  // Market Street to the east (shops on the north side, carts along Market Lane), Fun Lane
+  // in the north, the garden in the north-west, the Board Game Sala in the south-west, and
+  // the canal along the whole south edge. Every road ends at a place.
+  const shop = (key: string, left: number, vendor: VendorId) => {
+    // a 4-tile timber-frame shop on the north side of Market Street; its keeper stands out front
+    decos.push({ key, x: (left + 2) * TS, y: bottom(16) });
+    block(left, 13, 4, 4);
+    const v = VENDORS[vendor];
+    npcs.push({ id: vendor, x: (left + 2) * TS, y: bottom(17) - 2, ix: (left + 2) * TS, iy: bottom(18) + 4, dir: 0, look: v.look });
+    block(left + 1, 17, 2, 1);
+  };
+  const stall = (key: string, tx: number, vendor: NpcId, look?: Look) => {
+    // a cart between Market Street and Market Lane; its keeper stands behind it, you order from the lane
+    decos.push({ key, x: cx(tx), y: bottom(23) });
+    block(tx - 1, 21, 3, 3);
+    npcs.push({ id: vendor, x: cx(tx), y: bottom(23) - 22, ix: cx(tx), iy: bottom(23) + 10, dir: 0, look: look ?? VENDORS[vendor as VendorId].look });
+  };
 
   // --- Canal along the south edge
-  fill(0, 32, OUT_W, 1, TILE.SAND);
-  fill(0, 33, OUT_W, 5, TILE.WATER);
-  fill(0, 33, OUT_W, 1, TILE.WATER_EDGE);
-  block(0, 33, OUT_W, 5);
-  decos.push({ key: 'boat', x: 12 * TS, y: 35 * TS, bob: true });
-  decos.push({ key: 'boat', x: 40 * TS, y: 34 * TS + 10, bob: true, flip: true });
-  decos.push({ key: 'lotus', x: 6 * TS, y: 35 * TS + 4 });
-  decos.push({ key: 'lotus', x: 31 * TS, y: 36 * TS });
-  decos.push({ key: 'lotus', x: 47 * TS, y: 35 * TS });
-  // Auntie Lamai sells mangoes on the canal bank (bargaining practice)
-  npcs.push({ id: 'lamai', x: cx(14), y: bottom(32) - 2, ix: cx(14), iy: bottom(31) - 6, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' } });
-  decos.push({ key: 'fruitbasket', x: cx(15) + 2, y: bottom(32) - 1 });
-  block(14, 32, 2, 1);
-  sign('canal', 28, 31);
+  fill(0, 37, OUT_W, 1, TILE.SAND);
+  fill(0, 38, OUT_W, 6, TILE.WATER);
+  fill(0, 38, OUT_W, 1, TILE.WATER_EDGE);
+  block(0, 38, OUT_W, 6);
+  decos.push({ key: 'boat', x: 12 * TS, y: 40 * TS, bob: true });
+  decos.push({ key: 'boat', x: 62 * TS, y: 41 * TS, bob: true, flip: true });
+  decos.push({ key: 'lotus', x: 6 * TS, y: 40 * TS + 4 });
+  decos.push({ key: 'lotus', x: 21 * TS, y: 41 * TS });
+  decos.push({ key: 'lotus', x: 67 * TS, y: 40 * TS });
+  // Auntie Lamai sells mangoes on the canal bank
+  npcs.push({ id: 'lamai', x: cx(15), y: bottom(37) - 2, ix: cx(15), iy: bottom(36) - 6, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' } });
+  decos.push({ key: 'fruitbasket', x: cx(16) + 2, y: bottom(37) - 1 });
+  block(15, 37, 2, 1);
+  sign('canal', 19, 36);
+  // Nok's noodle boat, tied up by the ramen corner
+  decos.push({ key: 'noodleboat', x: cx(50), y: 40 * TS, bob: true });
+  npcs.push({ id: 'nok', x: cx(48), y: bottom(37) - 2, ix: cx(48), iy: bottom(36) - 4, dir: 0, look: VENDORS.nok.look });
 
   // --- Streets
-  fill(9, 16, 40, 2, TILE.PATH); // main street (west–east)
-  fill(25, 3, 2, 29, TILE.PATH); // north–south street, houses to the pier
-  fill(9, 10, 2, 6, TILE.PATH); // up to the garden
-  fill(9, 18, 2, 2, TILE.PATH); // down to the chess pavilion
-  fill(42, 10, 2, 6, TILE.PATH); // up to the tea sala
-  fill(42, 18, 2, 5, TILE.PATH); // down to the ramen stall
+  fill(9, 18, 61, 2, TILE.PATH); // Market Street / main street (west–east)
+  fill(32, 9, 2, 28, TILE.PATH); // north–south street: Fun Lane → plaza → the Sky Ferry dock
+  fill(9, 12, 2, 6, TILE.PATH); // up to the garden
+  fill(9, 20, 2, 9, TILE.PATH); // down to the Board Game Sala
+  fill(50, 10, 2, 8, TILE.PATH); // up to the tea sala
+  fill(34, 24, 36, 2, TILE.PATH); // Market Lane, behind the carts
+  fill(50, 26, 2, 3, TILE.PATH); // down to the ramen corner
+  fill(57, 26, 2, 4, TILE.PATH); // down to the Study Center site
+
+  // --- The Sky Ferry dock (where everyone arrives)
+  fill(26, 29, 14, 8, TILE.WOOD);
+  decos.push({ key: 'skyship', x: 33 * TS, y: 43 * TS, bob: true, depth: 44 * TS });
+  decos.push({ key: 'welcomearch', x: 33 * TS, y: bottom(28) });
+  block(31, 28);
+  block(34, 28);
+  [
+    [26, 29],
+    [39, 29],
+    [26, 36],
+    [39, 36],
+  ].forEach(([x, y]) => lantern(x, y));
+  decos.push({ key: 'pot', x: cx(28), y: bottom(30) });
+  decos.push({ key: 'pot', x: cx(37), y: bottom(30) });
+  block(28, 30);
+  block(37, 30);
 
   // --- Spirit Tree Plaza (the heart of town)
-  fill(19, 11, 14, 11, TILE.STONE);
-  decos.push({ key: 'spirit', x: 26 * TS, y: 16 * TS - 2 });
-  block(24, 14, 4, 2);
+  fill(26, 12, 14, 12, TILE.STONE);
+  decos.push({ key: 'spirit', x: 33 * TS, y: 17 * TS - 2 });
+  block(31, 15, 4, 2);
   [
-    [19, 11],
-    [32, 11],
-    [19, 21],
-    [32, 21],
+    [26, 12],
+    [39, 12],
+    [26, 23],
+    [39, 23],
   ].forEach(([x, y]) => lantern(x, y));
-  sign('plaza', 30, 20);
-  // Nong Fah's market stall (the shop): hats, accessories and pets for coins
-  decos.push({ key: 'shopstall', x: 22 * TS, y: bottom(13) });
-  block(20, 12, 4, 2);
-  npcs.push({ id: 'fah', x: 22 * TS, y: bottom(13) - 22, ix: 22 * TS, iy: bottom(13) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
+  sign('plaza', 37, 22);
+  // Nong Fah's stall (the shop): hats, accessories and pets for coins
+  decos.push({ key: 'shopstall', x: 29 * TS, y: bottom(14) });
+  block(27, 13, 4, 2);
+  npcs.push({ id: 'fah', x: 29 * TS, y: bottom(14) - 22, ix: 29 * TS, iy: bottom(14) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
 
-  // --- Lotus Temple Garden (north-west)
-  for (let y = 2; y < 11; y++) for (let x = 2; x < 17; x++) if (hash(x * 3, y * 7) < 24 && ground[y][x] === TILE.GRASS) ground[y][x] = TILE.FLOWERS;
+  // --- Market Street (east): shops on the north side, carts along Market Lane
+  shop('shop_chayen', 42, 'pim');
+  shop('shop_khaogaeng', 53, 'daeng');
+  shop('shop_tailor', 58, 'wan');
+  shop('shop_garland', 63, 'dao');
+  stall('nightstall_moo', 45, 'chai', { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'apron' });
+  stall('nightstall_roti', 51, 'jit', { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 });
+  stall('cart_somtam', 57, 'boon');
+  stall('cart_fruit', 63, 'yai');
+  decos.push({ key: 'stringlights', x: 50 * TS, y: bottom(11) + 4, depth: bottom(16) + 40 });
+  roundTable('market', 1, 48, 15);
+  roundTable('market', 2, 68, 23);
+  // the motorbike-taxi stand and the east gate (the road out opens in a later update)
+  decos.push({ key: 'winstand', x: cx(67), y: bottom(16) });
+  block(66, 14, 3, 3);
+  npcs.push({ id: 'lek', x: cx(65), y: bottom(17) - 2, ix: cx(65), iy: bottom(18) + 4, dir: 0, look: VENDORS.lek.look });
+  block(65, 17);
+  decos.push({ key: 'towngate', x: 70 * TS + 8, y: bottom(19) + 4 });
+  block(70, 16, 1, 5);
+  sign('market', 41, 21);
+
+  // --- Garden (north-west)
+  for (let y = 2; y < 12; y++) for (let x = 2; x < 17; x++) if (hash(x * 3, y * 7) < 24 && ground[y][x] === TILE.GRASS) ground[y][x] = TILE.FLOWERS;
   fill(4, 3, 6, 3, TILE.WATER);
   fill(4, 3, 6, 1, TILE.WATER_EDGE);
   block(4, 3, 6, 3);
@@ -433,166 +479,131 @@ export function buildWorld(): World {
   decos.push({ key: 'lotus', x: 8 * TS, y: 5 * TS + 6 });
   decos.push({ key: 'chedi', x: 13 * TS, y: 6 * TS - 1 });
   block(12, 4, 2, 2);
-  roundTable('garden', 1, 4, 8);
-  roundTable('garden', 2, 14, 8);
+  roundTable('garden', 1, 4, 9);
+  roundTable('garden', 2, 14, 9);
   [
-    [3, 6],
+    [3, 7],
     [16, 3],
-    [11, 9],
-    [16, 10],
-    [7, 10],
+    [11, 10],
+    [16, 11],
+    [7, 11],
   ].forEach(([x, y]) => decos.push({ key: 'bush', x: cx(x), y: bottom(y) - 2 }));
-  sign('garden', 11, 13);
+  sign('garden', 11, 14);
   npcs.push({ id: 'som', x: cx(8), y: bottom(8) - 2, ix: cx(8), iy: bottom(8) - 2, dir: 0, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'farmer' } });
 
   // --- Afternoon Tea Sala (north-east): a cosy covered pavilion
-  fill(36, 3, 13, 7, TILE.WOOD);
+  fill(44, 3, 13, 7, TILE.WOOD);
   [
-    [36, 3],
-    [48, 3],
-    [36, 9],
-    [48, 9],
+    [44, 3],
+    [56, 3],
+    [44, 9],
+    [56, 9],
   ].forEach(([x, y]) => pillar(x, y));
-  decos.push({ key: 'roof', x: 42.5 * TS, y: 3 * TS + 6, depth: 3 * TS + 30 });
-  decos.push({ key: 'teacounter', x: 42 * TS, y: 5 * TS });
-  block(40, 3, 4, 2);
-  decos.push({ key: 'pot', x: cx(37), y: bottom(4) });
-  decos.push({ key: 'pot', x: cx(47), y: bottom(4) });
-  block(37, 4);
-  block(47, 4);
-  npcs.push({ id: 'noi', x: 42 * TS, y: 4 * TS - 1, ix: 42 * TS, iy: 5 * TS + 10, dir: 0, look: { skin: 1, hair: 2, hairColor: 1, outfit: 3, extra: 'apron' } });
-  roundTable('tea', 1, 39, 7);
-  roundTable('tea', 2, 42, 7);
-  roundTable('tea', 3, 45, 7);
-  sign('tea', 41, 12);
+  decos.push({ key: 'roof', x: 50.5 * TS, y: 3 * TS + 6, depth: 3 * TS + 30 });
+  decos.push({ key: 'teacounter', x: 50 * TS, y: 5 * TS });
+  block(48, 3, 4, 2);
+  decos.push({ key: 'pot', x: cx(45), y: bottom(4) });
+  decos.push({ key: 'pot', x: cx(55), y: bottom(4) });
+  block(45, 4);
+  block(55, 4);
+  npcs.push({ id: 'noi', x: 50 * TS, y: 4 * TS - 1, ix: 50 * TS, iy: 5 * TS + 10, dir: 0, look: { skin: 1, hair: 2, hairColor: 1, outfit: 3, extra: 'apron' } });
+  roundTable('tea', 1, 47, 7);
+  roundTable('tea', 2, 50, 7);
+  roundTable('tea', 3, 53, 7);
+  sign('tea', 49, 11);
 
-  // --- Chess Pavilion (south-west)
-  fill(3, 20, 13, 8, TILE.WOOD);
-  [
-    [3, 20],
-    [15, 20],
-    [3, 27],
-    [15, 27],
-  ].forEach(([x, y]) => pillar(x, y));
-  decos.push({ key: 'roof', x: 9.5 * TS, y: 20 * TS + 6, depth: 20 * TS + 30 });
-  chessTable(1, 6, 22);
-  chessTable(2, 9, 22);
-  chessTable(3, 12, 22);
-  chessTable(4, 7, 25);
-  chessTable(5, 11, 25);
-  sign('chess', 11, 19);
-
-  // --- Night Ramen Stall (south-east): a lantern-lit corner by the canal
-  fill(37, 24, 11, 8, TILE.DIRT);
-  decos.push({ key: 'ramencart', x: cx(42), y: 26 * TS });
-  block(40, 24, 5, 2);
-  npcs.push({ id: 'ken', x: cx(42), y: 24 * TS + 10, ix: cx(42), iy: 26 * TS + 10, dir: 0, look: { skin: 3, hair: 0, hairColor: 0, outfit: 1, extra: 'chef' } });
-  roundTable('ramen', 1, 39, 29);
-  roundTable('ramen', 2, 45, 29);
-  sign('ramen', 44, 21);
-
-  // --- Lantern Houses lane (north) and the rooms inside
-  fill(17, 7, 19, 1, TILE.PATH);
+  // --- Fun Lane (north): the Karaoke Hall and the Cushion Lounge (more to come)
+  fill(18, 8, 22, 1, TILE.PATH);
   for (const r of ROOMS) {
     if (r.mode !== 'room') continue;
     const dx = DOORS[r.id as keyof typeof DOORS];
-    decos.push({ key: r.house, x: cx(dx), y: bottom(6) });
-    block(dx - 1, 4, 3, 3);
+    decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
+    block(dx - 1, 5, 3, 3);
     buildRoom(r);
   }
-  sign('rooms', 27, 9);
+  decos.push({ key: 'house2', x: cx(37), y: bottom(7) }); // the next place on Fun Lane, opening later
+  block(36, 5, 3, 3);
+  sign('rooms', 30, 10);
 
-  // --- Board Game Sala (outside: right next to the Chess Pavilion; inside: 12 game tables)
+  // --- Board Game Sala (south-west): the hall and a courtyard with tables
   {
     const hall = ROOMS.find((r) => r.id === 'boardgames')!;
-    decos.push({ key: 'gamehall', x: cx(20), y: bottom(27) });
-    block(18, 25, 6, 3);
-    fill(18, 28, 8, 1, TILE.PATH); // from the door to the north–south street
+    fill(3, 30, 15, 2, TILE.STONE);
+    decos.push({ key: 'gamehall', x: cx(10), y: bottom(28) });
+    block(8, 26, 6, 3);
     buildRoom(hall);
+    roundTable('chess', 1, 5, 31);
+    roundTable('chess', 2, 15, 31);
+    sign('chess', 12, 20);
   }
 
-  // --- Night Market (east end of the main street): stalls open at dusk
-  for (const [tx, food] of [
-    [37, 'moo'],
-    [47, 'roti'],
-  ] as const) {
-    decos.push({ key: 'nightstall', x: cx(tx), y: bottom(14), when: 'day' });
-    decos.push({ key: `nightstall_${food}`, x: cx(tx), y: bottom(14), when: 'night' });
-    block(tx - 1, 13, 3, 2);
-  }
-  npcs.push({ id: 'chai', x: cx(37), y: bottom(14) - 22, ix: cx(37), iy: bottom(14) + 10, dir: 0, night: true, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'apron' } });
-  npcs.push({ id: 'jit', x: cx(47), y: bottom(14) - 22, ix: cx(47), iy: bottom(14) + 10, dir: 0, night: true, look: { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 } });
-  decos.push({ key: 'stringlights', x: cx(42), y: bottom(12) + 4, when: 'night', depth: bottom(14) + 40 });
-  roundTable('market', 1, 37, 20);
-  roundTable('market', 2, 47, 20);
-  sign('market', 34, 13);
-  // the street ends here, at the market: two big pots close it off
-  decos.push({ key: 'pot', x: cx(49), y: bottom(16) });
-  decos.push({ key: 'pot', x: cx(49), y: bottom(17) });
-  block(49, 16, 1, 2);
+  // --- Canal Ramen (south-east, by the water)
+  fill(45, 29, 11, 7, TILE.DIRT);
+  decos.push({ key: 'ramencart', x: cx(50), y: 31 * TS });
+  block(48, 29, 5, 2);
+  npcs.push({ id: 'ken', x: cx(50), y: 29 * TS + 10, ix: cx(50), iy: 31 * TS + 10, dir: 0, look: { skin: 3, hair: 0, hairColor: 0, outfit: 1, extra: 'chef' } });
+  roundTable('ramen', 1, 47, 34);
+  roundTable('ramen', 2, 53, 34);
+  sign('ramen', 45, 27);
 
-  // --- Street lanterns: at corners and crossings, not in long rows
+  // --- The Study Center site (south-east): teachers will rent rooms here (later update)
+  decos.push({ key: 'buildsite', x: cx(64), y: bottom(33) });
+  block(60, 31, 8, 3);
+
+  // --- Street lanterns at corners and crossings
   [
-    [8, 18],
-    [13, 15],
-    [17, 18],
-    [24, 9],
-    [24, 26],
-    [27, 30],
-    [35, 15],
-    [40, 18],
+    [8, 20],
+    [12, 17],
+    [24, 17],
+    [31, 10],
+    [31, 26],
+    [41, 17],
+    [52, 20],
+    [56, 26],
   ].forEach(([x, y]) => lantern(x, y));
 
   // --- Trees: a border, plus small groups that frame each place
   for (let x = 0; x < OUT_W; x += 2) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
-  for (let y = 3; y < 32; y += 2) {
+  for (let y = 3; y < 37; y += 2) {
     tree(0, y);
-    tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
+    if (y < 16 || y > 21) tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
   }
   block(0, 0, OUT_W, 2);
-  block(0, 0, 1, 33);
-  block(OUT_W - 1, 0, 1, 33);
+  block(0, 0, 1, 38);
+  block(OUT_W - 1, 0, 1, 38);
   [
-    [2, 13, 'tree2'],
-    [16, 13, 'tree'],
-    [34, 9, 'tree2'],
-    [49, 11, 'tree'],
-    [49, 22, 'tree2'],
-    [30, 25, 'tree'],
-    [33, 29, 'tree2'],
-    [21, 30, 'tree'],
-    [5, 30, 'tree2'],
-    [16, 23, 'tree'],
+    [2, 14, 'tree2'],
+    [16, 14, 'tree'],
+    [42, 9, 'tree2'],
+    [59, 9, 'tree'],
+    [69, 10, 'tree2'],
+    [22, 24, 'tree'],
+    [20, 30, 'tree2'],
+    [43, 33, 'tree'],
+    [5, 34, 'tree2'],
+    [23, 14, 'tree'],
+    [69, 27, 'tree2'],
   ].forEach(([x, y, k]) => tree(x as number, y as number, k as 'tree' | 'tree2'));
-  // little clusters of green so open grass isn't empty
   [
-    [17, 20],
-    [33, 20],
-    [34, 26],
-    [29, 30],
-    [3, 16],
-    [22, 23],
-    [36, 31],
+    [17, 22],
+    [24, 21],
+    [40, 21],
+    [21, 33],
+    [3, 18],
+    [42, 28],
+    [64, 11],
   ].forEach(([x, y]) => decos.push({ key: 'bush', x: cx(x), y: bottom(y) - 2 }));
   for (const [x, y, w, h] of [
-    [17, 21, 2, 2],
-    [33, 22, 2, 2],
-    [13, 29, 4, 2],
-    [27, 23, 3, 2],
-    [1, 18, 1, 6],
+    [17, 23, 3, 2],
+    [20, 12, 3, 3],
+    [13, 33, 4, 2],
+    [40, 26, 2, 2],
+    [1, 20, 1, 6],
+    [60, 11, 3, 1],
   ])
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (ground[j]?.[i] === TILE.GRASS || ground[j]?.[i] === TILE.GRASS2) ground[j][i] = TILE.FLOWERS;
 
-  // --- Night lights: a warm pool over every outdoor table and chess table, and at each stall
   const lights: World['lights'] = [];
-  for (const t of tables) if (t.kind === 'round' || t.kind === 'chess') lights.push({ x: t.x, y: t.y + 2, scale: t.kind === 'chess' ? 1.7 : 2 });
-  lights.push({ x: 42 * TS, y: 5 * TS - 6, scale: 2.4 }); // Auntie Noi's tea counter
-  lights.push({ x: 42.5 * TS, y: 3 * TS + 20, scale: 3 }); // under the tea sala roof
-  lights.push({ x: cx(42), y: 26 * TS - 8, scale: 2.4 }); // Chef Ken's ramen cart
-  lights.push({ x: cx(14) + 8, y: bottom(32) - 8, scale: 2.2 }); // Auntie Lamai's fruit stall
-  lights.push({ x: 9.5 * TS, y: 20 * TS + 20, scale: 3 }); // under the chess pavilion roof
-  lights.push({ x: cx(37), y: bottom(14) - 4, scale: 2.4 }); // night market stalls
-  lights.push({ x: cx(47), y: bottom(14) - 4, scale: 2.4 });
 
   return {
     lights,
@@ -604,6 +615,6 @@ export function buildWorld(): World {
     signs,
     npcs,
     boards,
-    spawn: { x: 26 * TS, y: 19 * TS + 8 },
+    spawn: { ...DOCK },
   };
 }

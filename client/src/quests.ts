@@ -9,15 +9,15 @@ const EACH: Partial<Record<string, Reason>> = { speak: 'speak', listen: 'listen'
 
 export const QUESTS = [
   { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
-  { id: 'nightmarket', need: 1, en: 'Order food at the market stalls', th: 'สั่งอาหารที่แผงตลาด' },
+  { id: 'nightmarket', need: 1, en: 'Talk to a shopkeeper on Market Street', th: 'คุยกับแม่ค้าพ่อค้าที่ถนนตลาด' },
   { id: 'shop', need: 1, en: "Visit Nong Fah's market stall in the plaza", th: 'แวะร้านของฝากน้องฟ้าที่ลานกลางเมือง' },
   { id: 'npc', need: 1, en: 'Order from Auntie Noi or Chef Ken', th: 'สั่งของจากป้าน้อยหรือเชฟเคน' },
-  { id: 'room', need: 1, en: 'Visit a Lantern House', th: 'แวะเข้าบ้านโคมไฟ' },
+  { id: 'room', need: 1, en: 'Visit a room on Fun Lane', th: 'แวะเข้าห้องในซอยสนุก' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
   { id: 'words', need: 5, en: 'Find 5 ✨ words around town', th: 'หาคำ ✨ ในเมือง 5 คำ' },
   { id: 'speak', need: 3, en: 'Say 3 words out loud 🎤 (⭐⭐ or better)', th: 'พูดออกเสียง 3 คำ 🎤 (⭐⭐ ขึ้นไป)' },
   { id: 'review', need: 5, en: 'Practise 5 words in your passport 🎯', th: 'ฝึกคำศัพท์ 5 คำในพาสปอร์ต 🎯' },
-  { id: 'chess', need: 1, en: 'Play a move at the Chess Pavilion', th: 'เดินหมากรุกที่ศาลาหมากรุก' },
+  { id: 'chess', need: 1, en: 'Play a game of chess at the Board Game Sala', th: 'เล่นหมากรุกที่ศาลาบอร์ดเกม' },
   { id: 'boardgame', need: 3, en: 'Play 3 moves at the Board Game Sala', th: 'เล่น 3 ตาที่ศาลาบอร์ดเกม' },
   { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
 ] as const;

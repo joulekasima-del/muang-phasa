@@ -228,6 +228,7 @@ export class WorldScene extends Phaser.Scene {
   /** Words to find: a ✨ over the thing, and where to stand to look at it. */
   private wordSpots: { word: Word; mark: Phaser.GameObjects.Text; x: number; y: number }[] = [];
   private fogs = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
+  private vendorMarks: { mark: Phaser.GameObjects.Text; words: Word[] }[] = [];
   private lockedHintAt = 0;
 
   constructor(private app: App) {
@@ -620,7 +621,7 @@ export class WorldScene extends Phaser.Scene {
 
   private spawnVisitor() {
     const i = this.me.info;
-    const spots = VISITOR_SPOTS.map(([tx, ty]) => ({ x: tx * TS + 8, y: ty * TS + 8 })).filter((p) => !this.collides(p.x, p.y) && Math.hypot(p.x - i.x, p.y - i.y) > 120);
+    const spots = VISITOR_SPOTS.map(([tx, ty]) => ({ x: tx * TS + 8, y: ty * TS + 8 })).filter((p) => !this.collides(p.x, p.y) && isOpen(zoneAt(p.x, p.y)) && Math.hypot(p.x - i.x, p.y - i.y) > 120);
     if (!spots.length) return;
     const at = spots[Math.floor(Math.random() * spots.length)];
     const g = Math.random() < 0.5 ? 'm' : 'f';
@@ -769,6 +770,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [zone, list] of Object.entries(WORDS) as [ZoneId, Word[]][]) {
       const decos = this.decoImgs.filter((d) => zoneAt(d.x, d.y - 4) === zone);
       for (const word of list) {
+        if (word.vendor) continue; // a shopkeeper's things: one ✨ over the shopkeeper (below)
         let at: { x: number; y: number; top: number } | null = null;
         if (word.on) {
           const d = decos.filter((x) => x.key === word.on)[word.nth ?? 0];
@@ -781,7 +783,9 @@ export class WorldScene extends Phaser.Scene {
           if (t) at = { x: t.x, y: t.y + 12, top: t.y - 12 };
         }
         if (!at) continue;
-        const markX = word.npc ? at.x : at.x;
+        // several words on one thing: their sparkles sit side by side
+        const same = this.wordSpots.filter((o) => o.x === at!.x && o.y === at!.y).length;
+        const markX = at.x + (same ? (same % 2 ? 1 : -1) * Math.ceil(same / 2) * 12 : 0);
         const mark = this.add.text(markX, at.top, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
         this.tweens.add({ targets: mark, y: at.top - 3, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         mark.setInteractive({ useHandCursor: true }).on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, ev: { stopPropagation: () => void }) => {
@@ -790,6 +794,20 @@ export class WorldScene extends Phaser.Scene {
         });
         this.wordSpots.push({ word, mark, x: at.x, y: at.y });
       }
+    }
+    // Shopkeepers with things to learn get one ✨; talking to them shows the words
+    for (const n of w.npcs) {
+      const words = Object.values(WORDS)
+        .flat()
+        .filter((x) => x!.vendor === n.id) as Word[];
+      if (!words.length) continue;
+      const mark = this.add.text(n.x + 9, n.y - 20, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
+      this.tweens.add({ targets: mark, y: n.y - 23, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      mark.setInteractive({ useHandCursor: true }).on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, ev: { stopPropagation: () => void }) => {
+        ev.stopPropagation();
+        bus.emit('npc', n.id);
+      });
+      this.vendorMarks.push({ mark, words });
     }
     this.refreshWords();
     // Mist over the districts that aren't open yet
@@ -827,6 +845,7 @@ export class WorldScene extends Phaser.Scene {
   /** ✨ only over words you haven't collected, in districts that are open. */
   private refreshWords() {
     for (const s of this.wordSpots) s.mark.setVisible(!hasWord(s.word.id) && isOpen(s.word.id.split('.')[0] as ZoneId));
+    for (const v of this.vendorMarks) v.mark.setVisible(v.words.some((x) => !hasWord(x.id)) && isOpen(v.words[0].id.split('.')[0] as ZoneId));
   }
 
   /** Closed districts are misty and you can't walk in (yet). */
@@ -937,7 +956,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.ambTimer <= 0) {
       this.ambTimer = 1000;
       const outdoors = !this.area;
-      sound.setWater(outdoors ? Math.max(0, 1 - (33 * TS - i.y) / 170) : 0); // the canal starts at row 33
+      sound.setWater(outdoors ? Math.max(0, 1 - (38 * TS - i.y) / 170) : 0); // the canal starts at row 38
       if (outdoors) {
         const leafy = this.zone === 'garden' || this.zone === 'plaza' || this.zone === 'houses';
         if (Math.random() < (leafy ? 0.22 : 0.08)) sound.bird();

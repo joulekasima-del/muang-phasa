@@ -19,18 +19,18 @@ export interface Word {
   nth?: number;
   npc?: string;
   table?: string;
+  /** Sold by a shopkeeper: shown when you talk to them (no ✨ of its own). */
+  vendor?: string;
 }
 
-/** The districts in the order they open. */
-export const DISTRICTS: ZoneId[] = ['plaza', 'market', 'tea', 'garden', 'canal', 'ramen', 'chess', 'houses'];
+/** The districts in the order they open (the dock and the plaza are open from the start). */
+export const DISTRICTS: ZoneId[] = ['gateway', 'plaza', 'market', 'tea', 'garden', 'houses', 'chess', 'ramen', 'canal', 'study'];
 
 /** Rooms and halls belong to the district their door is in. */
 export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
   boardgames: 'chess',
-  reading: 'houses',
   karaoke: 'houses',
   lounge: 'houses',
-  study: 'houses',
 };
 
 /** Words needed in the newest district to open the next one. */
@@ -39,6 +39,11 @@ export const TO_OPEN = 4;
 const w = (z: string, key: string, th: string, rom: string, en: string, icon: string, where: Partial<Word>): Word => ({ id: `${z}.${key}`, th, rom, en, icon, ...where });
 
 export const WORDS: Partial<Record<ZoneId, Word[]>> = {
+  gateway: [
+    w('gateway', 'airship', 'เรือเหาะ', 'ruea-hò', 'airship', '🎈', { on: 'skyship' }),
+    w('gateway', 'welcome', 'ยินดีต้อนรับ', 'yin-dii dtôn-ráp', 'welcome', '👋', { on: 'welcomearch' }),
+    w('gateway', 'dock', 'ท่าเรือ', 'tâa ruea', 'pier', '⚓', { on: 'pot' }),
+  ],
   plaza: [
     w('plaza', 'tree', 'ต้นไม้', 'dtôn-máai', 'tree', '🌳', { on: 'spirit' }),
     w('plaza', 'lamp', 'โคมไฟ', 'kohm-fai', 'lamp', '🏮', { on: 'lantern' }),
@@ -47,13 +52,35 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('plaza', 'seller', 'แม่ค้า', 'mâe-káa', 'seller (woman)', '👩', { npc: 'fah' }),
   ],
   market: [
-    w('market', 'market', 'ตลาด', 'dtà-làat', 'market', '🧺', { on: 'nightstall' }),
     w('market', 'pork', 'หมูปิ้ง', 'mǔu bpîng', 'grilled pork', '🍢', { on: 'nightstall_moo' }),
     w('market', 'roti', 'โรตี', 'roh-dtii', 'roti', '🥞', { on: 'nightstall_roti' }),
     w('market', 'price', 'ราคา', 'raa-kaa', 'price', '🏷️', { on: 'sign' }),
     w('market', 'light', 'ไฟ', 'fai', 'light', '💡', { on: 'stringlights' }),
+    w('market', 'gate', 'ประตูเมือง', 'bprà-dtuu mueang', 'town gate', '🏯', { on: 'towngate' }),
     w('market', 'seller', 'พ่อค้า', 'pôr-káa', 'seller (man)', '👨', { npc: 'chai' }),
     w('market', 'yummy', 'อร่อย', 'à-ròi', 'delicious', '😋', { npc: 'jit' }),
+    // the shopkeepers' things (shown when you talk to them)
+    w('market', 'chayen', 'ชาเย็น', 'chaa-yen', 'Thai iced tea', '🧋', { vendor: 'pim' }),
+    w('market', 'ice', 'น้ำแข็ง', 'náam-kǎeng', 'ice', '🧊', { vendor: 'pim' }),
+    w('market', 'sweet', 'หวาน', 'wǎan', 'sweet', '🍬', { vendor: 'pim' }),
+    w('market', 'rice', 'ข้าว', 'kâao', 'rice', '🍚', { vendor: 'daeng' }),
+    w('market', 'curry', 'แกง', 'gaeng', 'curry', '🍛', { vendor: 'daeng' }),
+    w('market', 'spicy', 'เผ็ด', 'pèt', 'spicy', '🌶️', { vendor: 'daeng' }),
+    w('market', 'shirt', 'เสื้อ', 'sûea', 'shirt', '👕', { vendor: 'wan' }),
+    w('market', 'trousers', 'กางเกง', 'gaang-geng', 'trousers', '👖', { vendor: 'wan' }),
+    w('market', 'colour', 'สี', 'sǐi', 'colour', '🎨', { vendor: 'wan' }),
+    w('market', 'garland', 'พวงมาลัย', 'puang-maa-lai', 'garland', '💮', { vendor: 'dao' }),
+    w('market', 'jasmine', 'ดอกมะลิ', 'dòk má-lí', 'jasmine', '🌼', { vendor: 'dao' }),
+    w('market', 'fragrant', 'หอม', 'hǒrm', 'fragrant', '👃', { vendor: 'dao' }),
+    w('market', 'somtam', 'ส้มตำ', 'sôm-dtam', 'papaya salad', '🥗', { vendor: 'boon' }),
+    w('market', 'papaya', 'มะละกอ', 'má-lá-gor', 'papaya', '🍈', { vendor: 'boon' }),
+    w('market', 'lime', 'มะนาว', 'má-naao', 'lime', '🍋', { vendor: 'boon' }),
+    w('market', 'mango', 'มะม่วง', 'má-mûang', 'mango', '🥭', { vendor: 'yai' }),
+    w('market', 'watermelon', 'แตงโม', 'dtaeng-moh', 'watermelon', '🍉', { vendor: 'yai' }),
+    w('market', 'mangosteen', 'มังคุด', 'mang-kút', 'mangosteen', '🟣', { vendor: 'yai' }),
+    w('market', 'motorbike', 'มอเตอร์ไซค์', 'mor-dter-sai', 'motorbike', '🛵', { vendor: 'lek' }),
+    w('market', 'helmet', 'หมวกกันน็อก', 'mùak gan-nók', 'helmet', '⛑️', { vendor: 'lek' }),
+    w('market', 'go', 'ไป', 'bpai', 'to go', '➡️', { vendor: 'lek' }),
   ],
   tea: [
     w('tea', 'tea', 'ชา', 'chaa', 'tea', '🍵', { on: 'teacounter' }),
@@ -69,11 +96,17 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('garden', 'gardener', 'ชาวสวน', 'chaao sǔan', 'gardener', '👩‍🌾', { npc: 'som' }),
     w('garden', 'chair', 'เก้าอี้', 'gâo-îi', 'chair', '🪑', { table: 'garden-1' }),
   ],
-  canal: [
-    w('canal', 'boat', 'เรือ', 'ruea', 'boat', '🛶', { on: 'boat' }),
-    w('canal', 'lotus', 'ดอกบัว', 'dòk bua', 'lotus', '🪷', { on: 'lotus' }),
-    w('canal', 'fruit', 'ผลไม้', 'pǒn-lá-máai', 'fruit', '🍉', { on: 'fruitbasket' }),
-    w('canal', 'canal', 'คลอง', 'klong', 'canal', '〰️', { npc: 'lamai' }),
+  houses: [
+    w('houses', 'house', 'บ้าน', 'bâan', 'house', '🏠', { on: 'house0' }),
+    w('houses', 'door', 'ประตู', 'bprà-dtuu', 'door', '🚪', { on: 'house1' }),
+    w('houses', 'window', 'หน้าต่าง', 'nâa-dtàang', 'window', '🪟', { on: 'house2' }),
+    w('houses', 'song', 'เพลง', 'pleng', 'song', '🎤', { on: 'sign' }),
+  ],
+  chess: [
+    w('chess', 'game', 'เกม', 'geem', 'game', '🎲', { on: 'sign' }),
+    w('chess', 'chess', 'หมากรุก', 'màak-rúk', 'chess', '♟️', { on: 'gamehall' }),
+    w('chess', 'friend', 'เพื่อน', 'pûean', 'friend', '🤝', { table: 'chess-1' }),
+    w('chess', 'win', 'ชนะ', 'chá-ná', 'to win', '🏆', { table: 'chess-2' }),
   ],
   ramen: [
     w('ramen', 'noodles', 'ราเมน', 'raa-men', 'ramen', '🍜', { on: 'ramencart' }),
@@ -81,17 +114,19 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('ramen', 'chopsticks', 'ตะเกียบ', 'dtà-gìap', 'chopsticks', '🥢', { table: 'ramen-1' }),
     w('ramen', 'bowl', 'ชาม', 'chaam', 'bowl', '🥣', { table: 'ramen-2' }),
   ],
-  chess: [
-    w('chess', 'game', 'เกม', 'geem', 'game', '🎲', { on: 'sign' }),
-    w('chess', 'chess', 'หมากรุก', 'màak-rúk', 'chess', '♟️', { table: 'chess-1' }),
-    w('chess', 'friend', 'เพื่อน', 'pûean', 'friend', '🤝', { table: 'chess-3' }),
-    w('chess', 'win', 'ชนะ', 'chá-ná', 'to win', '🏆', { table: 'chess-5' }),
+  canal: [
+    w('canal', 'boat', 'เรือ', 'ruea', 'boat', '🛶', { on: 'boat' }),
+    w('canal', 'lotus', 'ดอกบัว', 'dòk bua', 'lotus', '🪷', { on: 'lotus' }),
+    w('canal', 'fruit', 'ผลไม้', 'pǒn-lá-máai', 'fruit', '🍎', { on: 'fruitbasket' }),
+    w('canal', 'canal', 'คลอง', 'klong', 'canal', '〰️', { npc: 'lamai' }),
+    w('canal', 'noodles', 'ก๋วยเตี๋ยว', 'gǔay-dtǐao', 'noodles', '🍜', { vendor: 'nok' }),
+    w('canal', 'soup', 'น้ำซุป', 'náam súp', 'soup', '🍲', { vendor: 'nok' }),
+    w('canal', 'hot', 'ร้อน', 'rón', 'hot', '🔥', { vendor: 'nok' }),
   ],
-  houses: [
-    w('houses', 'house', 'บ้าน', 'bâan', 'house', '🏠', { on: 'house0' }),
-    w('houses', 'door', 'ประตู', 'bprà-dtuu', 'door', '🚪', { on: 'house1' }),
-    w('houses', 'window', 'หน้าต่าง', 'nâa-dtàang', 'window', '🪟', { on: 'house2' }),
-    w('houses', 'song', 'เพลง', 'pleng', 'song', '🎤', { on: 'house3' }),
+  study: [
+    w('study', 'school', 'โรงเรียน', 'rohng-rian', 'school', '🏫', { on: 'buildsite' }),
+    w('study', 'teacher', 'ครู', 'kruu', 'teacher', '🧑‍🏫', { on: 'buildsite' }),
+    w('study', 'learn', 'เรียน', 'rian', 'to study', '📚', { on: 'buildsite' }),
   ],
 };
 
@@ -126,9 +161,9 @@ const save = () => {
   }
 };
 
-/** A brand-new player starts the tour: only the plaza is open. */
+/** A brand-new player starts the tour: only the Sky Ferry dock and the plaza are open. */
 export function startTour() {
-  st = { got: st.got, open: ['plaza'], met: [] };
+  st = { got: st.got, open: ['gateway', 'plaza'], met: [] };
   save();
 }
 export const touring = () => !!st.open && st.open.length < DISTRICTS.length;

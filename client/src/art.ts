@@ -27,6 +27,8 @@ export const TILE = {
 } as const;
 const TILE_COUNT = 18;
 
+import { TOWN_SPRITES } from './townart';
+
 type C = CanvasRenderingContext2D;
 
 const rect = (c: C, x: number, y: number, w: number, h: number, col: string) => {
@@ -1406,7 +1408,7 @@ export function generateArt(scene: Phaser.Scene) {
     scene.textures.addCanvas(key, cv);
   }
   if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
-  for (const [key, [w, h, paint]] of Object.entries(SPRITES)) {
+  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES })) {
     if (scene.textures.exists(key)) continue;
     const { cv, c } = makeCanvas(w, h);
     paint(c);

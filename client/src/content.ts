@@ -3,6 +3,7 @@
 //   English speakers learning Thai see  th + rom (romanised Thai) + en (meaning)
 //   Thai speakers learning English see en + enPron (Thai-script reading) + th (meaning)
 
+import { VENDORS, type VendorId } from './vendors';
 import type { ZoneId, SignId, NpcId } from './map';
 import type { VoiceG } from './audiokey';
 
@@ -23,14 +24,14 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   plaza: { en: 'Spirit Tree Plaza', th: 'ลานต้นไม้ศักดิ์สิทธิ์' },
   garden: { en: 'Lotus Temple Garden', th: 'สวนบัววัดเก่า' },
   tea: { en: 'Afternoon Tea Sala', th: 'ศาลาน้ำชายามบ่าย' },
-  chess: { en: 'Chess Pavilion', th: 'ศาลาหมากรุก' },
+  gateway: { en: 'Sky Ferry Dock', th: 'ท่าเรือเหาะ' },
+  chess: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
   ramen: { en: 'Canal Ramen Stall', th: 'ร้านราเมนริมคลอง' },
   canal: { en: 'Floating Market Canal', th: 'คลองตลาดน้ำ' },
-  houses: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
-  reading: { en: 'Lantern Library', th: 'ห้องสมุดโคมไฟ' },
-  karaoke: { en: 'Karaoke Room', th: 'ห้องคาราโอเกะ' },
+  houses: { en: 'Fun Lane', th: 'ซอยสนุก' },
+  karaoke: { en: 'Karaoke Hall', th: 'ห้องคาราโอเกะ' },
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
-  study: { en: 'Study Room', th: 'ห้องติวหนังสือ' },
+  study: { en: 'Study Center (building)', th: 'ศูนย์เรียนภาษา (กำลังสร้าง)' },
   boardgames: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
   market: { en: 'Market Street', th: 'ถนนตลาด' },
 };
@@ -88,7 +89,7 @@ export const PHRASES: Record<ZoneId, Phrase[]> = {
     { en: 'Where are you going?', th: 'ไปไหน', rom: 'bpai nǎi', enPron: 'แวร์ อาร์ ยู โก-อิ้ง' },
     { en: 'See you later!', th: 'แล้วเจอกัน', rom: 'láew jəə gan', enPron: 'ซี ยู เล-เทอร์' },
   ],
-  reading: [
+  gateway: [
     { en: 'What are you reading?', th: 'อ่านอะไรอยู่', rom: 'àan à-rai yùu', enPron: 'วอท อาร์ ยู รีด-ดิ้ง' },
     { en: 'Do you like reading?', th: 'ชอบอ่านหนังสือไหม', rom: 'chôp àan nǎng-sʉ̌ʉ mǎi', enPron: 'ดู ยู ไลค์ รีด-ดิ้ง' },
     { en: 'Can you recommend a book?', th: 'แนะนำหนังสือหน่อยได้ไหม', rom: 'náe-nam nǎng-sʉ̌ʉ nòi dâai mǎi', enPron: 'แคน ยู เรค-คอม-เมนด์ อะ บุ๊ค' },
@@ -219,28 +220,31 @@ export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
   },
   chess: {
     title: ZONE_NAMES.chess,
-    body: { en: 'Five tables for friendly games. Real chess boards arrive in the next update!', th: 'โต๊ะ 5 ตัวสำหรับเล่นกันสนุกๆ กระดานหมากรุกจริงจะมาในอัปเดตหน้า!' },
+    body: {
+      en: 'Twelve game tables inside: Word Match, Snakes & Ladders, Checkers, Chess and more. Bring a friend (or make one here)!',
+      th: 'ข้างในมีโต๊ะเกม 12 ตัว: จับคู่คำศัพท์ บันไดงู หมากฮอส หมากรุก และอีกเพียบ ชวนเพื่อนมา (หรือมาหาเพื่อนใหม่ที่นี่)!',
+    },
   },
   ramen: {
     title: ZONE_NAMES.ramen,
-    body: { en: "Chef Ken's stall opens when the lanterns glow. Spicy or not? Your call.", th: 'ร้านของเชฟเคนเปิดเมื่อโคมไฟส่องแสง เผ็ดหรือไม่เผ็ด แล้วแต่คุณเลย' },
+    body: { en: "Chef Ken's stall by the canal. Spicy or not? Your call.", th: 'ร้านของเชฟเคนริมคลอง เผ็ดหรือไม่เผ็ด แล้วแต่คุณเลย' },
   },
   canal: {
     title: ZONE_NAMES.canal,
     body: { en: 'Boats bring fruit from faraway lands. Practise bargaining here!', th: 'เรือนำผลไม้มาจากแดนไกล มาฝึกต่อราคากันที่นี่!' },
   },
   market: {
-    title: { en: 'Night Market', th: 'ตลาดกลางคืน' },
+    title: { en: 'Market Street', th: 'ถนนตลาด' },
     body: {
-      en: 'Opens at dusk! Uncle Chai grills moo ping and Pa Jit makes banana roti. Come hungry, and practise ordering.',
-      th: 'เปิดตอนค่ำ! ลุงชัยปิ้งหมูปิ้ง ป้าจิตทำโรตีกล้วย มาตอนหิวๆ แล้วฝึกสั่งอาหารกัน',
+      en: 'Thai tea, curry, garlands, som tam, fresh fruit and a tailor, all on one street. Every shopkeeper has words to teach you!',
+      th: 'ชาเย็น ข้าวแกง พวงมาลัย ส้มตำ ผลไม้สด และร้านตัดเสื้อ รวมอยู่ในถนนเดียว ทุกร้านมีคำศัพท์มาสอนคุณ!',
     },
   },
   rooms: {
-    title: { en: 'Lantern Houses', th: 'ซอยบ้านโคมไฟ' },
+    title: { en: 'Fun Lane', th: 'ซอยสนุก' },
     body: {
-      en: 'Four cozy rooms for up to 8 friends each: the Lantern Library, Karaoke Room, Cushion Lounge and Study Room. Everyone inside a room can hear each other, and nobody outside can. Teachers’ classrooms are coming soon!',
-      th: 'ห้องแสนอบอุ่น 4 ห้อง รับได้ห้องละ 8 คน: ห้องสมุดโคมไฟ ห้องคาราโอเกะ ห้องนั่งเล่นหมอนขวาน และห้องติวหนังสือ ทุกคนในห้องได้ยินกัน คนข้างนอกไม่ได้ยิน ห้องเรียนสำหรับครูกำลังจะมาเร็วๆ นี้!',
+      en: 'The fun side of town: the Karaoke Hall and the Cushion Lounge, for up to 8 friends each. Everyone inside a room hears each other. More fun places are coming!',
+      th: 'มุมสนุกของเมือง: ห้องคาราโอเกะ และห้องนั่งเล่นหมอนขวาน รับได้ห้องละ 8 คน ทุกคนในห้องได้ยินกัน ที่สนุกๆ อีกเพียบกำลังจะมา!',
     },
   },
 };
@@ -506,6 +510,7 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   fah: { en: 'Nong Fah at the market stall', th: 'น้องฟ้า ร้านของฝาก' },
   chai: { en: 'Uncle Chai (moo ping)', th: 'ลุงชัย หมูปิ้ง' },
   jit: { en: 'Pa Jit (roti)', th: 'ป้าจิต โรตี' },
+  ...(Object.fromEntries(Object.values(VENDORS).map((v) => [v.id, v.name])) as Record<VendorId, Bi>),
 };
 
 export const COUNTRIES = [

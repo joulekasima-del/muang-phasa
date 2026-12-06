@@ -22,47 +22,54 @@ const TILE_COLORS: Record<number, string> = {
   [TILE.DIRT]: '#b08a62',
 };
 const ROOF = ['#c9483b', '#2f8f83', '#8e6cc0', '#e8834a'];
-const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭', fah: '🛍️', chai: '🍢', jit: '🥞' };
+const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭', fah: '🛍️', chai: '🍢', jit: '🥞', pim: '🧋', daeng: '🍛', wan: '🧵', dao: '💮', boon: '🥗', yai: '🍉', lek: '🛵', nok: '🛶' };
 const PLACE_ICON: Partial<Record<ZoneId, string>> = {
+  gateway: '🎈',
   plaza: '🌳',
   garden: '🪷',
   tea: '🍵',
-  chess: '♟️',
+  chess: '🎲',
   ramen: '🍜',
   canal: '🛶',
-  houses: '🏮',
-  market: '🌙',
+  houses: '🎤',
+  market: '🛍️',
+  study: '🏗️',
 };
 
 type Place = { id: ZoneId; cx: number; cy: number; go: { x: number; y: number } };
 
 // Where "Go there" lands you (in tiles): an open spot inside each place.
 const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
-  plaza: [26, 19.5],
-  garden: [9.5, 10.5],
-  tea: [42.5, 10.6],
-  chess: [9.5, 19.5],
-  ramen: [41.5, 27.4],
-  canal: [21, 32.5],
-  houses: [26, 8.5],
-  market: [41.5, 18.6],
+  gateway: [33, 32.5],
+  plaza: [33, 21],
+  garden: [9.5, 12.5],
+  tea: [51, 10.6],
+  chess: [10, 30.5],
+  ramen: [51, 28.4],
+  canal: [24, 37.5],
+  houses: [33, 8.5],
+  market: [47, 19],
+  study: [58, 29],
 };
 
 // Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
 const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
+  gateway: [33, 35.6],
   garden: [9.5, 2.6],
-  tea: [42.5, 2.4],
-  houses: [26, 2.4],
-  plaza: [26, 19.6],
-  chess: [9.5, 29.2],
-  ramen: [42.5, 31.4],
-  canal: [26, 35.8],
-  market: [41.5, 11.4],
+  tea: [50.5, 2.4],
+  houses: [28, 2.4],
+  plaza: [33, 21.6],
+  chess: [10, 22.2],
+  ramen: [50.5, 36],
+  canal: [12, 41],
+  market: [56, 11.4],
+  study: [64, 35.4],
 };
 
 function places(info: MapInfo): Place[] {
   const out: Place[] = [];
   for (const z of ZONES) {
+    if (z.id === 'chess') continue; // the Board Game Sala's own label (its door) covers its courtyard
     const [x, y, w, h] = z.rect;
     const go = GO_AT[z.id];
     const at = LABEL_AT[z.id];
@@ -143,8 +150,35 @@ function drawStatic(info: MapInfo, s: number, dpr: number) {
         c.fillStyle = '#a8322d';
         c.fillRect(x - s * 0.3, y - s * 0.6, s * 0.6, s * 0.6);
         break;
+      case 'skyship':
+        dot(x, y - s * 3.4, s * 2, '#d9443a');
+        c.fillStyle = '#f2c14e';
+        c.fillRect(x - s * 2, y - s * 3.6, s * 4, s * 0.4);
+        break;
+      case 'nightstall_moo':
+      case 'nightstall_roti':
+      case 'cart_somtam':
+      case 'cart_fruit':
+      case 'winstand':
+        c.fillStyle = { nightstall_moo: '#c9483b', nightstall_roti: '#2f8f83', cart_somtam: '#6aa84f', cart_fruit: '#f2c14e', winstand: '#e8834a' }[d.key]!;
+        c.fillRect(x - s * 1.3, y - s * 2, s * 2.6, s * 1.4);
+        break;
+      case 'buildsite':
+        c.fillStyle = '#c08552';
+        c.fillRect(x - s * 2, y - s * 1.5, s * 4, s * 1.2);
+        break;
       default:
-        if (d.key.startsWith('house')) {
+        if (d.key.startsWith('shop_')) {
+          const roof = { shop_chayen: '#c9483b', shop_khaogaeng: '#2f8f83', shop_tailor: '#8e6cc0', shop_garland: '#d65d8b' }[d.key] ?? '#c9483b';
+          c.fillStyle = '#f1e2c4';
+          c.fillRect(x - s * 1.8, y - s * 2.4, s * 3.6, s * 2.4);
+          c.fillStyle = roof;
+          c.beginPath();
+          c.moveTo(x - s * 2, y - s * 2.3);
+          c.lineTo(x, y - s * 4);
+          c.lineTo(x + s * 2, y - s * 2.3);
+          c.fill();
+        } else if (d.key.startsWith('house')) {
           const i = Number(d.key.slice(5));
           c.fillStyle = '#b7794a';
           c.fillRect(x - s * 1.5, y - s * 2, s * 3, s * 2);

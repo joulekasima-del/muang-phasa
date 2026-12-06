@@ -27,6 +27,7 @@ import { HALL_TABLE_COUNT } from './map';
 import type { GameId, TableMeta, CkState } from '../../shared/games';
 
 import { esc } from './util';
+import { VENDORS, isVendor, type VendorId } from './vendors';
 import { mountPassport, wordCardHtml, wordHtml, wordMeaning, sayWord, type PassportTab } from './passport';
 import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, type Word } from './words';
 
@@ -482,6 +483,44 @@ function openWordCard(w: Word) {
   void close;
 }
 
+/** A Market Street shopkeeper: a greeting in the language you're learning, and three things to learn. */
+function openVendor(id: VendorId) {
+  const v = VENDORS[id];
+  const learnTh = app.learning === 'th';
+  const words = v.words.map((wid) => WORDS[wid.split('.')[0] as ZoneId]!.find((x) => x.id === wid)!).filter(Boolean);
+  const say = () => speak(learnTh ? v.hello.th : v.hello.en, learnTh ? 'th' : 'en', v.g);
+  const tiles = () =>
+    words
+      .map(
+        (w) => `<button class="vd-item ${hasWord(w.id) ? 'got' : 'new'}" data-vw="${w.id}">
+          <span class="wb-icon">${w.icon}</span>${wordHtml(w, learnTh)}<small>${wordMeaning(w, learnTh)}</small>${hasWord(w.id) ? '' : '<em>✨</em>'}</button>`,
+      )
+      .join('');
+  const { body } = openModal(`<div class="npc vendor">
+      <h3>${esc(bi(v.shop))} · ${esc(bi(v.name))}</h3>
+      <p class="npc-say">${learnTh ? `<span class="th-line">${thaiHtml(v.hello.th, v.hello.rom)}</span>` : esc(v.hello.en)} <button class="icon" data-vsay>🔊</button><br/><small>${learnTh ? esc(v.hello.en) : `<span lang="th">${esc(v.hello.th)}</span>`}</small></p>
+      <p class="tp-help">${trn({ en: 'Tap a thing to hear its name and keep it.', th: 'แตะของเพื่อฟังชื่อและเก็บไว้' })}</p>
+      <div class="vd-items">${tiles()}</div>
+    </div>`);
+  say();
+  progress('nightmarket');
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.vsay !== undefined) return say();
+    const w = words.find((x) => x.id === b.dataset.vw);
+    if (!w) return;
+    sayWord(w, learnTh);
+    if (!hasWord(w.id)) {
+      collectWord(w.id);
+      progress('words');
+      earn('word');
+      app.sound.coin();
+      body.querySelector('.vd-items')!.innerHTML = tiles();
+    }
+  });
+}
+
 const zn = (z: ZoneId) => bi(ZONE_NAMES[z]);
 const native = () => app.profile.native;
 const trn = (o: { en: string; th: string }) => o[native()];
@@ -534,6 +573,7 @@ function openNpc(id: NpcId) {
     </div>`);
     return;
   }
+  if (isVendor(id)) return openVendor(id);
   const d: Dialog = DIALOGS[id][app.learning];
   let step = 0;
   let feedback = '';
@@ -713,6 +753,21 @@ function renderHall(el: HTMLElement, tb: Table) {
   if (game === 'free') {
     // No game yet: the sala is for games, so just point the way (cards and the timer live at the outdoor tables).
     area.innerHTML = `<div class="tp-help">${amHost ? `👆 ${t('pickGame')}` : `⏳ ${t('hostPicking')}`}</div>`;
+  } else if (game === 'chess') {
+    // chess at a 4-seat table: the left seat plays white, the right black, the others watch
+    activeBoard = mountBoard(area, {
+      table: tb.id,
+      getState: () => app.chess.get(tb.id),
+      myColor: () => (mySeatIdx === 0 ? 'w' : mySeatIdx === 1 ? 'b' : null),
+      seatName: (seat) => app.seatName(tb.id, seat),
+      send: (msg) => {
+        app.net.send({ t: 'chess', table: tb.id, ...msg });
+        if (msg.action === 'move') {
+          progress('boardgame');
+          progress('chess');
+        }
+      },
+    });
   } else if (game === 'checkers') {
     hallBoard = mountCheckers(area, {
       getState: () => {
@@ -1593,7 +1648,7 @@ export function initUI(a: App) {
     refreshHud();
     if (!z) return;
     if (z === 'tea') progress('visit_tea');
-    if (z === 'reading' || z === 'karaoke' || z === 'lounge' || z === 'study') progress('room');
+    if (z === 'karaoke' || z === 'lounge') progress('room');
     const d = districtOf(z);
     if (!d || !WORDS[d] || !isOpen(d)) return;
     // The first time in a district: Khun Thong introduces it (one short line)

@@ -21,7 +21,7 @@ export const VISITORS: Visitor[] = [
     rom: 'kǒr-tôht kráp / kâ, sǎa-laa náam-chaa yùu tîi-nǎi kráp / ká',
     en: 'Excuse me, where is the tea sala?',
     choices: [
-      { th: 'อยู่ข้างซอยบ้านโคมไฟ', rom: 'yùu kâang soi bâan kohm-fai', en: "It's next to the Lantern Houses.", ok: true },
+      { th: 'อยู่ทางเหนือของถนนตลาด', rom: 'yùu taang nǔea kǒng tà-nǒn dtà-làat', en: "It's north of Market Street.", ok: true },
       { th: 'อยู่ใต้น้ำ', rom: 'yùu dtâi náam', en: "It's under the water.", ok: false },
       { th: 'อยู่บนหลังคา', rom: 'yùu bon lǎng-kaa', en: "It's on the roof.", ok: false },
     ],
@@ -37,21 +37,21 @@ export const VISITORS: Visitor[] = [
     ],
   },
   {
-    th: 'ขอโทษครับ / ค่ะ ศาลาหมากรุกอยู่ที่ไหนครับ / คะ',
-    rom: 'kǒr-tôht kráp / kâ, sǎa-laa màak-rúk yùu tîi-nǎi kráp / ká',
-    en: 'Excuse me, where is the chess pavilion?',
+    th: 'ขอโทษครับ / ค่ะ ศาลาบอร์ดเกมอยู่ที่ไหนครับ / คะ',
+    rom: 'kǒr-tôht kráp / kâ, sǎa-laa bòrt-geem yùu tîi-nǎi kráp / ká',
+    en: 'Excuse me, where is the Board Game Sala?',
     choices: [
       { th: 'อยู่บนเรือ', rom: 'yùu bon rʉa', en: "It's on a boat.", ok: false },
       { th: 'อยู่ในร้านราเมน', rom: 'yùu nai ráan raa-men', en: "It's inside the ramen stall.", ok: false },
-      { th: 'อยู่ข้างศาลาบอร์ดเกม', rom: 'yùu kâang sǎa-laa bɔ̀ɔt-geem', en: "It's next to the Board Game Sala.", ok: true },
+      { th: 'อยู่ทางตะวันตกเฉียงใต้', rom: 'yùu taang dtà-wan-dtòk chǐang dtâi', en: "It's in the south-west.", ok: true },
     ],
   },
   {
-    th: 'ขอโทษครับ / ค่ะ ห้องสมุดอยู่ที่ไหนครับ / คะ',
-    rom: 'kǒr-tôht kráp / kâ, hông-sà-mùt yùu tîi-nǎi kráp / ká',
-    en: 'Excuse me, where is the library?',
+    th: 'ขอโทษครับ / ค่ะ ห้องคาราโอเกะอยู่ที่ไหนครับ / คะ',
+    rom: 'kǒr-tôht kráp / kâ, hông kaa-raa-oh-gè yùu tîi-nǎi kráp / ká',
+    en: 'Excuse me, where is the karaoke room?',
     choices: [
-      { th: 'อยู่ในซอยบ้านโคมไฟ', rom: 'yùu nai soi bâan kohm-fai', en: "It's in the Lantern Houses lane.", ok: true },
+      { th: 'อยู่ในซอยสนุก', rom: 'yùu nai soi sà-nùk', en: "It's on Fun Lane.", ok: true },
       { th: 'อยู่ในหม้อก๋วยเตี๋ยว', rom: 'yùu nai môr gǔay-dtǐao', en: "It's in a noodle pot.", ok: false },
       { th: 'อยู่บนดวงจันทร์', rom: 'yùu bon duang-jan', en: "It's on the moon.", ok: false },
     ],
@@ -67,12 +67,12 @@ export const VISITORS: Visitor[] = [
     ],
   },
   {
-    th: 'ขอโทษครับ / ค่ะ ตลาดกลางคืนอยู่ที่ไหนครับ / คะ',
-    rom: 'kǒr-tôht kráp / kâ, dtà-làat glaang-kʉʉn yùu tîi-nǎi kráp / ká',
-    en: 'Excuse me, where is the night market?',
+    th: 'ขอโทษครับ / ค่ะ ถนนตลาดอยู่ที่ไหนครับ / คะ',
+    rom: 'kǒr-tôht kráp / kâ, tà-nǒn dtà-làat yùu tîi-nǎi kráp / ká',
+    en: 'Excuse me, where is Market Street?',
     choices: [
       { th: 'อยู่บนภูเขา', rom: 'yùu bon puu-kǎo', en: "It's on a mountain.", ok: false },
-      { th: 'อยู่ริมถนนใหญ่ ทางขวาของลานต้นไม้', rom: 'yùu rim tà-nǒn yài, taang kwǎa kǒng laan dtôn-máai', en: "It's on the main street, right of the tree plaza.", ok: true },
+      { th: 'อยู่ทางขวาของลานต้นไม้', rom: 'yùu taang kwǎa kǒng laan dtôn-máai', en: "It's to the right of the tree plaza.", ok: true },
       { th: 'อยู่ใต้เตียง', rom: 'yùu dtâi dtiang', en: "It's under the bed.", ok: false },
     ],
   },
@@ -83,12 +83,12 @@ export const VISITOR_THANKS = { th: 'ขอบคุณมากครับ / �
 
 /** Open spots near the paths where a traveller may appear (tiles). */
 export const VISITOR_SPOTS: [number, number][] = [
-  [22, 20],
-  [31, 13],
-  [14, 17],
-  [33, 18],
-  [26, 9],
-  [11, 17],
-  [46, 17],
-  [23, 30],
+  [29, 21],
+  [36, 13],
+  [15, 19],
+  [42, 19],
+  [33, 9],
+  [12, 19],
+  [60, 19],
+  [33, 26],
 ];

@@ -9,12 +9,14 @@ import { thaiHtml } from './thai';
 import { PHRASES, phraseLevel } from './content';
 
 export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; players: string }> = {
+  // beginner-friendly first: word games, then the classic board games, then talking games
   free: { icon: '🎲', en: 'Choose a game', th: 'เลือกเกม', players: '1–4' }, // no game picked yet
   memory: { icon: '🃏', en: 'Word Match', th: 'จับคู่คำศัพท์', players: '1–4' },
-  charades: { icon: '🎭', en: 'Charades', th: 'ใบ้คำ', players: '2–4' },
-  spy: { icon: '🕵️', en: 'Spot the Spy', th: 'ใครคือสายลับ', players: '3–4' },
   ladders: { icon: '🐍', en: 'Snakes & Ladders', th: 'บันไดงู', players: '1–4' },
   checkers: { icon: '⚫', en: 'Checkers', th: 'หมากฮอส', players: '2' },
+  chess: { icon: '♟️', en: 'Chess', th: 'หมากรุก', players: '2' },
+  charades: { icon: '🎭', en: 'Charades', th: 'ใบ้คำ', players: '2–4' },
+  spy: { icon: '🕵️', en: 'Spot the Spy', th: 'ใครคือสายลับ', players: '3–4' },
 };
 export const LEVEL_TAG = ['🌈', '🌱', '🌿', '🌳'];
 export const LANG_TAG = { both: '🇹🇭 + 🇬🇧', th: '🇹🇭', en: '🇬🇧' };

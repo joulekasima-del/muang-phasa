@@ -4,7 +4,7 @@ import { WORDS, SPY_PAIRS, type Word } from './words.ts';
 // Pure functions, shared by the server (which decides) and the client (which shows hints).
 
 /** Games at Board Game Sala tables (chess lives at the Chess Pavilion). */
-export type GameId = 'free' | 'checkers' | 'memory' | 'charades' | 'spy' | 'ladders';
+export type GameId = 'free' | 'checkers' | 'memory' | 'charades' | 'spy' | 'ladders' | 'chess';
 
 export interface TableMeta {
   title: string;

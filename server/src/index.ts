@@ -35,7 +35,7 @@ async function stt(req: Request, env: Env, url: URL): Promise<Response> {
 const MAX_PLAYERS = 60;
 const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
 const HALL_TABLES = Array.from({ length: 12 }, (_, i) => `hall-${i + 1}`);
-const GAMES: GameId[] = ['free', 'checkers', 'memory', 'charades', 'spy', 'ladders'];
+const GAMES: GameId[] = ['free', 'checkers', 'memory', 'charades', 'spy', 'ladders', 'chess'];
 const START_FEN = new Chess().fen();
 const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
@@ -64,7 +64,7 @@ type Att = PlayerInfo & {
 
 // A socket that has sent nothing (not even a keep-alive ping) for this long is a "ghost".
 // Bump when old game versions must reload (they get removed from town and told to update).
-const MIN_CLIENT = 2;
+const MIN_CLIENT = 3;
 const STALE_MS = 150_000; // generous: background tabs only run timers ~once a minute
 const SWEEP_MS = 30_000;
 
@@ -395,7 +395,7 @@ export class World implements DurableObject {
 
   private async allChess(): Promise<Record<string, ChessState>> {
     const out: Record<string, ChessState> = Object.fromEntries(CHESS_TABLES.map((t) => [t, newGame()]));
-    for (const [k, v] of await this.ctx.storage.list<ChessState>({ prefix: 'chess:' })) if (CHESS_TABLES.includes(k.slice(6))) out[k.slice(6)] = v;
+    for (const [k, v] of await this.ctx.storage.list<ChessState>({ prefix: 'chess:' })) if (CHESS_TABLES.includes(k.slice(6)) || HALL_TABLES.includes(k.slice(6))) out[k.slice(6)] = v;
     return out;
   }
 
@@ -457,6 +457,11 @@ export class World implements DurableObject {
       await this.ctx.storage.delete(`play:${table}`);
       this.broadcast({ t: 'play', table, state: null });
       if (n.game === 'checkers') await this.savePlay(table, { game: 'checkers', s: ckNew() });
+      if (n.game === 'chess') {
+        const fresh = newGame();
+        await this.ctx.storage.put(`chess:${table}`, fresh);
+        this.broadcast({ t: 'chess', table, s: fresh });
+      }
     }
     await this.ctx.storage.put(`meta:${table}`, next);
     this.broadcast({ t: 'meta', table, meta: next });
@@ -550,7 +555,13 @@ export class World implements DurableObject {
 
   private async onChess(a: Att, m: Extract<ClientMsg, { t: 'chess' }>) {
     const table = m.table;
-    if (a.table !== table || !CHESS_TABLES.includes(table)) return; // chess is played at the Chess Pavilion
+    if (a.table !== table) return;
+    // chess is played at the old pavilion tables, or at a Board Game Sala table set to chess
+    if (!CHESS_TABLES.includes(table)) {
+      if (!HALL_TABLES.includes(table)) return;
+      const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
+      if (meta?.game !== 'chess') return;
+    }
     if (a.seat > 1) return; // at 4-seat hall tables, seats 2-3 watch
     const color = a.seat === 0 ? 'w' : 'b'; // left seat plays white
     const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat === 1 - a.seat);

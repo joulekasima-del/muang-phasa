@@ -2486,6 +2486,40 @@ button.listening {
   font-weight: 700;
 }
 
+/* ---------- Market Street shopkeepers ---------- */
+.vd-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.vd-item {
+  position: relative;
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px 4px;
+  font: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.vd-item:hover {
+  background: var(--gold);
+}
+.vd-item.new {
+  border-color: var(--orange, #e8834a);
+}
+.vd-item em {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font-style: normal;
+}
+.vd-item small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Mali,
    ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, so Thai lines need

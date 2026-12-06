@@ -6,7 +6,7 @@ import type { TableMeta, CkState, MemView, ChView, SpyView, LadView } from './ga
 export type Lang = 'th' | 'en';
 
 /** Game version sent when joining. Bump together with MIN_CLIENT on the server. */
-export const CLIENT_VERSION = 2;
+export const CLIENT_VERSION = 3;
 
 export interface Look {
   skin: number;
