@@ -3,7 +3,8 @@ import Phaser from 'phaser';
 import { SERVER_URL, type App } from './app';
 import { WorldScene } from './scene';
 import { loadProfile, saveProfile, loadSettings, saveSettings, loadSafety } from './storage';
-import { runOnboarding, askVoice } from './onboarding';
+import { askVoice } from './onboarding';
+import { runArrival } from './arrival';
 import { setMyVoice } from './speech';
 import { initUI } from './ui';
 import { setUiLang } from './i18n';
@@ -20,7 +21,7 @@ async function start() {
   let profile = loadProfile();
   const settings = loadSettings();
   if (!profile) {
-    profile = await runOnboarding();
+    profile = await runArrival(); // the Sky Ferry and immigration
     saveProfile(profile);
     settings.uiLang = profile.native;
     saveSettings(settings);

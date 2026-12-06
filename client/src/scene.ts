@@ -201,10 +201,8 @@ export class WorldScene extends Phaser.Scene {
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private target: Target | null = null;
   // Night-only things (night market) and story / visitor markers
-  private dayDecos: Phaser.GameObjects.Image[] = [];
-  private nightDecos: Phaser.GameObjects.Image[] = [];
   private npcSprites: { npc: Npc; sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text }[] = [];
-  private isNight = false;
+  private readonly isNight = false; // day only for now
   private pierMark!: Phaser.GameObjects.Text;
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; idx: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
@@ -241,7 +239,6 @@ export class WorldScene extends Phaser.Scene {
 
     // Day and night (overlay, window glows, fireflies)
     this.atmo = new Atmosphere(this, w, MAP_W * TS, MAP_H * TS);
-    if (!this.app.settings.dayCycle) this.atmo.override = 0.3;
 
     // Decorations
     for (const d of w.decos) {
@@ -250,11 +247,8 @@ export class WorldScene extends Phaser.Scene {
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
-      if (d.when === 'day') this.dayDecos.push(img);
-      if (d.when === 'night') this.nightDecos.push(img.setVisible(false));
+      if (d.when === 'day') img.setVisible(false); // day only now: the market stalls are always open
     }
-    // Lights at tables and stalls: dark by day, warm at night
-    for (const l of w.lights) this.atmo.addGlow(l.x, l.y, l.scale, 0);
     // Tables and their seats
     for (const t of w.tables) {
       for (const s of t.seats) {
@@ -293,10 +287,6 @@ export class WorldScene extends Phaser.Scene {
       const sprite = this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
       const bubble = this.add.text(n.x, n.y - 22, '💬', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
       this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      if (n.night) {
-        sprite.setVisible(false);
-        bubble.setVisible(false);
-      }
       this.npcSprites.push({ npc: n, sprite, bubble });
     }
     // ✨ at the canal pier when the Loy Krathong story is ready to finish
@@ -353,7 +343,6 @@ export class WorldScene extends Phaser.Scene {
     kb.on('keyup-V', () => this.app.voice.setPttHeld(false));
 
     bus.on('action', () => this.action());
-    bus.on('dayCycle', (on: boolean) => (this.atmo.override = on ? null : 0.3));
     bus.on('myStatus', () => {
       this.me.info.voice = this.app.voice.enabled;
       this.me.info.muted = this.app.voice.muted;
@@ -572,7 +561,7 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const b of this.world.boards) consider({ kind: 'lobby', x: b.x, y: b.y }, 26);
     for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
-    for (const npc of this.world.npcs) if (!npc.night || this.isNight) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
+    for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
     if (this.visitor) consider({ kind: 'visitor', x: this.visitor.x, y: this.visitor.y }, 26);
     if (this.pierMark.visible) consider({ kind: 'pier', x: PIER.x, y: PIER.y }, 30);
     return best;
@@ -605,18 +594,6 @@ export class WorldScene extends Phaser.Scene {
 
   /** Called every frame: night-only stalls and vendors, story ❗, the traveller. */
   private updateLife(now: number) {
-    const night = this.atmo.night > 0.45;
-    if (night !== this.isNight) {
-      this.isNight = night;
-      for (const d of this.dayDecos) d.setVisible(!night);
-      for (const d of this.nightDecos) d.setVisible(night);
-      for (const n of this.npcSprites)
-        if (n.npc.night) {
-          n.sprite.setVisible(night);
-          n.bubble.setVisible(night);
-        }
-      this.storyTimer = 0;
-    }
     this.storyTimer -= 1;
     if (this.storyTimer <= 0) {
       this.storyTimer = 30;
@@ -852,7 +829,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Day / night, music mood, footsteps and nature sounds
     const sound = this.app.sound;
-    this.atmo.update(time, !!this.area);
+    this.atmo.update(time, !!this.area, dtMs);
     sound.setNight(this.atmo.night);
     if (this.atmo.icon !== this.skyIcon) {
       this.skyIcon = this.atmo.icon;
@@ -870,8 +847,7 @@ export class WorldScene extends Phaser.Scene {
       sound.setWater(outdoors ? Math.max(0, 1 - (33 * TS - i.y) / 170) : 0); // the canal starts at row 33
       if (outdoors) {
         const leafy = this.zone === 'garden' || this.zone === 'plaza' || this.zone === 'houses';
-        if (this.atmo.night < 0.4 && Math.random() < (leafy ? 0.22 : 0.08)) sound.bird();
-        if (this.atmo.night > 0.6 && Math.random() < 0.3) sound.crickets();
+        if (Math.random() < (leafy ? 0.22 : 0.08)) sound.bird();
       }
     }
 

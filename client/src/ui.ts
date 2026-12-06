@@ -904,7 +904,6 @@ function openSettings() {
     ${tog('music', 'setMusic')}
     <label class="row">${t('setMusicVol')}<input type="range" min="0" max="1" step="0.05" value="${s.musicVol}" data-set="musicVol"/></label>
     ${tog('sfx', 'setSfx')}
-    ${tog('dayCycle', 'setDayCycle')}
     ${(['blocked', 'muted'] as const)
       .map(
         (kind) => `<h4>${t(kind === 'blocked' ? 'blockedList' : 'mutedList')}</h4>
@@ -950,7 +949,6 @@ function openSettings() {
     syncReader();
     app.sound.setMusic(s.music, s.musicVol);
     app.sound.setSfx(s.sfx);
-    bus.emit('dayCycle', s.dayCycle);
     app.voice.setDeafened(s.deafen);
     app.voice.setVolume(s.volume);
     app.voice.setPtt(s.ptt);

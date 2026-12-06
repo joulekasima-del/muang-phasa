@@ -59,11 +59,10 @@ export const LOY_KRATHONG: { id: string; title: { en: string; th: string }; step
         { th: 'เสร็จแล้ว! คืนนี้ไปลอยกระทงที่คลองนะ อย่าลืมขอพรด้วย', rom: 'sèt láew! kʉʉn-níi bpai loi grà-tong tîi klong ná, yàa lʉʉm kǒr pon dûay', en: "Done! Tonight, float it on the canal. Don't forget to make a wish." },
       ],
       word: { th: 'ขอพร', rom: 'kǒr pon', en: 'to make a wish' },
-      next: { en: 'At night: float your krathong at the canal pier ✨', th: 'ตอนกลางคืน: ไปลอยกระทงที่ท่าน้ำริมคลอง ✨' },
+      next: { en: 'Float your krathong at the canal pier ✨', th: 'ไปลอยกระทงที่ท่าน้ำริมคลอง ✨' },
     },
     {
       at: 'pier',
-      night: true,
       lines: [{ th: 'ลอยกระทงแล้ว ขอให้โชคดีนะ', rom: 'loi grà-tong láew, kǒr hâi chôhk dii ná', en: 'Your krathong is floating away. Good luck!' }],
       word: { th: 'โชคดี', rom: 'chôhk dii', en: 'good luck' },
       next: null,
