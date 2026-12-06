@@ -85,6 +85,7 @@ function cleanLook(l: unknown): Look {
     hat: int(o.hat ?? 0, 0, 20),
     acc: int(o.acc ?? 0, 0, 20),
     pet: int(o.pet ?? 0, 0, 20),
+    ride: int(o.ride ?? 0, 0, 4),
   };
 }
 

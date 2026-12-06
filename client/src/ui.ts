@@ -28,6 +28,11 @@ import type { GameId, TableMeta, CkState } from '../../shared/games';
 
 import { esc } from './util';
 import { VENDORS, isVendor, type VendorId } from './vendors';
+import { initSolo, openHarvest, openPhotos, onThing } from './solo';
+import { runRoadTrip } from './roadtrip';
+import { RIDES } from './regionart';
+import { buy, owns } from './rewards';
+import type { Thing } from './map';
 import { mountPassport, wordCardHtml, wordHtml, wordMeaning, sayWord, type PassportTab } from './passport';
 import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, type Word } from './words';
 
@@ -501,7 +506,9 @@ function openVendor(id: VendorId) {
       <p class="npc-say">${learnTh ? `<span class="th-line">${thaiHtml(v.hello.th, v.hello.rom)}</span>` : esc(v.hello.en)} <button class="icon" data-vsay>🔊</button><br/><small>${learnTh ? esc(v.hello.en) : `<span lang="th">${esc(v.hello.th)}</span>`}</small></p>
       <p class="tp-help">${trn({ en: 'Tap a thing to hear its name and keep it.', th: 'แตะของเพื่อฟังชื่อและเก็บไว้' })}</p>
       <div class="vd-items">${tiles()}</div>
+      ${id === 'lek' ? `<div class="trip"></div>` : ''}
     </div>`);
+  if (id === 'lek') renderTrip(body.querySelector<HTMLElement>('.trip')!);
   say();
   progress('nightmarket');
   body.addEventListener('click', (e) => {
@@ -519,6 +526,53 @@ function openVendor(id: VendorId) {
       body.querySelector('.vd-items')!.innerHTML = tiles();
     }
   });
+}
+
+/** Lek's stand: pick a vehicle (the bicycle is free) and drive to the beach or the mountain. */
+function renderTrip(el: HTMLElement) {
+  const cur = app.profile.look.ride || 1;
+  const coins = stats().coins;
+  const have = (n: number) => n === 1 || owns(`ride:${n}`);
+  el.innerHTML = `<h4>🚗 ${trn({ en: 'Take a trip', th: 'ออกไปเที่ยว' })}</h4>
+    <div class="trip-rides">${[1, 2, 3, 4]
+      .map((n) => {
+        const r = RIDES[n]!;
+        const mine = have(n);
+        return `<button class="trip-ride ${cur === n ? 'on' : ''}" data-ride="${n}" ${!mine && coins < r.price ? 'disabled' : ''}>
+          <span>${r.icon}</span>${app.learning === 'th' ? `<span class="th-line">${thaiHtml(r.th, r.rom)}</span>` : esc(r.en)}<small>${mine ? (cur === n ? '✓' : trn({ en: 'ride', th: 'ขี่' })) : `🪙 ${r.price}`}</small></button>`;
+      })
+      .join('')}</div>
+    <div class="trip-go">${(['beach', 'mountain'] as const)
+      .map((d) => `<button class="primary" data-trip="${d}" ${isOpen(d) ? '' : 'disabled'}>${d === 'beach' ? '🏖️' : '⛰️'} ${esc(zn(d))}${isOpen(d) ? '' : ' 🔒'}</button>`)
+      .join('')}</div>`;
+  el.onclick = async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.ride) {
+      const n = Number(b.dataset.ride);
+      if (!have(n)) {
+        if (!buy(`ride:${n}`, RIDES[n]!.price)) return;
+        app.sound.coin();
+      }
+      app.profile.look = { ...app.profile.look, ride: n };
+      saveProfile(app.profile);
+      bus.emit('myLook', app.profile.look);
+      speak(app.learning === 'th' ? RIDES[n]!.th : RIDES[n]!.en, app.learning);
+      return renderTrip(el);
+    }
+    if (b.dataset.trip) {
+      const dest = b.dataset.trip as 'beach' | 'mountain';
+      if (!app.profile.look.ride) {
+        app.profile.look = { ...app.profile.look, ride: 1 };
+        saveProfile(app.profile);
+        bus.emit('myLook', app.profile.look);
+      }
+      ($('#modal .x') as HTMLButtonElement).click();
+      const wrongs = await runRoadTrip(dest, app.profile.look.ride ?? 1, app.learning === 'th', app.profile.native);
+      earn('solo', 1, { coins: wrongs ? 5 : 10, xp: 12 });
+      bus.emit('travel', dest);
+    }
+  };
 }
 
 const zn = (z: ZoneId) => bi(ZONE_NAMES[z]);
@@ -574,12 +628,14 @@ function openNpc(id: NpcId) {
     return;
   }
   if (isVendor(id)) return openVendor(id);
-  const d: Dialog = DIALOGS[id][app.learning];
+  if (id === 'mon') return openHarvest();
+  if (id === 'pong') return openPhotos();
+  const d: Dialog = DIALOGS[id as keyof typeof DIALOGS][app.learning];
   let step = 0;
   let feedback = '';
   const { body } = openModal('');
   const learnTh = app.learning === 'th';
-  const npcVoice = NPC_VOICE[id];
+  const npcVoice = NPC_VOICE[id as keyof typeof NPC_VOICE];
   // Thai learners: karaoke first, Thai alphabet second. NPC lines keep the NPC's own ครับ / ค่ะ.
   const lineHtml = (l: { text: string; pron: string; mean: string }) => `
     <div class="line">${
@@ -1540,6 +1596,8 @@ export function initUI(a: App) {
   });
   bus.on('openGuide', () => openPassport());
   bus.on('wordTap', (w: Word) => openWordCard(w));
+  initSolo({ app, openModal, toast: (h, ms) => toast(h, ms), wordCard: (w) => openWordCard(w) });
+  bus.on('thing', (t: Thing) => onThing(t));
   bus.on('districtOpen', (z: ZoneId) => {
     app.sound.chime();
     toast(

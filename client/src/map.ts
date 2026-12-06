@@ -7,9 +7,10 @@ import { VENDORS, type VendorId } from './vendors';
 
 export const OUT_W = 72; // the outdoor town
 export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
-export const MAP_H = 44;
+export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mountain) sit below the rooms
 
-export type RoomId = 'karaoke' | 'lounge' | 'boardgames';
+export type RegionId = 'thaigarden' | 'beach' | 'mountain';
+export type RoomId = 'karaoke' | 'lounge' | 'boardgames' | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
 export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
 
@@ -24,14 +25,17 @@ export interface Room {
   inside: { x: number; y: number }; // where you appear inside
   exit: { x: number; y: number }; // inside, where you press Leave
   house: string; // building sprite outside
-  /** 'room': everyone inside hears everyone. 'hall': big space, private voice per table. */
-  mode: 'room' | 'hall';
+  /** 'room': everyone inside hears everyone. 'hall': big space, private voice per table.
+   *  'region': a big outdoor area outside town (voice by distance, like the town). */
+  mode: 'room' | 'hall' | 'region';
+  /** Regions: 'walk' = through a gate; 'drive' = by road from the east gate (you ride your vehicle there). */
+  travel?: 'walk' | 'drive';
   capacity: number;
 }
 export const ROOM_CAPACITY = 8;
 const ROOM_W = 14;
 const ROOM_H = 11;
-const DOORS: Record<Exclude<RoomId, 'boardgames'>, number> = { karaoke: 22, lounge: 28 };
+const DOORS: Record<'karaoke' | 'lounge', number> = { karaoke: 22, lounge: 28 };
 export const ROOMS: Room[] = (['karaoke', 'lounge'] as const).map((id, i) => {
   const rx = 80 + i * 48;
   const ry = 3;
@@ -63,6 +67,31 @@ ROOMS.push({
   mode: 'hall',
   capacity: 48,
 });
+
+// Regions outside town: big outdoor areas below the room interiors.
+const REGION_RECTS: Record<RegionId, { rx: number; ry: number; w: number; h: number }> = {
+  thaigarden: { rx: 82, ry: 26, w: 40, h: 28 },
+  beach: { rx: 128, ry: 26, w: 60, h: 34 },
+  mountain: { rx: 194, ry: 26, w: 56, h: 36 },
+};
+/** The east gate, where the road to the beach and the mountain starts. */
+export const EAST_GATE = { x: 68 * 16 + 8, y: 19 * 16 };
+for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_RECTS)[RegionId]][]) {
+  const walk = id === 'thaigarden';
+  const arrive = walk ? { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 } : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
+  ROOMS.push({
+    id,
+    ...r,
+    door: walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
+    inside: arrive,
+    exit: { x: arrive.x, y: arrive.y + (walk || id === 'mountain' ? 18 : -18) },
+    house: '',
+    mode: 'region',
+    travel: walk ? 'walk' : 'drive',
+    capacity: 60,
+  });
+}
+export const isRegion = (r: Room | null | undefined) => r?.mode === 'region';
 
 export function roomAt(px: number, py: number): Room | null {
   const tx = Math.floor(px / 16),
@@ -104,7 +133,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -128,6 +157,16 @@ export interface World {
   /** Warm pools of light that switch on at night (outdoor tables and stalls). */
   lights: { x: number; y: number; scale: number }[];
   spawn: { x: number; y: number };
+  /** Things in the regions you can play with: pick a vegetable, take a photo, go fishing. */
+  things: Thing[];
+}
+export interface Thing {
+  id: string;
+  x: number;
+  y: number;
+  act: 'pick' | 'photo' | 'fish';
+  /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
+  word: string;
 }
 
 export const ZONES: { id: ZoneId; rect: [number, number, number, number] }[] = [
@@ -563,7 +602,8 @@ export function buildWorld(): World {
   ].forEach(([x, y]) => lantern(x, y));
 
   // --- Trees: a border, plus small groups that frame each place
-  for (let x = 0; x < OUT_W; x += 2) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
+  for (let x = 0; x < OUT_W; x += 2) if (x !== 14) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
+  decos.push({ key: 'gardengate', x: 14 * TS + 8, y: bottom(1) + 2, depth: bottom(2) });
   for (let y = 3; y < 37; y += 2) {
     tree(0, y);
     if (y < 16 || y > 21) tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
@@ -603,6 +643,174 @@ export function buildWorld(): World {
   ])
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (ground[j]?.[i] === TILE.GRASS || ground[j]?.[i] === TILE.GRASS2) ground[j][i] = TILE.FLOWERS;
 
+  // ---------- Regions outside town ----------
+  const things: Thing[] = [];
+  const R = (id: RegionId) => ROOMS.find((r) => r.id === id)!;
+  /** Opens a region: ground everywhere, a ring of trees (or rocks) to close it in. */
+  const openRegion = (r: Room, base: number, edge: 'tree' | 'boulder') => {
+    fill(r.rx, r.ry, r.w, r.h, base);
+    for (let y = r.ry; y < r.ry + r.h; y++) for (let x = r.rx; x < r.rx + r.w; x++) blocked[y][x] = false;
+    for (let x = r.rx; x < r.rx + r.w; x += 2) {
+      decos.push({ key: edge === 'tree' ? (x % 4 ? 'tree' : 'tree2') : 'boulder', x: cx(x), y: bottom(r.ry) - 2 });
+    }
+    for (let y = r.ry + 2; y < r.ry + r.h; y += 2) {
+      decos.push({ key: edge === 'tree' ? 'tree' : 'boulder', x: cx(r.rx), y: bottom(y) - 2 });
+      decos.push({ key: edge === 'tree' ? 'tree2' : 'boulder', x: cx(r.rx + r.w - 1), y: bottom(y) - 2 });
+    }
+    block(r.rx, r.ry, r.w, 1);
+    block(r.rx, r.ry, 1, r.h);
+    block(r.rx + r.w - 1, r.ry, 1, r.h);
+    block(r.rx, r.ry + r.h - 1, r.w, 1);
+  };
+  const put = (key: string, tx: number, ty: number, bw = 1, bh = 1, blockIt = true) => {
+    decos.push({ key, x: cx(tx), y: bottom(ty) - 1 });
+    if (blockIt) block(tx - Math.floor(bw / 2), ty - bh + 1, bw, bh);
+  };
+
+  // --- The Thai Garden (through the flower gate in the Lotus Garden)
+  {
+    const r = R('thaigarden');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    openRegion(r, TILE.GRASS, 'tree');
+    for (let y = Y(1); y < Y(r.h - 1); y++) for (let x = X(1); x < X(r.w - 1); x++) if (hash(x, y) < 10) ground[y][x] = TILE.FLOWERS;
+    fill(X(19), Y(3), 2, r.h - 4, TILE.PATH); // the middle path, from the gate up to the shed
+    fill(X(3), Y(13), r.w - 6, 2, TILE.PATH); // the cross path
+    // the gate home (bottom) and the gardener's shed and well (top)
+    put('gardengate', X(20), Y(r.h - 1), 1, 1, false);
+    put('shed', X(20), Y(5), 3, 2);
+    put('well', X(24), Y(6));
+    npcs.push({ id: 'mon', x: cx(X(17)), y: bottom(Y(6)) - 2, ix: cx(X(17)), iy: bottom(Y(7)) + 2, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 } });
+    // vegetable and herb beds: 4 plants each, on soil
+    const beds: [string, string, number, number][] = [
+      ['crop_chilli', 'chilli', 4, 4],
+      ['crop_basil', 'basil', 11, 4],
+      ['crop_lemongrass', 'lemongrass', 26, 4],
+      ['crop_eggplant', 'eggplant', 32, 4],
+      ['crop_coriander', 'coriander', 4, 9],
+      ['crop_galangal', 'galangal', 11, 9],
+      ['crop_pumpkin', 'pumpkin', 26, 9],
+      ['crop_morningglory', 'morningglory', 32, 20],
+    ];
+    for (const [key, word, bx, by] of beds) {
+      fill(X(bx), Y(by), 5, 2, TILE.DIRT);
+      for (let i = 0; i < 4; i++) {
+        const tx = X(bx) + (i % 2) * 3 + 1;
+        const ty = Y(by) + Math.floor(i / 2);
+        decos.push({ key, x: cx(tx), y: bottom(ty) });
+        block(tx, ty);
+      }
+      things.push({ id: `pick.${word}`, x: cx(X(bx) + 2), y: bottom(Y(by) + 1) + 6, act: 'pick', word: `thaigarden.${word}` });
+    }
+    // a pond for the morning glory
+    fill(X(31), Y(16), 7, 3, TILE.WATER);
+    fill(X(31), Y(16), 7, 1, TILE.WATER_EDGE);
+    block(X(31), Y(16), 7, 3);
+    // fruit trees
+    const trees: [string, string, number, number][] = [
+      ['tree_mango', 'mangotree', 5, 19],
+      ['tree_banana', 'banana', 10, 19],
+      ['tree_papaya', 'papayatree', 5, 24],
+      ['tree_lime', 'limetree', 12, 24],
+      ['palm', 'coconut', 27, 22],
+    ];
+    for (const [key, word, tx, ty] of trees) {
+      put(key, X(tx), Y(ty), 2, 1);
+      things.push({ id: `pick.${word}`, x: cx(X(tx)), y: bottom(Y(ty)) + 8, act: 'pick', word: `thaigarden.${word}` });
+    }
+    put('scarecrow', X(16), Y(10));
+    roundTable('thaigarden', 1, X(25), Y(25));
+  }
+
+  // --- Coconut Beach (by road from the east gate)
+  {
+    const r = R('beach');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    openRegion(r, TILE.SAND, 'tree');
+    fill(X(1), Y(1), r.w - 2, 6, TILE.GRASS);
+    fill(X(2), Y(3), 10, 3, TILE.PATH); // where you park
+    put('roadsign', X(4), Y(2));
+    // the sea along the bottom
+    fill(X(1), Y(22), r.w - 2, r.h - 23, TILE.WATER);
+    fill(X(1), Y(22), r.w - 2, 1, TILE.WATER_EDGE);
+    block(X(1), Y(22), r.w - 2, r.h - 23);
+    // the fishing pier
+    fill(X(30), Y(18), 3, 12, TILE.WOOD);
+    for (let y = Y(22); y < Y(30); y++) for (let x = X(30); x < X(33); x++) blocked[y][x] = false;
+    for (const ty of [23, 26, 29]) {
+      decos.push({ key: 'pierpost', x: cx(X(29)) + 6, y: bottom(Y(ty)) });
+      decos.push({ key: 'pierpost', x: cx(X(33)) - 6, y: bottom(Y(ty)) });
+    }
+    put('fishsign', X(34), Y(18), 1, 1);
+    things.push({ id: 'fish.pier', x: cx(X(31)), y: bottom(Y(28)), act: 'fish', word: 'beach.fish' });
+    for (let x = 4; x < 58; x += 7) put('palm', X(x), Y(7 + (x % 3)), 1, 1);
+    put('beachhut', X(12), Y(13), 3, 1);
+    put('beachhut', X(46), Y(13), 3, 1);
+    put('umbrella', X(20), Y(18), 1, 1);
+    put('umbrella', X(40), Y(17), 1, 1);
+    put('coconutstand', X(25), Y(12), 3, 2);
+    npcs.push({ id: 'jaeng', x: cx(X(25)), y: bottom(Y(12)) - 22, ix: cx(X(25)), iy: bottom(Y(12)) + 10, dir: 0, look: { skin: 3, hair: 1, hairColor: 0, outfit: 1, hat: 1 } });
+    for (const [key, tx, ty] of [
+      ['shell', 8, 19],
+      ['crab', 16, 20],
+      ['starfish', 37, 20],
+      ['shell', 50, 19],
+      ['crab', 55, 18],
+      ['rock', 5, 21],
+      ['rock', 53, 21],
+    ] as [string, number, number][])
+      put(key, X(tx), Y(ty), 1, 1, key === 'rock');
+    roundTable('beach', 1, X(52), Y(9));
+  }
+
+  // --- Misty Mountain (by road from the east gate)
+  {
+    const r = R('mountain');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    openRegion(r, TILE.GRASS2, 'boulder');
+    // the trail zig-zags from the car park (bottom) to the temple (top)
+    fill(X(22), Y(r.h - 6), 12, 4, TILE.PATH);
+    put('roadsign', X(20), Y(r.h - 5));
+    fill(X(27), Y(24), 2, 8, TILE.DIRT);
+    fill(X(10), Y(24), 19, 2, TILE.DIRT);
+    fill(X(10), Y(14), 2, 11, TILE.DIRT);
+    fill(X(10), Y(14), 32, 2, TILE.DIRT);
+    fill(X(40), Y(6), 2, 10, TILE.DIRT);
+    fill(X(22), Y(6), 20, 2, TILE.DIRT);
+    fill(X(20), Y(3), 16, 5, TILE.STONE); // the temple courtyard
+    put('wat', X(28), Y(5), 4, 2);
+    put('binoculars', X(34), Y(7));
+    // forest
+    for (let i = 0; i < 70; i++) {
+      const tx = X(2 + (hash(i, 7) % (r.w - 4)));
+      const ty = Y(2 + (hash(i, 13) % (r.h - 4)));
+      if (ground[ty][tx] !== TILE.GRASS2 || blocked[ty][tx] || ground[ty + 1]?.[tx] !== TILE.GRASS2) continue;
+      put(i % 3 ? 'tree' : 'tree2', tx, ty);
+    }
+    // the waterfall and its pool
+    put('waterfall', X(48), Y(13), 3, 3);
+    fill(X(45), Y(14), 7, 3, TILE.WATER);
+    fill(X(45), Y(14), 7, 1, TILE.WATER_EDGE);
+    block(X(45), Y(14), 7, 3);
+    // animals to photograph
+    const animals: [string, string, number, number][] = [
+      ['elephant', 'elephant', 16, 28],
+      ['monkey', 'monkey', 7, 12],
+      ['hornbill', 'hornbill', 38, 21],
+      ['monkey', 'monkey2', 44, 9],
+    ];
+    for (const [key, word, tx, ty] of animals) {
+      put(key, X(tx), Y(ty), key === 'elephant' ? 2 : 1, 1);
+      things.push({ id: `photo.${word}`, x: cx(X(tx)), y: bottom(Y(ty)) + 8, act: 'photo', word: `mountain.${word === 'monkey2' ? 'monkey' : word}` });
+    }
+    things.push({ id: 'photo.wat', x: cx(X(28)), y: bottom(Y(7)) + 4, act: 'photo', word: 'mountain.temple' });
+    things.push({ id: 'photo.waterfall', x: cx(X(46)), y: bottom(Y(17)) + 6, act: 'photo', word: 'mountain.waterfall' });
+    put('rangerhut', X(36), Y(r.h - 4), 3, 2);
+    npcs.push({ id: 'pong', x: cx(X(33)), y: bottom(Y(r.h - 4)) - 2, ix: cx(X(33)), iy: bottom(Y(r.h - 3)), dir: 0, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, hat: 1 } });
+  }
+
   const lights: World['lights'] = [];
 
   return {
@@ -616,5 +824,6 @@ export function buildWorld(): World {
     npcs,
     boards,
     spawn: { ...DOCK },
+    things,
   };
 }

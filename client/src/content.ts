@@ -34,9 +34,15 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   study: { en: 'Study Center (building)', th: 'ศูนย์เรียนภาษา (กำลังสร้าง)' },
   boardgames: { en: 'Board Game Sala', th: 'ศาลาบอร์ดเกม' },
   market: { en: 'Market Street', th: 'ถนนตลาด' },
+  thaigarden: { en: 'Thai Garden', th: 'สวนผักสวนครัว' },
+  beach: { en: 'Coconut Beach', th: 'หาดมะพร้าว' },
+  mountain: { en: 'Misty Mountain', th: 'ดอยหมอก' },
 };
 
 export const PHRASES: Record<ZoneId, Phrase[]> = {
+  thaigarden: [],
+  beach: [],
+  mountain: [],
   plaza: [
     { en: 'Hello!', th: 'สวัสดีครับ / ค่ะ', rom: 'sà-wàt-dee kráp / kâ', enPron: 'เฮล-โล' },
     { en: "What's your name?", th: 'คุณชื่ออะไร', rom: 'kun chêu à-rai', enPron: 'วอทส์ ยัวร์ เนม' },
@@ -510,6 +516,8 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   fah: { en: 'Nong Fah at the market stall', th: 'น้องฟ้า ร้านของฝาก' },
   chai: { en: 'Uncle Chai (moo ping)', th: 'ลุงชัย หมูปิ้ง' },
   jit: { en: 'Pa Jit (roti)', th: 'ป้าจิต โรตี' },
+  mon: { en: 'Auntie Mon the gardener', th: 'ป้ามน คนสวน' },
+  pong: { en: 'Ranger Pong', th: 'พี่ป้อง ผู้พิทักษ์ป่า' },
   ...(Object.fromEntries(Object.values(VENDORS).map((v) => [v.id, v.name])) as Record<VendorId, Bi>),
 };
 

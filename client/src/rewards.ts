@@ -18,6 +18,7 @@ export type Reason =
   | 'speak' // said a phrase out loud and the game heard it (🎤)
   | 'review' // a flashcard
   | 'word' // found a ✨ word in town
+  | 'solo' // finished a solo game (harvest, fishing, photos, road trip)
   | 'save' // a phrase saved to the notebook
   | 'sign' // read a sign
   | 'story' // a step of a story quest
@@ -36,6 +37,7 @@ const TABLE: Record<Reason, { coins: number; xp: number; dailyCoins: number; dai
   speak: { coins: 2, xp: 6, dailyCoins: 40, dailyXp: 150 },
   review: { coins: 1, xp: 4, dailyCoins: 30, dailyXp: 120 },
   word: { coins: 3, xp: 8, dailyCoins: 90, dailyXp: 240 },
+  solo: { coins: 10, xp: 15, dailyCoins: 200, dailyXp: 300 },
   save: { coins: 0, xp: 3, dailyCoins: 0, dailyXp: 30 },
   sign: { coins: 1, xp: 3, dailyCoins: 10, dailyXp: 30 },
   story: { coins: 15, xp: 25, dailyCoins: 999, dailyXp: 999 },

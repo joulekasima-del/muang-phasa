@@ -2520,6 +2520,186 @@ button.listening {
   opacity: 0.8;
 }
 
+/* ---------- Outside town: trips, the road, solo games ---------- */
+.trip h4 {
+  margin: 14px 0 6px;
+}
+.trip-rides {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.trip-ride {
+  border: 3px solid #d9c7a3;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px 2px;
+  font: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.trip-ride span:first-child {
+  font-size: 26px;
+}
+.trip-ride.on {
+  border-color: var(--green);
+  background: #e9f7df;
+}
+.trip-ride small {
+  font-size: 11px;
+}
+.trip-go {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.trip-go button {
+  flex: 1;
+}
+#roadtrip {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #7cb35b;
+}
+#roadtrip canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.rt-prompt {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+.rt-prompt:empty {
+  display: none;
+}
+.rt-signs {
+  position: absolute;
+  right: 6%;
+  top: 30%;
+  display: grid;
+  gap: 18vh;
+}
+.rt-sign {
+  border: 4px solid #1f5f57;
+  background: #2f8f83;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 5px 0 rgba(20, 50, 45, 0.5);
+  animation: arrIn 0.3s ease-out;
+}
+.rt-sign .th-script {
+  color: #e8fff8;
+}
+.solo-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.solo-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid #d9c7a3;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.solo-list li > span:first-child {
+  font-size: 22px;
+}
+.solo-list li em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 800;
+}
+.solo-list li.done {
+  border-color: var(--green);
+  background: #e9f7df;
+}
+.solo-win {
+  font-weight: 800;
+  font-size: 18px;
+  text-align: center;
+}
+.solo-opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.solo-opts button {
+  border: 3px solid var(--brown);
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 4px;
+  font: inherit;
+  font-weight: 700;
+}
+.fishing {
+  text-align: center;
+}
+.fs-water {
+  height: 110px;
+  border-radius: 14px;
+  background: repeating-linear-gradient(180deg, #4fa3c7 0 12px, #5bb0d2 12px 24px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.fs-bob {
+  font-size: 30px;
+  animation: bob 1s ease-in-out infinite;
+}
+.fs-water.bite .fs-bob {
+  animation: bite 0.15s linear infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes bite {
+  50% {
+    transform: translate(-3px, 8px);
+  }
+}
+.fs-pull {
+  font-size: 20px;
+  padding: 12px 26px;
+  animation: arrNext 0.4s ease-in-out infinite;
+}
+.fs-catch {
+  font-size: 64px;
+  animation: stampIn 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+body.camera-flash::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 50;
+  pointer-events: none;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Mali,
    ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, so Thai lines need

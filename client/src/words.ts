@@ -24,10 +24,11 @@ export interface Word {
 }
 
 /** The districts in the order they open (the dock and the plaza are open from the start). */
-export const DISTRICTS: ZoneId[] = ['gateway', 'plaza', 'market', 'tea', 'garden', 'houses', 'chess', 'ramen', 'canal', 'study'];
+export const DISTRICTS: ZoneId[] = ['gateway', 'plaza', 'market', 'garden', 'thaigarden', 'beach', 'mountain', 'tea', 'houses', 'chess', 'ramen', 'canal', 'study'];
 
 /** Rooms and halls belong to the district their door is in. */
 export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
+  // (the regions are their own districts)
   boardgames: 'chess',
   karaoke: 'houses',
   lounge: 'houses',
@@ -122,6 +123,48 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('canal', 'noodles', 'ก๋วยเตี๋ยว', 'gǔay-dtǐao', 'noodles', '🍜', { vendor: 'nok' }),
     w('canal', 'soup', 'น้ำซุป', 'náam súp', 'soup', '🍲', { vendor: 'nok' }),
     w('canal', 'hot', 'ร้อน', 'rón', 'hot', '🔥', { vendor: 'nok' }),
+  ],
+  thaigarden: [
+    w('thaigarden', 'chilli', 'พริก', 'prík', 'chilli', '🌶️', { on: 'crop_chilli' }),
+    w('thaigarden', 'basil', 'กะเพรา', 'gà-prao', 'holy basil', '🌿', { on: 'crop_basil' }),
+    w('thaigarden', 'lemongrass', 'ตะไคร้', 'dtà-krái', 'lemongrass', '🌾', { on: 'crop_lemongrass' }),
+    w('thaigarden', 'eggplant', 'มะเขือ', 'má-kǔea', 'eggplant', '🍆', { on: 'crop_eggplant' }),
+    w('thaigarden', 'coriander', 'ผักชี', 'pàk-chii', 'coriander', '🌱', { on: 'crop_coriander' }),
+    w('thaigarden', 'galangal', 'ข่า', 'kàa', 'galangal', '🫚', { on: 'crop_galangal' }),
+    w('thaigarden', 'pumpkin', 'ฟักทอง', 'fák-tong', 'pumpkin', '🎃', { on: 'crop_pumpkin' }),
+    w('thaigarden', 'morningglory', 'ผักบุ้ง', 'pàk-bûng', 'morning glory', '🥬', { on: 'crop_morningglory' }),
+    w('thaigarden', 'mangotree', 'ต้นมะม่วง', 'dtôn má-mûang', 'mango tree', '🌳', { on: 'tree_mango' }),
+    w('thaigarden', 'banana', 'กล้วย', 'glûay', 'banana', '🍌', { on: 'tree_banana' }),
+    w('thaigarden', 'papayatree', 'ต้นมะละกอ', 'dtôn má-lá-gor', 'papaya tree', '🌴', { on: 'tree_papaya' }),
+    w('thaigarden', 'limetree', 'ต้นมะนาว', 'dtôn má-naao', 'lime tree', '🍋', { on: 'tree_lime' }),
+    w('thaigarden', 'coconut', 'มะพร้าว', 'má-práao', 'coconut', '🥥', { on: 'palm' }),
+    w('thaigarden', 'well', 'บ่อน้ำ', 'bòr náam', 'well', '🪣', { on: 'well' }),
+  ],
+  beach: [
+    w('beach', 'sea', 'ทะเล', 'tá-lee', 'sea', '🌊', { on: 'pierpost' }),
+    w('beach', 'sand', 'ทราย', 'saai', 'sand', '🏖️', { on: 'umbrella' }),
+    w('beach', 'shell', 'เปลือกหอย', 'bplùeak hǒi', 'shell', '🐚', { on: 'shell' }),
+    w('beach', 'crab', 'ปู', 'bpuu', 'crab', '🦀', { on: 'crab' }),
+    w('beach', 'starfish', 'ปลาดาว', 'bplaa daao', 'starfish', '⭐', { on: 'starfish' }),
+    w('beach', 'hut', 'กระท่อม', 'grà-tôm', 'hut', '🛖', { on: 'beachhut' }),
+    w('beach', 'rock', 'หิน', 'hǐn', 'rock', '🪨', { on: 'rock' }),
+    w('beach', 'fish', 'ปลา', 'bplaa', 'fish', '🐟', { on: 'fishsign' }),
+    // caught when fishing (no ✨ of their own)
+    w('beach', 'shrimp', 'กุ้ง', 'gûng', 'shrimp', '🦐', {}),
+    w('beach', 'squid', 'ปลาหมึก', 'bplaa-mùek', 'squid', '🦑', {}),
+    w('beach', 'coconutwater', 'น้ำมะพร้าว', 'náam má-práao', 'coconut water', '🥥', { vendor: 'jaeng' }),
+    w('beach', 'straw', 'หลอด', 'lòrt', 'straw', '🥤', { vendor: 'jaeng' }),
+    w('beach', 'cold', 'เย็น', 'yen', 'cold', '🧊', { vendor: 'jaeng' }),
+  ],
+  mountain: [
+    w('mountain', 'mountain', 'ภูเขา', 'puu-kǎo', 'mountain', '⛰️', { on: 'roadsign' }),
+    w('mountain', 'waterfall', 'น้ำตก', 'náam-dtòk', 'waterfall', '💦', { on: 'waterfall' }),
+    w('mountain', 'elephant', 'ช้าง', 'cháang', 'elephant', '🐘', { on: 'elephant' }),
+    w('mountain', 'monkey', 'ลิง', 'ling', 'monkey', '🐒', { on: 'monkey' }),
+    w('mountain', 'hornbill', 'นกเงือก', 'nók ngûeak', 'hornbill', '🐦', { on: 'hornbill' }),
+    w('mountain', 'temple', 'วัด', 'wát', 'temple', '🛕', { on: 'wat' }),
+    w('mountain', 'forest', 'ป่า', 'bpàa', 'forest', '🌲', { on: 'tree' }),
+    w('mountain', 'view', 'วิว', 'wiw', 'view', '🔭', { on: 'binoculars' }),
   ],
   study: [
     w('study', 'school', 'โรงเรียน', 'rohng-rian', 'school', '🏫', { on: 'buildsite' }),

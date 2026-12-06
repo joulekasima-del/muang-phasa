@@ -7,6 +7,9 @@ import { stats } from './rewards';
 import { storyNow } from './story';
 import { VISITORS, VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
+import { isRegion, EAST_GATE, type Thing } from './map';
+import { thingLabel } from './solo';
+import { RIDES } from './regionart';
 import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
@@ -30,7 +33,8 @@ type Target =
   | { kind: 'lobby'; x: number; y: number }
   | { kind: 'visitor'; x: number; y: number }
   | { kind: 'pier'; x: number; y: number }
-  | { kind: 'word'; word: Word; x: number; y: number };
+  | { kind: 'word'; word: Word; x: number; y: number }
+  | { kind: 'thing'; thing: Thing; x: number; y: number };
 
 class Avatar {
   /** Name tag: name · native language · level. */
@@ -53,6 +57,14 @@ class Avatar {
   private bubbleTimer: Phaser.Time.TimerEvent | null = null;
   /** A pet from the market shop follows a little way behind. */
   private pet: Phaser.GameObjects.Sprite | null = null;
+  /** The vehicle you ride on the roads outside town (beach, mountain). */
+  private rideImg: Phaser.GameObjects.Image | null = null;
+  private rideFlip = false;
+  /** Riding right now? (has a vehicle and is somewhere you drive) */
+  riding() {
+    const r = this.info.look.ride ?? 0;
+    return r > 0 && !this.info.table && roomAt(this.info.x, this.info.y)?.travel === 'drive' ? r : 0;
+  }
   private trail: { x: number; y: number }[] = [];
 
   constructor(
@@ -139,7 +151,28 @@ class Avatar {
   refresh(showName: boolean, time: number) {
     const i = this.info;
     const s = this.sprite;
-    if (i.table) {
+    const ride = this.riding();
+    if (ride) {
+      const def = RIDES[ride]!;
+      if (!this.rideImg || this.rideImg.texture.key !== def.key) {
+        this.rideImg?.destroy();
+        this.rideImg = s.scene.add.image(i.x, i.y, def.key).setOrigin(0.5, 1);
+      }
+      if (i.dir === 1) this.rideFlip = true;
+      if (i.dir === 2) this.rideFlip = false;
+      this.rideImg
+        .setPosition(Math.round(i.x), Math.round(i.y + 6))
+        .setFlipX(this.rideFlip)
+        .setDepth(i.y - 1) // the rider sits on top / in front
+        .setVisible(!this.hidden);
+    } else if (this.rideImg) {
+      this.rideImg.destroy();
+      this.rideImg = null;
+    }
+    if (ride) {
+      s.anims.stop();
+      s.setFrame(`${this.rideFlip ? 1 : 2}_3`);
+    } else if (i.table) {
       s.anims.stop();
       s.setFrame(`${i.dir}_3`);
     } else if (i.moving) {
@@ -149,7 +182,7 @@ class Avatar {
       s.setFrame(`${i.dir}_0`);
     }
     const bounce = this.speaking > 0 ? Math.round(Math.sin(time / 90)) * 0.5 : 0;
-    s.setPosition(Math.round(i.x), Math.round(i.y + bounce));
+    s.setPosition(Math.round(i.x), Math.round(i.y + bounce - (ride ? (ride >= 3 ? 6 : 4) : 0)));
     s.setDepth(i.y + (i.table ? 4 : 0));
     const top = i.y - 20 + (i.table ? 2 : 0);
     s.setVisible(!this.hidden);
@@ -189,6 +222,7 @@ class Avatar {
 
   destroy() {
     this.pet?.destroy();
+    this.rideImg?.destroy();
     this.bubble?.destroy();
     this.sprite.destroy();
     this.label.destroy();
@@ -275,8 +309,9 @@ export class WorldScene extends Phaser.Scene {
     }
     // Lantern House name tags (with how many people are inside)
     for (const r of ROOMS) {
+      if (r.travel === 'drive') continue;
       const label = this.add
-        .text(r.door.x, r.door.y - (r.mode === 'hall' ? 92 : 74), '', {
+        .text(r.door.x, r.door.y - (r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : 74), '', {
           fontFamily: 'Mali, sans-serif',
         metrics: thaiMetrics(6),
           fontSize: '6px',
@@ -305,6 +340,11 @@ export class WorldScene extends Phaser.Scene {
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
     bus.on('floatKrathong', () => this.floatKrathong());
+    // arriving somewhere by road (the road trip ends here)
+    bus.on('travel', (id: string) => {
+      const r = ROOMS.find((x) => x.id === id);
+      if (r) this.teleport(r.inside.x, r.inside.y, 2);
+    });
     bus.on('visitorDone', () => this.visitorLeaves());
 
     // Me
@@ -565,8 +605,10 @@ export class WorldScene extends Phaser.Scene {
         if (!this.seatTaken(table.id, i)) consider({ kind: 'seat', table, seat: i, x: s.x, y: s.y }, 18);
       });
     for (const table of this.world.tables) if (table.kind === 'chess') consider({ kind: 'watch', table, x: table.x, y: table.y }, 24);
+    const here = roomAt(x, y);
+    for (const th of this.world.things) if (roomAt(th.x, th.y) === here) consider({ kind: 'thing', thing: th, x: th.x, y: th.y }, 26);
     for (const room of ROOMS) {
-      consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
+      if (room.travel !== 'drive') consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
       consider({ kind: 'exit', room, x: room.exit.x, y: room.exit.y }, 20);
     }
     for (const b of this.world.boards) consider({ kind: 'lobby', x: b.x, y: b.y }, 26);
@@ -593,9 +635,12 @@ export class WorldScene extends Phaser.Scene {
     else if (t.kind === 'door') this.enterRoom(t.room);
     else if (t.kind === 'lobby') bus.emit('lobby');
     else if (t.kind === 'exit') {
-      this.teleport(t.room.door.x, t.room.door.y + 6, 0);
+      // regions you drive to: back to the east gate (inside town)
+      if (t.room.travel === 'drive') this.teleport(EAST_GATE.x - 24, EAST_GATE.y, 1);
+      else this.teleport(t.room.door.x, t.room.door.y + 6, 0);
       this.app.sound.door();
     }
+    else if (t.kind === 'thing') bus.emit('thing', t.thing);
     else if (t.kind === 'visitor') bus.emit('visitor', { idx: this.visitor!.idx, g: this.visitor!.g });
     else if (t.kind === 'pier') bus.emit('pier');
     else if (t.kind === 'word') bus.emit('wordTap', t.word);
@@ -706,7 +751,10 @@ export class WorldScene extends Phaser.Scene {
     if (id === this.area) return;
     this.area = id;
     const cam = this.cameras.main;
-    if (room) {
+    if (room && isRegion(room)) {
+      cam.setBounds(room.rx * TS, room.ry * TS, room.w * TS, room.h * TS);
+      cam.setBackgroundColor('#4b873c');
+    } else if (room) {
       // Centre the room on screen (rooms are smaller than most screens).
       const vw = cam.width / cam.zoom,
         vh = cam.height / cam.zoom;
@@ -720,14 +768,15 @@ export class WorldScene extends Phaser.Scene {
       cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
       cam.setBackgroundColor('rgba(0,0,0,0)');
     }
-    this.ring.setVisible(!room);
+    this.ring.setVisible(!room || isRegion(room));
+    bus.emit('region', isRegion(room) ? room!.id : null);
   }
 
   private updateHouseLabels() {
     for (const r of ROOMS) {
       let n = this.peopleIn(r);
       if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id) n++;
-      const text = `${r.mode === 'hall' ? '🎲' : '🏮'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
+      const text = `${r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : '🏮'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
       const label = this.houseLabels.get(r.id);
       if (label && label.text !== text) label.setText(text);
     }
@@ -892,8 +941,10 @@ export class WorldScene extends Phaser.Scene {
     if (mag > 0.15) {
       if (i.table) this.standUp(true);
       const n = Math.min(1, mag);
-      vx = (vx / mag) * n * SPEED * dt;
-      vy = (vy / mag) * n * SPEED * dt;
+      const ride = this.me.riding();
+      const sp = SPEED * (ride ? RIDES[ride]!.speed : 1);
+      vx = (vx / mag) * n * sp * dt;
+      vy = (vy / mag) * n * sp * dt;
       if (!this.collides(i.x + vx, i.y) && this.mayEnter(i.x + vx, i.y)) i.x += vx;
       if (!this.collides(i.x, i.y + vy) && this.mayEnter(i.x, i.y + vy)) i.y += vy;
       i.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 1 : 2) : vy < 0 ? 3 : 0;
@@ -934,7 +985,9 @@ export class WorldScene extends Phaser.Scene {
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
       const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt', word: 'lookAt' };
-      bus.emit('interact', labels[tk] ?? null);
+      const t = this.target;
+      const room = t && t.kind === 'exit' ? t.room : null;
+      bus.emit('interact', t?.kind === 'thing' ? thingLabel(t.thing) : room && isRegion(room) ? (room.travel === 'drive' ? 'driveBack' : 'walkBack') : (labels[tk] ?? null));
     }
 
     this.applyArea();

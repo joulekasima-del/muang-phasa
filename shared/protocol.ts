@@ -18,6 +18,8 @@ export interface Look {
   hat?: number;
   acc?: number;
   pet?: number;
+  /** Vehicle you ride outside town (0 = on foot): 1 bicycle, 2 scooter, 3 tuk-tuk, 4 songthaew. */
+  ride?: number;
 }
 
 export interface PlayerInfo {

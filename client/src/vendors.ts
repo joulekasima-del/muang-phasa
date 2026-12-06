@@ -4,7 +4,7 @@
 
 import type { Look } from '../../shared/protocol';
 
-export type VendorId = 'pim' | 'daeng' | 'wan' | 'dao' | 'boon' | 'yai' | 'lek' | 'nok';
+export type VendorId = 'pim' | 'daeng' | 'wan' | 'dao' | 'boon' | 'yai' | 'lek' | 'nok' | 'jaeng';
 
 export interface Vendor {
   id: VendorId;
@@ -78,7 +78,7 @@ export const VENDORS: Record<VendorId, Vendor> = {
     shop: { en: 'Motorbike Taxi', th: 'วินมอเตอร์ไซค์' },
     g: 'm',
     look: { skin: 2, hair: 0, hairColor: 0, outfit: 0, hat: 3 },
-    hello: { th: 'ไปไหนครับ ถนนไปภูเขากับทะเลใกล้เปิดแล้วครับ', rom: 'bpai nǎi kráp, tà-nǒn bpai puu-kǎo gàp tá-lee glâi bpèrt láew kráp', en: 'Where to? The road to the mountain and the beach opens soon!' },
+    hello: { th: 'ไปไหนครับ ไปทะเลหรือไปภูเขาครับ', rom: 'bpai nǎi kráp, bpai tá-lee rǔe bpai puu-kǎo kráp', en: 'Where to? The beach or the mountain?' },
     words: ['market.motorbike', 'market.helmet', 'market.go'],
   },
   nok: {
@@ -89,6 +89,15 @@ export const VENDORS: Record<VendorId, Vendor> = {
     look: { skin: 3, hair: 0, hairColor: 0, outfit: 1, extra: 'farmer' },
     hello: { th: 'ก๋วยเตี๋ยวเรือร้อนๆ ครับ', rom: 'gǔay-dtǐao ruea rón rón kráp', en: 'Hot boat noodles!' },
     words: ['canal.noodles', 'canal.soup', 'canal.hot'],
+  },
+  jaeng: {
+    id: 'jaeng',
+    name: { en: 'Jaeng', th: 'แจง' },
+    shop: { en: 'Coconut Stand', th: 'ร้านมะพร้าว' },
+    g: 'f',
+    look: { skin: 3, hair: 1, hairColor: 0, outfit: 1, hat: 1 },
+    hello: { th: 'น้ำมะพร้าวเย็นๆ ไหมคะ', rom: 'náam má-práao yen yen mǎi ká', en: 'Cold coconut water?' },
+    words: ['beach.coconutwater', 'beach.straw', 'beach.cold'],
   },
 };
 
