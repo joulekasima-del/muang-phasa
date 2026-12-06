@@ -45,7 +45,7 @@ export const ROOMS: Room[] = (['karaoke', 'lounge'] as const).map((id, i) => {
     ry,
     w: ROOM_W,
     h: ROOM_H,
-    door: { x: DOORS[id] * 16 + 8, y: 7 * 16 + 10 },
+    door: { x: DOORS[id] * 16 + 8, y: 8 * 16 + 10 }, // on Fun Lane, just below the house,
     inside: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
     exit: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
     house: `house${i}`,

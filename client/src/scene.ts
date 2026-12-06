@@ -953,8 +953,10 @@ export class WorldScene extends Phaser.Scene {
       const sp = SPEED * (ride ? RIDES[ride]!.speed : 1);
       vx = (vx / mag) * n * sp * dt;
       vy = (vy / mag) * n * sp * dt;
-      if (!this.collides(i.x + vx, i.y) && this.mayEnter(i.x + vx, i.y)) i.x += vx;
-      if (!this.collides(i.x, i.y + vy) && this.mayEnter(i.x, i.y + vy)) i.y += vy;
+      // landed inside something solid (an old door spot, a moved building)? walk out freely
+      const stuck = this.collides(i.x, i.y);
+      if ((stuck || !this.collides(i.x + vx, i.y)) && this.mayEnter(i.x + vx, i.y)) i.x += vx;
+      if ((stuck || !this.collides(i.x, i.y + vy)) && this.mayEnter(i.x, i.y + vy)) i.y += vy;
       i.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 1 : 2) : vy < 0 ? 3 : 0;
       i.moving = true;
     } else {
