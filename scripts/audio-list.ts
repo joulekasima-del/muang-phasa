@@ -63,7 +63,7 @@ for (const l of Object.values(SOLO_LINES)) {
   addAs(l.th, 'th', l.g);
   addAs(l.en, 'en', l.g);
 }
-// the arrival desk: each officer speaks the language their visitors are learning
+// the arrival desk: Khun Malee speaks the language each traveller practises
 for (const o of Object.values(OFFICER)) {
   const pick = (x: { th: string; en: string }) => (o.lang === 'th' ? x.th : x.en);
   for (const k of ['hello', 'passport', 'name_', 'sex', 'photo', 'from', 'why', 'done'] as const) addAs(pick(o[k]), o.lang, o.g);

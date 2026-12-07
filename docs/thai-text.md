@@ -3,14 +3,16 @@
 **Rule #1 for anything that shows Thai: give it room for three layers.**
 
 Thai stacks marks on a letter: a vowel above, a tone mark above that, and a vowel
-below (ที่นี่, ญี่ปุ่น, ปู่, น้ำ). In our font, Mali, measured in the browser:
+below (ที่นี่, ญี่ปุ่น, ปู่, น้ำ). In our font, Chakra Petch (since December 2026; before
+that Mali), measured in the browser:
 
 | | above the baseline | below |
 |---|---|---|
-| Latin (Hello) | 0.79 em | 0.01 em |
-| ที่นี่ · น้ำ · กี่โมง | **1.35 em** | 0.01 em |
-| ปู่ · ญี่ปุ่น | 1.33 em | **0.43 em** |
-| Mali's normal line box | 1.05 em | 0.25 em |
+| Latin (Hello) | 0.71 em | 0.00 em |
+| ที่นี่ · น้ำ · กี่โมง | **1.15 em** | 0.00 em |
+| ปู่ · ญี่ปุ่น | 1.12 em | **0.35 em** |
+| Chakra Petch's normal line box | 0.99 em | 0.31 em |
+| (Mali, for comparison: ที่นี่ 1.35 em above, ปู่ 0.43 em below) | | |
 
 So Thai overflows the normal line box. With a tight line height, the top marks touch
 or cover the line above, and boxes that hide overflow cut them off.

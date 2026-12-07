@@ -21,7 +21,7 @@ body {
   height: 100%;
   overflow: hidden;
   background: #3a7d98;
-  font-family: 'Mali', system-ui, sans-serif;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -3059,9 +3059,276 @@ body.camera-flash::after {
   }
 }
 
+/* ---------- Arrival, new style: title card and the dark story box ---------- */
+#onboarding.arrival {
+  background: #5fa8dc;
+}
+@media (orientation: portrait) {
+  /* the picture fills the whole screen; the story box sits over its lower part */
+  #onboarding.arrival .arr-stage {
+    height: 100%;
+  }
+}
+.arr-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 0, 0) 55%, rgba(20, 10, 0, 0.45) 100%);
+}
+.arr-titlecard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: max(7vh, 28px);
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.arr-logo {
+  font-size: clamp(40px, 8vw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f6dd7a;
+  letter-spacing: 0.02em;
+  text-shadow:
+    3px 0 #2b1d14, -3px 0 #2b1d14, 0 3px #2b1d14, 0 -3px #2b1d14,
+    3px 3px #2b1d14, -3px 3px #2b1d14, 3px -3px #2b1d14, -3px -3px #2b1d14,
+    0 7px 0 #4a2a17;
+}
+.arr-logo small {
+  display: block;
+  font-size: 0.42em;
+  color: #fbf3e0;
+  margin-top: 0.3em;
+}
+.arr-tagline {
+  color: #2b1d14;
+  font-weight: 600;
+  font-size: 15px;
+  background: rgba(251, 243, 224, 0.8);
+  border-radius: 6px;
+  padding: 4px 12px;
+}
+.arr-tap {
+  margin-top: auto;
+  margin-bottom: max(12vh, 60px);
+  color: #fbf3e0;
+  font-weight: 600;
+  font-size: 18px;
+  text-shadow: 2px 2px 0 #2b1d14;
+  background: rgba(43, 29, 20, 0.55);
+  border-radius: 6px;
+  padding: 4px 14px;
+  animation: arrTap 1.6s ease-in-out infinite;
+}
+@keyframes arrTap {
+  50% {
+    opacity: 0.35;
+  }
+}
+.arr-menu {
+  margin-top: auto;
+  margin-bottom: max(12vh, 60px);
+}
+.arr-menu .arr-start {
+  font-size: 19px;
+  padding: 12px 26px;
+  border: 3px solid #2b1d14;
+  box-shadow: 0 5px 0 #2b1d14;
+}
+.arr-menu .arr-start small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.arr-logo .a {
+  color: #f6dd7a;
+}
+.arr-logo .b {
+  color: #b8e07a;
+}
+.arr-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.arr-bar {
+  min-width: 240px;
+  padding: 6px 28px 8px;
+  border: 3px solid #2b1d14;
+  border-radius: 4px;
+  background: #f2b93b;
+  box-shadow: inset 0 -5px 0 #c98a1e, inset 0 3px 0 #f9d97a, 0 4px 0 #2b1d14;
+  color: #3a2410;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.arr-bar small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b4318;
+}
+.arr-bar:hover {
+  background: #f6c85a;
+}
+.arr-bar:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 -3px 0 #c98a1e, 0 2px 0 #2b1d14;
+}
+.arr-options {
+  display: grid;
+  gap: 6px;
+  background: rgba(24, 18, 12, 0.92);
+  border: 2px solid #6e4a24;
+  border-radius: 6px;
+  padding: 8px;
+}
+.arr-options button {
+  background: #2b1f15;
+  border: 2px solid #6e4a24;
+  border-radius: 4px;
+  color: #f6ecd9;
+  padding: 6px 14px;
+  font-size: 15px;
+}
+/* wide screens: the buttons sit to the right of the street, the tagline at the bottom */
+@media (min-aspect-ratio: 4/3) {
+  .arr-titlecard .arr-tap,
+  .arr-titlecard .arr-menu {
+    position: absolute;
+    right: 5vw;
+    top: 46%;
+    margin: 0;
+  }
+  .arr-titlecard .arr-tagline {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-aspect-ratio: 4/3) {
+  .arr-titlecard .arr-tagline {
+    font-size: 13px;
+  }
+}
+.arr-music {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 2px solid #6e4a24;
+  background: #2b1f15;
+  font-size: 20px;
+}
+.arr-music.off {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.arr-box {
+  background: rgba(24, 18, 12, 0.94);
+  border: 3px solid #6e4a24;
+  outline: 2px solid #2b1d14;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #3a2a1a;
+  color: #f6ecd9;
+  padding: 20px 20px 18px;
+  overflow: visible;
+  max-height: none;
+}
+.arr-box .arr-who {
+  position: absolute;
+  top: -20px;
+  left: 16px;
+  margin: 0;
+  background: #2b1f15;
+  border: 2px solid #6e4a24;
+  border-radius: 4px;
+  color: #f6dd7a;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 12px;
+  line-height: 1.6;
+}
+.arr-box .arr-text {
+  color: #f6ecd9;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.arr-box .kara {
+  color: #9fd0f0;
+}
+.arr-box .arr-th,
+.arr-box .arr-sub {
+  color: #cdbfa6;
+}
+.arr-box .arr-next {
+  color: #f6dd7a;
+  animation: arrNextDown 0.8s ease-in-out infinite;
+}
+@keyframes arrNextDown {
+  50% {
+    transform: translateY(3px);
+  }
+}
+.arr-box .arr-choices button {
+  background: #2b1f15;
+  border: 2px solid #6e4a24;
+  border-radius: 6px;
+  color: #f6ecd9;
+  font-weight: 600;
+}
+.arr-box .arr-choices button:hover {
+  background: #3a2a1a;
+  border-color: #f6dd7a;
+}
+.arr-box.has-face {
+  padding-left: 98px;
+  min-height: 108px;
+}
+.arr-box .arr-face {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 66px;
+  height: 66px;
+  image-rendering: pixelated;
+  background: #3a2a1a;
+  border: 2px solid #6e4a24;
+  border-radius: 4px;
+}
+@media (max-width: 520px) {
+  .arr-box.has-face {
+    padding-left: 72px;
+  }
+  .arr-box .arr-face {
+    left: 12px;
+    width: 48px;
+    height: 48px;
+  }
+}
+.arr-box .arr-listen {
+  background: #2b1f15;
+  border: 2px solid #6e4a24;
+  border-radius: 4px;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
-   Thai stacks up to three layers (vowel + tone mark above, vowel below). In Mali,
-   ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, so Thai lines need
+   Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
+   Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need
    about 1.8 line height or the marks touch the line above. thai.ts marks every
    element showing Thai with [data-th]; text tagged lang="th" counts too. */
 :root {

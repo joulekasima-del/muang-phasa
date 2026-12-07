@@ -258,6 +258,13 @@ export class Sound {
     o.stop(t + dur + 0.02);
   }
 
+  /** The soft blip of story text typing itself. */
+  blip() {
+    if (!this.ready || !this.sfxOn) return;
+    const f = 560 + Math.random() * 90;
+    this.tone(f, f, this.ctx!.currentTime, 0.05, 0.035, 'triangle');
+  }
+
   pop() {
     if (!this.ready) return;
     this.tone(520, 880, this.ctx!.currentTime, 0.14, 0.18);

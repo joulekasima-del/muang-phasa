@@ -1,7 +1,7 @@
-// First visit: the Sky Ferry flies you to Sanuk Lands, and immigration is the tutorial.
-// You play through it instead of reading it: tap to talk, choose your lane (Thai speakers
-// or visitors), answer the officer (in the language you're learning, with help), fill in
-// your passport, take your passport photo (the character maker) and get your entry stamp.
+// The title screen (every visit, with music) and, on the first visit, the arrival story:
+// the Sky Ferry flies you to Sanuk Lands and you check in at the arrival hall. It's a trip,
+// not a lesson: the story types itself out, you choose your lane, fill in your passport,
+// take your passport photo (the character maker) and get your entry stamp.
 
 import { drawChar, birdDataUrl, SKINS, HAIR_COLORS, OUTFITS, HAIR_STYLES } from './art';
 import { COUNTRIES } from './content';
@@ -13,9 +13,10 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 /** Karaoke over Thai script, stacked (the reader's rule: karaoke first). */
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
-import { canListen, hear } from './listen';
+import type { Sound } from './sound';
+import { drawSky, skyFerry, cloud, floatingIsland, townPicture, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, R } from './pixelkit';
 import { esc } from './util';
-import { FERRY, OFFICER, type Bi, type Scene } from './arrivaldata';
+import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { startTour } from './words';
 
 /** An officer line: what they say (in the language you learn) and its meaning. */
@@ -32,59 +33,6 @@ const H = 180;
 
 type C = CanvasRenderingContext2D;
 const wrap = (v: number, m: number) => ((v % m) + m) % m;
-const rect = (c: C, x: number, y: number, w: number, h: number, col: string) => {
-  c.fillStyle = col;
-  c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-};
-function oval(c: C, cx: number, cy: number, rx: number, ry: number, col: string | ((dy: number) => string)) {
-  for (let dy = -ry; dy <= ry; dy++) {
-    const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry))));
-    c.fillStyle = typeof col === 'string' ? col : col(dy);
-    c.fillRect(Math.round(cx - w), Math.round(cy + dy), w * 2, 1);
-  }
-}
-function cloud(c: C, x: number, y: number, s: number) {
-  oval(c, x, y + 1, 13 * s, 5 * s, '#dcecf6');
-  oval(c, x, y, 12 * s, 5 * s, '#ffffff');
-  oval(c, x + 9 * s, y - 3 * s, 8 * s, 5 * s, '#ffffff');
-  oval(c, x - 8 * s, y - 1 * s, 7 * s, 4 * s, '#ffffff');
-}
-function skyBg(c: C, low = '#d8f1fb') {
-  const bands = ['#7cc4ea', '#8ccdee', '#9dd6f1', '#b0def4', '#c4e8f7', low];
-  bands.forEach((b, i) => rect(c, 0, (i * H) / bands.length, W, H / bands.length + 1, b));
-  oval(c, 270, 30, 14, 14, '#fff3b8');
-  oval(c, 270, 30, 10, 10, '#fffbe2');
-}
-/** A fantasy airship: striped balloon, a wooden boat with a little Thai roof. */
-function airship(c: C, x: number, y: number, t: number) {
-  // ropes
-  for (const dx of [-14, -4, 6, 14]) rect(c, x + dx, y + 8, 1, 10, '#6b4a2b');
-  oval(c, x, y, 30, 12, (dy) => (Math.abs(dy) % 6 < 3 ? '#c9483b' : '#f2c14e'));
-  oval(c, x - 6, y - 5, 14, 3, 'rgba(255,255,255,0.35)');
-  // tail fins
-  rect(c, x - 36, y - 8, 6, 16, '#a8322d');
-  rect(c, x - 40, y - 4, 4, 8, '#a8322d');
-  // propeller
-  const spin = Math.floor(t / 80) % 2;
-  rect(c, x - 44, spin ? y - 6 : y - 1, 2, spin ? 12 : 2, '#3a2618');
-  // gondola (boat) with a roof
-  rect(c, x - 18, y + 18, 36, 6, '#8a5a3b');
-  rect(c, x - 22, y + 16, 4, 4, '#8a5a3b');
-  rect(c, x + 18, y + 16, 4, 4, '#8a5a3b');
-  rect(c, x - 18, y + 22, 36, 2, '#6b4a2b');
-  rect(c, x - 10, y + 12, 20, 6, '#fff4dc');
-  for (let i = 0; i < 4; i++) rect(c, x - 8 + i * 5, y + 14, 3, 2, '#7cc4ea');
-  rect(c, x - 13, y + 10, 26, 2, '#c9483b');
-  rect(c, x - 9, y + 8, 18, 2, '#c9483b');
-  rect(c, x - 14, y + 8, 2, 2, '#f2c14e');
-  rect(c, x + 12, y + 8, 2, 2, '#f2c14e');
-}
-function island(c: C, x: number, y: number, s: number) {
-  oval(c, x, y + 4 * s, 16 * s, 8 * s, '#8a5a3b');
-  oval(c, x, y, 18 * s, 4 * s, '#6aa84f');
-  oval(c, x - 4 * s, y - 4 * s, 5 * s, 5 * s, '#4c8a3c');
-}
-
 /** Draws a 16x24 character (or the bird) scaled up. */
 const sprites = new Map<string, HTMLCanvasElement>();
 function charCanvas(look: Look, dir: number, frame: number) {
@@ -101,6 +49,53 @@ function charCanvas(look: Look, dir: number, frame: number) {
 }
 const birdImg = new Image();
 birdImg.src = birdDataUrl(1);
+
+/** The new-style pictures, drawn once. */
+type Art = {
+  ferry: HTMLCanvasElement[];
+  clouds: HTMLCanvasElement[];
+  big: HTMLCanvasElement[];
+  island: HTMLCanvasElement;
+  town: HTMLCanvasElement;
+  hall: HTMLCanvasElement;
+  desk: HTMLCanvasElement;
+  title: HTMLCanvasElement;
+  leaf: HTMLCanvasElement;
+  people: HTMLCanvasElement[];
+};
+let art: Art | null = null;
+function getArt(): Art {
+  if (art) return art;
+  const ferry = [skyFerry(0), skyFerry(1)];
+  const island = floatingIsland();
+  return (art = {
+    ferry,
+    clouds: [cloud(1), cloud(2), cloud(3)],
+    big: [cloud(4, true), cloud(5, true)],
+    island,
+    town: townPicture(),
+    hall: hallPicture(ferry[0]),
+    desk: deskPicture('greeter', island),
+    title: titlePicture(),
+    leaf: bananaPlant(),
+    people: [person('greeter'), person('traveller'), person('backpacker'), person('auntie')],
+  });
+}
+
+/** Dialogue box portraits, by speaker name. */
+const faces = new Map<string, HTMLCanvasElement>();
+function initFaces() {
+  if (faces.size) return;
+  faces.set(GREETER.name, portrait(person('greeter')));
+  const bird = document.createElement('canvas');
+  bird.width = bird.height = 64;
+  const bc = bird.getContext('2d')!;
+  bc.imageSmoothingEnabled = false;
+  const img = new Image();
+  img.onload = () => bc.drawImage(img, 0, 0, 64, 64);
+  img.src = birdDataUrl(1);
+  for (const n of ['Khun Thong', 'ขุนทอง', 'Khun Thong · ขุนทอง']) faces.set(n, bird);
+}
 
 class Stage {
   cv: HTMLCanvasElement;
@@ -140,91 +135,61 @@ class Stage {
   private draw(t: number) {
     const c = this.c;
     const since = performance.now() - this.sceneAt;
-    if (this.scene === 'title' || this.scene === 'sky') {
-      skyBg(c);
-      for (let i = 0; i < 6; i++) cloud(c, wrap(i * 70 - t / (30 + i * 8), 400) - 40, 20 + ((i * 37) % 120), 0.8 + (i % 3) * 0.3);
-      island(c, 60, 130, 1);
-      island(c, 250, 150, 0.7);
-      const x = this.scene === 'title' ? 160 + Math.sin(t / 1400) * 6 : 140;
-      airship(c, x, 70 + Math.sin(t / 700) * 3, t);
-      for (let i = 0; i < 3; i++) cloud(c, wrap(i * 140 - t / 12, 480) - 80, 150 + i * 9, 1.3);
-      if (this.scene === 'sky') this.bird(178, 60, t);
+    const a = getArt();
+    const ferry = a.ferry[Math.floor(Math.max(0, t) / 90) % 2];
+    if (this.scene === 'title') {
+      // a lantern street in Sanuk Lands: the greeter at the door, travellers arriving
+      c.drawImage(a.title, 0, 0);
+      a.clouds.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 150 - t / 90, 460) - 70), 6 + i * 16));
+      c.drawImage(ferry, Math.round(wrap(t / 60, 520) - 110), Math.round(24 + Math.sin(t / 750) * 2));
+      const [greeter, traveller, backpacker, auntie] = a.people;
+      const bob = (k: number) => Math.round(Math.sin(t / 260 + k) * 0.6);
+      c.drawImage(greeter, 150, 90);
+      c.drawImage(traveller, 168, 138 + bob(0));
+      c.drawImage(backpacker, 134, 150 + bob(1.3));
+      c.drawImage(auntie, 196, 156 + bob(2.1));
+      for (let i = 0; i < 18; i++) {
+        const px = wrap(i * 47 + t / 40 + Math.sin(t / 900 + i) * 8, 340) - 10;
+        const py = wrap(i * 29 + t / 30, 200) - 10;
+        c.fillStyle = i % 3 ? '#fbf3e0' : R.pink[3];
+        c.fillRect(Math.round(px), Math.round(py), i % 2 ? 2 : 1, 1);
+      }
+      // big leaves close to the camera frame the bottom corners
+      c.drawImage(a.leaf, 0, 0, 36, 46, -14, 104, 72, 92);
+      c.save();
+      c.scale(-1, 1);
+      c.drawImage(a.leaf, 0, 0, 36, 46, -334, 104, 72, 92);
+      c.restore();
+    } else if (this.scene === 'sky') {
+      // drifting clouds, a floating island and the Sky Ferry, all in the new style
+      const fast = 2.2;
+      drawSky(c, W, H);
+      a.clouds.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 140 - (t * fast) / 70, 440) - 60), 14 + i * 26));
+      c.drawImage(a.island, 206, Math.round(96 + Math.sin(t / 1900) * 2));
+      c.drawImage(ferry, Math.round(110 + Math.sin(t / 1600) * 6), Math.round(60 + Math.sin(t / 750) * 3));
+      a.big.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 230 - (t * fast) / 28, 520) - 90), 140 + i * 12));
+      this.bird(150, 46, t);
     } else if (this.scene === 'land') {
-      skyBg(c, '#e8f6fb');
-      // Sanuk Lands below: an island town with Thai roofs, a pier
-      oval(c, 160, 168, 190, 40, '#4c8a3c');
-      oval(c, 160, 165, 185, 36, '#6aa84f');
-      for (const [hx, hy, col] of [
-        [90, 140, '#c9483b'],
-        [130, 132, '#4f86c6'],
-        [180, 136, '#c9483b'],
-        [222, 142, '#d65d8b'],
-      ] as [number, number, string][]) {
-        rect(c, hx - 9, hy, 18, 12, '#fff4dc');
-        rect(c, hx - 12, hy - 4, 24, 4, col);
-        rect(c, hx - 8, hy - 8, 16, 4, col);
-        rect(c, hx - 1, hy + 5, 3, 7, '#8a5a3b');
+      // the town below; the ferry comes down beside the canal
+      c.drawImage(a.town, 0, -8);
+      const d = Math.min(1, since / 3200);
+      const e = 1 - (1 - d) ** 3;
+      const fx = Math.round(330 - e * 218); // comes in from the right and stops over the middle of town
+      const fy = Math.round(-70 + e * 74 + Math.sin(t / 750) * 2);
+      c.fillStyle = `rgba(30,20,10,${0.12 + e * 0.16})`;
+      for (let y = -4; y <= 4; y++) {
+        const w = Math.round(30 * Math.sqrt(1 - (y * y) / 20.25));
+        c.fillRect(fx + 50 - w, 96 + y, w * 2, 1);
       }
-      oval(c, 160, 128, 10, 9, '#3f7a35'); // the Spirit Tree
-      rect(c, 158, 134, 4, 8, '#6b4a2b');
-      rect(c, 250, 150, 40, 4, '#8a5a3b'); // pier
-      const d = Math.min(1, since / 2500);
-      airship(c, 150 + d * 110, 40 + d * 60 + Math.sin(t / 700) * 2, t);
-      this.bird(120 + d * 100, 34 + d * 60, t);
-      for (let i = 0; i < 3; i++) cloud(c, wrap(i * 150 - t / 20, 480) - 80, 20 + i * 14, 1);
+      c.drawImage(ferry, fx, fy);
+      this.bird(fx + 20, fy + 6, t);
     } else if (this.scene === 'hall') {
-      // Arrival hall: windows to the sky (the ferry is docked), two lanes, two booths
-      rect(c, 0, 0, W, 104, '#f3e3c3');
-      for (let i = 0; i < 6; i++) rect(c, i * 64, 0, 4, 104, '#d9bf8f');
-      for (const wx of [34, 124, 214]) {
-        rect(c, wx, 14, 72, 54, '#8a5a3b');
-        rect(c, wx + 3, 17, 66, 48, '#9dd6f1');
-        rect(c, wx + 3, 50, 66, 15, '#c4e8f7');
-        rect(c, wx + 35, 17, 2, 48, '#8a5a3b');
-      }
-      cloud(c, 60, 34, 0.7);
-      airship(c, 160, 34, t);
-      cloud(c, 250, 40, 0.8);
-      rect(c, 0, 100, W, 4, '#8a5a3b');
-      rect(c, 0, 104, W, H - 104, '#efdcb2');
-      for (let row = 0; row * 10 + 104 < H; row++) for (let x = row % 2 ? 0 : 10; x < W; x += 20) rect(c, x, 104 + row * 10, 10, 10, '#e2cb9a');
-      rect(c, 0, 104, W, 1, '#c9ad78');
-      // lanes: rope posts
-      for (const lx of [118, 202]) for (let y = 118; y < 176; y += 18) {
-        rect(c, lx, y, 3, 12, '#c9a227');
-        rect(c, lx - 1, y, 5, 2, '#f2c14e');
-      }
-      for (const lx of [118, 202]) for (let y = 120; y < 176; y += 18) rect(c, lx + 1, y + 1, 1, 18, '#c9483b');
-      this.booth(68, t, OFFICER.th);
-      this.booth(252, t, OFFICER.en);
-      this.bird(152, 80, t);
+      c.drawImage(a.hall, 0, 0);
+      this.bird(152, 84, t);
     } else if (this.scene === 'desk') {
-      rect(c, 0, 0, W, H, '#f3e3c3');
-      for (let i = 0; i < 6; i++) rect(c, i * 64, 0, 4, 120, '#d9bf8f');
-      rect(c, 30, 14, 76, 56, '#8a5a3b');
-      rect(c, 33, 17, 70, 50, '#9dd6f1');
-      cloud(c, 60, 36, 0.6);
-      // the officer, big, behind the desk
-      if (this.officer) {
-        const blink = Math.floor(t / 2600) % 7 === 0 ? 0 : 0;
-        c.drawImage(charCanvas(this.officer.look, 0, blink), 128, 22, 64, 96);
-      }
-      rect(c, 0, 116, W, 64, '#8a5a3b');
-      rect(c, 0, 116, W, 6, '#a8744c');
-      rect(c, 0, 176, W, 4, '#6b4a2b');
-      // the stamp and ink pad on the desk
-      rect(c, 230, 104, 26, 12, '#3a2618');
-      rect(c, 232, 106, 22, 8, '#c9483b');
-      rect(c, 262, 96, 8, 16, '#6b4a2b');
-      rect(c, 258, 110, 16, 6, '#3a2618');
-      // a little flag pair
-      rect(c, 56, 92, 2, 24, '#6b4a2b');
-      rect(c, 58, 92, 14, 3, '#c9483b');
-      rect(c, 58, 95, 14, 3, '#fff');
-      rect(c, 58, 98, 14, 3, '#2d3f8f');
-      rect(c, 58, 101, 14, 3, '#fff');
-      rect(c, 58, 104, 14, 3, '#c9483b');
-      this.bird(276, 70, t);
+      // a closer camera: the desk is drawn at 160 x 90 and shown at 2x
+      c.drawImage(a.desk, 0, 0, 160, 90, 0, 0, W, H);
+      if (birdImg.complete) c.drawImage(birdImg, 256, Math.round(84 + Math.sin(t / 220) * 2), 32, 32);
     }
     if (this.flash > 0) {
       c.fillStyle = `rgba(255,255,255,${this.flash})`;
@@ -232,29 +197,7 @@ class Stage {
       this.flash = Math.max(0, this.flash - 0.05);
     }
   }
-  private booth(x: number, _t: number, o: Officer) {
-    const c = this.c;
-    c.drawImage(charCanvas(o.look, 0, 0), x - 12, 84, 24, 36);
-    rect(c, x - 26, 112, 52, 22, '#8a5a3b');
-    rect(c, x - 26, 112, 52, 4, '#a8744c');
-    // the lane sign: a Thai flag for Thai speakers, a globe for visitors
-    rect(c, x - 22, 58, 44, 18, '#6b4a2b');
-    rect(c, x - 20, 60, 40, 14, '#fff4dc');
-    if (o === OFFICER.th) {
-      for (const [dy, h, col] of [
-        [0, 2, '#c9483b'],
-        [2, 2, '#ffffff'],
-        [4, 4, '#2d3f8f'],
-        [8, 2, '#ffffff'],
-        [10, 2, '#c9483b'],
-      ] as [number, number, string][])
-        rect(c, x - 9, 61 + dy, 18, h, col);
-    } else {
-      oval(c, x, 67, 6, 6, '#4f86c6');
-      rect(c, x - 3, 63, 4, 3, '#6aa84f');
-      rect(c, x + 1, 68, 3, 3, '#6aa84f');
-    }
-  }
+
 }
 
 // ---------- the dialog box ----------
@@ -267,41 +210,101 @@ interface Ui {
   native: Lang;
 }
 
-/** A line in the box. Resolves when the player taps to continue. */
-function say(ui: Ui, who: string, html: string, sub = '', listen?: () => void): Promise<void> {
+let blip: () => void = () => {};
+const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+
+/** Types the html out letter by letter (Thai clusters stay whole), with a soft blip.
+ *  A tap on the box shows the rest at once. */
+function typeInto(el: HTMLElement, html: string, box: HTMLElement): Promise<void> {
+  el.innerHTML = html;
+  const nodes: { n: Text; g: string[] }[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const tn = n as Text;
+    nodes.push({ n: tn, g: [...seg.segment(tn.data)].map((x) => x.segment) });
+    tn.data = '';
+  }
   return new Promise((res) => {
-    ui.box.innerHTML = `
-      <div class="arr-who">${esc(who)}</div>
-      <div class="arr-text">${html}${listen ? ` <button class="icon arr-listen" title="Listen">🔊</button>` : ''}</div>
-      ${sub ? `<div class="arr-sub">${sub}</div>` : ''}
-      <button class="arr-next" aria-label="Next">▶</button>`;
-    ui.box.querySelector('.arr-listen')?.addEventListener('click', (e) => {
+    let i = 0;
+    let j = 0;
+    let count = 0;
+    let timer = 0;
+    const finish = () => {
+      clearTimeout(timer);
+      for (const x of nodes) x.n.data = x.g.join('');
+      box.removeEventListener('click', skip, true);
+      res();
+    };
+    const skip = (e: Event) => {
       e.stopPropagation();
-      listen?.();
+      finish();
+    };
+    box.addEventListener('click', skip, true);
+    const step = () => {
+      while (i < nodes.length && j >= nodes[i].g.length) ((i += 1), (j = 0));
+      if (i >= nodes.length) return finish();
+      const g = nodes[i].g[j++];
+      nodes[i].n.data += g;
+      if (g.trim() && ++count % 2 === 0) blip();
+      timer = window.setTimeout(step, /[.!?]/.test(g) ? 200 : 30);
+    };
+    step();
+  });
+}
+
+/** Shows a line (typed out), then its meaning underneath. Doesn't wait for a tap. */
+async function show(ui: Ui, who: string, html: string, sub = '', listen?: () => void) {
+  ui.box.onclick = null;
+  ui.box.innerHTML = `
+    <div class="arr-who">${esc(who)}</div>
+    <div class="arr-text"></div>
+    <div class="arr-sub" hidden>${sub}</div>`;
+  const face = faces.get(who);
+  ui.box.classList.toggle('has-face', !!face);
+  if (face) {
+    const f = document.createElement('canvas');
+    f.className = 'arr-face';
+    f.width = f.height = 64;
+    const fc = f.getContext('2d')!;
+    fc.imageSmoothingEnabled = false;
+    fc.drawImage(face, 0, 0);
+    ui.box.prepend(f);
+  }
+  await typeInto(ui.box.querySelector('.arr-text')!, html, ui.box);
+  if (listen) {
+    const b = document.createElement('button');
+    b.className = 'icon arr-listen';
+    b.title = 'Listen';
+    b.textContent = '🔊';
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      listen();
     });
-    ui.box.onclick = null;
-    // armed on the next tick, so the tap that showed this line doesn't also skip it
+    ui.box.querySelector('.arr-text')!.append(' ', b);
+  }
+  if (sub) ui.box.querySelector<HTMLElement>('.arr-sub')!.hidden = false;
+}
+
+/** A line in the box. Resolves when the player taps to continue. */
+async function say(ui: Ui, who: string, html: string, sub = '', listen?: () => void): Promise<void> {
+  await show(ui, who, html, sub, listen);
+  ui.box.insertAdjacentHTML('beforeend', '<button class="arr-next" aria-label="Next">▼</button>');
+  return new Promise((res) => {
+    // armed on the next tick, so the tap that finished the typing doesn't also skip the line
     setTimeout(() => {
       ui.box.onclick = () => {
         ui.box.onclick = null;
         res();
       };
-    }, 250);
+    }, 200);
   });
 }
 
 /** A line with answer buttons. Resolves with the chosen index. */
-function ask(ui: Ui, who: string, html: string, sub: string, options: string[], listen?: () => void): Promise<number> {
-  return new Promise((res) => {
-    ui.box.onclick = null;
-    ui.box.innerHTML = `
-      <div class="arr-who">${esc(who)}</div>
-      <div class="arr-text">${html}${listen ? ` <button class="icon arr-listen" title="Listen">🔊</button>` : ''}</div>
-      ${sub ? `<div class="arr-sub">${sub}</div>` : ''}
-      <div class="arr-choices">${options.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</div>`;
-    ui.box.querySelector('.arr-listen')?.addEventListener('click', () => listen?.());
-    ui.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => b.addEventListener('click', () => res(Number(b.dataset.i))));
-  });
+async function ask(ui: Ui, who: string, html: string, sub: string, options: string[], listen?: () => void): Promise<number> {
+  await show(ui, who, html, sub, listen);
+  ui.box.insertAdjacentHTML('beforeend', `<div class="arr-choices">${options.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</div>`);
+  return new Promise((res) => ui.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => b.addEventListener('click', () => res(Number(b.dataset.i)))));
 }
 
 // ---------- the passport ----------
@@ -334,14 +337,27 @@ function drawPhoto(panel: HTMLElement, look: Look) {
 
 // ---------- the flow ----------
 
-export function runArrival(): Promise<Profile> {
+export function runArrival(sound: Sound, existing: Profile | null): Promise<Profile> {
   return new Promise((resolve) => {
     const root = document.getElementById('onboarding')!;
     root.hidden = false;
     root.className = 'arrival';
-    root.innerHTML = `<div class="arr-stage"></div><div class="arr-panel" hidden></div><div class="arr-box"></div>`;
+    root.innerHTML = `<div class="arr-stage"></div><div class="arr-panel" hidden></div><div class="arr-box" hidden></div>
+      <div class="arr-titlecard"><div class="arr-logo"><span class="a">Sanuk</span> <span class="b">Lands</span><small lang="th">สนุกแลนด์</small></div>
+        <div class="arr-tagline">A Thai-inspired world where everyone is welcome<br/><span lang="th">โลกที่ได้แรงบันดาลใจจากเมืองไทย ต้อนรับทุกคน</span></div>
+        <div class="arr-tap">✦ Tap to begin · แตะเพื่อเริ่ม ✦</div><div class="arr-menu" hidden></div></div>
+      <button class="arr-music" hidden title="Music">🎵</button>`;
     const stage = new Stage(root.querySelector('.arr-stage')!);
     const ui: Ui = { root, stage, box: root.querySelector('.arr-box')!, panel: root.querySelector('.arr-panel')!, native: 'en' };
+    blip = () => sound.blip();
+    initFaces();
+    const finish = (p: Profile) => {
+      stage.stop();
+      root.hidden = true;
+      root.className = '';
+      root.innerHTML = '';
+      resolve(p);
+    };
     const prof: Profile = {
       name: '',
       look: { skin: Math.floor(Math.random() * 5), hair: Math.floor(Math.random() * 4), hairColor: Math.floor(Math.random() * 3), outfit: Math.floor(Math.random() * 6) },
@@ -353,12 +369,47 @@ export function runArrival(): Promise<Profile> {
     const both = (o: Bi) => `${esc(o.en)}<br/><span class="arr-th" lang="th">${esc(o.th)}</span>`;
 
     void (async () => {
-      // Title
-      ui.box.innerHTML = `
-        <div class="arr-title">Sanuk Lands<small lang="th">สนุกแลนด์</small></div>
-        <div class="arr-tag">Learn Thai ⇄ English by playing together<br/><span lang="th">เรียนไทย ⇄ อังกฤษ ด้วยการเล่นด้วยกัน</span></div>
-        <button class="primary arr-start">▶ Start the journey · เริ่มเดินทาง</button>`;
-      await new Promise<void>((r) => ui.box.querySelector('.arr-start')!.addEventListener('click', () => r()));
+      // Title: the first tap also lets the browser start the music
+      const card = root.querySelector<HTMLElement>('.arr-titlecard')!;
+      await new Promise<void>((r) => root.addEventListener('pointerdown', () => r(), { once: true }));
+      const music = root.querySelector<HTMLButtonElement>('.arr-music')!;
+      music.hidden = false;
+      music.classList.toggle('off', !sound.musicOn);
+      music.addEventListener('click', () => {
+        sound.setMusic(!sound.musicOn, sound.musicVol);
+        music.classList.toggle('off', !sound.musicOn);
+      });
+      card.querySelector<HTMLElement>('.arr-tap')!.hidden = true;
+      const menu = card.querySelector<HTMLElement>('.arr-menu')!;
+      menu.hidden = false;
+      menu.innerHTML = `${
+        existing
+          ? `<button class="arr-bar arr-start">Continue as ${esc(existing.name)}<small lang="th">เล่นต่อในชื่อ ${esc(existing.name)}</small></button>`
+          : `<button class="arr-bar arr-start">Start<small lang="th">เริ่มเดินทาง</small></button>`
+      }<button class="arr-bar arr-more">Menu<small lang="th">เมนู</small></button>
+        <div class="arr-options" hidden>
+          <button data-o="music"></button><button data-o="sfx"></button>
+        </div>`;
+      const opts = menu.querySelector<HTMLElement>('.arr-options')!;
+      const label = () => {
+        opts.querySelector('[data-o="music"]')!.textContent = `🎵 Music · ดนตรี: ${sound.musicOn ? 'on' : 'off'}`;
+        opts.querySelector('[data-o="sfx"]')!.textContent = `🔔 Sounds · เสียง: ${sound.sfxOn ? 'on' : 'off'}`;
+        music.classList.toggle('off', !sound.musicOn);
+      };
+      label();
+      menu.querySelector('.arr-more')!.addEventListener('click', () => (opts.hidden = !opts.hidden));
+      opts.addEventListener('click', (e) => {
+        const k = (e.target as HTMLElement).closest<HTMLElement>('[data-o]')?.dataset.o;
+        if (k === 'music') sound.setMusic(!sound.musicOn, sound.musicVol);
+        if (k === 'sfx') sound.setSfx(!sound.sfxOn);
+        label();
+      });
+      await new Promise<void>((r) => menu.querySelector('.arr-start')!.addEventListener('click', () => r()));
+      sound.chime();
+      if (existing) return finish(existing);
+      card.remove();
+      stage.go('sky');
+      ui.box.hidden = false;
 
       // The Sky Ferry
       for (const f of FERRY) {
@@ -366,24 +417,35 @@ export function runArrival(): Promise<Profile> {
         await say(ui, 'Khun Thong · ขุนทอง', both(f.line));
       }
 
-      // Arrival hall: pick your lane
+      // The arrival hall: one welcome desk for everyone
       stage.go('hall');
-      const lane = await ask(ui, 'Khun Thong · ขุนทอง', both({ en: "We've landed! First stop: immigration. Which lane is yours?", th: 'ถึงแล้ว! ด่านแรกคือตรวจคนเข้าเมือง คุณต่อแถวไหน' }), '', [
-        `<b lang="th">🇹🇭 ช่องคนไทย</b><small lang="th">ฉันพูดไทย อยากฝึกภาษาอังกฤษ</small>`,
-        `<b>🌏 Visitors lane</b><small>I speak English and want to learn Thai</small>`,
+      await say(ui, 'Khun Thong · ขุนทอง', both({ en: "Here's the arrival hall. Everyone checks in at the same welcome desk. Come on!", th: 'มาถึงอาคารผู้โดยสารแล้ว ทุกคนเช็กอินที่เคาน์เตอร์ต้อนรับเดียวกัน ไปกันเลย!' }));
+      stage.go('desk');
+
+      // Khun Malee greets everyone in both languages, with a wai and a jasmine garland
+      setReader({ learnTh: true, voice: undefined, script: true }); // karaoke shows for everyone here
+      const twoWays = (s: Said) => `${thaiHtml(s.th, s.rom)}<br/>${esc(s.en)}`;
+      speak(GREETER.hello.th, 'th', 'f');
+      await say(ui, GREETER.name, `🙏 ${twoWays(GREETER.hello)}`, '', () => speak(GREETER.hello.th, 'th', 'f'));
+      sound.chime();
+      speak(GREETER.garland.th, 'th', 'f');
+      await say(ui, GREETER.name, `🌼 ${twoWays(GREETER.garland)}`, '', () => speak(GREETER.garland.th, 'th', 'f'));
+
+      // Which language to practise (a choice, not who you are)
+      const pick = await ask(ui, GREETER.name, both(GREETER.practise), '', [
+        `<b>ABC · English</b><small lang="th">อยากฝึกภาษาอังกฤษ</small>`,
+        `<b lang="th">กขค · ภาษาไทย</b><small>I'd like to practise Thai</small>`,
       ]);
-      const native: Lang = lane === 0 ? 'th' : 'en';
+      const native: Lang = pick === 0 ? 'th' : 'en'; // the interface uses the other language
       ui.native = native;
       prof.native = native;
-      if (native === 'th') prof.country = 'Thailand';
       const tr = (o: Bi) => o[native];
       const o = OFFICER[native];
       const learnTh = native === 'en';
       setReader({ learnTh, voice: undefined, script: true });
       stage.officer = o;
-      stage.go('desk');
 
-      // How an officer line looks: karaoke + Thai for visitors; English + Thai meaning for Thai speakers
+      // How Khun Malee's lines look: karaoke + Thai for Thai practice; English + Thai meaning for English practice
       const line = (s: Said) => (learnTh ? thaiHtml(s.th, s.rom) : esc(s.en));
       const meaning = (s: Said) => (learnTh ? esc(s.en) : `<span lang="th">${esc(s.th)}</span>`);
       const sayLine = (s: Said) => () => speak(learnTh ? s.th : s.en, o.lang, o.g);
@@ -392,38 +454,6 @@ export function runArrival(): Promise<Profile> {
         await say(ui, o.name, line(s), meaning(s), sayLine(s));
       };
       const thong = (b: Bi) => say(ui, tr({ en: 'Khun Thong', th: 'ขุนทอง' }), esc(tr(b)));
-
-      // 1. Hello: your first word, said or tapped
-      sayLine(o.hello)();
-      await say(ui, o.name, line(o.hello), meaning(o.hello), sayLine(o.hello));
-      const wordHtml = learnTh ? thaiHtml(o.word.th, o.word.rom) : `${esc(o.word.en)} <small>(${esc(o.word.rom)})</small>`;
-      const wordText = learnTh ? o.word.th : o.word.en;
-      for (;;) {
-        const pick = await ask(
-          ui,
-          tr({ en: 'Khun Thong', th: 'ขุนทอง' }),
-          esc(tr({ en: 'Say hello back! Tap 🎤 and say it, or just tap the word.', th: 'ทักทายกลับสิ! กด 🎤 แล้วพูด หรือแตะที่คำก็ได้' })),
-          '',
-          [...(canListen() ? [`🎤 ${tr({ en: 'Say', th: 'พูด' })} ${wordHtml}`] : []), `👋 ${wordHtml}`],
-          () => speak(wordText, o.lang, 'f'),
-        );
-        if (pick === 0 && canListen()) {
-          ui.box.innerHTML = `<div class="arr-text">🎤 ${esc(tr({ en: 'Listening… say it now!', th: 'กำลังฟัง… พูดเลย!' }))}</div>`;
-          const r = await hear(wordText, o.lang);
-          if (r.stars >= 1) {
-            await say(ui, o.name, `${'⭐'.repeat(r.stars)} ${line(o.word)}!`, esc(tr({ en: 'Great accent!', th: 'สำเนียงดีมาก!' })));
-            break;
-          }
-          await thong({ en: "I didn't quite catch that. Let's try again, or just tap the word.", th: 'ยังไม่ได้ยินชัดเลย ลองอีกที หรือแตะที่คำก็ได้นะ' });
-          continue;
-        }
-        speak(wordText, o.lang, 'f');
-        break;
-      }
-      await thong({
-        en: `Your first word: ${o.word.en === 'hello' ? 'สวัสดี (sà-wàt-dii) means hello' : 'Hello'}! You'll collect many more in town.`,
-        th: 'คำแรกของคุณ: Hello แปลว่า สวัสดี! ในเมืองยังมีคำให้เก็บอีกเยอะเลย',
-      });
 
       // 2. Passport
       await officer(o.passport);
@@ -436,8 +466,7 @@ export function runArrival(): Promise<Profile> {
         drawPhoto(ui.panel, prof.look);
       };
       sayLine(o.name_)();
-      ui.box.innerHTML = `<div class="arr-who">${esc(o.name)}</div><div class="arr-text">${line(o.name_)} <button class="icon arr-listen">🔊</button></div><div class="arr-sub">${meaning(o.name_)}</div>`;
-      ui.box.querySelector('.arr-listen')!.addEventListener('click', sayLine(o.name_));
+      await show(ui, o.name, line(o.name_), meaning(o.name_), sayLine(o.name_));
       showPassport(`<label class="pp-field">${tr({ en: 'Your name (or nickname)', th: 'ชื่อ (หรือชื่อเล่น)' })}
         <input id="pp-name" maxlength="16" autocomplete="nickname" /></label>
         <button class="primary" id="pp-ok">${tr({ en: 'Write it in', th: 'เขียนลงไป' })} ✍️</button><p class="ob-err" id="pp-err"></p>`);
@@ -476,8 +505,7 @@ export function runArrival(): Promise<Profile> {
 
       // 5. Passport photo = make your character
       sayLine(o.photo)();
-      ui.box.innerHTML = `<div class="arr-who">${esc(o.name)}</div><div class="arr-text">${line(o.photo)} <button class="icon arr-listen">🔊</button></div><div class="arr-sub">${meaning(o.photo)}</div>`;
-      ui.box.querySelector('.arr-listen')!.addEventListener('click', sayLine(o.photo));
+      await show(ui, o.name, line(o.photo), meaning(o.photo), sayLine(o.photo));
       const sw = (k: keyof Look, n: number, colors?: string[]) =>
         `<div class="ob-pick"><div class="swatches">${Array.from({ length: n }, (_, i) =>
           colors ? `<button class="sw" data-k="${k}" data-v="${i}" style="background:${colors[i]}"></button>` : `<button class="sw num" data-k="${k}" data-v="${i}">${i + 1}</button>`,
@@ -502,15 +530,15 @@ export function runArrival(): Promise<Profile> {
         ui.panel.querySelector('#pp-snap')!.addEventListener('click', () => r());
       });
       stage.flash = 1;
+      sound.pop();
       ui.panel.classList.add('snap');
       setTimeout(() => ui.panel.classList.remove('snap'), 400);
       showPassport('');
 
       // 6. Where from
-      if (native === 'en') {
+      {
         sayLine(o.from)();
-        ui.box.innerHTML = `<div class="arr-who">${esc(o.name)}</div><div class="arr-text">${line(o.from)} <button class="icon arr-listen">🔊</button></div><div class="arr-sub">${meaning(o.from)}</div>`;
-        ui.box.querySelector('.arr-listen')!.addEventListener('click', sayLine(o.from));
+        await show(ui, o.name, line(o.from), meaning(o.from), sayLine(o.from));
         showPassport(`<label class="pp-field">${tr({ en: 'Country', th: 'ประเทศ' })}
           <select id="pp-country">${['', ...COUNTRIES].map((c) => `<option value="${c}">${c || '—'}</option>`).join('')}</select></label>
           <button class="primary" id="pp-ok">${tr({ en: 'Next', th: 'ต่อไป' })}</button>`);
@@ -535,20 +563,17 @@ export function runArrival(): Promise<Profile> {
       // 8. The entry stamp
       showPassport('', true);
       ui.panel.classList.add('stamped');
+      sound.chime();
       await officer(o.done);
       ui.panel.hidden = true;
       stage.go('hall');
       await thong({
-        en: "Your passport is ready! Tap me any time to see it. Let's go into town. I'll show you around one place at a time.",
-        th: 'หนังสือเดินทางพร้อมแล้ว! แตะฉันเมื่อไหร่ก็ดูได้นะ ไปเข้าเมืองกันเลย ฉันจะพาเที่ยวทีละที่',
+        en: "Stamped! Welcome to Sanuk Lands. Tap me any time to see your passport. Come on, the town's waiting!",
+        th: 'ประทับตราแล้ว! ยินดีต้อนรับสู่สนุกแลนด์ แตะฉันเมื่อไหร่ก็ดูพาสปอร์ตได้นะ ไปกันเถอะ เมืองรออยู่!',
       });
 
       startTour(); // the town opens one district at a time
-      stage.stop();
-      root.hidden = true;
-      root.className = '';
-      root.innerHTML = '';
-      resolve(prof);
+      finish(prof);
     })();
   });
 }

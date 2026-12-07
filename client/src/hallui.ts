@@ -361,7 +361,7 @@ function drawLadderBoard(cv: HTMLCanvasElement, v: LadView | undefined, size: nu
     if (STARS.includes(n)) c.fillStyle = '#fff3a6';
     c.fillRect(x - cell / 2, y - cell / 2, cell, cell);
     c.fillStyle = 'rgba(58,38,24,0.55)';
-    c.font = `${Math.max(7, cell * 0.24)}px Mali, sans-serif`;
+    c.font = `${Math.max(7, cell * 0.24)}px 'Chakra Petch', sans-serif`;
     c.fillText(String(n), x - cell / 2 + 2, y - cell / 2 + cell * 0.28);
     if (STARS.includes(n)) {
       c.font = `${cell * 0.42}px sans-serif`;

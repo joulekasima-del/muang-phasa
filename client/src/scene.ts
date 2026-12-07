@@ -79,7 +79,7 @@ class Avatar {
     this.sprite = scene.add.sprite(info.x, info.y, this.key, `${info.dir}_0`).setOrigin(0.5, 22 / 24);
     this.label = scene.add
       .text(info.x, info.y, Avatar.tag(info), {
-        fontFamily: 'Mali, sans-serif',
+        fontFamily: '"Chakra Petch", sans-serif',
         metrics: thaiMetrics(6),
         fontSize: '6px',
         color: isMe ? '#fff3b0' : '#ffffff',
@@ -204,7 +204,7 @@ class Avatar {
     this.bubbleTimer?.remove();
     this.bubble = scene.add
       .text(this.info.x, this.info.y - 28, text, {
-        fontFamily: 'Mali, sans-serif',
+        fontFamily: '"Chakra Petch", sans-serif',
         metrics: thaiMetrics(7),
         fontSize: '7px',
         color: '#3a2618',
@@ -315,7 +315,7 @@ export class WorldScene extends Phaser.Scene {
       if (r.travel === 'drive') continue;
       const label = this.add
         .text(r.door.x, r.door.y - (r.id === 'studylobby' ? 100 : r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : r.house ? 74 : 40), '', {
-          fontFamily: 'Mali, sans-serif',
+          fontFamily: '"Chakra Petch", sans-serif',
         metrics: thaiMetrics(6),
           fontSize: '6px',
           color: '#fff3b0',
@@ -889,7 +889,7 @@ export class WorldScene extends Phaser.Scene {
       const name = ZONE_NAMES[z.id];
       const label = this.add
         .text((tx + tw / 2) * TS, (ty + th / 2) * TS, `🔒\n${this.app.profile.native === 'th' ? name.th : name.en}`, {
-          fontFamily: 'Mali, sans-serif',
+          fontFamily: '"Chakra Petch", sans-serif',
           metrics: thaiMetrics(8),
           fontSize: '8px',
           color: '#6b5a48',

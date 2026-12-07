@@ -66,8 +66,8 @@ export function thaiHtml(text: string, rom?: string) {
 
 // ---------- Thai spacing rule ----------
 // Thai stacks up to three layers on a letter (vowel + tone mark above, vowel below):
-// in Mali, ที่นี่ reaches 1.35 em above the baseline and ปู่ 0.43 em below, while the
-// font's normal line box is only 1.3 em tall. So any element showing Thai gets the
+// in Chakra Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, while
+// the font's normal line box is only 1.3 em tall (Mali, the old font, went higher still). So any element showing Thai gets the
 // taller Thai line height (CSS: [data-th] / [lang='th'] → var(--lh-th)), whoever
 // rendered it. See docs/thai-text.md.
 
@@ -95,7 +95,7 @@ export function watchThaiSpacing() {
 }
 
 /** For Phaser text: fixed Thai-safe metrics (ascent 1.4 em, descent 0.45 em), so the
- *  stacked marks are never clipped, even if the text is made before Mali has loaded. */
+ *  stacked marks are never clipped, even if the text is made before the font has loaded. */
 export function thaiMetrics(px: number) {
   const ascent = Math.ceil(px * 1.4);
   const descent = Math.ceil(px * 0.45);

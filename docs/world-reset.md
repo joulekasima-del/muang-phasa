@@ -18,6 +18,24 @@ do next**. It's fun even when nobody else is online.
 | Night and day | **Day only**, with warm, natural light |
 | Small town | **Bigger world**: town + garden + road to the mountain and the beach |
 
+## Arrival, version 2 (December 2026)
+
+Sanuk Lands is an imaginary world that takes Thailand as its model for taste and vibe.
+It's bilingual, and **everyone is welcome**: there are no "Thai" and "visitor" lanes.
+
+- **Title page** (every visit): an illustrated lantern street, the logo, music, Start and Menu.
+- **Sky Ferry → arrival hall**: one welcome desk for everyone. **Khun Malee**, in chud
+  thai, greets you in both languages with a wai and a jasmine garland, then asks which
+  language you'd like to practise (a choice, not who you are). Passport: name, Mr. or
+  Ms., photo, where you're from (everyone), why you're visiting, then the stamp.
+- **Next: your own room.** After check-in you find your room at the inn. Only you can
+  enter it. It holds your **storage chest** (the things you collect and buy) and a
+  **wardrobe mirror** with a full character creator (skin, eyes, eyebrows, hair style
+  and colour, beard, outfit style and colour, a portrait, random, rotate).
+- **Then:** the new-style characters and art across the whole town.
+
+The older plan below is kept for reference.
+
 ## 1. Arrival: two portals, one world
 
 Everyone arrives on the **Sky Ferry**, a fantasy airship that docks at the

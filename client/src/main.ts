@@ -20,8 +20,13 @@ async function start() {
 
   let profile = loadProfile();
   const settings = loadSettings();
-  if (!profile) {
-    profile = await runArrival(); // the Sky Ferry and immigration
+  // the music starts on the title screen, so the sound is made first
+  const sound = new Sound();
+  sound.setMusic(settings.music, settings.musicVol);
+  sound.setSfx(settings.sfx);
+  const isNew = !profile;
+  profile = await runArrival(sound, profile); // the title screen; for new players also the Sky Ferry and check-in
+  if (isNew) {
     saveProfile(profile);
     settings.uiLang = profile.native;
     saveSettings(settings);
@@ -40,7 +45,7 @@ async function start() {
     learning: profile.native === 'th' ? 'en' : 'th',
     net,
     voice: new Voice(net),
-    sound: new Sound(),
+    sound,
     joy: { x: 0, y: 0 },
     modalOpen: false,
     nameOf: () => '?',
@@ -54,8 +59,6 @@ async function start() {
     travel: () => {},
     isNight: () => false,
   };
-  app.sound.setMusic(settings.music, settings.musicVol);
-  app.sound.setSfx(settings.sfx);
   initUI(app);
 
   const game = new Phaser.Game({
