@@ -19,4 +19,4 @@ binding = "AI"
 # The platform owner(s): player ids that can approve teachers in the Study Center
 # (find yours in the Study Center → How it works). Comma separated.
 [vars]
-ADMINS = ""
+ADMINS = "7d8b34c1c77b2bf1"
