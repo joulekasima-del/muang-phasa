@@ -357,6 +357,81 @@ export const TOWN_SPRITES: Record<string, [number, number, Painter]> = {
       for (let x = 8; x < 40; x += 8) rect(c, x, 30, 4, 3, '#c9483b');
     },
   ],
+  // The Study Center: a two-storey schoolhouse with a Thai roof, big windows and a clock
+  studycenter: [
+    112,
+    88,
+    (c) => {
+      oval(c, 56, 85, 54, 3, 'rgba(40,25,10,0.25)');
+      rect(c, 6, 34, 100, 50, '#f4ead2');
+      rect(c, 6, 34, 100, 2, '#5b3a29');
+      rect(c, 6, 58, 100, 2, '#c9b896');
+      for (const x of [6, 104]) rect(c, x, 34, 2, 50, '#5b3a29');
+      // windows, two rows
+      for (const y of [40, 63])
+        for (const x of [12, 28, 72, 88]) {
+          rect(c, x, y, 12, 12, '#5b3a29');
+          rect(c, x + 1, y + 1, 10, 10, '#9fd0e8');
+          rect(c, x + 1, y + 1, 10, 3, '#c9e6f4');
+          rect(c, x + 6, y + 1, 1, 10, '#5b3a29');
+        }
+      // the big door and steps
+      rect(c, 44, 60, 24, 24, '#5b3a29');
+      rect(c, 46, 62, 9, 22, '#8a5a35');
+      rect(c, 57, 62, 9, 22, '#8a5a35');
+      rect(c, 54, 72, 1, 3, '#f2c14e');
+      rect(c, 57, 72, 1, 3, '#f2c14e');
+      rect(c, 40, 84, 32, 3, '#bdb7ad');
+      // sign board over the door
+      rect(c, 36, 44, 40, 12, '#2f6fb0');
+      rect(c, 37, 45, 38, 10, '#4f86c6');
+      for (let i = 0; i < 5; i++) rect(c, 40 + i * 7, 48, 5, 4, '#fdf6e3');
+      // Thai roof in two tiers, gold finials, and a clock in the gable
+      for (let y = 0; y < 18; y++) rect(c, 56 - (20 + y * 2.6), y + 16, 40 + y * 5.2, 1, y % 3 === 2 ? '#1f5f8f' : '#2f6fb0');
+      for (let y = 0; y < 12; y++) rect(c, 56 - (10 + y * 1.6), y + 4, 20 + y * 3.2, 1, y % 3 === 2 ? '#1f5f8f' : '#2f6fb0');
+      rect(c, 0, 33, 112, 3, '#1f5f8f');
+      rect(c, 54, 0, 4, 5, '#f2c14e');
+      rect(c, 2, 28, 3, 6, '#f2c14e');
+      rect(c, 107, 28, 3, 6, '#f2c14e');
+      disc(c, 56, 24, 5, '#fdf6e3');
+      rect(c, 56, 21, 1, 4, '#3a2618');
+      rect(c, 56, 24, 3, 1, '#3a2618');
+      // flower pots by the door
+      for (const x of [36, 72]) {
+        rect(c, x, 78, 6, 6, '#c0663e');
+        disc(c, x + 3, 76, 3, '#6aa84f');
+        rect(c, x + 2, 74, 2, 2, '#f48fb1');
+      }
+    },
+  ],
+  // A classroom door on the lobby's back wall, with a little name plate
+  classdoor: [
+    24,
+    30,
+    (c) => {
+      rect(c, 2, 4, 20, 26, '#5b3a29');
+      rect(c, 4, 6, 16, 24, '#a8744c');
+      rect(c, 6, 9, 12, 7, '#9fd0e8');
+      rect(c, 17, 20, 2, 2, '#f2c14e');
+      rect(c, 0, 0, 24, 5, '#2f6fb0');
+    },
+  ],
+  // The reception counter
+  reception: [
+    64,
+    26,
+    (c) => {
+      rect(c, 0, 8, 64, 18, '#2f6fb0');
+      rect(c, 0, 8, 64, 3, '#4f86c6');
+      for (let x = 6; x < 64; x += 12) rect(c, x, 13, 1, 12, '#1f5f8f');
+      rect(c, 6, 2, 10, 7, '#fdf6e3'); // papers
+      rect(c, 7, 4, 8, 1, '#5b3a29');
+      disc(c, 50, 5, 3, '#6aa84f'); // a plant
+      rect(c, 48, 6, 5, 3, '#c0663e');
+      rect(c, 26, 4, 8, 5, '#3a3a3a'); // a little bell
+      rect(c, 29, 2, 2, 2, '#f2c14e');
+    },
+  ],
   // A building site for the Study Center: fence, crates and a board
   buildsite: [
     64,

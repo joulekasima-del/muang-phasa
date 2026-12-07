@@ -24,10 +24,17 @@ export interface Word {
 }
 
 /** The districts in the order they open (the dock and the plaza are open from the start). */
-export const DISTRICTS: ZoneId[] = ['gateway', 'plaza', 'market', 'garden', 'thaigarden', 'beach', 'mountain', 'tea', 'houses', 'chess', 'ramen', 'canal', 'study'];
+export const DISTRICTS: ZoneId[] = ['study', 'gateway', 'plaza', 'market', 'garden', 'thaigarden', 'beach', 'mountain', 'tea', 'houses', 'chess', 'ramen', 'canal'];
 
 /** Rooms and halls belong to the district their door is in. */
 export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
+  studylobby: 'study',
+  classA: 'study',
+  classB: 'study',
+  priv1: 'study',
+  priv2: 'study',
+  priv3: 'study',
+  priv4: 'study',
   // (the regions are their own districts)
   boardgames: 'chess',
   karaoke: 'houses',
@@ -167,9 +174,9 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('mountain', 'view', 'วิว', 'wiw', 'view', '🔭', { on: 'binoculars' }),
   ],
   study: [
-    w('study', 'school', 'โรงเรียน', 'rohng-rian', 'school', '🏫', { on: 'buildsite' }),
-    w('study', 'teacher', 'ครู', 'kruu', 'teacher', '🧑‍🏫', { on: 'buildsite' }),
-    w('study', 'learn', 'เรียน', 'rian', 'to study', '📚', { on: 'buildsite' }),
+    w('study', 'school', 'โรงเรียน', 'rohng-rian', 'school', '🏫', { on: 'studycenter' }),
+    w('study', 'teacher', 'ครู', 'kruu', 'teacher', '🧑‍🏫', { npc: 'ploy' }),
+    w('study', 'learn', 'เรียน', 'rian', 'to study', '📚', { on: 'reception' }),
   ],
 };
 
@@ -206,7 +213,7 @@ const save = () => {
 
 /** A brand-new player starts the tour: only the Sky Ferry dock and the plaza are open. */
 export function startTour() {
-  st = { got: st.got, open: ['gateway', 'plaza'], met: [] };
+  st = { got: st.got, open: ['study', 'gateway', 'plaza'], met: [] }; // the Study Center is open from day one
   save();
 }
 export const touring = () => !!st.open && st.open.length < DISTRICTS.length;

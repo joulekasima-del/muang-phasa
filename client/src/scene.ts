@@ -2,7 +2,7 @@
 
 import Phaser from 'phaser';
 import { thaiMetrics } from './thai';
-import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, type Word } from './words';
+import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
 import { VISITORS, VISITOR_SPOTS } from './visitors';
@@ -10,6 +10,7 @@ import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
+import { setStudy, studyError, classroomGate } from './study';
 import { RIDES } from './regionart';
 import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
@@ -312,7 +313,7 @@ export class WorldScene extends Phaser.Scene {
     for (const r of ROOMS) {
       if (r.travel === 'drive') continue;
       const label = this.add
-        .text(r.door.x, r.door.y - (r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : 74), '', {
+        .text(r.door.x, r.door.y - (r.id === 'studylobby' ? 100 : r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : r.house ? 74 : 40), '', {
           fontFamily: 'Mali, sans-serif',
         metrics: thaiMetrics(6),
           fontSize: '6px',
@@ -541,6 +542,8 @@ export class WorldScene extends Phaser.Scene {
       bus.emit('meta', m.table);
     });
     net.on('kara', (m) => setKara(m.s, m.now));
+    net.on('study', (m) => setStudy(m.s));
+    net.on('studyErr', (m) => studyError(m.e));
     // you got the mic: step up onto the stage
     bus.on('toStage', () => {
       const r = ROOMS.find((x) => x.id === 'karaoke')!;
@@ -721,6 +724,11 @@ export class WorldScene extends Phaser.Scene {
       bus.emit('districtLocked', room.id);
       return;
     }
+    const gate = classroomGate(room.id);
+    if (!gate.ok) {
+      bus.emit('classLocked', gate.cls);
+      return;
+    }
     if (this.peopleIn(room) >= room.capacity) {
       bus.emit('toast', 'roomFull');
       return;
@@ -784,7 +792,7 @@ export class WorldScene extends Phaser.Scene {
     for (const r of ROOMS) {
       let n = this.peopleIn(r);
       if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id) n++;
-      const text = `${r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : '🏮'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
+      const text = `${r.id === 'studylobby' ? '🎓' : r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : r.house ? '🏮' : '📚'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
       const label = this.houseLabels.get(r.id);
       if (label && label.text !== text) label.setText(text);
     }
@@ -825,7 +833,7 @@ export class WorldScene extends Phaser.Scene {
   private setupWords() {
     const w = this.world;
     for (const [zone, list] of Object.entries(WORDS) as [ZoneId, Word[]][]) {
-      const decos = this.decoImgs.filter((d) => zoneAt(d.x, d.y - 4) === zone);
+      const decos = this.decoImgs.filter((d) => districtOf(zoneAt(d.x, d.y - 4)) === zone);
       for (const word of list) {
         if (word.vendor) continue; // a shopkeeper's things: one ✨ over the shopkeeper (below)
         let at: { x: number; y: number; top: number } | null = null;

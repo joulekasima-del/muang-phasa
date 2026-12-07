@@ -68,6 +68,7 @@ export type ClientMsg =
   | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'thanks'; to: string } // thank someone after a conversation
   | ({ t: 'kara' } & KaraAction) // the Karaoke Hall's mic, queue and song
+  | ({ t: 'study' } & StudyAction) // the Study Center
   | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
   | PlayMsg;
 
@@ -103,6 +104,44 @@ export interface KaraState {
 }
 export type KaraAction = { action: 'mic' | 'drop' | 'unqueue' | 'stop' } | { action: 'play'; video: { id: string; title: string } };
 
+/** The Study Center: teachers (approved by the owner), their classes and who booked them. */
+export type StudyRoomId = 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
+export interface Teacher {
+  pid: string;
+  name: string;
+  bio: string;
+  /** what they teach: Thai to English speakers, English to Thai speakers, or both */
+  teaches: 'th' | 'en' | 'both';
+  status: 'pending' | 'approved';
+}
+export interface StudyClass {
+  id: string;
+  teacher: string; // teacher pid
+  teacherName: string;
+  title: string;
+  lang: 'th' | 'en'; // the language taught
+  kind: 'group' | 'private';
+  start: number; // ms (UTC)
+  minutes: number;
+  seats: number;
+  price: number; // THB per student (payments come later)
+  room: StudyRoomId;
+  booked: { pid: string; name: string }[];
+}
+export interface StudyState {
+  teachers: Teacher[]; // approved ones (owners also see pending applications)
+  classes: StudyClass[];
+  boards: Partial<Record<StudyRoomId, string>>;
+  owner: boolean; // is the receiver the platform owner?
+  me?: Teacher | null; // the receiver's own teacher profile
+}
+export type StudyAction =
+  | { action: 'apply'; bio: string; teaches: Teacher['teaches'] }
+  | { action: 'approve' | 'reject'; pid: string }
+  | { action: 'create'; title: string; lang: 'th' | 'en'; kind: 'group' | 'private'; start: number; minutes: number; seats: number; price: number }
+  | { action: 'remove' | 'book' | 'unbook'; id: string }
+  | { action: 'board'; room: StudyRoomId; text: string };
+
 export type ServerMsg =
   | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; now?: number }
   | { t: 'add'; p: PlayerInfo }
@@ -120,6 +159,8 @@ export type ServerMsg =
   | { t: 'look'; id: string; look: Look }
   | { t: 'thanks'; from: string; name: string }
   | { t: 'kara'; s: KaraState; now: number }
+  | { t: 'study'; s: StudyState }
+  | { t: 'studyErr'; e: 'full' | 'noroom' | 'time' | 'notteacher' | 'limit' }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
   | { t: 'full' };

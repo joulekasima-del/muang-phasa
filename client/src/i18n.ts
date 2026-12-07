@@ -24,6 +24,7 @@ const S = {
   drawCard: { en: 'Conversation card', th: 'การ์ดชวนคุย' },
   levelWord: { en: 'Level', th: 'เลเวล' },
   sayIt: { en: 'Say it', th: 'พูดเลย' },
+  actClasses: { en: 'Classes', th: 'คลาสเรียน' },
   actPick: { en: 'Pick', th: 'เก็บ' },
   actFish: { en: 'Fish', th: 'ตกปลา' },
   actPhoto: { en: 'Photo', th: 'ถ่ายรูป' },

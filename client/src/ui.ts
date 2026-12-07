@@ -31,6 +31,7 @@ import { VENDORS, isVendor, type VendorId } from './vendors';
 import { initSolo, openHarvest, openPhotos, onThing } from './solo';
 import { runRoadTrip } from './roadtrip';
 import { initKaraoke } from './karaoke';
+import { initStudy, openStudy } from './study';
 import { RIDES } from './regionart';
 import { buy, owns } from './rewards';
 import type { Thing } from './map';
@@ -631,6 +632,7 @@ function openNpc(id: NpcId) {
   if (isVendor(id)) return openVendor(id);
   if (id === 'mon') return openHarvest();
   if (id === 'pong') return openPhotos();
+  if (id === 'ploy') return openStudy('classes');
   const d: Dialog = DIALOGS[id as keyof typeof DIALOGS][app.learning];
   let step = 0;
   let feedback = '';
@@ -1599,7 +1601,11 @@ export function initUI(a: App) {
   bus.on('wordTap', (w: Word) => openWordCard(w));
   initSolo({ app, openModal, toast: (h, ms) => toast(h, ms), wordCard: (w) => openWordCard(w) });
   initKaraoke(app, openModal);
-  bus.on('thing', (t: Thing) => onThing(t));
+  bus.on('thing', (t: Thing) => (t.act === 'classes' ? openStudy('classes') : onThing(t)));
+  initStudy(app, openModal, (h, ms, b) => toast(h, ms, b));
+  bus.on('classLocked', (c: { title: string; teacherName: string } | undefined) =>
+    toast(`🚪 ${trn({ en: 'A class is on in this room right now', th: 'ห้องนี้มีคลาสเรียนอยู่ตอนนี้' })}${c ? `: <b>${esc(c.title)}</b> (${esc(c.teacherName)})` : ''}.<br/><small>${trn({ en: 'Only booked students can go in. Book a class at reception!', th: 'เฉพาะนักเรียนที่จองไว้เข้าได้ จองคลาสได้ที่ประชาสัมพันธ์!' })}</small>`, 5000),
+  );
   bus.on('districtOpen', (z: ZoneId) => {
     app.sound.chime();
     toast(

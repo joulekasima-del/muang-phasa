@@ -3,7 +3,7 @@
 
 import type { App, MapInfo } from './app';
 import { TILE, TS } from './art';
-import { OUT_W, MAP_H, ZONES, ROOMS, type ZoneId, type RoomId } from './map';
+import { OUT_W, MAP_H, ZONES, ROOMS, STUDY_DOOR, isStudyRoom, type ZoneId, type RoomId } from './map';
 import { ZONE_NAMES } from './content';
 import { hasStamp } from './collection';
 import { t, bi, getUiLang } from './i18n';
@@ -49,7 +49,6 @@ const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
   canal: [24, 37.5],
   houses: [33, 8.5],
   market: [47, 19],
-  study: [58, 29],
 };
 
 // Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
@@ -69,7 +68,7 @@ const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
 function places(info: MapInfo): Place[] {
   const out: Place[] = [];
   for (const z of ZONES) {
-    if (z.id === 'chess') continue; // the Board Game Sala's own label (its door) covers its courtyard
+    if (z.id === 'chess' || z.id === 'study') continue; // these places are labelled at their door
     const [x, y, w, h] = z.rect;
     const go = GO_AT[z.id];
     const at = LABEL_AT[z.id];
@@ -163,6 +162,16 @@ function drawStatic(info: MapInfo, s: number, dpr: number) {
         c.fillStyle = { nightstall_moo: '#c9483b', nightstall_roti: '#2f8f83', cart_somtam: '#6aa84f', cart_fruit: '#f2c14e', winstand: '#e8834a' }[d.key]!;
         c.fillRect(x - s * 1.3, y - s * 2, s * 2.6, s * 1.4);
         break;
+      case 'studycenter':
+        c.fillStyle = '#f4ead2';
+        c.fillRect(x - s * 3, y - s * 3.2, s * 6, s * 3);
+        c.fillStyle = '#2f6fb0';
+        c.beginPath();
+        c.moveTo(x - s * 3.5, y - s * 3);
+        c.lineTo(x, y - s * 5.2);
+        c.lineTo(x + s * 3.5, y - s * 3);
+        c.fill();
+        break;
       case 'buildsite':
         c.fillStyle = '#c08552';
         c.fillRect(x - s * 2, y - s * 1.5, s * 4, s * 1.2);
@@ -219,9 +228,11 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
       <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}${hasStamp(p.id) ? ' 🏅' : ''}</span><small lang="${other}">${esc(name[other])}</small></button>`;
   };
   const REGION_ICON: Record<string, string> = { thaigarden: '🥬', beach: '🏖️', mountain: '⛰️' };
-  const rooms = ROOMS.map(
+  const rooms = ROOMS.filter((r) => r.house !== '' || r.mode === 'region').map(
     (r) =>
-      r.mode === 'region'
+      r.id === 'studylobby'
+        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 6.4}px"><span>🎓 ${esc(bi(ZONE_NAMES.study))}</span><small lang="${other}">${esc(ZONE_NAMES.study[other])}</small></button>`
+        : r.mode === 'region'
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x) - (r.id === 'beach' ? s * 4 : 0)}px;top:${P(r.door.y) + s * (r.id === 'thaigarden' ? 1.6 : r.id === 'beach' ? 3 : -3)}px"><span>${REGION_ICON[r.id]} ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
         : r.mode === 'hall'
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 5.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
@@ -273,7 +284,7 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
   const infoBox = body.querySelector<HTMLElement>('.wm-info')!;
 
   // Someone inside a Lantern House is shown at that house's door.
-  const doorOf = (room: RoomId | null) => ROOMS.find((r) => r.id === room)?.door;
+  const doorOf = (room: RoomId | null) => (room === 'studylobby' || isStudyRoom(room) ? STUDY_DOOR : ROOMS.find((r) => r.id === room)?.door);
   const where = (p: { x: number; y: number; room: RoomId | null }) => {
     const d = doorOf(p.room);
     return d ? { x: d.x, y: d.y - 20 } : p;

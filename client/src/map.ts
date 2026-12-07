@@ -10,7 +10,8 @@ export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far o
 export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mountain) sit below the rooms
 
 export type RegionId = 'thaigarden' | 'beach' | 'mountain';
-export type RoomId = 'karaoke' | 'lounge' | 'boardgames' | RegionId;
+export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
+export type RoomId = 'karaoke' | 'lounge' | 'boardgames' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
 export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
 
@@ -92,6 +93,37 @@ for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_
   });
 }
 export const isRegion = (r: Room | null | undefined) => r?.mode === 'region';
+
+// The Study Center: a lobby (door by the Sky Ferry dock) with doors to two group
+// classrooms and four private rooms. Teachers rent them for classes.
+export const STUDY_DOOR = { x: 64 * 16 + 8, y: 34 * 16 + 10 };
+{
+  const L = { rx: 176, ry: 2, w: 30, h: 16 };
+  ROOMS.push({
+    id: 'studylobby',
+    ...L,
+    door: STUDY_DOOR,
+    inside: { x: (L.rx + L.w / 2) * 16, y: (L.ry + L.h - 2) * 16 + 10 },
+    exit: { x: (L.rx + L.w / 2) * 16, y: (L.ry + L.h - 2) * 16 + 10 },
+    house: 'studycenter',
+    mode: 'hall',
+    capacity: 40,
+  });
+  const rooms: [StudyRoom, number, number, number, number, number][] = [
+    // id, rx, ry, w, h, door tile in the lobby's back wall
+    ['classA', 210, 2, 14, 10, 5],
+    ['classB', 226, 2, 14, 10, 10],
+    ['priv1', 242, 2, 9, 8, 16],
+    ['priv2', 252, 2, 9, 8, 19],
+    ['priv3', 242, 12, 9, 8, 22],
+    ['priv4', 252, 12, 9, 8, 25],
+  ];
+  for (const [id, rx, ry, w, h, dt] of rooms) {
+    const inside = { x: (rx + Math.floor(w / 2)) * 16 + 8, y: (ry + h - 2) * 16 + 10 };
+    ROOMS.push({ id, rx, ry, w, h, door: { x: (L.rx + dt) * 16 + 8, y: (L.ry + 2) * 16 + 10 }, inside, exit: inside, house: '', mode: 'room', capacity: id.startsWith('class') ? 13 : 2 });
+  }
+}
+export const isStudyRoom = (id: string | null | undefined): id is Exclude<StudyRoom, 'studylobby'> => !!id && /^(class[AB]|priv[1-4])$/.test(id);
 ROOMS.find((r) => r.id === 'karaoke')!.capacity = 16; // the Karaoke Hall: room for an audience
 
 export function roomAt(px: number, py: number): Room | null {
@@ -134,7 +166,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -165,7 +197,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish';
+  act: 'pick' | 'photo' | 'fish' | 'classes';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -225,6 +257,7 @@ export function buildWorld(): World {
   };
 
   const decos: Deco[] = [];
+  const things: Thing[] = [];
   const tables: Table[] = [];
   const signs: Sign[] = [];
   const npcs: Npc[] = [];
@@ -344,7 +377,31 @@ export function buildWorld(): World {
       block(rx + tx, ry + ty);
     };
 
-    if (r.id === 'karaoke') {
+    if (r.id === 'studylobby') {
+      // classroom doors along the back wall, the reception desk, the class board, plants
+      for (const other of ROOMS) if (isStudyRoom(other.id)) decos.push({ key: 'classdoor', x: other.door.x, y: Y(2) - 2, depth: -2 });
+      decos.push({ key: 'reception', x: X(8), y: Y(11) - 1 });
+      block(rx + 6, ry + 10, 4, 1);
+      npcs.push({ id: 'ploy', x: X(8), y: Y(10) - 2, ix: X(8), iy: Y(12) + 4, dir: 0, look: { skin: 1, hair: 3, hairColor: 0, outfit: 1, acc: 3 } });
+      decos.push({ key: 'lobbyboard', x: X(21) + 8, y: Y(11) });
+      block(rx + 21, ry + 10);
+      things.push({ id: 'classes.board', x: X(21) + 8, y: Y(11) + 10, act: 'classes', word: 'study.learn' });
+      thing('pot', 1, 3);
+      thing('pot', 28, 3);
+      thing('pot', 1, 13);
+      thing('pot', 28, 13);
+      lowTable(14, 12);
+    } else if (r.id === 'classA' || r.id === 'classB') {
+      wall('whiteboard', 7);
+      desk(7, 3, true);
+      for (const ty of [5, 7]) for (const tx of [2, 5, 8, 11]) desk(tx, ty);
+      thing('pot', 1, 3);
+      thing('pot', 12, 3);
+    } else if (r.id.startsWith('priv')) {
+      wall('whiteboard', 4.5);
+      roundTable(4, 4, 'chair');
+      thing('pot', 1, 3);
+    } else if (r.id === 'karaoke') {
       fill(rx + 4, ry + 2, 7, 3, TILE.CARPET);
       wall('tvscreen', 7, -2);
       wall('hanglantern', 2.5);
@@ -405,7 +462,6 @@ export function buildWorld(): World {
       thing('pot', 1, 17);
       thing('pot', 28, 17);
     }
-    void desk;
   }
 
   // The town: the Sky Ferry dock in the south, the Spirit Tree Plaza in the middle, the long
@@ -586,9 +642,11 @@ export function buildWorld(): World {
   roundTable('ramen', 2, 53, 34);
   sign('ramen', 45, 27);
 
-  // --- The Study Center site (south-east): teachers will rent rooms here (later update)
-  decos.push({ key: 'buildsite', x: cx(64), y: bottom(33) });
-  block(60, 31, 8, 3);
+  // --- The Study Center (south-east, by the dock): teachers rent its classrooms
+  decos.push({ key: 'studycenter', x: cx(64), y: bottom(33) + 4 });
+  block(61, 29, 7, 5);
+  fill(62, 34, 5, 2, TILE.STONE);
+  for (const r of ROOMS) if (r.id === 'studylobby' || isStudyRoom(r.id)) buildRoom(r);
 
   // --- Street lanterns at corners and crossings
   [
@@ -645,7 +703,6 @@ export function buildWorld(): World {
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (ground[j]?.[i] === TILE.GRASS || ground[j]?.[i] === TILE.GRASS2) ground[j][i] = TILE.FLOWERS;
 
   // ---------- Regions outside town ----------
-  const things: Thing[] = [];
   const R = (id: RegionId) => ROOMS.find((r) => r.id === id)!;
   /** Opens a region: ground everywhere, a ring of trees (or rocks) to close it in. */
   const openRegion = (r: Room, base: number, edge: 'tree' | 'boulder') => {

@@ -3,7 +3,7 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
-import type { ChessState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg } from '../../shared/protocol';
+import type { ChessState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
 import { ckNew, ckApply, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
 export interface Env {
@@ -11,6 +11,8 @@ export interface Env {
   AI: Ai;
   /** YouTube Data API key (free), set with `npx wrangler secret put YT_KEY`. Optional. */
   YT_KEY?: string;
+  /** Player ids (pid) of the platform owner(s), comma separated (wrangler.toml [vars]). */
+  ADMINS?: string;
 }
 
 /** Karaoke song search: YouTube videos for "<q> karaoke", cached for a day (the free quota is small). */
@@ -146,7 +148,10 @@ function viewOf(p: StoredPlay, seat = -1): PlayState {
 export class World implements DurableObject {
   private lastEmote = new Map<string, number>();
 
-  constructor(private ctx: DurableObjectState, _env: Env) {
+  constructor(
+    private ctx: DurableObjectState,
+    private env: Env,
+  ) {
     // Keep-alive pings are answered without waking the object (saves free quota).
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
@@ -291,6 +296,7 @@ export class World implements DurableObject {
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));
       this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays(), kara: await this.getKara(), now: Date.now() });
+      this.send(ws, { t: 'study', s: await this.studyView(a) });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
       return;
     }
@@ -360,6 +366,10 @@ export class World implements DurableObject {
       }
       case 'kara': {
         await this.onKara(a, m);
+        return;
+      }
+      case 'study': {
+        await this.onStudy(ws, a, m);
         return;
       }
       case 'thanks': {
@@ -650,6 +660,127 @@ export class World implements DurableObject {
 
   async webSocketError(ws: WebSocket) {
     this.leave(ws);
+  }
+
+  // ---------- Study Center ----------
+  // Teachers apply, the owner approves them, they post classes; students book seats.
+  // Payments come later: prices are shown, booking is free for now.
+
+  private isOwner(a: Att) {
+    return (this.env.ADMINS ?? '')
+      .split(',')
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .includes(a.pid ?? '');
+  }
+  private async studyData() {
+    const teachers = (await this.ctx.storage.get<Teacher[]>('teachers')) ?? [];
+    // classes that ended more than a day ago are cleared away
+    const classes = ((await this.ctx.storage.get<StudyClass[]>('classes')) ?? []).filter((c) => c.start + c.minutes * 60000 > Date.now() - 86400000);
+    const boards = (await this.ctx.storage.get<StudyState['boards']>('boards')) ?? {};
+    return { teachers, classes, boards };
+  }
+  private async studyView(a: Att): Promise<StudyState> {
+    const d = await this.studyData();
+    const owner = this.isOwner(a);
+    return {
+      teachers: d.teachers.filter((t) => t.status === 'approved' || owner),
+      classes: d.classes,
+      boards: d.boards,
+      owner,
+      me: d.teachers.find((t) => t.pid === a.pid) ?? null,
+    };
+  }
+  /** Everyone gets their own view (owners see applications; each sees their own profile). */
+  private async studySendAll() {
+    for (const { ws, a } of this.players()) if (a.joined) this.send(ws, { t: 'study', s: await this.studyView(a) });
+  }
+  private async onStudy(ws: WebSocket, a: Att, m: Extract<ClientMsg, { t: 'study' }>) {
+    const d = await this.studyData();
+    const pid = a.pid ?? a.id;
+    const err = (e: 'full' | 'noroom' | 'time' | 'notteacher' | 'limit') => this.send(ws, { t: 'studyErr', e });
+    const me = d.teachers.find((t) => t.pid === pid);
+    switch (m.action) {
+      case 'apply': {
+        const t: Teacher = { pid, name: a.name, bio: String(m.bio ?? '').slice(0, 300), teaches: m.teaches === 'th' || m.teaches === 'en' ? m.teaches : 'both', status: me?.status === 'approved' ? 'approved' : 'pending' };
+        d.teachers = [...d.teachers.filter((x) => x.pid !== pid), t].slice(-200);
+        await this.ctx.storage.put('teachers', d.teachers);
+        break;
+      }
+      case 'approve':
+      case 'reject': {
+        if (!this.isOwner(a)) return;
+        if (m.action === 'approve') d.teachers = d.teachers.map((t) => (t.pid === m.pid ? { ...t, status: 'approved' } : t));
+        else {
+          d.teachers = d.teachers.filter((t) => t.pid !== m.pid);
+          d.classes = d.classes.filter((c) => c.teacher !== m.pid);
+          await this.ctx.storage.put('classes', d.classes);
+        }
+        await this.ctx.storage.put('teachers', d.teachers);
+        break;
+      }
+      case 'create': {
+        if (me?.status !== 'approved') return err('notteacher');
+        const start = Number(m.start);
+        const minutes = [30, 45, 60, 90].includes(Number(m.minutes)) ? Number(m.minutes) : 60;
+        if (!(start > Date.now() - 60000 && start < Date.now() + 60 * 86400000)) return err('time');
+        if (d.classes.filter((c) => c.teacher === pid && c.start + c.minutes * 60000 > Date.now()).length >= 20) return err('limit');
+        const kind = m.kind === 'private' ? 'private' : 'group';
+        const rooms: StudyRoomId[] = kind === 'group' ? ['classA', 'classB'] : ['priv1', 'priv2', 'priv3', 'priv4'];
+        const end = start + minutes * 60000;
+        const room = rooms.find((r) => !d.classes.some((c) => c.room === r && c.start < end + 10 * 60000 && start < c.start + c.minutes * 60000 + 10 * 60000));
+        if (!room) return err('noroom');
+        const c: StudyClass = {
+          id: crypto.randomUUID().slice(0, 8),
+          teacher: pid,
+          teacherName: a.name,
+          title: String(m.title ?? '').slice(0, 60) || 'Class',
+          lang: m.lang === 'en' ? 'en' : 'th',
+          kind,
+          start,
+          minutes,
+          seats: kind === 'private' ? 1 : int(m.seats, 2, 12),
+          price: int(m.price, 0, 5000),
+          room,
+          booked: [],
+        };
+        d.classes = [...d.classes, c].sort((x, y) => x.start - y.start);
+        await this.ctx.storage.put('classes', d.classes);
+        break;
+      }
+      case 'remove': {
+        const c = d.classes.find((x) => x.id === m.id);
+        if (!c || (c.teacher !== pid && !this.isOwner(a))) return;
+        d.classes = d.classes.filter((x) => x.id !== m.id);
+        await this.ctx.storage.put('classes', d.classes);
+        break;
+      }
+      case 'book':
+      case 'unbook': {
+        const c = d.classes.find((x) => x.id === m.id);
+        if (!c || c.teacher === pid) return;
+        if (m.action === 'book') {
+          if (c.booked.some((b) => b.pid === pid)) return;
+          if (c.booked.length >= c.seats) return err('full');
+          if (c.start + c.minutes * 60000 < Date.now()) return err('time');
+          c.booked.push({ pid, name: a.name });
+        } else c.booked = c.booked.filter((b) => b.pid !== pid);
+        await this.ctx.storage.put('classes', d.classes);
+        break;
+      }
+      case 'board': {
+        // the teacher of the class in that room right now (or the owner) writes on its whiteboard
+        const now = Date.now();
+        const live = d.classes.find((c) => c.room === m.room && c.start - 15 * 60000 < now && now < c.start + c.minutes * 60000);
+        if (!live || (live.teacher !== pid && !this.isOwner(a))) return;
+        d.boards[m.room] = String(m.text ?? '').slice(0, 600);
+        await this.ctx.storage.put('boards', d.boards);
+        break;
+      }
+      default:
+        return;
+    }
+    await this.studySendAll();
   }
 
   // ---------- Karaoke Hall ----------
