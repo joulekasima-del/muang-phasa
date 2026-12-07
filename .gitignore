@@ -8,3 +8,6 @@ dist/
 .venv/
 scripts/.audio-list.json
 client/public/voice-samples/
+voice-lab/samples/
+voice-lab/out/
+voice-lab/drafts/

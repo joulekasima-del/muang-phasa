@@ -7,15 +7,24 @@ import { audioKey, spoken, type VoiceG } from './audiokey';
 import { bus } from './app';
 
 const BASE = `${import.meta.env.BASE_URL}audio/`;
-/** Recording key → file. Gemini clips (.m4a) win over Microsoft ones (.mp3). */
+/**
+ * Recording key → file. The best voice wins: your own recording (.me.m4a), then a clone
+ * of your voice you kept (.clone.m4a), both made in voice-lab/; then Gemini (.m4a);
+ * then Microsoft (.mp3).
+ */
+const RANK: Record<string, number> = { '.me.m4a': 4, '.clone.m4a': 3, '.m4a': 2, '.mp3': 1 };
 const recorded = new Map<string, string>();
+const rankOf = new Map<string, number>();
 const ready = fetch(`${BASE}manifest.json`)
   .then((r) => (r.ok ? r.json() : []))
   .then((files: string[]) => {
     for (const f of files) {
-      const m = f.match(/^(.+)\.(mp3|m4a)$/);
-      const [key, file] = m ? [m[1], f] : [f, `${f}.mp3`];
-      if (!recorded.has(key) || file.endsWith('.m4a')) recorded.set(key, file);
+      const m = f.match(/^(.+?)(\.me\.m4a|\.clone\.m4a|\.m4a|\.mp3)$/);
+      const [key, file, rank] = m ? [m[1], f, RANK[m[2]]] : [f, `${f}.mp3`, 1];
+      if (rank > (rankOf.get(key) ?? 0)) {
+        recorded.set(key, file);
+        rankOf.set(key, rank);
+      }
     }
   })
   .catch(() => {});

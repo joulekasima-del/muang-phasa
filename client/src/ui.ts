@@ -4,20 +4,18 @@
 import { bus, type App } from './app';
 import { t, bi, setUiLang, getUiLang, type StrKey } from './i18n';
 import { birdDataUrl, drawCharPreview } from './art';
-import { PHRASES, CARDS, TIPS, SIGNS, DIALOGS, NPC_NAMES, NPC_VOICE, ZONE_NAMES, EMOTES, COUNTRIES, LEVEL_OF, LEVEL_ICON, phraseLevel, wordOfTheDay, type Phrase, type Dialog } from './content';
+import { SIGNS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
-import { saveSettings, loadNotebook, saveNotebook, saveProfile, loadProfile, saveSafety, loadCards, saveCards } from './storage';
+import { saveSettings, saveProfile, loadProfile, saveSafety } from './storage';
 import { QUESTS, progress, questState } from './quests';
 import { stats, talkTick, rankOf, earn, grant, bonus, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
 import { canListen, hear, hearChoice, type Heard } from './listen';
 import { speakable } from './audiokey';
 import { LOY_KRATHONG, storyNow, storyHint, storyAdvance, storyDone, type Step } from './story';
-import { VISITORS, VISITOR_THANKS } from './visitors';
-import { gendered, type VoiceG } from './audiokey';
-import { collect, hasPhrase, hasStamp, zoneProgress, stampCount, STAMP_BONUS } from './collection';
+import type { VoiceG } from './audiokey';
 import { speak, chime, setMyVoice } from './speech';
-import { setReader, thaiHtml, th as thR, romOf } from './thai';
+import { setReader, thaiHtml, romOf } from './thai';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
@@ -36,7 +34,7 @@ import { RIDES } from './regionart';
 import { buy, owns } from './rewards';
 import type { Thing } from './map';
 import { mountPassport, wordCardHtml, wordHtml, wordMeaning, sayWord, type PassportTab } from './passport';
-import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, type Word } from './words';
+import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, allWords, wordById, type Word } from './words';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -48,119 +46,18 @@ let interactKind: string | null = null;
 const zoneGreeted = new Map<string, number>();
 let skyIcon = '';
 
-// ---------- Phrases ----------
-
-function phraseById(id: string): Phrase | undefined {
-  const [z, i] = id.split('.');
-  return PHRASES[z as ZoneId]?.[Number(i)];
-}
-
-function phraseHtml(id: string, compact = false) {
-  const p = phraseById(id);
-  if (!p) return '';
-  const learnTh = app.learning === 'th';
-  const mean = learnTh ? p.en : thR(p.th);
-  const saved = loadNotebook().includes(id);
-  // English speakers: Thai karaoke first, Thai alphabet second. Thai speakers: English + Thai-script reading.
-  const head = learnTh
-    ? `<div class="p-main kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
-    : `<div class="p-main" lang="en">${esc(p.en)}</div>${app.settings.pron ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}`;
-  return `<div class="phrase${compact ? ' compact' : ''}"><div class="say-result" hidden></div>
-    <div class="p-text">
-      ${head}
-      <div class="p-mean"><span class="lvl" title="level">${LEVEL_ICON[phraseLevel(p)]}</span> ${esc(mean)}</div>
-    </div>
-    <div class="p-actions">
-      <button class="icon" data-say="${id}" title="Listen">🔊</button>
-      ${canListen() ? `<button class="icon" data-mic="${id}" title="Say it">🎤</button>` : ''}
-      <button class="icon" data-save="${id}" title="Save">${saved ? '⭐' : '☆'}</button>
-    </div>
-  </div>`;
-}
-
-function zonePhraseIds(z: ZoneId) {
-  return PHRASES[z].map((_, i) => `${z}.${i}`);
-}
-
-/** A zone's phrases, the ones closest to my level first. */
-function zonePhrasesForMe(z: ZoneId) {
-  const mine = LEVEL_OF[app.profile.level] ?? 1;
-  return zonePhraseIds(z)
-    .map((id, i) => ({ id, i, d: Math.abs(phraseLevel(phraseById(id)!) - mine) }))
-    .sort((a, b) => a.d - b.d || a.i - b.i)
-    .map((x) => x.id);
-}
-
-// ---------- Flashcards (Leitner boxes: cards you know come back less often) ----------
-
-const BOX_DAYS = [0, 1, 2, 4, 7, 14, 30];
-const dayStr = (offset = 0) => {
-  const d = new Date();
-  d.setDate(d.getDate() + offset);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-function reviewDeck(): { ids: string[]; starter: boolean } {
-  const nb = loadNotebook();
-  if (nb.length) return { ids: nb, starter: false };
-  const wod = wordOfTheDay();
-  return { ids: [wod, ...zonePhrasesForMe(currentZone && currentZone in PHRASES ? currentZone : 'plaza').filter((x) => x !== wod).slice(0, 4)], starter: true };
-}
-function dueCards() {
-  const cards = loadCards();
-  const today = dayStr();
-  const { ids, starter } = reviewDeck();
-  return { ids: ids.filter((id) => phraseById(id) && (!cards[id] || cards[id].due <= today)), starter };
-}
-function gradeCard(id: string, good: boolean) {
-  const cards = loadCards();
-  const c = cards[id] ?? { box: 0, due: dayStr() };
-  c.box = good ? Math.min(c.box + 1, BOX_DAYS.length - 1) : 0;
-  c.due = dayStr(good ? BOX_DAYS[c.box] : 0);
-  cards[id] = c;
-  saveCards(cards);
-  if (good) collect(id); // the collection book
-}
-
-/** Handles 🔊 and ☆ buttons anywhere inside `el`. */
-function wirePhraseButtons(el: HTMLElement) {
+/** Handles 🔊 buttons (data-speak) anywhere inside `el`. */
+function wireSpeak(el: HTMLElement) {
   el.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
-    if (!b) return;
-    if (b.dataset.say) {
-      const p = phraseById(b.dataset.say);
-      if (p) {
-        speak(app.learning === 'th' ? p.th : p.en, app.learning);
-        progress('listen');
-      }
-    } else if (b.dataset.save) {
-      const nb = loadNotebook();
-      const id = b.dataset.save;
-      const i = nb.indexOf(id);
-      if (i >= 0) nb.splice(i, 1);
-      else {
-        nb.push(id);
-        progress('save');
-      }
-      saveNotebook(nb);
-      b.textContent = i >= 0 ? '☆' : '⭐';
-    } else if (b.dataset.mic) {
-      const id = b.dataset.mic;
-      const p = phraseById(id);
-      if (!p) return;
-      const target = app.learning === 'th' ? speakable(thR(p.th)) : p.en;
-      void sayIt(b as HTMLButtonElement, target, resultSlot(b)).then((r) => {
-        if (r.stars >= 2) collect(id); // saying it well also collects it in the book
-      });
-    } else if (b.dataset.speak) {
-      speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning);
-    }
+    if (b?.dataset.speak) speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning);
   });
 }
 
 // ---------- Speaking challenges (listen.ts): say it, the game listens ----------
 
 /** The result line that belongs to a 🎤 button. */
-const resultSlot = (b: Element) => b.closest('.phrase, .flash, .story-word, .npc')?.querySelector<HTMLElement>('.say-result') ?? null;
+const resultSlot = (b: Element) => b.closest('.story-word, .npc')?.querySelector<HTMLElement>('.say-result') ?? null;
 
 function sayResultHtml(r: Heard) {
   if (r.error === 'denied') return `🎤 ${t('micBlocked')}`;
@@ -288,177 +185,6 @@ function openModal(html: string, onClose?: () => void) {
     if (e.target === m) close();
   };
   return { body: fresh, close };
-}
-
-// ---------- Guide (Khun Thong) ----------
-
-type GuideTab = 'today' | 'phrases' | 'review' | 'notebook' | 'book' | 'quests' | 'tips' | 'help';
-
-function openGuide(tab: GuideTab = 'today', zone: ZoneId = currentZone ?? 'plaza') {
-  // flashcard session state
-  let queue: string[] = [];
-  let starter = false;
-  let revealed = false;
-  let started = false;
-  const tabs: [GuideTab, StrKey][] = [
-    ['today', 'tabToday'],
-    ['phrases', 'tabPhrases'],
-    ['review', 'tabReview'],
-    ['notebook', 'tabNotebook'],
-    ['book', 'tabBook'],
-    ['quests', 'tabQuests'],
-    ['tips', 'tabTips'],
-    ['help', 'tabHelp'],
-  ];
-  const content = () => {
-    switch (tab) {
-      case 'today': {
-        const tips = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
-        const day = Math.floor(Date.now() / 86400000);
-        const due = dueCards().ids.length;
-        return `<h3>🌟 ${t('wordOfDay')}</h3>${phraseHtml(wordOfTheDay())}
-          <h3>💡 ${t('tipOfDay')}</h3><ul class="tips"><li>${esc(tips[day % tips.length])}</li></ul>
-          <div class="review-cta"><span>🃏 <b>${due}</b> ${t('reviewDue')}</span>${due ? `<button class="primary small" data-tab="review">${t('reviewStart')}</button>` : ''}</div>`;
-      }
-      case 'review': {
-        if (!started) {
-          const d = dueCards();
-          queue = d.ids.slice(0, 10);
-          starter = d.starter;
-          started = true;
-          revealed = false;
-        }
-        if (!queue.length) return `<p class="empty">${t('reviewDone')}</p>`;
-        const id = queue[0];
-        const p = phraseById(id)!;
-        const learnTh = app.learning === 'th';
-        return `${starter ? `<p class="tp-help">${t('starterDeck')}</p>` : ''}
-          <div class="flash">
-            <div class="flash-count">${queue.length} ${t('cardsLeft')}</div>
-            ${
-              learnTh
-                ? `<div class="p-main big kara">${esc(romOf(p.th, p.rom)!)}</div>${app.settings.pron ? `<div class="p-script" lang="th">${esc(thR(p.th))}</div>` : ''}`
-                : `<div class="p-main big" lang="en">${esc(p.en)}</div>`
-            }
-            <div class="flash-btns-row"><button class="icon" data-say="${id}">🔊</button>${canListen() ? `<button class="icon" data-mic="${id}" title="Say it">🎤</button>` : ''}</div>
-            <div class="say-result" hidden></div>
-            ${
-              revealed
-                ? `${app.settings.pron && !learnTh ? `<div class="p-pron">${esc(p.enPron)}</div>` : ''}
-                   <div class="flash-mean">${esc(learnTh ? p.en : thR(p.th))}</div>
-                   <div class="flash-btns"><button class="ghost" data-flash="again">${t('flashAgain')}</button><button class="primary small" data-flash="good">${t('flashGood')}</button></div>`
-                : `<div class="flash-btns"><button class="primary small" data-flash="show">${t('showAnswer')}</button></div>`
-            }
-          </div>`;
-      }
-      case 'phrases': {
-        const others = (Object.keys(PHRASES) as ZoneId[]).filter((z) => z !== zone);
-        return `<h3>${t('phrasesFor')} ${bi(ZONE_NAMES[zone])}</h3>
-          ${zonePhrasesForMe(zone)
-            .map((id) => phraseHtml(id))
-            .join('')}
-          <h4>${t('otherPlaces')}</h4>
-          <div class="chips">${others.map((z) => `<button class="chipbtn" data-zone="${z}">${bi(ZONE_NAMES[z])}</button>`).join('')}</div>`;
-      }
-      case 'notebook': {
-        const nb = loadNotebook();
-        return nb.length ? nb.map((id) => phraseHtml(id)).join('') : `<p class="empty">${t('notebookEmpty')}</p>`;
-      }
-      case 'book': {
-        // The phrase collection: every place's phrases, collected or still a mystery
-        const zones = Object.keys(PHRASES) as ZoneId[];
-        const all = zones.reduce((n, z) => n + PHRASES[z].length, 0);
-        const got = zones.reduce((n, z) => n + zoneProgress(z).got, 0);
-        const learnTh = app.learning === 'th';
-        const nb = loadNotebook();
-        return `<div class="progress-card"><div class="pc-rank">📖 <b>${got}</b> / ${all} ${t('phrasesCollected')} · 🏅 <b>${stampCount()}</b> ${t('stampsWord')}</div>
-            <div class="xpbar big"><i style="width:${Math.round((100 * got) / all)}%"></i></div>
-            <div class="pc-sub">${t('bookHelp').replace('{n}', String(STAMP_BONUS))}</div></div>
-          ${zones
-            .map((z) => {
-              const pr = zoneProgress(z);
-              const tiles = PHRASES[z]
-                .map((p, i) => {
-                  const id = `${z}.${i}`;
-                  if (hasPhrase(id))
-                    return `<div class="bk-tile got" title="${esc(learnTh ? p.en : p.th)}">${learnTh ? `<b class="kara">${esc(romOf(p.th, p.rom)!)}</b>` : `<b>${esc(p.en)}</b>`}<small>${esc(learnTh ? p.en : thR(p.th))}</small></div>`;
-                  const saved = nb.includes(id);
-                  return `<div class="bk-tile"><b>${LEVEL_ICON[phraseLevel(p)]} ？</b><small>${esc(learnTh ? p.en : thR(p.th))}</small>
-                    <button class="ghost small" data-save="${id}">${saved ? '⭐' : '☆'}</button></div>`;
-                })
-                .join('');
-              return `<div class="bk-zone ${pr.done ? 'done' : ''}">
-                <div class="bk-head"><span class="bk-stamp">${pr.done ? '🏅' : '◯'}</span><b>${esc(bi(ZONE_NAMES[z]))}</b><em>${pr.got}/${pr.total}</em></div>
-                <div class="bk-tiles">${tiles}</div></div>`;
-            })
-            .join('')}`;
-      }
-      case 'quests': {
-        const s = questState();
-        const st = stats();
-        const rank = rankOf(st.level);
-        return `<div class="progress-card">
-            <div class="pc-rank">${rank.icon} <b>${t('levelWord')} ${st.level}</b> · ${esc(bi(rank))}</div>
-            <div class="xpbar big"><i style="width:${Math.round((100 * st.into) / st.need)}%"></i></div>
-            <div class="pc-sub">${st.into} / ${st.need} XP · ${t('toNextLevel')}</div>
-            <div class="pc-stats"><span>🪙 <b>${st.coins}</b> ${t('coinsWord')}</span><span>🔥 <b>${st.streak}</b> ${t('dayStreak')}</span><span>🏆 ${t('bestStreak')} <b>${st.best}</b></span></div>
-            <div class="pc-sub">${st.freezeUsedThisWeek ? t('freezeUsed') : t('freezeReady')}</div>
-          </div>
-          ${
-            storyDone()
-              ? `<div class="story-card done">📜 <b>${esc(bi(LOY_KRATHONG.title))}</b> ✅</div>`
-              : `<div class="story-card">📜 <b>${esc(bi(LOY_KRATHONG.title))}</b><br/><small>${esc(bi(storyHint()!))}</small></div>`
-          }
-          <h3>${t('questsTitle')} <span class="stars">+20 🪙 ${t('each')}</span></h3>
-          <ul class="quests">${QUESTS.map((q) => {
-            const p = s.prog[q.id] ?? 0;
-            const done = p >= q.need;
-            return `<li class="${done ? 'done' : ''}"><span>${done ? '✅' : '⬜'}</span>${bi(q)}<em>${p}/${q.need}</em></li>`;
-          }).join('')}</ul>
-          <h3>💡 ${t('howToEarn')}</h3>
-          <ul class="tips earn">${(['earnTalk', 'earnNpc', 'earnGame', 'earnLearn', 'earnStreak'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
-      }
-      case 'tips': {
-        const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
-        return `<ul class="tips">${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-      }
-      case 'help':
-        return `<ul class="tips help">${(['help1', 'help2', 'help3', 'help4', 'help7', 'help8', 'help9', 'help5', 'help6'] as StrKey[]).map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
-    }
-  };
-  const render = () => {
-    body.innerHTML = `<div class="g-head"><img src="${bird}" alt="" /><div><b>${t('guide')}</b><small>${
-      app.learning === 'th' ? 'Learning Thai 🇹🇭' : 'กำลังเรียนภาษาอังกฤษ 🇬🇧'
-    }</small></div></div>
-      <div class="tabs">${tabs.map(([id, k]) => `<button class="${id === tab ? 'on' : ''}" data-tab="${id}">${t(k)}</button>`).join('')}</div>
-      <div class="g-content">${content()}</div>`;
-  };
-  const { body } = openModal('');
-  render();
-  wirePhraseButtons(body);
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('button');
-    if (b?.dataset.flash) {
-      const id = queue[0];
-      if (b.dataset.flash === 'show') revealed = true;
-      else if (id) {
-        const good = b.dataset.flash === 'good';
-        gradeCard(id, good);
-        progress('review');
-        queue.shift();
-        if (!good) queue.push(id); // see it again later in this session
-        revealed = false;
-      }
-      render();
-    } else if (b?.dataset.tab) {
-      tab = b.dataset.tab as GuideTab;
-      if (tab === 'review') started = false;
-      render();
-    } else if (b?.dataset.zone) {
-      zone = b.dataset.zone as ZoneId;
-      render();
-    }
-  });
 }
 
 // ---------- Passport and words ----------
@@ -594,16 +320,25 @@ function openSign(id: SignId) {
   const other = getUiLang() === 'th' ? 'en' : 'th';
   progress('sign');
   const pz = id === 'rooms' ? 'houses' : id;
-  const zonePhrases = pz in PHRASES ? zonePhraseIds(pz as ZoneId) : [];
+  const dz = districtOf(pz as ZoneId);
+  const learnTh = app.learning === 'th';
+  const words = dz ? districtWords(dz).list : [];
+  const got = words.filter((w) => hasWord(w.id));
   const { body } = openModal(`<div class="sign">
       <div class="sign-board"><h2>${esc(bi(s.title))}</h2><div class="sub">${esc(s.title[other])}</div></div>
       <p>${esc(bi(s.body))}</p><p class="sub">${esc(s.body[other])}</p>
       <div class="sign-say">
         <button class="ghost small" data-speak="${esc(s.title[app.learning])}" data-lang="${app.learning}">🔊 ${esc(s.title[app.learning])}</button>
       </div>
-      ${zonePhrases.length ? `<h4>${t('tryThese')}</h4>${zonePhrases.map((p) => phraseHtml(p, true)).join('')}` : ''}
+      ${words.length ? `<h4>✨ ${trn({ en: 'Words here', th: 'คำศัพท์ที่นี่' })} ${got.length}/${words.length}</h4><div class="vd-items">${got
+        .map((w) => `<button class="vd-item got" data-sw="${w.id}"><span class="wb-icon">${w.icon}</span>${wordHtml(w, learnTh)}<small>${wordMeaning(w, learnTh)}</small></button>`)
+        .join('')}</div>${got.length < words.length ? `<p class="tp-help">${trn({ en: `${words.length - got.length} more to find: look for the ✨`, th: `ยังเหลืออีก ${words.length - got.length} คำ มองหา ✨ นะ` })}</p>` : ''}` : ''}
     </div>`);
-  wirePhraseButtons(body);
+  wireSpeak(body);
+  body.addEventListener('click', (e) => {
+    const w = words.find((x) => x.id === (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sw]')?.dataset.sw);
+    if (w) sayWord(w, learnTh);
+  });
 }
 
 // ---------- Shopkeepers ----------
@@ -617,88 +352,113 @@ function openNpc(id: NpcId) {
     mountShop({ app, body, speak: (text, lang) => speak(text, lang, 'f'), toast });
     return;
   }
-  if (id === 'som') {
-    const list = app.profile.native === 'th' ? TIPS.forThaiSpeakers : TIPS.forEnglishSpeakers;
-    const tip = list[Math.floor(Math.random() * list.length)];
-    openModal(`<div class="npc">
-      <h3>🌱 ${bi(NPC_NAMES.som)}</h3>
-      <p class="npc-say">${
-        getUiLang() === 'th' ? 'อ้าว มีแขกมาเยี่ยม! ลุงทำสวนมาหกสิบปี มีเรื่องจะเล่าให้ฟัง:' : "Ah, a visitor! Sixty years of gardening taught me this:"
-      }</p>
-      <div class="tipcard">💡 ${esc(tip)}</div>
-    </div>`);
-    return;
-  }
   if (isVendor(id)) return openVendor(id);
   if (id === 'mon') return openHarvest();
   if (id === 'pong') return openPhotos();
   if (id === 'ploy') return openStudy('classes');
-  const d: Dialog = DIALOGS[id as keyof typeof DIALOGS][app.learning];
-  let step = 0;
-  let feedback = '';
-  const { body } = openModal('');
+  if (id in PEOPLE) return openWordRound(id as keyof typeof PEOPLE);
+}
+
+/** Townsfolk with a word game: they show a picture from their place, you pick its word. */
+const PEOPLE = {
+  noi: { zone: 'tea', g: 'f' },
+  ken: { zone: 'ramen', g: 'm' },
+  lamai: { zone: 'canal', g: 'f' },
+  chai: { zone: 'market', g: 'm' },
+  jit: { zone: 'market', g: 'f' },
+  som: { zone: 'garden', g: 'm' },
+} satisfies Partial<Record<NpcId, { zone: ZoneId; g: VoiceG }>>;
+const ROUND = 5;
+
+/** Three choices: the right word and two others (from the same place first). */
+function wordChoices(w: Word, pool: Word[]) {
+  const others = [...pool.filter((x) => x.id !== w.id && x.icon !== w.icon)].sort(() => Math.random() - 0.5);
+  const more = allWords().filter((x) => x.id !== w.id && x.icon !== w.icon && !others.includes(x)).sort(() => Math.random() - 0.5);
+  return [w, ...[...others, ...more].slice(0, 2)].sort(() => Math.random() - 0.5);
+}
+
+/**
+ * A picture, three words: tap (or say 🎤) the one that names it. Right answers collect the
+ * word. `one` = a single picture (a lost traveller), otherwise a round of five.
+ */
+function openWordRound(id: keyof typeof PEOPLE | null, one?: { pool: Word[]; g: VoiceG; title: string; onDone: () => void }) {
   const learnTh = app.learning === 'th';
-  const npcVoice = NPC_VOICE[id as keyof typeof NPC_VOICE];
-  // Thai learners: karaoke first, Thai alphabet second. NPC lines keep the NPC's own ครับ / ค่ะ.
-  const lineHtml = (l: { text: string; pron: string; mean: string }) => `
-    <div class="line">${
-      learnTh
-        ? `<div class="p-main kara">${esc(romOf(l.text, l.pron)!)} <button class="icon" data-speak="${esc(l.text)}" data-npc>🔊</button></div>
-           ${app.settings.pron ? `<div class="p-script" lang="th">${esc(l.text)}</div>` : ''}`
-        : `<div class="p-main" lang="en">${esc(l.text)} <button class="icon" data-speak="${esc(l.text)}" data-npc>🔊</button></div>
-           ${app.settings.pron ? `<div class="p-pron">${esc(l.pron)}</div>` : ''}`
-    }
-      <div class="p-mean">${esc(l.mean)}</div></div>`;
+  const person = id ? PEOPLE[id] : null;
+  const pool = one?.pool ?? (WORDS[person!.zone] ?? []).filter((w) => w.icon);
+  const g: VoiceG = one?.g ?? person!.g;
+  const title = one?.title ?? `${esc(bi(NPC_NAMES[id!]))} · ${esc(zn(person!.zone))}`;
+  const total = one ? 1 : Math.min(ROUND, pool.length);
+  const order = [...pool].sort(() => Math.random() - 0.5).slice(0, total);
+  let n = 0;
+  let right = 0;
+  let wrong = false;
+  const { body, close } = openModal('');
+  const sayW = (w: Word) => speak(learnTh ? w.th : w.en, app.learning, g);
   const render = () => {
-    if (step >= d.steps.length) {
-      body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(d.end)}
-        <p class="good">${t('wellDone')}</p>
+    if (n >= total) {
+      body.innerHTML = `<div class="npc wr"><h3>${title}</h3>
+        <p class="good">🎉 ${right}/${total} ${trn({ en: 'right first time', th: 'ตอบถูกในครั้งแรก' })}</p>
         <div class="ob-nav"><button class="ghost" data-again>${t('again')}</button></div></div>`;
-      speak(d.end.text, app.learning, npcVoice);
       progress('npc');
       if (id === 'chai' || id === 'jit') progress('nightmarket');
       return;
     }
-    const s = d.steps[step];
-    body.innerHTML = `<div class="npc"><h3>${bi(d.name)}</h3>${lineHtml(s.npc)}
-      <h4>${t('chooseReply')}</h4>
-      <div class="options">${s.options
-        .map((o, i) =>
-          learnTh
-            ? `<button class="opt" data-opt="${i}"><span class="kara">${esc(romOf(o.text, o.pron)!)}</span>${app.settings.pron ? `<small lang="th">${esc(thR(o.text))}</small>` : ''}</button>`
-            : `<button class="opt" data-opt="${i}"><span lang="en">${esc(o.text)}</span>${app.settings.pron ? `<small>${esc(o.pron)}</small>` : ''}</button>`,
-        )
+    const w = order[n];
+    const opts = wordChoices(w, pool);
+    body.innerHTML = `<div class="npc wr"><h3>${title}</h3>
+      <p class="tp-help">${one ? '' : `${n + 1}/${total} · `}${trn({ en: 'What is this? Tap its word.', th: 'นี่คืออะไร แตะคำที่ถูกต้อง' })}</p>
+      <div class="wr-pic">${w.icon}</div>
+      <div class="options">${opts
+        .map((o) => `<button class="opt" data-wo="${o.id}">${wordHtml(o, learnTh)}</button>`)
         .join('')}</div>
       ${canListen() ? `<button class="ghost small say-answer" data-say-answer>🎤 ${t('sayAnswer')}</button><div class="say-result" hidden></div>` : ''}
-      ${feedback ? `<p class="bad">${feedback}</p>` : ''}</div>`;
-    speak(s.npc.text, app.learning, npcVoice);
+      ${wrong ? `<p class="bad">${t('notQuite')} 🐦</p>` : ''}</div>`;
+    body.dataset.opts = opts.map((o) => o.id).join(',');
   };
   body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('button');
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
-    if (b.dataset.speak) speak(b.dataset.speak, app.learning, npcVoice);
+    if (b.dataset.again !== undefined) {
+      if (one) return close();
+      n = right = 0;
+      wrong = false;
+      order.sort(() => Math.random() - 0.5);
+      return render();
+    }
     if (b.dataset.sayAnswer !== undefined) {
-      const opts = d.steps[step].options.map((o) => (learnTh ? speakable(thR(o.text)) : o.text));
-      void sayAnswer(b as HTMLButtonElement, opts, (i) => body.querySelector<HTMLButtonElement>(`[data-opt="${i}"]`)?.click());
+      const ids = (body.dataset.opts ?? '').split(',');
+      const opts = ids.map((x) => wordById(x)!).map((o) => (learnTh ? speakable(o.th) : o.en));
+      return void sayAnswer(b, opts, (i) => body.querySelector<HTMLButtonElement>(`[data-wo="${ids[i]}"]`)?.click());
+    }
+    if (!b.dataset.wo) return;
+    const w = order[n];
+    const pick = wordById(b.dataset.wo)!;
+    sayW(pick);
+    if (pick.id !== w.id) {
+      wrong = true;
+      b.classList.add('wrong');
+      b.disabled = true;
+      body.querySelector('.bad')?.remove();
+      body.querySelector('.npc')!.insertAdjacentHTML('beforeend', `<p class="bad">${t('notQuite')} ${pick.icon} 🐦</p>`);
       return;
     }
-    if (b.dataset.again) {
-      step = 0;
-      feedback = '';
-      render();
+    b.classList.add('right');
+    body.querySelectorAll<HTMLButtonElement>('[data-wo]').forEach((x) => (x.disabled = true));
+    if (!wrong) right++;
+    if (person && !hasWord(w.id)) {
+      collectWord(w.id);
+      progress('words');
+      earn('word');
     }
-    if (b.dataset.opt) {
-      const o = d.steps[step].options[Number(b.dataset.opt)];
-      if (o.ok) {
-        speak(o.text, app.learning);
-        step++;
-        feedback = '';
-        setTimeout(render, 900);
-      } else {
-        feedback = `${t('notQuite')} “${esc(o.mean)}” 🐦`;
-        render();
-      }
+    app.sound.coin();
+    wrong = false;
+    n++;
+    if (one && n >= total) {
+      one.onDone();
+      setTimeout(close, 1400);
+      return;
     }
+    setTimeout(render, 1100);
   });
   render();
 }
@@ -717,18 +477,9 @@ function sendTable(data: unknown) {
 
 function onTableEvent(from: string, data: unknown) {
   if (!seatedTable) return;
-  const d = data as { k: string; i?: number; first?: 'th' | 'en' };
-  const who = from === app.net.myId || from === 'me' ? app.profile.name : app.nameOf(from);
-  if (d.k === 'card' && typeof d.i === 'number' && CARDS[d.i]) {
-    const c = CARDS[d.i];
-    const el = $('#tp-card');
-    el.hidden = false;
-    el.innerHTML = `<div class="tp-who">🃏 ${esc(who)} ${t('drewCard')}</div>
-      <div class="card-face">
-        <div lang="en">${esc(c.en)} <button class="icon" data-speak="${esc(c.en)}" data-lang="en">🔊</button></div>
-        <div class="th-line">${thaiHtml(c.th, c.rom)} <button class="icon" data-speak="${esc(c.th)}" data-lang="th">🔊</button></div>
-      </div>`;
-  } else if (d.k === 'timer') {
+  void from;
+  const d = data as { k: string; first?: 'th' | 'en' };
+  if (d.k === 'timer') {
     timer = { start: Date.now(), first: d.first === 'en' ? 'en' : 'th' };
     lastSeg = -1;
     renderTimer();
@@ -964,11 +715,9 @@ function renderTablePanel() {
   activeBoard = null;
   el.innerHTML = `<div class="tp-head">${seatedTable.private ? `🔒 ${t('privateTable')}` : `🏮 ${t('roomTable')}`}</div>
     <div class="tp-btns">
-      <button data-tp="card">🃏 ${t('drawCard')}</button>
       <button data-tp="timer">⏱ ${t('halfHalf')}</button>
     </div>
     <div class="tp-help">${t('halfHalfHelp')}</div>
-    <div id="tp-card" hidden></div>
     <div id="tp-timer" hidden></div>`;
 }
 
@@ -1230,15 +979,13 @@ function openStory(step: Step, index: number) {
   const { body, close: closeModal } = openModal(`<div class="npc story">
       <div class="story-head">📜 ${esc(bi(LOY_KRATHONG.title))} <em>${index + 1}/${total}</em></div>
       <h3>${esc(who)}</h3>
-      ${step.lines.map(storyLineHtml).join('')}
       <div class="story-word"><small>${t('storyWord')}</small>${storyLineHtml(w)}${
         canListen() ? `<button class="ghost small" data-mic-text="${esc(app.learning === 'th' ? w.th : w.en)}">🎤 ${t('sayIt')}</button><div class="say-result" hidden></div>` : ''
       }</div>
       ${last ? `<div class="story-reward">🎁 ${t('storyReward')}: <b class="th-line">${thaiHtml(LOY_KRATHONG.reward.item.th, LOY_KRATHONG.reward.item.rom)}</b> ${esc(LOY_KRATHONG.reward.item.en)} + ${LOY_KRATHONG.reward.coins} 🪙</div>` : ''}
       <div class="ob-nav"><button class="primary" data-go>${last ? t('floatIt') + ' 🏮' : t('storyOk')}</button></div>
     </div>`);
-  const first = step.lines[0];
-  speak(app.learning === 'th' ? first.th : first.en, app.learning, voice);
+  speak(app.learning === 'th' ? w.th : w.en, app.learning, voice);
   body.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
@@ -1266,51 +1013,17 @@ function openStory(step: Step, index: number) {
 
 // ---------- Lost travellers (visitors.ts) ----------
 
-function openVisitor(idx: number, g: VoiceG) {
-  const v = VISITORS[idx];
-  const learnTh = app.learning === 'th';
-  const order = v.choices.map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
-  let wrong = '';
-  const { body, close: closeModal } = openModal('');
-  const q = { th: gendered(v.th, g), rom: gendered(v.rom, g), en: v.en };
-  const render = () => {
-    body.innerHTML = `<div class="npc">
-      <h3>🧳 ${t('lostTraveller')}</h3>
-      ${storyLineHtml(q)}
-      <h4>${t('chooseReply')}</h4>
-      <div class="options">${order
-        .map(({ c, i }) =>
-          learnTh
-            ? `<button class="opt" data-c="${i}"><span class="kara">${esc(romOf(c.th, c.rom)!)}</span>${app.settings.pron ? `<small lang="th">${esc(c.th)}</small>` : ''}</button>`
-            : `<button class="opt" data-c="${i}"><span lang="en">${esc(c.en)}</span><small>${esc(c.th)}</small></button>`,
-        )
-        .join('')}</div>
-      ${canListen() ? `<button class="ghost small say-answer" data-say-answer>🎤 ${t('sayAnswer')}</button><div class="say-result" hidden></div>` : ''}
-      ${wrong ? `<p class="bad">${wrong}</p>` : ''}
-      <p class="tp-help">${t('visitorHelp')}</p></div>`;
-  };
-  render();
-  speak(learnTh ? q.th : q.en, app.learning, g);
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.speak) return speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, g);
-    if (b.dataset.sayAnswer !== undefined) {
-      const opts = v.choices.map((c) => (learnTh ? c.th : c.en));
-      return void sayAnswer(b, opts, (i) => body.querySelector<HTMLButtonElement>(`[data-c="${i}"]`)?.click());
-    }
-    if (b.dataset.c === undefined) return;
-    const c = v.choices[Number(b.dataset.c)];
-    if (!c.ok) {
-      wrong = `🤔 ${t('visitorWrong')}`;
-      return render();
-    }
-    const thanks = { th: gendered(VISITOR_THANKS.th, g), rom: gendered(VISITOR_THANKS.rom, g), en: VISITOR_THANKS.en };
-    body.innerHTML = `<div class="npc"><h3>🧳 ${t('lostTraveller')}</h3>${storyLineHtml(thanks)}<p class="good">${t('visitorDone')}</p></div>`;
-    speak(learnTh ? thanks.th : thanks.en, app.learning, g);
-    earn('visitor');
-    bus.emit('visitorDone');
-    setTimeout(() => closeModal(), 2600);
+function openVisitor(g: VoiceG) {
+  const mine = allWords().filter((w) => hasWord(w.id));
+  const pool = mine.length >= 3 ? mine : DISTRICTS.filter((z) => isOpen(z)).flatMap((z) => WORDS[z] ?? []);
+  openWordRound(null, {
+    pool,
+    g,
+    title: `🧳 ${t('lostTraveller')}`,
+    onDone: () => {
+      earn('visitor');
+      bus.emit('visitorDone');
+    },
   });
 }
 
@@ -1475,8 +1188,8 @@ export function initUI(a: App) {
     const s = storyNow(app.isNight());
     if (s?.ready && s.step.at === 'pier') openStory(s.step, s.index);
   });
-  bus.on('visitor', (e: { idx: number; g: VoiceG }) => {
-    if (!app.modalOpen) openVisitor(e.idx, e.g);
+  bus.on('visitor', (e: { g: VoiceG }) => {
+    if (!app.modalOpen) openVisitor(e.g);
   });
   bus.on('visitorAppeared', (z: ZoneId | null) => {
     if (z) toast(`👀 ${t('visitorSeen').replace('{place}', esc(bi(ZONE_NAMES[z])))}`, 7000);
@@ -1497,14 +1210,6 @@ export function initUI(a: App) {
   });
   refreshStats();
   bus.on('spent', () => refreshStats());
-  bus.on('collected', (e: { zone: ZoneId; got: number; total: number; done: boolean }) => {
-    if (e.done) return; // the stamp message says it all
-    toast(`📖 <b>${t('newCollected')}</b> ${esc(bi(ZONE_NAMES[e.zone]))}: ${e.got}/${e.total}`, 3500);
-  });
-  bus.on('stamp', (e: { zone: ZoneId }) => {
-    toast(`🏅 <b>${t('stampEarned')}</b> ${esc(bi(ZONE_NAMES[e.zone]))}! +${STAMP_BONUS} 🪙<br/>${t('stampOnMap')}`, 7000);
-    app.sound.fanfare();
-  });
   bus.on('reward', (e: RewardEvent) => {
     refreshStats();
     if (e.coins) rewardPop(`+${e.coins} 🪙`);
@@ -1561,14 +1266,11 @@ export function initUI(a: App) {
   };
   mic.addEventListener('pointerup', release);
   mic.addEventListener('pointerleave', release);
-  wirePhraseButtons($('#toast'));
-  wirePhraseButtons($('#tablePanel'));
+  wireSpeak($('#toast'));
+  wireSpeak($('#tablePanel'));
   $('#tablePanel').addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
-    if (b?.dataset.tp === 'card') {
-      sendTable({ k: 'card', i: Math.floor(Math.random() * CARDS.length) });
-      progress('card');
-    } else if (b?.dataset.tp === 'timer') {
+    if (b?.dataset.tp === 'timer') {
       sendTable(timer ? { k: 'timerStop' } : { k: 'timer', first: 'th' });
     }
   });

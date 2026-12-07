@@ -5,7 +5,7 @@ import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
-import { VISITORS, VISITOR_SPOTS } from './visitors';
+import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
 import { thingLabel } from './solo';
@@ -242,7 +242,7 @@ export class WorldScene extends Phaser.Scene {
   private npcSprites: { npc: Npc; sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text }[] = [];
   private readonly isNight = false; // day only for now
   private pierMark!: Phaser.GameObjects.Text;
-  private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; idx: number; until: number; g: 'm' | 'f' } | null = null;
+  private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
   private storyTimer = 0;
   private lastTargetKey = '';
@@ -652,7 +652,7 @@ export class WorldScene extends Phaser.Scene {
       this.app.sound.door();
     }
     else if (t.kind === 'thing') bus.emit('thing', t.thing);
-    else if (t.kind === 'visitor') bus.emit('visitor', { idx: this.visitor!.idx, g: this.visitor!.g });
+    else if (t.kind === 'visitor') bus.emit('visitor', { g: this.visitor!.g });
     else if (t.kind === 'pier') bus.emit('pier');
     else if (t.kind === 'word') bus.emit('wordTap', t.word);
     else bus.emit('npc', t.npc.id);
@@ -688,7 +688,7 @@ export class WorldScene extends Phaser.Scene {
     this.tweens.add({ targets: bubble, y: at.y - 25, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     // look around, a bit lost
     this.time.addEvent({ delay: 1400, repeat: -1, callback: () => sprite.active && sprite.setFrame(`${Math.floor(Math.random() * 4)}_0`) });
-    this.visitor = { sprite, bubble, x: at.x, y: at.y, idx: Math.floor(Math.random() * VISITORS.length), until: Date.now() + 4 * 60_000, g };
+    this.visitor = { sprite, bubble, x: at.x, y: at.y, until: Date.now() + 4 * 60_000, g };
     bus.emit('visitorAppeared', zoneAt(at.x, at.y));
   }
 

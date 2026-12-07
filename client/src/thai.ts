@@ -4,7 +4,7 @@
 // Polite words follow the reader's own voice: ครับ for a man's voice, ค่ะ / คะ for a woman's.
 
 import { gendered, speakable, type VoiceG } from './audiokey';
-import { PHRASES, DIALOGS, CARDS } from './content';
+import { allWords } from './worddata';
 import { WORDS, SPY_PAIRS } from '../../shared/words';
 import { esc } from './util';
 
@@ -29,15 +29,7 @@ function addRom(th: string, rom: string) {
   put(speakable(th), speakable(rom));
   for (const g of ['m', 'f'] as const) put(speakable(gendered(th, g)), speakable(gendered(rom, g)));
 }
-for (const list of Object.values(PHRASES)) for (const p of list) addRom(p.th, p.rom);
-for (const d of Object.values(DIALOGS)) {
-  for (const s of d.th.steps) {
-    addRom(s.npc.text, s.npc.pron);
-    for (const o of s.options) addRom(o.text, o.pron);
-  }
-  addRom(d.th.end.text, d.th.end.pron);
-}
-for (const c of CARDS) addRom(c.th, c.rom);
+for (const w of allWords()) addRom(w.th, w.rom);
 for (const w of WORDS) addRom(w.th, w.rom);
 for (const p of SPY_PAIRS) for (const w of [p.a, p.b]) addRom(w.th, w.rom);
 

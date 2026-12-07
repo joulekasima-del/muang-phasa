@@ -51,7 +51,7 @@ const L = {
     { icon: '🎙️', en: 'Turn on voice. People close to you can hear you, and you hear them.', th: 'เปิดเสียงคุย คนที่อยู่ใกล้จะได้ยินคุณ และคุณได้ยินเขา' },
     { icon: '🔒', en: 'Sit at a table for a private chat. Passers-by can’t hear.', th: 'นั่งที่โต๊ะเพื่อคุยแบบส่วนตัว คนเดินผ่านไม่ได้ยิน' },
     { icon: '🔇', en: 'Mute yourself any time.', th: 'ปิดไมค์ได้ทุกเมื่อ' },
-    { icon: '🐦', en: 'Tap me for phrases, quests and culture tips.', th: 'แตะฉันเพื่อดูประโยค ภารกิจ และเกร็ดวัฒนธรรม' },
+    { icon: '🐦', en: 'Tap me for your passport, your words and practice.', th: 'แตะฉันเพื่อดูพาสปอร์ต คำศัพท์ของคุณ และฝึกคำ' },
   ],
   enter: { en: 'Enter the town', th: 'เข้าเมืองกันเลย' },
   next: { en: 'Next', th: 'ต่อไป' },
@@ -240,7 +240,7 @@ export function askVoice(native: Lang): Promise<VoiceG> {
     const tr = (o: Bi) => o[native];
     root.innerHTML = `
       <div class="ob-card">
-        <div class="ob-bird"><img src="${birdDataUrl(5)}" alt="" /><div class="ob-speech">${tr({ en: 'Something new: phrases now use your own voice!', th: 'มีของใหม่! ตอนนี้ประโยคต่างๆ จะใช้เสียงที่ตรงกับคุณแล้ว' })}</div></div>
+        <div class="ob-bird"><img src="${birdDataUrl(5)}" alt="" /><div class="ob-speech">${tr({ en: 'Something new: words now use your own voice!', th: 'มีของใหม่! ตอนนี้คำศัพท์จะใช้เสียงที่ตรงกับคุณแล้ว' })}</div></div>
         <h2>${tr(L.voice)}</h2>
         <div class="ob-choices">${L.voices.map((v) => `<button data-id="${v.id}">${tr(v)}</button>`).join('')}</div>
       </div>`;

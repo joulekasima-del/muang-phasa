@@ -2486,6 +2486,23 @@ button.listening {
   font-weight: 700;
 }
 
+/* Word round: a townsperson or a traveller holds up a picture, you pick its word */
+.wr-pic {
+  font-size: 64px;
+  line-height: 1.2;
+  text-align: center;
+  margin: 4px 0 10px;
+}
+.npc.wr .opt.right {
+  background: #d8f3dc;
+  border-color: #2f8f5b;
+}
+.npc.wr .opt.wrong {
+  background: #fde2e1;
+  border-color: #b3261e;
+  opacity: 0.7;
+}
+
 /* ---------- Market Street shopkeepers ---------- */
 .vd-items {
   display: grid;

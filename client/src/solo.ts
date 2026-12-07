@@ -9,7 +9,7 @@ import { esc } from './util';
 import { speak } from './speech';
 import { earn } from './rewards';
 import { progress } from './quests';
-import { collectWord, hasWord, wordById, type Word } from './words';
+import { collectWord, hasWord, wordById, SOLO_LINES as L, type Word } from './words';
 import { thaiHtml as thaiPair } from './thai';
 
 type Bi = { en: string; th: string };
@@ -54,11 +54,11 @@ export function openHarvest() {
     reward(20);
     const { body } = d.openModal(`<div class="npc solo">
       <h3>🧺 ${tr({ en: 'Auntie Mon the gardener', th: 'ป้ามน คนสวน' })}</h3>
-      <p class="npc-say">${learnTh() ? thaiHtml('ขอบใจจ้ะ ผักสวยมาก', 'kòp-jai jâ, pàk sǔay mâak') : esc('Thank you, dear! Lovely vegetables.')}<br/><small>${learnTh() ? 'Thank you, dear! Lovely vegetables.' : 'ขอบใจจ้ะ ผักสวยมาก'}</small></p>
+      <p class="npc-say">${learnTh() ? thaiHtml(L.monThanks.th, L.monThanks.rom) : esc(L.monThanks.en)}<br/><small>${learnTh() ? L.monThanks.en : L.monThanks.th}</small></p>
       <p class="solo-win">🪙 +20 · ⭐ ${tr({ en: 'Harvest done!', th: 'เก็บผักครบแล้ว!' })}</p>
       <button class="primary" data-again>🧺 ${tr({ en: 'Another order', th: 'รับออร์เดอร์ใหม่' })}</button>
     </div>`);
-    speak(learnTh() ? 'ขอบใจจ้ะ ผักสวยมาก' : 'Thank you, dear! Lovely vegetables.', learnTh() ? 'th' : 'en', 'f');
+    speak(learnTh() ? L.monThanks.th : L.monThanks.en, learnTh() ? 'th' : 'en', 'f');
     body.querySelector('[data-again]')!.addEventListener('click', () => openHarvest());
     return;
   }
@@ -66,10 +66,10 @@ export function openHarvest() {
   const list = order
     .map((o) => `<li class="${o.got >= o.need ? 'done' : ''}"><span>${o.word.icon}</span> ${wHtml(o.word)} <small>${wMean(o.word)}</small><em>${o.got}/${o.need}</em></li>`)
     .join('');
-  const ask = learnTh() ? 'ช่วยเก็บผักให้ป้าหน่อยนะ' : 'Could you pick these for me, dear?';
+  const ask = learnTh() ? L.monAsk.th : L.monAsk.en;
   d.openModal(`<div class="npc solo">
       <h3>🧺 ${tr({ en: 'Auntie Mon the gardener', th: 'ป้ามน คนสวน' })}</h3>
-      <p class="npc-say">${learnTh() ? thaiHtml(ask, 'chûay gèp pàk hâi bpâa nòi ná') : esc(ask)}<br/><small>${learnTh() ? 'Could you pick these for me, dear?' : 'ช่วยเก็บผักให้ป้าหน่อยนะ'}</small></p>
+      <p class="npc-say">${learnTh() ? thaiHtml(ask, L.monAsk.rom) : esc(ask)}<br/><small>${learnTh() ? L.monAsk.en : L.monAsk.th}</small></p>
       <ul class="solo-list">${list}</ul>
       <p class="tp-help">${tr({ en: 'Walk to the plants and press Pick (E). Then come back to me!', th: 'เดินไปที่ต้นผักแล้วกด เก็บ (E) แล้วกลับมาหาป้านะ!' })}</p>
     </div>`);
@@ -87,17 +87,17 @@ export function openPhotos() {
     reward(25);
     d.openModal(`<div class="npc solo">
       <h3>📸 ${tr({ en: 'Ranger Pong', th: 'พี่ป้อง ผู้พิทักษ์ป่า' })}</h3>
-      <p class="npc-say">${learnTh() ? thaiHtml('รูปสวยมากครับ', 'rûup sǔay mâak kráp') : esc('Beautiful photos!')}<br/><small>${learnTh() ? 'Beautiful photos!' : 'รูปสวยมากครับ'}</small></p>
+      <p class="npc-say">${learnTh() ? thaiHtml(L.pongThanks.th, L.pongThanks.rom) : esc(L.pongThanks.en)}<br/><small>${learnTh() ? L.pongThanks.en : L.pongThanks.th}</small></p>
       <p class="solo-win">🪙 +25 · 📸 ${tr({ en: 'Photo walk done!', th: 'ถ่ายรูปครบแล้ว!' })}</p>
     </div>`);
-    speak(learnTh() ? 'รูปสวยมากครับ' : 'Beautiful photos!', learnTh() ? 'th' : 'en', 'm');
+    speak(learnTh() ? L.pongThanks.th : L.pongThanks.en, learnTh() ? 'th' : 'en', 'm');
     return;
   }
   if (!shots) shots = pickN(SUBJECTS, 3).map((k) => ({ word: wordById(`mountain.${k}`)!, done: false }));
-  const ask = learnTh() ? 'ช่วยถ่ายรูปพวกนี้ให้หน่อยครับ' : 'Can you take photos of these for me?';
+  const ask = learnTh() ? L.pongAsk.th : L.pongAsk.en;
   d.openModal(`<div class="npc solo">
       <h3>📸 ${tr({ en: 'Ranger Pong', th: 'พี่ป้อง ผู้พิทักษ์ป่า' })}</h3>
-      <p class="npc-say">${learnTh() ? thaiHtml(ask, 'chûay tàai rûup pûak níi hâi nòi kráp') : esc(ask)}<br/><small>${learnTh() ? 'Can you take photos of these for me?' : 'ช่วยถ่ายรูปพวกนี้ให้หน่อยครับ'}</small></p>
+      <p class="npc-say">${learnTh() ? thaiHtml(ask, L.pongAsk.rom) : esc(ask)}<br/><small>${learnTh() ? L.pongAsk.en : L.pongAsk.th}</small></p>
       <ul class="solo-list">${shots.map((s) => `<li class="${s.done ? 'done' : ''}"><span>${s.done ? s.word.icon : '❔'}</span> ${wHtml(s.word)}<em>${s.done ? '📸' : ''}</em></li>`).join('')}</ul>
       <p class="tp-help">${tr({ en: 'Only the word is on the list, no picture: find it on the mountain and press Photo (E).', th: 'ในรายการมีแค่คำ ไม่มีรูป: หาให้เจอบนภูเขาแล้วกด ถ่ายรูป (E)' })}</p>
     </div>`);

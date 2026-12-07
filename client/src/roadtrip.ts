@@ -7,19 +7,10 @@ import { REGION_SPRITES, RIDES } from './regionart';
 import { thaiHtml as thaiPair } from './thai';
 import { speak } from './speech';
 import { esc } from './util';
+import { ROAD_PLACES } from './worddata';
 
-type Place = { th: string; rom: string; en: string; icon: string };
-const P: Record<string, Place> = {
-  sea: { th: 'ทะเล', rom: 'tá-lee', en: 'sea', icon: '🌊' },
-  mountain: { th: 'ภูเขา', rom: 'puu-kǎo', en: 'mountain', icon: '⛰️' },
-  beach: { th: 'หาดทราย', rom: 'hàat saai', en: 'sandy beach', icon: '🏖️' },
-  rice: { th: 'นาข้าว', rom: 'naa kâao', en: 'rice field', icon: '🌾' },
-  coconut: { th: 'สวนมะพร้าว', rom: 'sǔan má-práao', en: 'coconut grove', icon: '🌴' },
-  forest: { th: 'ป่า', rom: 'bpàa', en: 'forest', icon: '🌲' },
-  market: { th: 'ตลาด', rom: 'dtà-làat', en: 'market', icon: '🛍️' },
-  waterfall: { th: 'น้ำตก', rom: 'náam-dtòk', en: 'waterfall', icon: '💦' },
-  temple: { th: 'วัด', rom: 'wát', en: 'temple', icon: '🛕' },
-};
+type Place = (typeof ROAD_PLACES)[string];
+const P = ROAD_PLACES;
 /** [the right way, the wrong way] at each fork. */
 const FORKS: Record<'beach' | 'mountain', [string, string][]> = {
   beach: [

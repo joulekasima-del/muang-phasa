@@ -6,7 +6,7 @@ import { getUiLang } from './i18n';
 import { t, bi } from './i18n';
 import { esc } from './util';
 import { thaiHtml } from './thai';
-import { PHRASES, phraseLevel } from './content';
+import { allWords } from './worddata';
 
 export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; players: string }> = {
   // beginner-friendly first: word games, then the classic board games, then talking games
@@ -111,12 +111,11 @@ export function mountCheckers(el: HTMLElement, o: CkOpts) {
 
 // ---------- Word Match ----------
 
-/** Picks word pairs (short phrases) for a new Word Match game at a level (0 = any). */
+/** Picks word pairs (town words) for a new Word Match game at a level (0 = any; 1 = short words). */
 export function pickPairs(level: number, n = 8) {
-  const pool = Object.values(PHRASES)
-    .flat()
-    .filter((p) => (level === 0 || phraseLevel(p) === level) && p.th.length <= 18 && p.en.length <= 26)
-    .map((p) => ({ th: p.th.split(' / ')[0], en: p.en }));
+  const pool = allWords()
+    .filter((w) => level === 0 || (level === 1 ? w.th.length <= 5 : level === 2 ? w.th.length <= 8 : w.th.length > 5))
+    .map((w) => ({ th: w.th, en: w.en }));
   const seen = new Set<string>();
   const uniq = pool.filter((p) => !seen.has(p.th) && seen.add(p.th));
   for (let i = uniq.length - 1; i > 0; i--) {

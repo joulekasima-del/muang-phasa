@@ -287,7 +287,8 @@ async function main() {
   for (const c of clips.values()) c.score = Math.max(c.score, similarity(c.heard, c.text)); // re-check with the latest rules
   const want = new Set(items.map((i) => i.key));
   for (const k of [...clips.keys()]) if (!want.has(k)) clips.delete(k); // sentence no longer in the game
-  for (const f of readdirSync(AUDIO)) if (f.endsWith('.m4a') && !want.has(f.slice(0, -4))) rmSync(path.join(AUDIO, f));
+  // (your own voice, .me.m4a and .clone.m4a from voice-lab/, is never removed)
+  for (const f of readdirSync(AUDIO)) if (f.endsWith('.m4a') && !/\.(me|clone)\.m4a$/.test(f) && !want.has(f.slice(0, -4))) rmSync(path.join(AUDIO, f));
 
   let todo = items.filter((i) => {
     const v = VOICES[`${i.who}-${i.g}`]!;

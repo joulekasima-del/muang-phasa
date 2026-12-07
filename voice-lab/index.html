@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voice Studio</title>
+<style>
+  :root {
+    --bg: #fdf6e3; --ink: #3b2f22; --card: #fff; --line: #0000000f; --muted: #8a7a66;
+    --accent: #c0563a; --me: #2f8f5b; --clone: #3a72c0; --draft: #d08a1c; --ai: #9a8f80; --lh-th: 1.8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  [lang=th] { line-height: var(--lh-th); }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 1px 3px #0001; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .say { font-size: 22px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid transparent; background: var(--accent); color: #fff; cursor: pointer; white-space: nowrap; }
+  button.ghost { background: transparent; color: var(--ink); border-color: #0002; }
+  button.rec { background: #b3261e; }
+  button[disabled] { opacity: .45; cursor: default; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+  .chip { padding: 4px 10px; border-radius: 999px; border: 1px solid #0002; background: #fff; cursor: pointer; font-size: 13px; color: var(--ink); }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .s-me { background: var(--me); } .s-clone { background: var(--clone); } .s-draft { background: var(--draft); } .s-ai { background: var(--ai); } .s-none { background: #ddd; border: 1px solid #bbb; }
+  .bar { height: 8px; border-radius: 4px; background: #eee; overflow: hidden; display: flex; margin-top: 10px; }
+  .bar i { display: block; height: 100%; }
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 8px; }
+  .tools input { flex: 1; min-width: 160px; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #0002; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 8px 12px; background: var(--card); border-radius: 10px; margin: 6px 0; }
+  .row.focus { outline: 2px solid var(--draft); }
+  .row .t { font-size: 19px; }
+  .row .who { color: var(--muted); font-size: 12px; }
+  .row .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } .row .acts { justify-content: flex-start; } }
+  .badge { font-size: 12px; color: var(--muted); }
+  .work { font-size: 13px; color: var(--muted); }
+  .err { color: #b3261e; }
+  .art { margin: 8px 0; }
+  .sent { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 8px; }
+  .sent .t { font-size: 20px; }
+  .sent.now { background: #fff1c9; outline: 2px solid var(--draft); }
+  .sent.reading .t { font-size: 24px; }
+  .sent .acts { display: flex; gap: 6px; align-items: center; }
+  .sent small { color: var(--muted); }
+  .mic { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; }
+  .mic select { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid #0002; max-width: 100%; }
+  .meter { height: 10px; border-radius: 5px; background: #eee; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--me); transition: width .05s; }
+  .seg button { border-color: #0002; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .seg button:not(.on) { background: transparent; color: var(--ink); }
+  .reader-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎙 Voice Studio</h1>
+  <p class="sub">Give the game's Thai lines your voice. The game plays your own recording first, then a clone you kept, then the AI voice. Everything stays on this computer.</p>
+
+  <div class="card">
+    <h2>🎧 Microphone</h2>
+    <div class="mic">
+      <span>Microphone</span><select id="micSel"><option value="">Default microphone</option></select>
+      <span>While recording</span><label><input type="checkbox" id="optNs" checked /> Browser noise filter</label>
+      <span>After recording</span><span class="seg" id="cleanSeg">
+        <button data-c="0">Off</button> <button data-c="1">Light clean-up</button> <button data-c="2">Strong clean-up</button></span>
+      <span>Level</span><div class="meter"><i id="meter"></i></div>
+    </div>
+    <p class="muted">Light clean-up removes hum and steady background noise (fans, air-con, traffic) and keeps your voice natural. Strong removes more, but your voice can sound a little thin, and the clone copies that. A quiet room and the mic close to your mouth still help most. Voices in the background (TV, people) can't be removed, so record when it's quiet.</p>
+    <div class="reader-bar"><button class="ghost" id="testBtn">🎙 Test (4 s)</button><span id="testOut" class="muted">Say something, then compare before and after.</span></div>
+  </div>
+
+  <div class="card">
+    <h2>📖 Your voice sample: read a short article</h2>
+    <p class="muted">Press <b>Start</b> and read the article aloud in one go, naturally, as if telling a friend. Press <b>Next</b> (or the Space bar) as you begin each new sentence. Afterwards, tick which sentences make your sample: the model can use about 12 seconds, so pick your clearest ones.</p>
+    <div class="art" id="art"></div>
+    <div class="reader-bar">
+      <button id="readBtn">🎙 Start reading</button>
+      <button id="nextBtn" class="ghost" hidden>Next ▶ (Space)</button>
+      <span id="sampleState" class="muted"></span>
+    </div>
+    <div id="sampleAudio" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Practice sentences for the hard lines</h2>
+    <p class="muted">Each sentence has the hard words of a line the clone got wrong. Press 🎙, read it clearly the way you'd say it, press ⏹. The lines it helps are then cloned again from this recording, next in the queue, and show up in 🟠 To review.</p>
+    <div class="art" id="prac"></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card">
+      <h2>⚙️ Cloning</h2>
+      <p class="muted">Makes a draft of every line not yet in your voice, about 20 seconds each, in the background. You can record and review while it works.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="cloneAll">🧬 Clone all missing</button>
+        <button id="stop" class="ghost">⏸ Stop</button>
+      </div>
+      <p class="work" id="work"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Progress</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="tools">
+    <input id="search" placeholder="Search a line…" />
+    <span id="filters"></span>
+  </div>
+  <div id="list"></div>
+</main>
+
+<script>
+const S = { me: '🎙 Your voice', clone: '🧬 Clone kept', draft: '🟠 To review', ai: '🤖 AI voice', none: '⚪ No voice' };
+const WHO = { me: 'Player / shopkeepers / hosts', noi: 'Auntie Noi', lamai: 'Lamai', ken: 'Ken' };
+let data = { lines: [], work: {} }, filter = 'draft', search = '', recording = null, player = new Audio();
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+async function api(path, body) {
+  const r = await fetch(path, { method: 'POST', body });
+  const d = await r.json();
+  if (!d.ok) alert('Something went wrong: ' + d.error);
+  await load();
+}
+function play(src) { player.pause(); player = new Audio(src + '?t=' + Date.now()); player.play(); return player; }
+
+// ---------- microphone settings (kept in this browser) ----------
+const mic = (() => { try { return JSON.parse(localStorage.getItem('studio.mic')) || {}; } catch { return {}; } })();
+mic.clean ??= 1; mic.ns ??= true;
+const saveMic = () => { try { localStorage.setItem('studio.mic', JSON.stringify(mic)); } catch {} };
+const cleanQ = () => 'clean=' + mic.clean;
+function getMic() {
+  return navigator.mediaDevices.getUserMedia({ audio: {
+    deviceId: mic.device ? { exact: mic.device } : undefined,
+    noiseSuppression: mic.ns, echoCancellation: false, autoGainControl: true, channelCount: 1,
+  } }).catch((e) => {
+    if (mic.device) { mic.device = ''; saveMic(); return getMic(); } // that mic is gone: use the default
+    throw e;
+  });
+}
+function renderMic() {
+  $('optNs').checked = mic.ns;
+  $('micSel').value = mic.device || '';
+  document.querySelectorAll('#cleanSeg button').forEach((b) => b.classList.toggle('on', Number(b.dataset.c) === mic.clean));
+}
+async function listMics() {
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId !== 'default');
+  $('micSel').innerHTML = '<option value="">Default microphone</option>' + devs.map((d) => `<option value="${d.deviceId}">${esc(d.label || 'Microphone')}</option>`).join('');
+  renderMic();
+}
+let meterStop = null;
+function watchLevel(stream) {
+  const ctx = new AudioContext(), an = ctx.createAnalyser(), buf = new Float32Array(1024);
+  ctx.createMediaStreamSource(stream).connect(an);
+  let on = true;
+  const tick = () => {
+    if (!on) return;
+    an.getFloatTimeDomainData(buf);
+    let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v));
+    $('meter').style.width = Math.min(100, peak * 140) + '%';
+    $('meter').style.background = peak > 0.95 ? '#b3261e' : peak < 0.08 ? 'var(--draft)' : 'var(--me)';
+    requestAnimationFrame(tick);
+  };
+  tick();
+  return () => { on = false; ctx.close(); $('meter').style.width = '0'; };
+}
+$('micSel').onchange = (e) => { mic.device = e.target.value; saveMic(); };
+$('optNs').onchange = (e) => { mic.ns = e.target.checked; saveMic(); };
+$('cleanSeg').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { mic.clean = Number(b.dataset.c); saveMic(); renderMic(); } };
+$('testBtn').onclick = async (e) => {
+  const btn = e.currentTarget;
+  let stream; try { stream = await getMic(); } catch { return alert('The microphone is blocked. Allow it for this page in your browser.'); }
+  listMics();
+  const stop = watchLevel(stream), mr = new MediaRecorder(stream), chunks = [];
+  mr.ondataavailable = (ev) => chunks.push(ev.data);
+  mr.onstop = async () => {
+    stream.getTracks().forEach((t) => t.stop()); stop(); btn.disabled = false;
+    $('testOut').textContent = 'Cleaning…';
+    await fetch('/api/mictest?' + cleanQ(), { method: 'POST', body: new Blob(chunks, { type: mr.mimeType }) });
+    const t = Date.now();
+    $('testOut').innerHTML = `Before <audio controls src="samples/test-before.wav?${t}"></audio> After <audio controls src="samples/test-clean.wav?${t}"></audio>`;
+  };
+  btn.disabled = true; $('testOut').textContent = 'Recording… say something.';
+  mr.start(); setTimeout(() => mr.stop(), 4000);
+};
+renderMic();
+navigator.mediaDevices.enumerateDevices().then((d) => d.some((x) => x.label) && listMics());
+
+// ---------- recording (the sample, or a line) ----------
+async function startRec(onDone, btn) {
+  if (recording) { recording.stop(); return; }
+  let stream;
+  try { stream = await getMic(); }
+  catch { alert('The microphone is blocked. Allow it for this page in your browser.'); return; }
+  const mr = new MediaRecorder(stream), chunks = [];
+  recording = mr;
+  meterStop = watchLevel(stream);
+  const label = btn.textContent;
+  btn.textContent = '⏹ Stop'; btn.classList.add('rec');
+  mr.ondataavailable = (e) => chunks.push(e.data);
+  mr.onstop = async () => {
+    stream.getTracks().forEach((t) => t.stop());
+    meterStop?.();
+    recording = null; btn.textContent = label; btn.classList.remove('rec');
+    await onDone(new Blob(chunks, { type: mr.mimeType }));
+  };
+  mr.start();
+}
+// ---------- reading the article in one take ----------
+let reading = null; // { mr, stream, t0, marks, i }
+function renderArticle() {
+  const art = data.article || [];
+  $('art').innerHTML = art.map((a, i) => `<div class="sent ${reading && reading.i === i ? 'now reading' : ''}" data-i="${i}">
+      <input type="checkbox" data-use ${a.use ? 'checked' : ''} ${a.dur && !reading ? '' : 'disabled'} title="Use in the voice sample" />
+      <div><div class="t" lang="th">${esc(a.text)}</div>${a.dur ? `<small>${a.dur.toFixed(1)} s</small>` : ''}</div>
+      <div class="acts">${a.dur && !reading ? `<button class="ghost" data-play>▶</button><button class="ghost" data-redo title="Read this sentence again">🎙</button>` : ''}</div>
+    </div>`).join('');
+  const secs = art.filter((a) => a.use).reduce((t, a) => t + a.dur + 0.3, 0);
+  if (!reading) $('sampleState').innerHTML = data.sample
+    ? (art.some((a) => a.dur) ? `✅ Sample: ${secs.toFixed(1)} s from ${art.filter((a) => a.use).length} sentences${secs > 15 ? ' <span class="err">(too long, untick one)</span>' : ''}` : '✅ Sample saved (one sentence). Read the article for a better one.')
+    : 'No sample yet.';
+}
+function renderTop() {
+  renderArticle();
+  $('sampleAudio').innerHTML = data.sample ? `<span class="muted">Your sample: </span><audio controls src="samples/ref.wav?${Date.now()}"></audio>` : '';
+}
+async function startReading() {
+  let stream;
+  try { stream = await getMic(); }
+  catch { return alert('The microphone is blocked. Allow it for this page in your browser.'); }
+  const mr = new MediaRecorder(stream), chunks = [];
+  mr.ondataavailable = (e) => chunks.push(e.data);
+  reading = { mr, stream, t0: 0, marks: [0], i: 0 };
+  meterStop = watchLevel(stream);
+  recording = mr; // pauses list refreshes
+  mr.onstart = () => { reading.t0 = performance.now(); };
+  mr.onstop = async () => {
+    stream.getTracks().forEach((t) => t.stop());
+    meterStop?.();
+    const marks = reading.marks; reading = null; recording = null;
+    $('readBtn').textContent = '🎙 Read again'; $('readBtn').classList.remove('rec'); $('nextBtn').hidden = true;
+    $('sampleState').textContent = 'Saving and splitting into sentences…';
+    await api('/api/article?' + cleanQ() + '&marks=' + encodeURIComponent(JSON.stringify(marks)), new Blob(chunks, { type: mr.mimeType }));
+    renderTop();
+    play('samples/ref.wav');
+  };
+  mr.start();
+  document.activeElement?.blur(); // so Space doesn't press a focused button (and stop early)
+  $('readBtn').textContent = '⏹ Done'; $('readBtn').classList.add('rec'); $('nextBtn').hidden = false;
+  $('nextBtn').textContent = 'Next ▶ (Space)';
+  $('sampleState').textContent = 'Recording… read the highlighted sentence.';
+  renderArticle();
+}
+function nextSentence() {
+  if (!reading) return;
+  const n = (data.article || []).length;
+  if (reading.i >= n - 1) return reading.mr.stop(); // Next on the last sentence = done
+  reading.marks.push((performance.now() - reading.t0) / 1000);
+  reading.i++;
+  renderArticle();
+  if (reading.i === n - 1) $('nextBtn').textContent = '⏹ Done (Space)';
+}
+$('readBtn').onclick = () => (reading ? reading.mr.stop() : startReading());
+$('nextBtn').onclick = () => { document.activeElement?.blur(); nextSentence(); };
+document.addEventListener('keydown', (e) => {
+  if (reading && e.code === 'Space') { e.preventDefault(); if (!e.repeat) nextSentence(); }
+});
+document.addEventListener('keyup', (e) => { if (reading && e.code === 'Space') e.preventDefault(); });
+$('art').onclick = async (e) => {
+  const row = e.target.closest('.sent'); if (!row || reading) return;
+  const i = Number(row.dataset.i);
+  if (e.target.matches('[data-use]')) {
+    const use = [...document.querySelectorAll('#art [data-use]')].map((c) => c.checked);
+    await api('/api/use', JSON.stringify(use));
+    return renderTop();
+  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('[data-play]')) play(`samples/s${i}.wav`);
+  else if (b.matches('[data-redo]')) startRec(async (blob) => { await api('/api/sentence?' + cleanQ() + '&i=' + i, blob); renderTop(); play(`samples/s${i}.wav`); }, b);
+};
+
+// ---------- practice sentences ----------
+function renderPractice() {
+  if (recording) return;
+  const byKey = Object.fromEntries(data.lines.map((l) => [l.key, l]));
+  $('prac').innerHTML = (data.practice || []).map((p, i) => {
+    const helps = p.keys.map((k) => byKey[k]).filter(Boolean)
+      .map((l) => `<span lang="th">${esc(l.text)}</span> <span class="dot s-${l.status}" title="${S[l.status].slice(2)}"></span>`).join(' · ');
+    return `<div class="sent" data-i="${i}">
+      <span>${p.dur ? '✅' : '⚪'}</span>
+      <div><div class="t" lang="th">${esc(p.text)}</div><small>Helps: ${helps || '—'}${p.dur ? ` · ${p.dur.toFixed(1)} s` : ''}</small></div>
+      <div class="acts">${p.dur ? '<button class="ghost" data-play>▶</button>' : ''}<button class="${p.dur ? 'ghost' : ''}" data-rec>🎙 ${p.dur ? 'Again' : 'Record'}</button></div>
+    </div>`;
+  }).join('');
+}
+$('prac').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = Number(b.closest('.sent').dataset.i);
+  if (b.matches('[data-play]')) play(`samples/p${i}.wav`);
+  else if (b.matches('[data-rec]')) {
+    if (!data.sample) return alert('Read the article first: the practice sentences are added to your sample.');
+    startRec(async (blob) => { await api('/api/practice?' + cleanQ() + '&i=' + i, blob); play(`samples/p${i}.wav`); }, b);
+  }
+};
+
+$('cloneAll').onclick = () => {
+  if (!data.sample) return alert('Record your voice sample first.');
+  api('/api/clone', JSON.stringify('missing'));
+};
+$('stop').onclick = () => api('/api/stop');
+$('search').oninput = (e) => { search = e.target.value.trim(); render(); };
+
+// ---------- the list ----------
+function counts() {
+  const c = { me: 0, clone: 0, draft: 0, ai: 0, none: 0 };
+  for (const l of data.lines) c[l.status]++;
+  return c;
+}
+function renderStats() {
+  const c = counts(), n = data.lines.length || 1;
+  $('stats').innerHTML = Object.keys(S).map((k) => `<span class="badge"><span class="dot s-${k}"></span>${S[k].slice(2)}: <b>${c[k]}</b></span>`).join('');
+  $('bar').innerHTML = ['me', 'clone', 'draft', 'ai'].map((k) => `<i class="s-${k}" style="width:${(c[k] / n) * 100}%"></i>`).join('');
+  $('filters').innerHTML = [['draft', S.draft], ['ai', S.ai], ['none', S.none], ['me', S.me], ['clone', S.clone], ['all', 'All']]
+    .map(([k, l]) => `<button class="chip ${filter === k ? 'on' : ''}" data-f="${k}">${l}${k === 'all' ? '' : ' ' + c[k]}</button>`).join(' ');
+  const w = data.work;
+  $('work').innerHTML = (w.current ? `🧬 Making a draft… ${w.waiting} more waiting.` : w.waiting ? `${w.waiting} waiting…` : 'Idle.')
+    + (w.lastSecs ? ` Last one took ${w.lastSecs}s.` : '') + (w.error ? `<br><span class="err">Last error: ${esc(w.error)}</span>` : '');
+}
+function rowHtml(l) {
+  const busy = data.work.current === l.key;
+  const a = [];
+  if (l.status === 'draft') a.push(`<button class="ghost" data-a="hear" title="Listen">▶ Draft</button>`, `<button data-a="keep">✅ Keep</button>`, `<button class="ghost" data-a="again">🔁 Again</button>`);
+  else if (l.file) a.push(`<button class="ghost" data-a="now" title="What the game plays now">▶ ${l.status === 'me' ? 'Mine' : l.status === 'clone' ? 'Clone' : 'AI'}</button>`);
+  if (l.status === 'ai' || l.status === 'none') a.push(`<button class="ghost" data-a="again" ${busy ? 'disabled' : ''}>🧬 Clone</button>`);
+  a.push(`<button class="ghost" data-a="rec">🎙 ${l.status === 'me' ? 'Redo' : 'Record'}</button>`);
+  if (l.status === 'me' || l.status === 'clone') a.push(`<button class="ghost" data-a="undo" title="Remove this voice">↩︎</button>`);
+  return `<div class="row" data-k="${l.key}">
+    <div><div class="t" lang="th">${esc(l.text)}</div><div class="who"><span class="dot s-${l.status}"></span>${S[l.status].slice(2)}${busy ? ' · making a draft…' : ''} · ${WHO[l.who] || l.who}</div></div>
+    <div class="acts">${a.join('')}</div></div>`;
+}
+function shown() {
+  return data.lines.filter((l) => (filter === 'all' || l.status === filter) && (!search || l.text.includes(search)));
+}
+function render() {
+  renderStats();
+  if (recording) return;
+  renderPractice(); // don't redraw under an active recording
+  const list = shown();
+  $('list').innerHTML = list.slice(0, 300).map(rowHtml).join('') || '<p class="muted">Nothing here.</p>';
+}
+$('filters').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
+$('list').onclick = async (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const row = b.closest('.row'), key = row.dataset.k, l = data.lines.find((x) => x.key === key);
+  const act = b.dataset.a;
+  if (act === 'hear') play('drafts/' + key + '.wav');
+  else if (act === 'now') play('audio/' + l.file);
+  else if (act === 'keep') {
+    const next = row.nextElementSibling;
+    await api('/api/keep?key=' + key);
+    // straight on to the next draft
+    if (filter === 'draft' && next) { const n = document.querySelector(`.row[data-k="${next.dataset.k}"]`); if (n) { n.classList.add('focus'); play('drafts/' + next.dataset.k + '.wav'); } }
+  }
+  else if (act === 'again') {
+    if (!data.sample) return alert('Record your voice sample first.');
+    api('/api/clone', JSON.stringify([key]));
+  }
+  else if (act === 'undo') { if (confirm('Remove this voice for the line?')) api(`/api/drop?key=${key}&what=${l.status}`); }
+  else if (act === 'rec') startRec(async (blob) => { await api('/api/record?' + cleanQ() + '&key=' + key, blob); play('audio/' + key + '.me.m4a'); }, b);
+};
+
+async function load() {
+  data = await (await fetch('/api/lines')).json();
+  if (!renderTop.done) { renderTop(); renderTop.done = true; } else renderArticle();
+  render();
+}
+load();
+// refresh the cloning progress (and new drafts) every few seconds
+setInterval(async () => {
+  if (recording) return;
+  const before = JSON.stringify([counts(), data.work]);
+  const d = await (await fetch('/api/lines')).json();
+  data = d;
+  if (JSON.stringify([counts(), data.work]) !== before) render();
+}, 4000);
+</script>
+</body>
+</html>
