@@ -11,7 +11,7 @@ export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mou
 
 export type RegionId = 'thaigarden' | 'beach' | 'mountain';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
-export type RoomId = 'karaoke' | 'lounge' | 'boardgames' | StudyRoom | RegionId;
+export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
 export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
 
@@ -36,9 +36,11 @@ export interface Room {
 export const ROOM_CAPACITY = 8;
 const ROOM_W = 14;
 const ROOM_H = 11;
-const DOORS: Record<'karaoke' | 'lounge', number> = { karaoke: 22, lounge: 28 };
-export const ROOMS: Room[] = (['karaoke', 'lounge'] as const).map((id, i) => {
-  const rx = 80 + i * 48;
+/** Fun Lane: each room's door (tile x on the lane), where its interior sits (far east), and its house. */
+const FUN_LANE = { karaoke: [22, 80, 'house0'], lounge: [28, 128, 'house1'], arcade: [37, 96, 'house2'], cinema: [33, 112, 'house3'] } as const;
+const DOORS: Record<keyof typeof FUN_LANE, number> = { karaoke: 22, lounge: 28, arcade: 37, cinema: 33 };
+export const ROOMS: Room[] = (Object.keys(FUN_LANE) as (keyof typeof FUN_LANE)[]).map((id) => {
+  const [dx, rx, house] = FUN_LANE[id];
   const ry = 3;
   return {
     id,
@@ -46,10 +48,10 @@ export const ROOMS: Room[] = (['karaoke', 'lounge'] as const).map((id, i) => {
     ry,
     w: ROOM_W,
     h: ROOM_H,
-    door: { x: DOORS[id] * 16 + 8, y: 8 * 16 + 10 }, // on Fun Lane, just below the house,
+    door: { x: dx * 16 + 8, y: 8 * 16 + 10 }, // on Fun Lane, just below the house,
     inside: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
     exit: { x: (rx + 7) * 16, y: (ry + ROOM_H - 2) * 16 + 10 },
-    house: `house${i}`,
+    house,
     mode: 'room' as const,
     capacity: ROOM_CAPACITY,
   };
@@ -125,6 +127,7 @@ export const STUDY_DOOR = { x: 64 * 16 + 8, y: 34 * 16 + 10 };
 }
 export const isStudyRoom = (id: string | null | undefined): id is Exclude<StudyRoom, 'studylobby'> => !!id && /^(class[AB]|priv[1-4])$/.test(id);
 ROOMS.find((r) => r.id === 'karaoke')!.capacity = 16; // the Karaoke Hall: room for an audience
+ROOMS.find((r) => r.id === 'cinema')!.capacity = 16;
 
 export function roomAt(px: number, py: number): Room | null {
   const tx = Math.floor(px / 16),
@@ -197,7 +200,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -421,6 +424,26 @@ export function buildWorld(): World {
       thing('pot', 12, 3);
       thing('pot', 1, 8);
       thing('pot', 12, 8);
+    } else if (r.id === 'arcade') {
+      // three game cabinets along the back wall, neon and a bench
+      fill(rx + 1, ry + 2, w - 2, h - 3, TILE.CARPET);
+      wall('hanglantern', 7.5);
+      for (const [tx, game] of [[3, 'pop'], [7, 'dash'], [11, 'pop']] as const) {
+        thing('arcadecab', tx, 2);
+        things.push({ id: `arcade.${game}`, x: X(tx) + 8, y: Y(4) + 4, act: 'arcade', word: 'chess.game' });
+      }
+      thing('floorlamp', 1, 3);
+      thing('floorlamp', 12, 3);
+      lowTable(7, 7);
+    } else if (r.id === 'cinema') {
+      // a big screen, rows of red seats facing it
+      fill(rx + 1, ry + 2, w - 2, h - 3, TILE.CARPET);
+      wall('cinescreen', 7, -2);
+      block(rx + 4, ry + 2, 6, 1);
+      things.push({ id: 'cinema.screen', x: X(7), y: Y(4) + 4, act: 'cinema', word: 'houses.song' });
+      for (const ty of [5, 7]) for (const tx of [3, 5, 9, 11]) thing('redchair', tx, ty, false);
+      thing('floorlamp', 1, 3);
+      thing('floorlamp', 12, 3);
     } else if (r.id === 'boardgames') {
       // shelves of games and posters along the back wall
       for (const t of [3, 7, 21, 25]) {
@@ -608,7 +631,7 @@ export function buildWorld(): World {
   roundTable('tea', 3, 53, 7);
   sign('tea', 49, 11);
 
-  // --- Fun Lane (north): the Karaoke Hall and the Cushion Lounge (more to come)
+  // --- Fun Lane (north): the Karaoke Hall, the Cushion Lounge, the cinema and the arcade
   fill(18, 8, 22, 1, TILE.PATH);
   for (const r of ROOMS) {
     if (r.mode !== 'room') continue;
@@ -617,8 +640,6 @@ export function buildWorld(): World {
     block(dx - 1, 5, 3, 3);
     buildRoom(r);
   }
-  decos.push({ key: 'house2', x: cx(37), y: bottom(7) }); // the next place on Fun Lane, opening later
-  block(36, 5, 3, 3);
   sign('rooms', 30, 10);
 
   // --- Board Game Sala (south-west): the hall and a courtyard with tables

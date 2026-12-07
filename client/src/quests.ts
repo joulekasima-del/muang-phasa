@@ -11,7 +11,7 @@ export const QUESTS = [
   { id: 'visit_tea', need: 1, en: 'Visit the Afternoon Tea Sala', th: 'แวะไปศาลาน้ำชายามบ่าย' },
   { id: 'nightmarket', need: 1, en: 'Talk to a shopkeeper on Market Street', th: 'คุยกับแม่ค้าพ่อค้าที่ถนนตลาด' },
   { id: 'shop', need: 1, en: "Visit Nong Fah's market stall in the plaza", th: 'แวะร้านของฝากน้องฟ้าที่ลานกลางเมือง' },
-  { id: 'npc', need: 1, en: 'Order from Auntie Noi or Chef Ken', th: 'สั่งของจากป้าน้อยหรือเชฟเคน' },
+  { id: 'npc', need: 1, en: 'Play a word round with Auntie Noi or Chef Ken', th: 'เล่นทายคำกับป้าน้อยหรือเชฟเคน' },
   { id: 'room', need: 1, en: 'Visit a room on Fun Lane', th: 'แวะเข้าห้องในซอยสนุก' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
   { id: 'words', need: 5, en: 'Find 5 ✨ words around town', th: 'หาคำ ✨ ในเมือง 5 คำ' },

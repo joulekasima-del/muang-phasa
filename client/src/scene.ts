@@ -10,6 +10,7 @@ import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
+import { setCine } from './cinema';
 import { setStudy, studyError, classroomGate } from './study';
 import { RIDES } from './regionart';
 import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
@@ -444,6 +445,7 @@ export class WorldScene extends Phaser.Scene {
     for (let n = 1; n <= EMOTES.length; n++) kb.on(`keydown-${['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'][n - 1]}`, () => !this.app.modalOpen && bus.emit('emote', n - 1));
     this.app.seatName = (table, seat) => {
       for (const a of [this.me, ...this.others.values()]) if (a.info.table === table && a.info.seat === seat) return a.info.name;
+      if (this.app.metas.get(table)?.bot === seat) return '🐦 Khun Thong';
       return null;
     };
     this.app.nameOf = (id) => (id === this.app.net.myId ? this.me.info.name : (this.others.get(id)?.info.name ?? '?'));
@@ -472,6 +474,7 @@ export class WorldScene extends Phaser.Scene {
       this.app.metas = new Map(Object.entries(m.metas ?? {}));
       this.app.plays = new Map(Object.entries(m.plays ?? {}));
       if (m.kara) setKara(m.kara, m.now ?? Date.now());
+      if (m.cine) setCine(m.cine, m.now ?? Date.now());
       this.app.chess.clear();
       for (const [id, s] of Object.entries(m.chess ?? {})) this.app.chess.set(id, s);
       bus.emit('chess', null);
@@ -542,6 +545,7 @@ export class WorldScene extends Phaser.Scene {
       bus.emit('meta', m.table);
     });
     net.on('kara', (m) => setKara(m.s, m.now));
+    net.on('cine', (m) => setCine(m.s, m.now));
     net.on('study', (m) => setStudy(m.s));
     net.on('studyErr', (m) => studyError(m.e));
     // you got the mic: step up onto the stage

@@ -1,5 +1,9 @@
 # Sanuk Lands: the world reset
 
+> **Status (December 2026):** all built. Vocabulary only; Errands, the arcade (Word Pop,
+> Tuk-tuk Dash), the cinema, Word Bingo and practice games against Khun Thong are in.
+> Still to come: Study Center payments.
+
 The goal: someone enters the game and understands within a minute **what this is**
 (a world to learn Thai ⇄ English by playing and by meeting people) and **what to
 do next**. It's fun even when nobody else is online.

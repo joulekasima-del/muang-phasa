@@ -2,12 +2,14 @@
 //  - Harvest (Thai Garden): Auntie Mon asks for a few vegetables; pick them and bring them back.
 //  - Fishing (Coconut Beach): cast from the pier, pull at the right moment, then name your catch.
 //  - Photo spots (Misty Mountain): Ranger Pong asks for photos of three things; find and snap them.
+//  - Errands (Market Street): a shopkeeper needs three things from the other stalls. Buy them, bring them back.
 
 import type { App } from './app';
 import type { Thing } from './map';
 import { esc } from './util';
 import { speak } from './speech';
-import { earn } from './rewards';
+import { earn, spend, stats } from './rewards';
+import { VENDORS, type VendorId } from './vendors';
 import { progress } from './quests';
 import { collectWord, hasWord, wordById, SOLO_LINES as L, type Word } from './words';
 import { thaiHtml as thaiPair } from './thai';
@@ -160,6 +162,73 @@ export function openFishing() {
   cast();
 }
 
+// ---------- Errands ----------
+
+/** Market Street stalls that send you shopping, and the things they sell that you can buy. */
+const ERRAND_STALLS: VendorId[] = ['pim', 'daeng', 'wan', 'dao', 'boon', 'yai'];
+const BUYABLE = ['chayen', 'ice', 'rice', 'curry', 'shirt', 'trousers', 'garland', 'jasmine', 'somtam', 'papaya', 'lime', 'mango', 'watermelon', 'mangosteen'];
+export const ERRAND_PRICE = 5;
+const ERRAND_PAY = 30;
+let errand: { giver: VendorId; items: { word: Word; from: VendorId; got: boolean }[] } | null = null;
+
+const stallName = (v: VendorId) => tr(VENDORS[v].shop);
+const isStall = (v: VendorId) => ERRAND_STALLS.includes(v);
+
+function newErrand(giver: VendorId) {
+  const from = pickN(ERRAND_STALLS.filter((x) => x !== giver), 3);
+  errand = {
+    giver,
+    items: from.map((v) => {
+      const ids = VENDORS[v].words.map((id) => id.split('.')[1]).filter((k) => BUYABLE.includes(k));
+      return { word: wordById(`market.${pickN(ids, 1)[0]}`)!, from: v, got: false };
+    }),
+  };
+}
+
+/** The errand part of a shopkeeper's window (empty for stalls that don't do errands). */
+export function errandHtml(v: VendorId): string {
+  if (!isStall(v)) return '';
+  const list = (mark: (i: { word: Word; from: VendorId; got: boolean }) => string) =>
+    `<ul class="solo-list">${errand!.items.map((i) => `<li class="${i.got ? 'done' : ''}"><span>${i.word.icon}</span> ${wHtml(i.word)} <small>${wMean(i.word)} · ${esc(stallName(i.from))}</small><em>${mark(i)}</em></li>`).join('')}</ul>`;
+  if (!errand)
+    return `<div class="errand"><h4>📝 ${tr({ en: 'Errand', th: 'ช่วยซื้อของ' })}</h4>
+      <p class="tp-help">${tr({ en: 'I need three things from the other stalls. Can you buy them for me?', th: 'อยากได้ของสามอย่างจากร้านอื่น ช่วยไปซื้อให้หน่อยได้ไหม' })}</p>
+      <button class="primary" data-errand="take">📝 ${tr({ en: 'Take the errand', th: 'รับงาน' })}</button></div>`;
+  if (errand.giver === v) {
+    const done = errand.items.every((i) => i.got);
+    return `<div class="errand"><h4>📝 ${tr({ en: 'My errand', th: 'ของที่ฝากซื้อ' })}</h4>${list((i) => (i.got ? '✅' : ''))}
+      ${done ? `<button class="primary" data-errand="give">🎁 ${tr({ en: 'Hand them over', th: 'ส่งของให้' })} · 🪙 +${ERRAND_PAY}</button>` : `<p class="tp-help">${tr({ en: 'Buy them at the stalls on the list, then come back.', th: 'ไปซื้อที่ร้านตามรายการ แล้วกลับมานะ' })}</p>`}</div>`;
+  }
+  const mine = errand.items.filter((i) => i.from === v && !i.got);
+  return `<div class="errand"><h4>📝 ${tr({ en: 'Errand for', th: 'ฝากซื้อให้' })} ${esc(tr(VENDORS[errand.giver].name))}</h4>${list((i) => (i.got ? '✅' : ''))}
+    ${mine.map((i) => `<button class="primary" data-errand="buy" data-ew="${i.word.id}">🛒 ${i.word.icon} ${wHtml(i.word)} · 🪙 ${ERRAND_PRICE}</button>`).join(' ')}</div>`;
+}
+
+/** A click in a shopkeeper's window: true if it was an errand button (then redraw). */
+export function errandClick(v: VendorId, b: HTMLElement): boolean {
+  const act = b.dataset.errand;
+  if (!act) return false;
+  if (act === 'take') newErrand(v);
+  else if (act === 'buy' && errand) {
+    const it = errand.items.find((i) => i.word.id === b.dataset.ew && i.from === v && !i.got);
+    if (!it) return true;
+    if (!spend(ERRAND_PRICE)) {
+      d.toast(`🪙 ${tr({ en: `You need ${ERRAND_PRICE} coins. You have`, th: `ต้องใช้ ${ERRAND_PRICE} เหรียญ ตอนนี้มี` })} ${stats().coins}`, 3500);
+      return true;
+    }
+    it.got = true;
+    sayW(it.word);
+    learned(it.word);
+    d.app.sound.pop();
+    if (errand.items.every((i) => i.got)) d.toast(`📝 ${tr({ en: 'Got everything! Bring it to', th: 'ซื้อครบแล้ว! เอาไปให้' })} ${esc(tr(VENDORS[errand.giver].name))}`, 4000);
+  } else if (act === 'give' && errand && errand.items.every((i) => i.got)) {
+    errand = null;
+    reward(ERRAND_PAY);
+    d.toast(`🎁 ${tr({ en: 'Errand done!', th: 'ส่งของเรียบร้อย!' })} 🪙 +${ERRAND_PAY}`, 3500);
+  }
+  return true;
+}
+
 // ---------- pressing E at a thing ----------
 
 export function onThing(t: Thing) {
@@ -196,4 +265,5 @@ export function onThing(t: Thing) {
 }
 
 /** What the action button says at a thing. */
-export const thingLabel = (t: Thing) => (t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : 'actPick');
+export const thingLabel = (t: Thing) =>
+  t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : t.act === 'arcade' ? (t.id === 'arcade.dash' ? 'actDash' : 'actPop') : t.act === 'cinema' ? 'actWatch' : 'actPick';

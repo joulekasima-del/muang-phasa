@@ -34,6 +34,8 @@ export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
   boardgames: 'chess',
   karaoke: 'houses',
   lounge: 'houses',
+  arcade: 'houses',
+  cinema: 'houses',
 };
 
 /** Words needed in the newest district to open the next one. */

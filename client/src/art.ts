@@ -1221,6 +1221,42 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 10, 20, 20, 3, '#f2c14e');
     },
   ],
+  arcadecab: [
+    18,
+    32,
+    (c) => {
+      // an arcade game cabinet: screen, buttons and a joystick
+      oval(c, 9, 30, 8, 2, 'rgba(40,25,10,0.25)');
+      rect(c, 1, 2, 16, 28, '#5b3fa0');
+      rect(c, 1, 2, 16, 3, '#8e6cc0');
+      rect(c, 3, 7, 12, 9, '#1d1d24');
+      rect(c, 4, 8, 10, 7, '#3fb5a8');
+      rect(c, 6, 10, 2, 2, '#f2c14e');
+      rect(c, 10, 12, 2, 2, '#c9483b');
+      rect(c, 2, 18, 14, 4, '#3a2a6e');
+      rect(c, 5, 17, 1, 2, '#3a3a44');
+      oval(c, 5, 17, 1, 1, '#c9483b');
+      rect(c, 10, 19, 2, 1, '#f2c14e');
+      rect(c, 13, 19, 2, 1, '#6aa84f');
+      rect(c, 1, 3, 1, 27, '#ff7ad9');
+      rect(c, 16, 3, 1, 27, '#ff7ad9');
+    },
+  ],
+  cinescreen: [
+    96,
+    34,
+    (c) => {
+      // the cinema screen between red curtains
+      rect(c, 0, 0, 96, 34, '#2a1a12');
+      rect(c, 10, 3, 76, 28, '#f4efe2');
+      rect(c, 10, 3, 76, 3, '#dcd4c0');
+      for (let x = 0; x < 10; x += 2) {
+        rect(c, x, 0, 2, 34, x % 4 === 0 ? '#a8322d' : '#c9483b');
+        rect(c, 86 + x, 0, 2, 34, x % 4 === 0 ? '#c9483b' : '#a8322d');
+      }
+      rect(c, 0, 0, 96, 3, '#8e2622');
+    },
+  ],
   micstand: [
     10,
     26,

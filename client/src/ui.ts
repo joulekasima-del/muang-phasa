@@ -19,16 +19,18 @@ import { setReader, thaiHtml, romOf } from './thai';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
-import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
+import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import type { PlayState } from '../../shared/protocol';
 import { HALL_TABLE_COUNT } from './map';
-import type { GameId, TableMeta, CkState } from '../../shared/games';
+import { BOT_GAMES, type GameId, type TableMeta, type CkState } from '../../shared/games';
 
 import { esc } from './util';
 import { VENDORS, isVendor, type VendorId } from './vendors';
-import { initSolo, openHarvest, openPhotos, onThing } from './solo';
+import { initSolo, openHarvest, openPhotos, onThing, errandHtml, errandClick } from './solo';
 import { runRoadTrip } from './roadtrip';
 import { initKaraoke } from './karaoke';
+import { initCinema, pickCinemaVideo } from './cinema';
+import { initArcade, openArcade } from './arcade';
 import { initStudy, openStudy } from './study';
 import { RIDES } from './regionart';
 import { buy, owns } from './rewards';
@@ -235,6 +237,7 @@ function openVendor(id: VendorId) {
       <p class="tp-help">${trn({ en: 'Tap a thing to hear its name and keep it.', th: 'แตะของเพื่อฟังชื่อและเก็บไว้' })}</p>
       <div class="vd-items">${tiles()}</div>
       ${id === 'lek' ? `<div class="trip"></div>` : ''}
+      <div class="errand-slot">${errandHtml(id)}</div>
     </div>`);
   if (id === 'lek') renderTrip(body.querySelector<HTMLElement>('.trip')!);
   say();
@@ -243,6 +246,11 @@ function openVendor(id: VendorId) {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
     if (b.dataset.vsay !== undefined) return say();
+    if (errandClick(id, b)) {
+      body.querySelector('.errand-slot')!.innerHTML = errandHtml(id);
+      refreshStats();
+      return;
+    }
     const w = words.find((x) => x.id === b.dataset.vw);
     if (!w) return;
     sayWord(w, learnTh);
@@ -553,6 +561,7 @@ function renderHall(el: HTMLElement, tb: Table) {
           <select data-meta="level">${[0, 1, 2, 3].map((l) => `<option value="${l}" ${l === (meta?.level ?? 0) ? 'selected' : ''}>${levelLabel(l)}</option>`).join('')}</select>
           <select data-meta="lang">${(['both', 'th', 'en'] as const).map((l) => `<option value="${l}" ${l === (meta?.lang ?? 'both') ? 'selected' : ''}>${langLabel(l)}</option>`).join('')}</select>
         </div>
+        ${BOT_GAMES.includes(game) ? `<button class="ghost small" data-bot="${meta?.bot != null ? 'off' : 'on'}">🐦 ${meta?.bot != null ? trn({ en: 'Khun Thong, thanks, you can go', th: 'ขอบคุณขุนทอง ไปได้แล้ว' }) : trn({ en: 'Play with Khun Thong', th: 'เล่นกับขุนทอง' })}</button>` : ''}
       </div>`
     : `<div class="host-info"><b>${esc(tableTitle(tb.id, meta?.title))}</b> · ${gameName(game)} · ${levelLabel(meta?.level ?? 0)} · ${LANG_TAG[meta?.lang ?? 'both']}
         ${meta ? `<div class="tp-help">👑 ${t('hostIs')} ${esc(meta.hostName)}</div>` : ''}</div>`;
@@ -591,7 +600,7 @@ function renderHall(el: HTMLElement, tb: Table) {
         if (msg.action === 'move') progress('boardgame');
       },
     });
-  } else if (game === 'charades' || game === 'spy' || game === 'ladders') {
+  } else if (game === 'charades' || game === 'spy' || game === 'ladders' || game === 'bingo') {
     const opts = {
       getView: () => {
         const p = app.plays.get(tb.id) as PlayState | undefined;
@@ -601,13 +610,13 @@ function renderHall(el: HTMLElement, tb: Table) {
       seatName: (seat: number) => app.seatName(tb.id, seat),
       seated: () => [0, 1, 2, 3].filter((s) => app.seatName(tb.id, s)),
       lang: () => app.metas.get(tb.id)?.lang ?? 'both',
-      send: (action: string, extra?: { arg?: number }) => {
+      send: (action: string, extra?: { arg?: number; i?: number }) => {
         app.net.send({ t: 'play', table: tb.id, action: action as never, ...extra });
-        if (['got', 'done', 'vote', 'roll'].includes(action)) progress('boardgame');
+        if (['got', 'done', 'vote', 'roll', 'mark'].includes(action)) progress('boardgame');
       },
       speak: (text: string, lang: 'th' | 'en') => speak(text, lang),
     };
-    hallBoard = game === 'charades' ? mountCharades(area, opts) : game === 'spy' ? mountSpy(area, opts) : mountLadders(area, opts);
+    hallBoard = game === 'charades' ? mountCharades(area, opts) : game === 'spy' ? mountSpy(area, opts) : game === 'bingo' ? mountBingo(area, opts as never) : mountLadders(area, opts);
   } else {
     hallBoard = mountMemory(area, {
       getView: () => {
@@ -1270,6 +1279,10 @@ export function initUI(a: App) {
   wireSpeak($('#tablePanel'));
   $('#tablePanel').addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
+    if (b?.dataset.bot && seatedTable) {
+      app.net.send({ t: 'meta', table: seatedTable.id, meta: { bot: b.dataset.bot === 'on' } });
+      return;
+    }
     if (b?.dataset.tp === 'timer') {
       sendTable(timer ? { k: 'timerStop' } : { k: 'timer', first: 'th' });
     }
@@ -1303,7 +1316,9 @@ export function initUI(a: App) {
   bus.on('wordTap', (w: Word) => openWordCard(w));
   initSolo({ app, openModal, toast: (h, ms) => toast(h, ms), wordCard: (w) => openWordCard(w) });
   initKaraoke(app, openModal);
-  bus.on('thing', (t: Thing) => (t.act === 'classes' ? openStudy('classes') : onThing(t)));
+  initCinema(app, openModal);
+  initArcade(app, openModal);
+  bus.on('thing', (t: Thing) => (t.act === 'classes' ? openStudy('classes') : t.act === 'arcade' ? openArcade(t.id.split('.')[1]) : t.act === 'cinema' ? pickCinemaVideo() : onThing(t)));
   initStudy(app, openModal, (h, ms, b) => toast(h, ms, b));
   bus.on('classLocked', (c: { title: string; teacherName: string } | undefined) =>
     toast(`🚪 ${trn({ en: 'A class is on in this room right now', th: 'ห้องนี้มีคลาสเรียนอยู่ตอนนี้' })}${c ? `: <b>${esc(c.title)}</b> (${esc(c.teacherName)})` : ''}.<br/><small>${trn({ en: 'Only booked students can go in. Book a class at reception!', th: 'เฉพาะนักเรียนที่จองไว้เข้าได้ จองคลาสได้ที่ประชาสัมพันธ์!' })}</small>`, 5000),
@@ -1416,7 +1431,7 @@ export function initUI(a: App) {
     refreshHud();
     if (!z) return;
     if (z === 'tea') progress('visit_tea');
-    if (z === 'karaoke' || z === 'lounge') progress('room');
+    if (z === 'karaoke' || z === 'lounge' || z === 'arcade' || z === 'cinema') progress('room');
     const d = districtOf(z);
     if (!d || !WORDS[d] || !isOpen(d)) return;
     // The first time in a district: Khun Thong introduces it (one short line)

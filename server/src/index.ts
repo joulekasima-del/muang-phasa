@@ -3,8 +3,8 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
-import type { ChessState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
-import { ckNew, ckApply, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
+import type { ChessState, CineState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
+import { ckNew, ckApply, ckMoves, bgNew, bgCall, bgMark, BOT_GAMES, type BingoView, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
 export interface Env {
   WORLD: DurableObjectNamespace;
@@ -20,14 +20,15 @@ async function yt(req: Request, env: Env, url: URL): Promise<Response> {
   const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } });
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   const q = (url.searchParams.get('q') ?? '').trim().slice(0, 80);
+  const cinema = url.searchParams.get('k') === 'cinema'; // the cinema searches any (safe) video
   if (!q) return json({ items: [] });
   if (!env.YT_KEY) return json({ error: 'nokey', items: [] }, 503);
   const cache = caches.default;
-  const key = new Request(`https://cache.sanuklands/yt?q=${encodeURIComponent(q.toLowerCase())}`);
+  const key = new Request(`https://cache.sanuklands/yt?${cinema ? 'k=cinema&' : ''}q=${encodeURIComponent(q.toLowerCase())}`);
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { ...CORS, 'content-type': 'application/json' } });
   const api = new URL('https://www.googleapis.com/youtube/v3/search');
-  api.search = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', maxResults: '12', safeSearch: 'strict', q: /karaoke|คาราโอเกะ/i.test(q) ? q : `${q} karaoke`, key: env.YT_KEY }).toString();
+  api.search = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', maxResults: '12', safeSearch: 'strict', q: cinema || /karaoke|คาราโอเกะ/i.test(q) ? q : `${q} karaoke`, key: env.YT_KEY }).toString();
   const r = await fetch(api);
   if (!r.ok) return json({ error: r.status === 403 ? 'quota' : 'failed', items: [] }, 503);
   const data = (await r.json()) as { items?: { id: { videoId: string }; snippet: { title: string; channelTitle: string; thumbnails: { medium?: { url: string } } } }[] };
@@ -61,7 +62,7 @@ async function stt(req: Request, env: Env, url: URL): Promise<Response> {
 const MAX_PLAYERS = 60;
 const CHESS_TABLES = ['chess-1', 'chess-2', 'chess-3', 'chess-4', 'chess-5'];
 const HALL_TABLES = Array.from({ length: 12 }, (_, i) => `hall-${i + 1}`);
-const GAMES: GameId[] = ['free', 'checkers', 'memory', 'charades', 'spy', 'ladders', 'chess'];
+const GAMES: GameId[] = ['free', 'checkers', 'memory', 'charades', 'spy', 'ladders', 'chess', 'bingo'];
 const START_FEN = new Chess().fen();
 const newGame = (): ChessState => ({ moves: [], fen: START_FEN, last: null, result: null, reason: null });
 
@@ -130,7 +131,8 @@ type StoredPlay =
   | { game: 'memory'; s: MemState }
   | { game: 'charades'; s: ChState }
   | { game: 'spy'; s: SpyState }
-  | { game: 'ladders'; s: LadView };
+  | { game: 'ladders'; s: LadView }
+  | { game: 'bingo'; s: BingoView };
 /** What one player may see: secret words only go to the player they belong to (seat -1 = not at the table). */
 function viewOf(p: StoredPlay, seat = -1): PlayState {
   switch (p.game) {
@@ -295,7 +297,7 @@ export class World implements DurableObject {
       const others = this.players()
         .filter((p) => p.a.id !== a.id)
         .map((p) => this.pub(p.a));
-      this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays(), kara: await this.getKara(), now: Date.now() });
+      this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays(), kara: await this.getKara(), cine: await this.getCine(), now: Date.now() });
       this.send(ws, { t: 'study', s: await this.studyView(a) });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
       return;
@@ -366,6 +368,10 @@ export class World implements DurableObject {
       }
       case 'kara': {
         await this.onKara(a, m);
+        return;
+      }
+      case 'cine': {
+        await this.onCine(a, m);
         return;
       }
       case 'study': {
@@ -453,11 +459,79 @@ export class World implements DurableObject {
     for (const [k, v] of await this.ctx.storage.list<StoredPlay>({ prefix: 'play:' })) out[k.slice(5)] = viewOf(v);
     return out;
   }
-  private seatsAt(table: string) {
-    return this.players()
+  /** Occupied seats (ascending), counting Khun Thong's seat when he plays. */
+  private seatsAt(table: string, meta?: TableMeta | null) {
+    const seats = this.players()
       .filter((p) => p.a.table === table)
-      .map((p) => p.a.seat)
-      .sort((x, y) => x - y);
+      .map((p) => p.a.seat);
+    if (meta?.bot != null && !seats.includes(meta.bot)) seats.push(meta.bot);
+    return seats.sort((x, y) => x - y);
+  }
+
+  /** A free seat for Khun Thong: two-player games need seat 0 or 1. */
+  private botSeat(table: string, game: GameId) {
+    const taken = this.seatsAt(table);
+    const want = game === 'checkers' || game === 'chess' ? [1, 0] : [1, 2, 3, 0];
+    return want.find((x) => !taken.includes(x)) ?? null;
+  }
+
+  /** Khun Thong takes his turns (a short pause each, so people can follow). */
+  private async botTurn(table: string) {
+    for (let n = 0; n < 40; n++) {
+      const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
+      if (meta?.bot == null) return;
+      const bot = meta.bot;
+      const seats = this.seatsAt(table, meta);
+      if (meta.game === 'chess') return this.botChess(table, bot);
+      const cur = await this.ctx.storage.get<StoredPlay>(`play:${table}`);
+      if (!cur) return;
+      let next: StoredPlay | null = null;
+      if (cur.game === 'checkers' && !cur.s.result && cur.s.turn === (bot === 0 ? 'r' : 'b')) {
+        const moves = ckMoves(cur.s);
+        if (!moves.length) return;
+        const caps = moves.filter((m) => m.cap !== null);
+        const m = (caps.length ? caps : moves)[Math.floor(Math.random() * (caps.length || moves.length))];
+        const s = ckApply(cur.s, m.from, m.to);
+        if (s) next = { game: 'checkers', s };
+      } else if (cur.game === 'memory' && !cur.s.done && cur.s.turn === bot) {
+        const closed = cur.s.matched.map((x, i) => (x < 0 && (cur.s.clearNext || !cur.s.flipped.includes(i)) ? i : -1)).filter((i) => i >= 0);
+        const s = memFlip(cur.s, bot, closed[Math.floor(Math.random() * closed.length)], seats);
+        if (s) next = { game: 'memory', s };
+      } else if (cur.game === 'ladders' && cur.s.winner < 0 && cur.s.turn === bot && cur.s.players.includes(bot)) {
+        const s = ladRoll(cur.s, bot, seats);
+        if (s) next = { game: 'ladders', s };
+      } else if (cur.game === 'bingo' && cur.s.cards[bot]?.length) {
+        const i = cur.s.cards[bot].findIndex((w, k) => !cur.s.marks[bot][k] && cur.s.called.includes(w));
+        const s = i >= 0 ? bgMark(cur.s, bot, i) : null;
+        if (s) next = { game: 'bingo', s };
+      }
+      if (!next) return;
+      await new Promise((r) => setTimeout(r, next.game === 'bingo' ? 1500 : 900));
+      await this.savePlay(table, next);
+    }
+  }
+
+  private async botChess(table: string, bot: number) {
+    const st = await this.getChess(table);
+    if (st.result) return;
+    const game = new Chess();
+    for (const mv of st.moves) game.move(mv);
+    if (game.turn() !== (bot === 0 ? 'w' : 'b')) return;
+    const moves = game.moves({ verbose: true });
+    if (!moves.length) return;
+    const good = moves.filter((m) => m.captured || m.san.includes('+'));
+    const list = good.length && Math.random() < 0.7 ? good : moves;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    await new Promise((r) => setTimeout(r, 900));
+    const played = game.move(pick.san);
+    const next: ChessState = { moves: [...st.moves, played.san], fen: game.fen(), last: { from: played.from, to: played.to }, result: null, reason: null };
+    if (game.isCheckmate()) (next.result = bot === 0 ? '1-0' : '0-1'), (next.reason = 'checkmate');
+    else if (game.isStalemate()) (next.result = '1/2-1/2'), (next.reason = 'stalemate');
+    else if (game.isThreefoldRepetition()) (next.result = '1/2-1/2'), (next.reason = 'repetition');
+    else if (game.isInsufficientMaterial()) (next.result = '1/2-1/2'), (next.reason = 'insufficient');
+    else if (game.isDrawByFiftyMoves()) (next.result = '1/2-1/2'), (next.reason = 'fifty');
+    await this.ctx.storage.put(`chess:${table}`, next);
+    this.broadcast({ t: 'chess', table, s: next });
   }
 
   /** Someone sat down or left a table: hand out hosting, or reset an empty table. */
@@ -472,6 +546,11 @@ export class World implements DurableObject {
         this.broadcast({ t: 'play', table, state: null });
       }
       return;
+    }
+    if (meta?.bot != null && seated.some((p) => p.a.seat === meta.bot)) {
+      meta.bot = null; // someone sat in Khun Thong's seat: he steps aside
+      await this.ctx.storage.put(`meta:${table}`, meta);
+      this.broadcast({ t: 'meta', table, meta });
     }
     const hostHere = meta && seated.some((p) => p.a.pid === meta.host);
     if (!meta || !hostHere) {
@@ -492,6 +571,9 @@ export class World implements DurableObject {
     if (typeof n.title === 'string') next.title = n.title.slice(0, 40);
     if (n.level !== undefined) next.level = int(n.level, 0, 3) as TableMeta['level'];
     if (n.lang === 'th' || n.lang === 'en' || n.lang === 'both') next.lang = n.lang;
+    const game = n.game && GAMES.includes(n.game) ? n.game : meta.game;
+    if (n.bot === false || !BOT_GAMES.includes(game)) next.bot = null;
+    else if (n.bot === true || (next.bot != null && game !== meta.game)) next.bot = this.botSeat(table, game);
     if (n.game && GAMES.includes(n.game) && n.game !== meta.game) {
       next.game = n.game;
       await this.ctx.storage.delete(`play:${table}`);
@@ -505,6 +587,7 @@ export class World implements DurableObject {
     }
     await this.ctx.storage.put(`meta:${table}`, next);
     this.broadcast({ t: 'meta', table, meta: next });
+    if (next.bot != null) await this.botTurn(table);
   }
 
   private async savePlay(table: string, p: StoredPlay) {
@@ -514,12 +597,28 @@ export class World implements DurableObject {
   }
 
   private async onPlay(a: Att, m: Extract<ClientMsg, { t: 'play' }>) {
+    await this.playMove(a, m);
+    await this.botTurn(m.table);
+  }
+
+  private async playMove(a: Att, m: Extract<ClientMsg, { t: 'play' }>) {
     const table = m.table;
     if (!HALL_TABLES.includes(table) || a.table !== table) return;
     const meta = await this.ctx.storage.get<TableMeta>(`meta:${table}`);
     if (!meta) return;
-    const seats = this.seatsAt(table);
+    const seats = this.seatsAt(table, meta);
     const cur = await this.ctx.storage.get<StoredPlay>(`play:${table}`);
+
+    if (meta.game === 'bingo') {
+      if (m.action === 'new') {
+        const s = bgNew(seats);
+        return s ? this.savePlay(table, { game: 'bingo', s }) : undefined;
+      }
+      if (cur?.game !== 'bingo') return;
+      const next = m.action === 'call' ? bgCall(cur.s) : m.action === 'mark' ? bgMark(cur.s, a.seat, int(m.i, 0, 15)) : null;
+      if (next) return this.savePlay(table, { game: 'bingo', s: next });
+      return;
+    }
 
     if (meta.game === 'checkers') {
       const color = a.seat === 0 ? 'r' : a.seat === 1 ? 'b' : null; // seats 2-3 watch
@@ -604,7 +703,8 @@ export class World implements DurableObject {
     }
     if (a.seat > 1) return; // at 4-seat hall tables, seats 2-3 watch
     const color = a.seat === 0 ? 'w' : 'b'; // left seat plays white
-    const opponentSeated = this.players().some((p) => p.a.table === table && p.a.seat === 1 - a.seat);
+    const botMeta = HALL_TABLES.includes(table) ? await this.ctx.storage.get<TableMeta>(`meta:${table}`) : null;
+    const opponentSeated = botMeta?.bot === 1 - a.seat || this.players().some((p) => p.a.table === table && p.a.seat === 1 - a.seat);
     let st = await this.getChess(table);
 
     if (m.action === 'move') {
@@ -647,6 +747,7 @@ export class World implements DurableObject {
 
     await this.ctx.storage.put(`chess:${table}`, st);
     this.broadcast({ t: 'chess', table, s: st });
+    if (botMeta?.bot != null) await this.botChess(table, botMeta.bot);
   }
 
   async webSocketClose(ws: WebSocket, code: number, reason: string) {
@@ -781,6 +882,25 @@ export class World implements DurableObject {
         return;
     }
     await this.studySendAll();
+  }
+
+  // ---------- The cinema on Fun Lane: anyone inside puts on a video; everyone watches it together ----------
+
+  private async getCine(): Promise<CineState> {
+    return (await this.ctx.storage.get<CineState>('cine')) ?? { video: null, startedAt: 0, by: '' };
+  }
+  private async onCine(a: Att, m: Extract<ClientMsg, { t: 'cine' }>) {
+    const c = await this.getCine();
+    if (m.action === 'stop') c.video = null;
+    else {
+      const id = String(m.video?.id ?? '');
+      if (!/^[\w-]{11}$/.test(id)) return;
+      c.video = { id, title: String(m.video?.title ?? '').slice(0, 120) };
+      c.startedAt = Date.now();
+      c.by = a.name;
+    }
+    await this.ctx.storage.put('cine', c);
+    this.broadcast({ t: 'cine', s: c, now: Date.now() });
   }
 
   // ---------- Karaoke Hall ----------

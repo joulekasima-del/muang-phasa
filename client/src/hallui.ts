@@ -1,7 +1,7 @@
 // Board Game Sala: game names, the checkers board and the Word Match board.
 
-import { ckMoves, LADDERS, SNAKES, STARS, SPY_MIN_PLAYERS, type CkState, type GameId, type MemView, type ChView, type SpyView, type LadView } from '../../shared/games';
-import type { Word } from '../../shared/words';
+import { ckMoves, LADDERS, SNAKES, STARS, SPY_MIN_PLAYERS, BINGO_SIZE, type CkState, type GameId, type MemView, type ChView, type SpyView, type LadView, type BingoView } from '../../shared/games';
+import { WORDS as PARTY_WORDS, type Word } from '../../shared/words';
 import { getUiLang } from './i18n';
 import { t, bi } from './i18n';
 import { esc } from './util';
@@ -12,6 +12,7 @@ export const GAME_INFO: Record<GameId, { icon: string; en: string; th: string; p
   // beginner-friendly first: word games, then the classic board games, then talking games
   free: { icon: '🎲', en: 'Choose a game', th: 'เลือกเกม', players: '1–4' }, // no game picked yet
   memory: { icon: '🃏', en: 'Word Match', th: 'จับคู่คำศัพท์', players: '1–4' },
+  bingo: { icon: '🔢', en: 'Word Bingo', th: 'บิงโกคำศัพท์', players: '1–4' },
   ladders: { icon: '🐍', en: 'Snakes & Ladders', th: 'บันไดงู', players: '1–4' },
   checkers: { icon: '⚫', en: 'Checkers', th: 'หมากฮอส', players: '2' },
   chess: { icon: '♟️', en: 'Chess', th: 'หมากรุก', players: '2' },
@@ -221,7 +222,7 @@ interface PartyOpts<V> {
   seatName: (seat: number) => string | null;
   seated: () => number[]; // occupied seats
   lang: () => 'both' | 'th' | 'en';
-  send: (action: string, extra?: { arg?: number }) => void;
+  send: (action: string, extra?: { arg?: number; i?: number }) => void;
   speak: (text: string, lang: 'th' | 'en') => void;
 }
 
@@ -489,6 +490,65 @@ export function mountLadders(el: HTMLElement, o: PartyOpts<LadView>) {
     if (b.dataset.reveal !== undefined) {
       reveal = true;
       render();
+    } else if (b.dataset.act) o.send(b.dataset.act);
+  };
+  wireSay(el, o.speak);
+  render();
+  return { render };
+}
+
+// ---------- Word Bingo ----------
+
+/**
+ * Your card has words in the language you learn; the caller shows the word in your own
+ * language (🔊 says it in the one you learn). Tap the match. A full line wins.
+ */
+export function mountBingo(el: HTMLElement, o: PartyOpts<BingoView>) {
+  let heard = 0;
+  const tr = (x: { en: string; th: string }) => x[getUiLang()];
+  const render = () => {
+    const v = o.getView();
+    el.className = 'party';
+    const learn: 'th' | 'en' = o.lang() === 'th' ? 'th' : o.lang() === 'en' ? 'en' : getUiLang() === 'th' ? 'en' : 'th';
+    const own: 'th' | 'en' = learn === 'th' ? 'en' : 'th';
+    if (!v) {
+      el.innerHTML = `<p class="tp-help">${esc(tr({ en: 'Everyone gets a card of words. A word is called in your own language: find it on your card in the language you learn. A full row, column or diagonal wins!', th: 'ทุกคนได้การ์ดคำศัพท์ ระบบจะเรียกคำเป็นภาษาของคุณ ให้หาคำนั้นบนการ์ดในภาษาที่กำลังเรียน ครบแถว คอลัมน์ หรือแนวทแยงก่อน ชนะ!' }))}</p>
+        <button class="primary small" data-act="new">🔢 ${t('memStart')}</button>`;
+      return;
+    }
+    const me = o.mySeat();
+    const card = v.cards[me] ?? [];
+    const last = v.called[v.called.length - 1];
+    if (v.called.length > heard && last !== undefined) {
+      heard = v.called.length;
+      o.speak(PARTY_WORDS[last][learn], learn);
+    }
+    const cell = (w: number, i: number) => {
+      const word = PARTY_WORDS[w];
+      const marked = v.marks[me][i];
+      const txt = learn === 'th' ? `<span class="th-line">${thaiHtml(word.th, word.rom)}</span>` : `<span lang="en">${esc(word.en)}</span>`;
+      return `<button class="bg-cell ${marked ? 'on' : ''}" data-mark="${i}" ${marked || v.winner >= 0 ? 'disabled' : ''}>${txt}</button>`;
+    };
+    const lastW = last !== undefined ? PARTY_WORDS[last] : null;
+    const left = v.marks.map((m, s) => ({ s, n: m.filter(Boolean).length })).filter((x) => v.cards[x.s]?.length);
+    el.innerHTML = `<div class="mscores">${left.map((x) => `<span class="mscore" style="border-color:${SEAT_COLORS[x.s]}">${esc(o.seatName(x.s) ?? '?')}: <b>${x.n}</b></span>`).join('')}</div>
+      <div class="bg-call">${lastW ? `<small>${esc(tr({ en: 'Find:', th: 'หาคำว่า:' }))}</small> <b ${own === 'th' ? 'lang="th"' : ''}>${esc(lastW[own])}</b> <button class="icon" data-say-w="${esc(lastW[learn])}" data-lang="${learn}">🔊</button>` : esc(tr({ en: 'Press Next word to start', th: 'กด คำต่อไป เพื่อเริ่ม' }))}</div>
+      ${card.length ? `<div class="bg-card" style="grid-template-columns:repeat(${BINGO_SIZE},1fr)">${card.map(cell).join('')}</div>` : `<p class="tp-help">${esc(tr({ en: 'You joined after the deal: watch this one, then start a new game.', th: 'คุณมาหลังแจกการ์ด ดูรอบนี้ก่อน แล้วเริ่มเกมใหม่นะ' }))}</p>`}
+      <div class="chess-status">${v.winner >= 0 ? `🏆 ${esc(o.seatName(v.winner) ?? '?')} BINGO!` : ''}</div>
+      <div class="chess-btns">${v.winner < 0 ? `<button class="primary small" data-act="call">🔔 ${esc(tr({ en: 'Next word', th: 'คำต่อไป' }))}</button>` : ''}<button class="ghost small" data-act="new">🔄 ${t('memStart')}</button></div>`;
+  };
+  el.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    if (b.dataset.mark !== undefined) {
+      const v = o.getView();
+      const i = Number(b.dataset.mark);
+      if (v && !v.called.includes(v.cards[o.mySeat()][i])) {
+        b.classList.add('nope');
+        setTimeout(() => b.classList.remove('nope'), 500);
+        return;
+      }
+      o.send('mark', { i });
     } else if (b.dataset.act) o.send(b.dataset.act);
   };
   wireSay(el, o.speak);

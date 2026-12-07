@@ -10,14 +10,14 @@ import { SERVER_URL } from './app';
 import { esc } from './util';
 
 type Bi = { en: string; th: string };
-type YTPlayer = {
+export type YTPlayer = {
   loadVideoById: (o: { videoId: string; startSeconds: number }) => void;
   getCurrentTime: () => number;
   seekTo: (s: number, allow: boolean) => void;
   stopVideo: () => void;
   destroy: () => void;
 };
-type YTNs = { Player: new (el: HTMLElement, o: unknown) => YTPlayer };
+export type YTNs = { Player: new (el: HTMLElement, o: unknown) => YTPlayer };
 
 const YT_URL = SERVER_URL.replace(/^ws/, 'http').replace(/\/ws$/, '/yt');
 let kara: KaraState = { singer: null, singerName: '', queue: [], video: null, startedAt: 0 };
@@ -40,7 +40,7 @@ export function setKara(s: KaraState, serverNow: number) {
 // ---------- the YouTube player ----------
 
 let ytReady: Promise<YTNs> | null = null;
-function loadYT(): Promise<YTNs> {
+export function loadYT(): Promise<YTNs> {
   if (ytReady) return ytReady;
   ytReady = new Promise((res) => {
     const w = window as unknown as { YT?: YTNs; onYouTubeIframeAPIReady?: () => void };
@@ -145,29 +145,48 @@ function send(m: { action: 'mic' | 'drop' | 'unqueue' | 'stop' } | { action: 'pl
 
 /** Song search (or paste a YouTube link). */
 function openPicker(openModal: (html: string) => { body: HTMLElement; close: () => void }) {
+  openVideoPicker(
+    openModal,
+    {
+      title: tr({ en: 'Pick a karaoke song', th: 'เลือกเพลงคาราโอเกะ' }),
+      placeholder: tr({ en: 'Song or artist (Thai or English)', th: 'ชื่อเพลงหรือศิลปิน (ไทยหรืออังกฤษ)' }),
+      chips: ['เพลงไทยฮิต', 'ลูกทุ่ง', 'Taylor Swift', 'Ed Sheeran', 'Bodyslam', 'ABBA', 'Disney'],
+    },
+    (video) => send({ action: 'play', video }),
+  );
+}
+
+/** YouTube search (or paste a link). kind 'cinema' searches any video, not just karaoke. */
+export function openVideoPicker(
+  openModal: (html: string) => { body: HTMLElement; close: () => void },
+  o: { title: string; placeholder: string; chips: string[]; kind?: 'cinema' },
+  onChoose: (video: { id: string; title: string }) => void,
+  a?: App,
+) {
+  if (a) app = a;
   const { body, close } = openModal(`<div class="kara-pick">
-      <h3>🔍 ${tr({ en: 'Pick a karaoke song', th: 'เลือกเพลงคาราโอเกะ' })}</h3>
-      <div class="kp-search"><input id="kpQ" maxlength="80" placeholder="${tr({ en: 'Song or artist (Thai or English)', th: 'ชื่อเพลงหรือศิลปิน (ไทยหรืออังกฤษ)' })}" /><button class="primary" id="kpGo">${tr({ en: 'Search', th: 'ค้นหา' })}</button></div>
-      <div class="kp-chips">${['เพลงไทยฮิต', 'ลูกทุ่ง', 'Taylor Swift', 'Ed Sheeran', 'Bodyslam', 'ABBA', 'Disney'].map((q) => `<button class="chipbtn" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <h3>🔍 ${esc(o.title)}</h3>
+      <div class="kp-search"><input id="kpQ" maxlength="80" placeholder="${esc(o.placeholder)}" /><button class="primary" id="kpGo">${tr({ en: 'Search', th: 'ค้นหา' })}</button></div>
+      <div class="kp-chips">${o.chips.map((q) => `<button class="chipbtn" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
       <div class="kp-results"></div>
       <p class="tp-help">${tr({ en: 'Or paste a YouTube link:', th: 'หรือวางลิงก์ YouTube:' })}</p>
       <div class="kp-search"><input id="kpLink" placeholder="https://www.youtube.com/watch?v=…" /><button class="ghost" id="kpLinkGo">▶</button></div>
     </div>`);
   const results = body.querySelector<HTMLElement>('.kp-results')!;
   const choose = (id: string, title: string) => {
-    send({ action: 'play', video: { id, title } });
+    onChoose({ id, title });
     close();
   };
   const search = async (q: string) => {
     if (!q.trim()) return;
     results.innerHTML = `<p class="tp-help">⏳ …</p>`;
     try {
-      const r = await fetch(`${YT_URL}?q=${encodeURIComponent(q)}`);
+      const r = await fetch(`${YT_URL}?${o.kind ? `k=${o.kind}&` : ''}q=${encodeURIComponent(q)}`);
       const j = (await r.json()) as { items: { id: string; title: string; channel: string; thumb: string }[]; error?: string };
       if (j.error) {
         results.innerHTML = `<p class="tp-help">${
           j.error === 'nokey'
-            ? tr({ en: 'Song search is not switched on yet. Paste a YouTube link below instead!', th: 'ยังเปิดใช้การค้นหาเพลงไม่ได้ วางลิงก์ YouTube ด้านล่างแทนได้เลย!' })
+            ? tr({ en: 'Video search is not switched on yet. Paste a YouTube link below instead!', th: 'ยังเปิดใช้การค้นหาเพลงไม่ได้ วางลิงก์ YouTube ด้านล่างแทนได้เลย!' })
             : tr({ en: 'Search is resting for today (free limit). Paste a YouTube link below instead!', th: 'วันนี้ค้นหาครบโควตาฟรีแล้ว วางลิงก์ YouTube ด้านล่างแทนได้เลย!' })
         }</p>`;
         return;
@@ -176,7 +195,7 @@ function openPicker(openModal: (html: string) => { body: HTMLElement; close: () 
       const decode = (s: string) => ((tmp.innerHTML = s), tmp.value);
       results.innerHTML = j.items.length
         ? j.items.map((v) => `<button class="kp-song" data-id="${esc(v.id)}" data-title="${esc(decode(v.title))}"><img src="${esc(v.thumb)}" alt="" loading="lazy" /><span><b>${esc(decode(v.title))}</b><small>${esc(decode(v.channel))}</small></span></button>`).join('')
-        : `<p class="tp-help">${tr({ en: 'Nothing found. Try other words.', th: 'ไม่พบเพลง ลองคำอื่นดูนะ' })}</p>`;
+        : `<p class="tp-help">${tr({ en: 'Nothing found. Try other words.', th: 'ไม่พบผลลัพธ์ ลองคำอื่นดูนะ' })}</p>`;
     } catch {
       results.innerHTML = `<p class="tp-help">${tr({ en: "Couldn't search right now.", th: 'ค้นหาไม่ได้ตอนนี้' })}</p>`;
     }

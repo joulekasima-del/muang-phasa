@@ -1,7 +1,7 @@
 // Messages exchanged between the game client and the world server.
 // Shared by client/ and server/ so both sides agree on the shapes.
 
-import type { TableMeta, CkState, MemView, ChView, SpyView, LadView } from './games';
+import type { TableMeta, CkState, MemView, ChView, SpyView, LadView, BingoView } from './games';
 
 export type Lang = 'th' | 'en';
 
@@ -68,8 +68,9 @@ export type ClientMsg =
   | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'thanks'; to: string } // thank someone after a conversation
   | ({ t: 'kara' } & KaraAction) // the Karaoke Hall's mic, queue and song
+  | { t: 'cine'; action: 'play' | 'stop'; video?: { id: string; title: string } } // the Fun Lane cinema
   | ({ t: 'study' } & StudyAction) // the Study Center
-  | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> } // host settings
+  | { t: 'meta'; table: string; meta: Partial<Pick<TableMeta, 'title' | 'game' | 'level' | 'lang'>> & { bot?: boolean } } // host settings
   | PlayMsg;
 
 /** A move in a Board Game Sala game. Which fields matter depends on the game and action:
@@ -78,7 +79,7 @@ export type ClientMsg =
 export interface PlayMsg {
   t: 'play';
   table: string;
-  action: 'new' | 'move' | 'resign' | 'flip' | 'got' | 'skip' | 'next' | 'tick' | 'done' | 'more' | 'votenow' | 'vote' | 'roll';
+  action: 'new' | 'move' | 'resign' | 'flip' | 'got' | 'skip' | 'next' | 'tick' | 'done' | 'more' | 'votenow' | 'vote' | 'roll' | 'call' | 'mark';
   from?: number;
   to?: number;
   i?: number;
@@ -92,7 +93,15 @@ export type PlayState =
   | { game: 'memory'; s: MemView }
   | { game: 'charades'; s: ChView }
   | { game: 'spy'; s: SpyView }
-  | { game: 'ladders'; s: LadView };
+  | { game: 'ladders'; s: LadView }
+  | { game: 'bingo'; s: BingoView };
+
+/** The Fun Lane cinema: one video everyone inside watches together, in sync. */
+export interface CineState {
+  video: { id: string; title: string } | null;
+  startedAt: number;
+  by: string; // who put it on
+}
 
 /** The Karaoke Hall: one microphone, a queue, and the song everyone watches in sync. */
 export interface KaraState {
@@ -143,7 +152,7 @@ export type StudyAction =
   | { action: 'board'; room: StudyRoomId; text: string };
 
 export type ServerMsg =
-  | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; now?: number }
+  | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; cine?: CineState; now?: number }
   | { t: 'add'; p: PlayerInfo }
   | { t: 'remove'; id: string }
   | { t: 'move'; id: string; x: number; y: number; dir: number; moving: boolean }
@@ -159,6 +168,7 @@ export type ServerMsg =
   | { t: 'look'; id: string; look: Look }
   | { t: 'thanks'; from: string; name: string }
   | { t: 'kara'; s: KaraState; now: number }
+  | { t: 'cine'; s: CineState; now: number }
   | { t: 'study'; s: StudyState }
   | { t: 'studyErr'; e: 'full' | 'noroom' | 'time' | 'notteacher' | 'limit' }
   | { t: 'meta'; table: string; meta: TableMeta | null }

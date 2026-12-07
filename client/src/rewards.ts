@@ -216,6 +216,15 @@ export function buy(item: string, price: number): boolean {
   return true;
 }
 
+/** Pays coins for something used up (an errand's shopping). */
+export function spend(price: number): boolean {
+  if (st.coins < price) return false;
+  st.coins -= price;
+  save();
+  bus.emit('spent', { item: '', price });
+  return true;
+}
+
 /** Gives an item for free (story rewards). */
 export function grant(item: string) {
   if (owns(item)) return;

@@ -4,7 +4,7 @@ import { WORDS, SPY_PAIRS, type Word } from './words.ts';
 // Pure functions, shared by the server (which decides) and the client (which shows hints).
 
 /** Games at Board Game Sala tables (chess lives at the Chess Pavilion). */
-export type GameId = 'free' | 'checkers' | 'memory' | 'charades' | 'spy' | 'ladders' | 'chess';
+export type GameId = 'free' | 'checkers' | 'memory' | 'charades' | 'spy' | 'ladders' | 'chess' | 'bingo';
 
 export interface TableMeta {
   title: string;
@@ -13,7 +13,12 @@ export interface TableMeta {
   lang: 'both' | 'th' | 'en';
   host: string; // host's public id
   hostName: string;
+  /** The seat Khun Thong plays in (practice when nobody else is around), or null. */
+  bot?: number | null;
 }
+
+/** Games Khun Thong can play. */
+export const BOT_GAMES: GameId[] = ['checkers', 'chess', 'memory', 'ladders', 'bingo'];
 
 // ---------------- Checkers (American rules: 8x8, men move forward, kings both ways,
 // captures are compulsory and continue as multi-jumps; reaching the far row crowns and ends the move)
@@ -384,4 +389,60 @@ export function ladRoll(s: LadView, seat: number, seats: number[], roll = 1 + rn
   const pos = [...s.pos];
   pos[seat] = to;
   return { ...s, pos, last: { seat, roll, from, to, event }, challenge, winner: to === 100 ? seat : -1, turn: nextSeat(here, seat) };
+}
+
+// ---------------- Word Bingo: a 4x4 card of words each; a word is called, mark it; a full line wins
+
+export const BINGO_SIZE = 4;
+export interface BingoView {
+  players: number[];
+  cards: number[][]; // per seat 0..3: 16 indexes into WORDS ([] = not playing)
+  marks: boolean[][];
+  called: number[]; // indexes into WORDS, in the order they were called
+  pool: number[]; // the words that can be called
+  winner: number; // seat or -1
+}
+
+export function bgNew(seats: number[]): BingoView | null {
+  if (!seats.length) return null;
+  const n = BINGO_SIZE * BINGO_SIZE;
+  const pool = shuffle(WORDS.map((_, i) => i)).slice(0, n + 8);
+  const cards = [0, 1, 2, 3].map((seat) => (seats.includes(seat) ? shuffle(pool).slice(0, n) : []));
+  return { players: [...seats], cards, marks: cards.map((c) => c.map(() => false)), called: [], pool, winner: -1 };
+}
+
+/** Calls the next word. */
+export function bgCall(s: BingoView): BingoView | null {
+  if (s.winner >= 0) return null;
+  const left = s.pool.filter((w) => !s.called.includes(w));
+  if (!left.length) return null;
+  return { ...s, called: [...s.called, left[rnd(left.length)]] };
+}
+
+/** Marks a called word on a player's card; a full row, column or diagonal wins. */
+export function bgMark(s: BingoView, seat: number, i: number): BingoView | null {
+  const card = s.cards[seat];
+  if (s.winner >= 0 || !card?.length || i < 0 || i >= card.length || s.marks[seat][i] || !s.called.includes(card[i])) return null;
+  const marks = s.marks.map((m) => [...m]);
+  marks[seat][i] = true;
+  return { ...s, marks, winner: bgLine(marks[seat]) ? seat : -1 };
+}
+
+export function bgLine(m: boolean[]) {
+  const N = BINGO_SIZE;
+  const at = (r: number, c: number) => m[r * N + c];
+  for (let k = 0; k < N; k++) {
+    if ([...Array(N).keys()].every((c) => at(k, c))) return true;
+    if ([...Array(N).keys()].every((r) => at(r, k))) return true;
+  }
+  return [...Array(N).keys()].every((k) => at(k, k)) || [...Array(N).keys()].every((k) => at(k, N - 1 - k));
+}
+
+function shuffle<T>(a: T[]) {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = rnd(i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
 }

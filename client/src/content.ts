@@ -21,6 +21,8 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   houses: { en: 'Fun Lane', th: 'ซอยสนุก' },
   karaoke: { en: 'Karaoke Hall', th: 'ห้องคาราโอเกะ' },
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
+  arcade: { en: 'Fun Lane Arcade', th: 'ตู้เกมซอยสนุก' },
+  cinema: { en: 'Fun Lane Cinema', th: 'โรงหนังซอยสนุก' },
   study: { en: 'Study Center', th: 'ศูนย์เรียนภาษา' },
   studylobby: { en: 'Study Center lobby', th: 'ล็อบบี้ศูนย์เรียนภาษา' },
   classA: { en: 'Classroom A', th: 'ห้องเรียน A' },
@@ -77,8 +79,8 @@ export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
   rooms: {
     title: { en: 'Fun Lane', th: 'ซอยสนุก' },
     body: {
-      en: 'The fun side of town: the Karaoke Hall and the Cushion Lounge, for up to 8 friends each. Everyone inside a room hears each other. More fun places are coming!',
-      th: 'มุมสนุกของเมือง: ห้องคาราโอเกะ และห้องนั่งเล่นหมอนขวาน รับได้ห้องละ 8 คน ทุกคนในห้องได้ยินกัน ที่สนุกๆ อีกเพียบกำลังจะมา!',
+      en: 'The fun side of town: the Karaoke Hall, the Cushion Lounge, the Cinema (watch videos together) and the Arcade (Word Pop and Tuk-tuk Dash). Everyone inside a room hears each other.',
+      th: 'มุมสนุกของเมือง: ห้องคาราโอเกะ ห้องนั่งเล่นหมอนขวาน โรงหนัง (ดูวิดีโอด้วยกัน) และตู้เกม (Word Pop กับ Tuk-tuk Dash) ทุกคนในห้องได้ยินกัน',
     },
   },
 };
