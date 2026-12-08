@@ -67,7 +67,7 @@ function finish(game: string, score: number, again: () => void, stage: HTMLEleme
 
 export function openArcade(game: string) {
   if (pool().length < 4) {
-    openModal(`<div class="npc"><h3>🕹️ ${tr({ en: 'Fun Lane Arcade', th: 'ตู้เกมซอยสนุก' })}</h3><p>${tr({ en: 'Find a few ✨ words in town first, then come and play!', th: 'ไปหาคำ ✨ ในเมืองสักหน่อยก่อน แล้วค่อยมาเล่นนะ!' })}</p></div>`);
+    openModal(`<div class="npc"><h3>🕹️ ${tr({ en: 'Fun Lane Arcade', th: 'ตู้เกมซอยสนุก' })}</h3><p>${tr({ en: 'Find a few words in town first, then come and play!', th: 'ไปหาคำในเมืองสักหน่อยก่อน แล้วค่อยมาเล่นนะ!' })}</p></div>`);
     return;
   }
   return game === 'dash' ? wordDash() : wordPop();

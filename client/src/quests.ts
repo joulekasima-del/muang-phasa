@@ -14,7 +14,7 @@ export const QUESTS = [
   { id: 'npc', need: 1, en: 'Play a word round with Auntie Noi or Chef Ken', th: 'เล่นทายคำกับป้าน้อยหรือเชฟเคน' },
   { id: 'room', need: 1, en: 'Visit a room on Fun Lane', th: 'แวะเข้าห้องในซอยสนุก' },
   { id: 'sit', need: 1, en: 'Sit at a table', th: 'นั่งที่โต๊ะ' },
-  { id: 'words', need: 5, en: 'Find 5 ✨ words around town', th: 'หาคำ ✨ ในเมือง 5 คำ' },
+  { id: 'words', need: 5, en: 'Find 5 words around town', th: 'หาคำในเมือง 5 คำ' },
   { id: 'speak', need: 3, en: 'Say 3 words out loud 🎤 (⭐⭐ or better)', th: 'พูดออกเสียง 3 คำ 🎤 (⭐⭐ ขึ้นไป)' },
   { id: 'review', need: 5, en: 'Practise 5 words in your passport 🎯', th: 'ฝึกคำศัพท์ 5 คำในพาสปอร์ต 🎯' },
   { id: 'chess', need: 1, en: 'Play a game of chess at the Board Game Sala', th: 'เล่นหมากรุกที่ศาลาบอร์ดเกม' },

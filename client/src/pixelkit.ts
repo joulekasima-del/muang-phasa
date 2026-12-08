@@ -366,7 +366,7 @@ export function spiritHouse() {
   return s.outline();
 }
 
-export function mangoTree() {
+export function mangoTree(fruit = true, seed = 11) {
   const s = new Pix(48, 56);
   const { teak } = R;
   for (let y = 30; y < 53; y++) {
@@ -383,9 +383,9 @@ export function mangoTree() {
       [32, 13, 8],
     ],
     R.leaf,
-    11,
+    seed,
   );
-  for (const [x, y] of [
+  if (fruit) for (const [x, y] of [
     [14, 29],
     [31, 31],
     [25, 27],
@@ -1460,4 +1460,32 @@ export function worldPicture() {
   s.c.drawImage(bananaPlant(), 400, 206);
   for (let x = 96; x < 380; x += 18) s.c.drawImage(fence(), x, 214);
   return s.cv;
+}
+
+/** A frangipani tree (ลีลาวดี): a grey-brown trunk and cream flowers with gold centres (48 x 56). */
+export function frangipani() {
+  const s = new Pix(48, 56);
+  const bark = ['#5a4a40', '#7a6658', '#9a8474'];
+  for (let y = 28; y < 53; y++) for (let x = 21; x <= 25; x++) s.p(x, y, x < 22 ? bark[2] : x > 24 ? bark[0] : bark[1]);
+  for (let k = 0; k < 7; k++) {
+    s.p(20 - k, 30 - k, bark[1]);
+    s.p(26 + k, 29 - k, bark[1]);
+  }
+  s.blob(
+    [
+      [12, 20, 9],
+      [24, 14, 11],
+      [36, 20, 9],
+      [24, 24, 8],
+    ],
+    R.leaf,
+    15,
+  );
+  for (let k = 0; k < 12; k++) {
+    const x = 6 + Math.floor(hash(k, 1, 16) * 36);
+    const y = 6 + Math.floor(hash(k, 2, 16) * 20);
+    s.r(x, y, 2, 2, '#fbf3e0');
+    s.p(x, y, R.gold[3]);
+  }
+  return s.outline();
 }

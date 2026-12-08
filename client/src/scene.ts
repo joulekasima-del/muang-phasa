@@ -262,7 +262,7 @@ export class WorldScene extends Phaser.Scene {
   private locks = new Map<string, Phaser.GameObjects.Text>();
   private hintedNear = 0;
   private decoImgs: { key: string; x: number; y: number; h: number }[] = [];
-  /** Words to find: a ✨ over the thing, and where to stand to look at it. */
+  /** Words to find: an invisible tap spot over the thing, and where to stand to look at it. */
   private wordSpots: { word: Word; mark: Phaser.GameObjects.Text; x: number; y: number }[] = [];
   private fogs = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
   private vendorMarks: { mark: Phaser.GameObjects.Text; words: Word[] }[] = [];
@@ -337,8 +337,8 @@ export class WorldScene extends Phaser.Scene {
       this.npcSprites.push({ npc: n, sprite, bubble });
     }
     // ✨ at the canal pier when the Loy Krathong story is ready to finish
-    this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
-    this.tweens.add({ targets: this.pierMark, y: PIER.y - 9, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // the story spot is marked on the map only, not with a sparkle in the world
+    this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false).setAlpha(0);
     this.setupWords();
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
@@ -848,7 +848,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [zone, list] of Object.entries(WORDS) as [ZoneId, Word[]][]) {
       const decos = this.decoImgs.filter((d) => districtOf(zoneAt(d.x, d.y - 4)) === zone);
       for (const word of list) {
-        if (word.vendor) continue; // a shopkeeper's things: one ✨ over the shopkeeper (below)
+        if (word.vendor) continue; // a shopkeeper's things: one tap spot over the shopkeeper (below)
         let at: { x: number; y: number; top: number } | null = null;
         if (word.on) {
           const d = decos.filter((x) => x.key === word.on)[word.nth ?? 0];
@@ -861,11 +861,11 @@ export class WorldScene extends Phaser.Scene {
           if (t) at = { x: t.x, y: t.y + 12, top: t.y - 12 };
         }
         if (!at) continue;
-        // several words on one thing: their sparkles sit side by side
+        // several words on one thing: their tap spots sit side by side
         const same = this.wordSpots.filter((o) => o.x === at!.x && o.y === at!.y).length;
         const markX = at.x + (same ? (same % 2 ? 1 : -1) * Math.ceil(same / 2) * 12 : 0);
-        const mark = this.add.text(markX, at.top, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
-        this.tweens.add({ targets: mark, y: at.top - 3, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        // no sparkle in the world: the mark is an invisible tap spot (walking up shows the word's button)
+        const mark = this.add.text(markX, at.top, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001).setAlpha(0);
         mark.setInteractive({ useHandCursor: true }).on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, ev: { stopPropagation: () => void }) => {
           ev.stopPropagation();
           bus.emit('wordTap', word);
@@ -873,14 +873,13 @@ export class WorldScene extends Phaser.Scene {
         this.wordSpots.push({ word, mark, x: at.x, y: at.y });
       }
     }
-    // Shopkeepers with things to learn get one ✨; talking to them shows the words
+    // Shopkeepers with things to learn get one tap spot; talking to them shows the words
     for (const n of w.npcs) {
       const words = Object.values(WORDS)
         .flat()
         .filter((x) => x!.vendor === n.id) as Word[];
       if (!words.length) continue;
-      const mark = this.add.text(n.x + 9, n.y - 20, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
-      this.tweens.add({ targets: mark, y: n.y - 23, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const mark = this.add.text(n.x + 9, n.y - 20, '✨', { fontSize: '12px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001).setAlpha(0);
       mark.setInteractive({ useHandCursor: true }).on('pointerdown', (_p: unknown, _x: unknown, _y: unknown, ev: { stopPropagation: () => void }) => {
         ev.stopPropagation();
         bus.emit('npc', n.id);
@@ -920,7 +919,7 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
-  /** ✨ only over words you haven't collected, in districts that are open. */
+  /** Tap spots only for words you haven't collected, in districts that are open. */
   private refreshWords() {
     for (const s of this.wordSpots) s.mark.setVisible(!hasWord(s.word.id) && isOpen(s.word.id.split('.')[0] as ZoneId));
     for (const v of this.vendorMarks) v.mark.setVisible(v.words.some((x) => !hasWord(x.id)) && isOpen(v.words[0].id.split('.')[0] as ZoneId));

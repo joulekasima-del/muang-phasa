@@ -42,7 +42,7 @@ export const LOY_KRATHONG: { id: string; title: { en: string; th: string }; step
       at: 'noi',
       nextDay: true,
       word: { th: 'ขอพร', rom: 'kǒr pon', en: 'to make a wish' },
-      next: { en: 'Float your krathong at the canal pier ✨', th: 'ไปลอยกระทงที่ท่าน้ำริมคลอง ✨' },
+      next: { en: 'Float your krathong at the canal pier', th: 'ไปลอยกระทงที่ท่าน้ำริมคลอง' },
     },
     {
       at: 'pier',

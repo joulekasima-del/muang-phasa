@@ -71,5 +71,11 @@ typed dialogue and the music. Phaser can do all of these.
    **Built:** `client/arttest.html` + `client/src/arttest.ts`, at `/arttest.html` on the
    dev server only (not in the production build).
 2. Tilesets: ground and autotiles → buildings → props → interiors.
-3. Characters: an avatar sheet (layers) and the NPCs, plus dialogue portraits.
+   **Town, first pass (built):** the ground tiles use the calm Thai greens, warm cream
+   cobbles, teak decks and quieter water (`drawTile` in `client/src/art.ts`). Every
+   sprite gets the 1 px warm outline when it is generated (`outlineCanvas`; lights,
+   floor pieces and already-outlined pictures are listed in `NO_OUTLINE`). Trees,
+   bushes, lanterns, boats and the Sky Ferry at the dock now come from the pixel kit
+   (`NEW_STYLE`). Still to redraw: shopfronts, Lantern Houses and the region props.
+3. Characters (built): new-style figures with the character creator, plus dialogue portraits.
 4. UI: dialogue box, name tab, buttons and panels in the same frame style.

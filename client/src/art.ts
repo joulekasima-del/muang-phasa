@@ -28,7 +28,7 @@ export const TILE = {
 const TILE_COUNT = 18;
 
 import { TOWN_SPRITES } from './townart';
-import { innBed, wardrobe, storageChest, pottedPlant, lantern } from './pixelkit';
+import { innBed, wardrobe, storageChest, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
 
 type C = CanvasRenderingContext2D;
@@ -76,79 +76,125 @@ function speckle(c: C, base: string, cols: string[], n: number, seed: number) {
   for (let k = 0; k < n; k++) rect(c, Math.floor(r() * 16), Math.floor(r() * 16), 1, 1, cols[Math.floor(r() * cols.length)]);
 }
 
-function flower(c: C, x: number, y: number, col: string) {
-  rect(c, x - 1, y, 3, 1, col);
-  rect(c, x, y - 1, 1, 3, col);
-  rect(c, x, y, 1, 1, '#fff3b0');
+/** A pixel from a fixed per-tile hash: the same tile always looks the same, so tiles join. */
+const tp = (x: number, y: number, s: number) => hash(x, y, s);
+
+/** Grass in the calm Thai greens (docs/art-style.md): pandan base, a few rice blades. */
+function grass(c: C, seed: number, tufts: number) {
+  const G = THAI_GREEN;
+  rect(c, 0, 0, 16, 16, G.base);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (tp(x, y, seed) < 0.05) rect(c, x, y, 1, 1, G.soft);
+  for (let k = 0; k < tufts; k++) {
+    const x = Math.floor(tp(k, 1, seed) * 14) + 1;
+    const y = Math.floor(tp(k, 2, seed) * 13) + 2;
+    rect(c, x, y, 1, 2, G.blade);
+    rect(c, x - 1, y + 1, 1, 1, G.edge);
+    if (k % 2) rect(c, x, y, 1, 1, G.tip);
+  }
 }
 
 function drawTile(c: C, i: number) {
+  const G = THAI_GREEN;
   switch (i) {
     case TILE.GRASS:
-      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 18, 11);
+      grass(c, 11, 3);
       break;
     case TILE.GRASS2:
-      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 12, 22);
-      for (const [x, y] of [
-        [3, 9],
-        [10, 4],
-      ]) {
-        rect(c, x, y, 1, 2, '#5d9442');
-        rect(c, x + 1, y - 1, 1, 3, '#5d9442');
-        rect(c, x + 2, y, 1, 2, '#5d9442');
+      grass(c, 22, 6);
+      break;
+    case TILE.FLOWERS: {
+      grass(c, 33, 2);
+      // little flower clumps (not crosses, which look like twinkles): two-pixel blossoms
+      // with a shaded lower half, a stem and a pair of leaves
+      const fl: [number, number, string, string][] = [
+        [3, 4, '#fbf3e0', R.cream[2]], // jasmine
+        [11, 7, R.pink[3], R.pink[2]],
+        [6, 12, R.gold[3], R.gold[2]],
+      ];
+      for (const [x, y, col, low] of fl) {
+        rect(c, x, y + 2, 1, 2, G.edge);
+        rect(c, x - 1, y + 3, 1, 1, G.blade);
+        rect(c, x + 1, y + 3, 1, 1, G.blade);
+        rect(c, x - 1, y, 2, 1, col);
+        rect(c, x - 1, y + 1, 2, 1, low);
+        rect(c, x + 1, y + 1, 1, 1, col);
       }
       break;
-    case TILE.FLOWERS:
-      speckle(c, '#7cb35b', ['#6ea24f', '#8bc267'], 12, 33);
-      flower(c, 3, 4, '#f28fb0');
-      flower(c, 11, 6, '#ffd75e');
-      flower(c, 6, 12, '#ffffff');
-      flower(c, 13, 13, '#f28fb0');
-      break;
+    }
     case TILE.PATH: {
-      rect(c, 0, 0, 16, 16, '#bfa982');
-      const rows = [0, 5, 10];
-      rows.forEach((y, ri) => {
+      // warm cobbles with dark joints, lit from the top left
+      const [d, b, l, h] = R.cream;
+      rect(c, 0, 0, 16, 16, d);
+      [0, 5, 10].forEach((y, ri) => {
         for (let x = ri % 2 ? -4 : 0; x < 16; x += 8) {
-          rect(c, x + 1, y + 1, 6, 4, '#dcc8a2');
-          rect(c, x + 1, y + 1, 5, 1, '#eadbbd');
-          rect(c, x + 1, y + 4, 6, 1, '#cbb68f');
+          rect(c, x + 1, y + 1, 6, 4, b);
+          rect(c, x + 1, y + 1, 6, 1, l);
+          rect(c, x + 1, y + 1, 1, 3, l);
+          rect(c, x + 2, y + 1, 2, 1, h);
         }
       });
       break;
     }
     case TILE.WATER:
-    case TILE.WATER_EDGE:
-      speckle(c, '#4fa3c7', ['#4697bc'], 10, 44);
-      rect(c, 2, 5, 4, 1, '#8fd0e6');
-      rect(c, 9, 11, 5, 1, '#8fd0e6');
-      rect(c, 12, 2, 2, 1, '#79c2dd');
+    case TILE.WATER_EDGE: {
+      const W = R.water;
+      rect(c, 0, 0, 16, 16, W[1]);
+      rect(c, 3, 5, 4, 1, W[2]);
+      rect(c, 10, 12, 3, 1, W[2]);
       if (i === TILE.WATER_EDGE) {
-        rect(c, 0, 0, 16, 3, '#3a7d98');
-        rect(c, 0, 0, 16, 1, '#c9b37a');
+        rect(c, 0, 0, 16, 1, G.edge);
+        rect(c, 0, 1, 16, 2, W[0]);
+        rect(c, 0, 3, 16, 1, W[2]);
       }
       break;
-    case TILE.WOOD:
-      rect(c, 0, 0, 16, 16, '#b7794a');
-      for (let y = 0; y < 16; y += 4) {
-        rect(c, 0, y, 16, 1, '#c68956');
-        rect(c, 0, y + 3, 16, 1, '#97633b');
-        rect(c, (y * 5 + 3) % 16, y, 1, 3, '#97633b');
+    }
+    case TILE.WOOD: {
+      // teak deck boards with dark gaps and little nails
+      const T = R.teak;
+      rect(c, 0, 0, 16, 16, T[2]);
+      for (let y = 0; y < 16; y += 8) {
+        rect(c, 0, y, 16, 1, T[3]);
+        rect(c, 0, y + 7, 16, 1, T[1]);
+        const jx = (y * 5 + 3) % 16;
+        rect(c, jx, y + 1, 1, 6, T[1]);
+        rect(c, (jx + 6) % 16, y + 3, 1, 1, T[0]);
       }
       break;
+    }
     case TILE.SAND:
-      speckle(c, '#e3cf98', ['#d4bd84', '#efe0b2'], 16, 55);
+      rect(c, 0, 0, 16, 16, '#e6d3a0');
+      for (let y = 0; y < 16; y++)
+        for (let x = 0; x < 16; x++) {
+          const v = tp(x, y, 55);
+          if (v < 0.07) rect(c, x, y, 1, 1, '#d2bb84');
+          else if (v > 0.95) rect(c, x, y, 1, 1, '#f4e6c0');
+        }
       break;
-    case TILE.STONE:
-      speckle(c, '#e9e1cf', ['#f3ede0', '#ddd3bd'], 10, 66);
-      rect(c, 0, 7, 16, 1, '#d1c5ab');
-      rect(c, 0, 15, 16, 1, '#d1c5ab');
-      rect(c, 7, 0, 1, 7, '#d1c5ab');
-      rect(c, 15, 8, 1, 7, '#d1c5ab');
+    case TILE.STONE: {
+      // the plaza: big cream slabs
+      const [d, b, l, h] = R.cream;
+      rect(c, 0, 0, 16, 16, l);
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (tp(x, y, 66) < 0.06) rect(c, x, y, 1, 1, b);
+      rect(c, 0, 7, 16, 1, b);
+      rect(c, 0, 15, 16, 1, b);
+      rect(c, 7, 0, 1, 7, b);
+      rect(c, 15, 8, 1, 7, b);
+      rect(c, 0, 0, 7, 1, h);
+      rect(c, 8, 8, 7, 1, h);
+      rect(c, 6, 6, 1, 1, d);
       break;
-    case TILE.DIRT:
-      speckle(c, '#b08a62', ['#9c7753', '#c29c72'], 22, 77);
+    }
+    case TILE.DIRT: {
+      const D = R.dirt;
+      rect(c, 0, 0, 16, 16, D[2]);
+      for (let y = 0; y < 16; y++)
+        for (let x = 0; x < 16; x++) {
+          const v = tp(x, y, 77);
+          if (v < 0.1) rect(c, x, y, 1, 1, D[1]);
+          else if (v > 0.94) rect(c, x, y, 1, 1, D[3]);
+        }
       break;
+    }
     case TILE.WALL_TOP:
       rect(c, 0, 0, 16, 16, '#5b3a29');
       rect(c, 0, 12, 16, 4, '#7a4e2d');
@@ -1572,18 +1618,53 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
   ],
 };
 
+/** New-style pictures from the pixel kit that replace the old ones (same keys, drawn
+ *  from the feet up, so they can be a little bigger). */
+const soft = (c: C, cx: number, cy: number, rx: number) => oval(c, cx, cy, rx, 2, 'rgba(40,25,10,0.22)');
+const NEW_STYLE: Record<string, [number, number, Painter]> = {
+  tree: [48, 58, (c) => (soft(c, 24, 55, 12), c.drawImage(mangoTree(false, 12), 0, 0))],
+  tree2: [48, 58, (c) => (soft(c, 24, 55, 12), c.drawImage(frangipani(), 0, 0))],
+  tree_mango: [48, 58, (c) => (soft(c, 24, 55, 12), c.drawImage(mangoTree(), 0, 0))],
+  tree_banana: [36, 48, (c) => (soft(c, 18, 45, 8), c.drawImage(bananaPlant(), 0, 0))],
+  bush: [24, 18, (c) => (soft(c, 12, 15, 9), c.drawImage(kitBush(7), 0, 0))],
+  lantern: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
+  boat: [46, 20, (c) => c.drawImage(kitBoat(), 0, 0)],
+  skyship: [96, 68, (c) => c.drawImage(skyFerry(0), 0, 4)],
+};
+
+/** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
+ *  new-style pictures that are already outlined. */
+const NO_OUTLINE = new Set(['glow', 'stringlights', 'roof', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
+
+/** The new style's 1 px warm dark outline around the solid parts of a sprite. Soft
+ *  shadows (see-through pixels) are left alone, except right next to the sprite. */
+function outlineCanvas(cv: HTMLCanvasElement, c: C) {
+  const { width: w, height: h } = cv;
+  const d = c.getImageData(0, 0, w, h).data;
+  const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 200;
+  c.fillStyle = OUT;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) {
+        c.clearRect(x, y, 1, 1);
+        c.fillRect(x, y, 1, 1);
+      }
+}
+
 export function generateArt(scene: Phaser.Scene) {
   for (const [key, [w, h, paint]] of Object.entries(ROOM_SPRITES)) {
     if (scene.textures.exists(key)) continue;
     const { cv, c } = makeCanvas(w, h);
     paint(c);
+    if (!NO_OUTLINE.has(key)) outlineCanvas(cv, c);
     scene.textures.addCanvas(key, cv);
   }
   if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
-  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES, ...REGION_SPRITES })) {
+  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES, ...REGION_SPRITES, ...NEW_STYLE })) {
     if (scene.textures.exists(key)) continue;
     const { cv, c } = makeCanvas(w, h);
     paint(c);
+    if (!NO_OUTLINE.has(key) && !key.startsWith('ride_')) outlineCanvas(cv, c);
     scene.textures.addCanvas(key, cv);
   }
 }

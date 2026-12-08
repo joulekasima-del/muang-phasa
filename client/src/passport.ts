@@ -43,7 +43,7 @@ export function wordHtml(w: Word, learnTh: boolean) {
 export const wordMeaning = (w: Word, learnTh: boolean) => (learnTh ? esc(w.en) : `<span lang="th">${esc(w.th)}</span>`);
 export const sayWord = (w: Word, learnTh: boolean) => speak(learnTh ? w.th : w.en, learnTh ? 'th' : 'en');
 
-/** The little card that pops up when you tap a ✨ thing. */
+/** The little card that pops up when you find a word in town. */
 export function wordCardHtml(w: Word, learnTh: boolean, isNew: boolean, canMic: boolean) {
   return `<div class="word-card">
     ${isNew ? `<div class="wc-new">✨ ${learnTh ? 'New word!' : 'คำใหม่!'}</div>` : ''}
@@ -113,7 +113,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
           </div>
           ${
             nd && nw
-              ? `<div class="pp-next">🧭 ${tr({ en: `Find ${Math.max(0, Math.min(TO_OPEN, nw.total) - nw.got)} more ✨ words in ${zname(newest!)} to open ${zname(nd)}`, th: `หาคำ ✨ ใน${zname(newest!)}อีก ${Math.max(0, Math.min(TO_OPEN, nw.total) - nw.got)} คำ เพื่อเปิด${zname(nd)}` })}</div>`
+              ? `<div class="pp-next">🧭 ${tr({ en: `Find ${Math.max(0, Math.min(TO_OPEN, nw.total) - nw.got)} more words in ${zname(newest!)} to open ${zname(nd)}`, th: `หาคำใน${zname(newest!)}อีก ${Math.max(0, Math.min(TO_OPEN, nw.total) - nw.got)} คำ เพื่อเปิด${zname(nd)}` })}</div>`
               : ''
           }
           <h3>🏅 ${tr({ en: 'Stamps', th: 'ตราประทับ' })}</h3>
@@ -129,7 +129,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
             .join('')}</ul>`;
       }
       case 'words': {
-        return `<p class="tp-help">${tr({ en: 'Every ✨ thing you tap in town lands here. Tap a word to hear it.', th: 'ทุกอย่างที่มี ✨ ที่คุณแตะในเมืองจะมาอยู่ที่นี่ แตะคำเพื่อฟังเสียง' })}</p>
+        return `<p class="tp-help">${tr({ en: 'Every word you find in town lands here. Tap a word to hear it.', th: 'ทุกคำที่คุณหาเจอในเมืองจะมาอยู่ที่นี่ แตะคำเพื่อฟังเสียง' })}</p>
           ${DISTRICTS.filter((z) => WORDS[z])
             .map((z) => {
               const p = districtWords(z);
@@ -138,7 +138,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
                 .map((w) =>
                   hasWord(w.id)
                     ? `<button class="wb-tile got" data-word="${w.id}"><span class="wb-icon">${w.icon}</span>${wordHtml(w, learnTh)}<small>${wordMeaning(w, learnTh)}</small></button>`
-                    : `<div class="wb-tile"><span class="wb-icon">？</span><small>${open ? tr({ en: 'find the ✨', th: 'หา ✨' }) : '🔒'}</small></div>`,
+                    : `<div class="wb-tile"><span class="wb-icon">？</span><small>${open ? tr({ en: 'to find', th: 'ยังไม่เจอ' }) : '🔒'}</small></div>`,
                 )
                 .join('');
               return `<div class="bk-zone ${p.done ? 'done' : ''}">
@@ -149,7 +149,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
       }
       case 'practice': {
         if (!quiz) newQuiz();
-        if (!quiz) return `<p class="empty">${tr({ en: 'Find at least 3 ✨ words in town, then practise them here!', th: 'หาคำ ✨ ในเมืองให้ได้อย่างน้อย 3 คำ แล้วมาฝึกที่นี่นะ!' })}</p>`;
+        if (!quiz) return `<p class="empty">${tr({ en: 'Find at least 3 words in town, then practise them here!', th: 'หาคำในเมืองให้ได้อย่างน้อย 3 คำ แล้วมาฝึกที่นี่นะ!' })}</p>`;
         return `<div class="practice">
             <p class="tp-help">${tr({ en: 'Listen, then tap the right picture.', th: 'ฟังแล้วแตะรูปที่ถูกต้อง' })} ${streak ? `· 🔥 ${streak}` : ''}</p>
             <button class="primary pr-listen" data-replay>🔊 ${tr({ en: 'Listen again', th: 'ฟังอีกครั้ง' })}</button>
@@ -160,7 +160,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
       case 'help':
         return `<ul class="tips help">${[
           { en: '🚶 Walk with the arrow keys / WASD, or drag on the screen.', th: '🚶 เดินด้วยปุ่มลูกศร / WASD หรือลากนิ้วบนจอ' },
-          { en: '✨ Tap things with a sparkle to learn their names.', th: '✨ แตะสิ่งที่มีประกายเพื่อเรียนชื่อของมัน' },
+          { en: '👀 Walk up to things and tap them to learn their names.', th: '👀 เดินไปใกล้ๆ สิ่งของแล้วแตะเพื่อเรียนชื่อของมัน' },
           { en: '🔓 Find enough words in a place and the next place opens.', th: '🔓 หาคำในที่หนึ่งให้ครบ ที่ใหม่จะเปิดให้ไป' },
           { en: '🎙️ Turn on voice to talk with people nearby: that’s the real practice!', th: '🎙️ เปิดเสียงเพื่อคุยกับคนที่อยู่ใกล้ๆ นี่แหละการฝึกจริง!' },
           { en: '🪑 Sit at a table for a private chat.', th: '🪑 นั่งที่โต๊ะเพื่อคุยแบบส่วนตัว' },

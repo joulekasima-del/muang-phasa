@@ -198,7 +198,7 @@ function openPassport(tab: PassportTab = 'passport') {
   mountPassport({ app, body, bird, sayIt: (b, tgt, slot) => void sayIt(b, tgt, slot), canMic: canListen() }, tab);
 }
 
-/** You tapped a ✨ thing: show its word, say it, collect it. */
+/** You found a word in town: show its word, say it, collect it. */
 function openWordCard(w: Word) {
   const learnTh = app.learning === 'th';
   const isNew = !hasWord(w.id);
@@ -319,7 +319,7 @@ const trn = (o: { en: string; th: string }) => o[native()];
 /** How far along a district is, for the toast. */
 function districtLine(z: ZoneId) {
   const p = districtWords(z);
-  return `✨ ${p.got}/${p.total} ${trn({ en: 'words found', th: 'คำที่หาเจอ' })}`;
+  return `📖 ${p.got}/${p.total} ${trn({ en: 'words found', th: 'คำที่หาเจอ' })}`;
 }
 
 // ---------- Signs ----------
@@ -339,9 +339,9 @@ function openSign(id: SignId) {
       <div class="sign-say">
         <button class="ghost small" data-speak="${esc(s.title[app.learning])}" data-lang="${app.learning}">🔊 ${esc(s.title[app.learning])}</button>
       </div>
-      ${words.length ? `<h4>✨ ${trn({ en: 'Words here', th: 'คำศัพท์ที่นี่' })} ${got.length}/${words.length}</h4><div class="vd-items">${got
+      ${words.length ? `<h4>📖 ${trn({ en: 'Words here', th: 'คำศัพท์ที่นี่' })} ${got.length}/${words.length}</h4><div class="vd-items">${got
         .map((w) => `<button class="vd-item got" data-sw="${w.id}"><span class="wb-icon">${w.icon}</span>${wordHtml(w, learnTh)}<small>${wordMeaning(w, learnTh)}</small></button>`)
-        .join('')}</div>${got.length < words.length ? `<p class="tp-help">${trn({ en: `${words.length - got.length} more to find: look for the ✨`, th: `ยังเหลืออีก ${words.length - got.length} คำ มองหา ✨ นะ` })}</p>` : ''}` : ''}
+        .join('')}</div>${got.length < words.length ? `<p class="tp-help">${trn({ en: `${words.length - got.length} more to find: walk up to things and tap them`, th: `ยังเหลืออีก ${words.length - got.length} คำ เดินไปแตะสิ่งของดูนะ` })}</p>` : ''}` : ''}
     </div>`);
   wireSpeak(body);
   body.addEventListener('click', (e) => {
@@ -1339,7 +1339,7 @@ export function initUI(a: App) {
   bus.on('districtOpen', (z: ZoneId) => {
     app.sound.chime();
     toast(
-      `🔓 <b>${trn({ en: 'A new place is open!', th: 'เปิดที่ใหม่แล้ว!' })}</b><br/>📍 ${esc(zn(z))}<br/><small>${trn({ en: 'Go and find its ✨ words.', th: 'ไปหาคำ ✨ ที่นั่นกัน' })}</small>`,
+      `🔓 <b>${trn({ en: 'A new place is open!', th: 'เปิดที่ใหม่แล้ว!' })}</b><br/>📍 ${esc(zn(z))}<br/><small>${trn({ en: 'Go and find its words.', th: 'ไปหาคำที่นั่นกัน' })}</small>`,
       8000,
       [{ label: `🗺️ ${trn({ en: 'Map', th: 'แผนที่' })}`, onClick: () => openWorldMap(app, openModal) }],
     );
@@ -1353,8 +1353,8 @@ export function initUI(a: App) {
     toast(
       `🔒 <b>${esc(zn(d))}</b> ${trn({ en: 'opens soon.', th: 'ยังไม่เปิดนะ' })}<br/><small>${
         nw && d === nextDistrict()
-          ? trn({ en: `Find ${left} more ✨ words in ${ZONE_NAMES[nw].en} first.`, th: `หาคำ ✨ ใน${ZONE_NAMES[nw].th}อีก ${left} คำก่อนนะ` })
-          : trn({ en: 'Places open one at a time. Follow the ✨!', th: 'ที่ต่างๆ จะเปิดทีละที่ ตาม ✨ ไปเลย!' })
+          ? trn({ en: `Find ${left} more words in ${ZONE_NAMES[nw].en} first.`, th: `หาคำใน${ZONE_NAMES[nw].th}อีก ${left} คำก่อนนะ` })
+          : trn({ en: 'Places open one at a time. Keep exploring!', th: 'ที่ต่างๆ จะเปิดทีละที่ ออกไปสำรวจกันเลย!' })
       }</small>`,
       4500,
       [],
@@ -1451,7 +1451,7 @@ export function initUI(a: App) {
     if (firstVisit(d)) {
       const first = WORDS[d]![0];
       toast(
-        `🐦 <b>${esc(zn(d))}</b><br/>${trn({ en: 'Welcome! Things with ✨ have a name to learn. Walk up and tap them.', th: 'ยินดีต้อนรับ! อะไรที่มี ✨ มีชื่อให้เรียน เดินไปแล้วแตะเลย' })}<br/><small>${districtLine(d)} · ${trn({ en: 'e.g.', th: 'เช่น' })} ${first.icon}</small>`,
+        `🐦 <b>${esc(zn(d))}</b><br/>${trn({ en: 'Welcome! Things here have names to learn. Walk up and tap them.', th: 'ยินดีต้อนรับ! ของที่นี่มีชื่อให้เรียน เดินไปแล้วแตะเลย' })}<br/><small>${districtLine(d)} · ${trn({ en: 'e.g.', th: 'เช่น' })} ${first.icon}</small>`,
         9000,
         [],
         'zone',
@@ -1476,11 +1476,11 @@ export function initUI(a: App) {
     toast(
       touring()
         ? learnTh
-          ? `🐦 Welcome to town, <b>${esc(app.profile.name)}</b>! See the ✨ sparkles? Walk up to them and tap to learn their names. Find ${TO_OPEN} here and the next place opens!`
-          : `🐦 ยินดีต้อนรับเข้าเมือง <b>${esc(app.profile.name)}</b>! เห็น ✨ ไหม เดินไปแตะเพื่อเรียนชื่อของมัน หาให้ได้ ${TO_OPEN} คำ ที่ใหม่จะเปิด!`
+          ? `🐦 Welcome to town, <b>${esc(app.profile.name)}</b>! Walk up to things around town and tap them to learn their names. Find ${TO_OPEN} here and the next place opens!`
+          : `🐦 ยินดีต้อนรับเข้าเมือง <b>${esc(app.profile.name)}</b>! เดินไปแตะสิ่งของรอบเมืองเพื่อเรียนชื่อของมัน หาให้ได้ ${TO_OPEN} คำ ที่ใหม่จะเปิด!`
         : learnTh
-          ? `Welcome back, <b>${esc(app.profile.name)}</b>! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone. ✨ things around town have words to collect.`
-          : `ยินดีต้อนรับกลับ คุณ<b>${esc(app.profile.name)}</b>! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b> ของที่มี ✨ ในเมืองมีคำให้เก็บนะ`,
+          ? `Welcome back, <b>${esc(app.profile.name)}</b>! Turn on voice 🎙 and say <b>sà-wàt-dee</b> to someone. Things around town have words to collect.`
+          : `ยินดีต้อนรับกลับ คุณ<b>${esc(app.profile.name)}</b>! เปิดเสียงคุย 🎙 แล้วทักทายคนอื่นด้วย <b>Hello!</b> ของในเมืองมีคำให้เก็บนะ`,
       touring() ? 14000 : 9000,
     );
   }, 800);
