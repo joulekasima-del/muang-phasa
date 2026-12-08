@@ -1237,40 +1237,69 @@ export function drawCharPreview(cv: HTMLCanvasElement, look: Look, dir = 0, fram
 // ---------- Lantern Houses: outside and furniture ----------
 
 function house(roof: string): Painter {
-  // 56x64 Thai wooden house with a steep roof, gold finials and a paper lantern
+  // 56x64 Thai teak house in the new style: a steep tiled gable in the house colour with a
+  // teak sunburst panel and gold chofa, plank walls on a raised floor, open shutters, a
+  // panelled door and a paper lantern. The outline is added when the sprite is generated.
   return (c) => {
-    const roofD = shade(roof, -0.25);
-    const roofL = shade(roof, 0.2);
+    const T = R.teak;
+    const G = R.gold;
+    const rr = [shade(roof, -0.45), shade(roof, -0.2), roof, shade(roof, 0.25)];
     oval(c, 28, 61, 26, 3, 'rgba(40,25,10,0.25)');
-    rect(c, 6, 30, 44, 30, '#b7794a'); // walls
-    for (let y = 33; y < 60; y += 4) rect(c, 6, y, 44, 1, '#97633b');
-    rect(c, 6, 30, 2, 30, '#8a5634');
-    rect(c, 48, 30, 2, 30, '#8a5634');
-    // windows with warm light
-    for (const wx of [10, 38]) {
-      rect(c, wx, 36, 8, 8, '#5b3a29');
-      rect(c, wx + 1, 37, 6, 6, '#ffd98a');
-      rect(c, wx + 3, 37, 1, 6, '#5b3a29');
+    // raised floor on short posts, and steps up to the door
+    rect(c, 4, 55, 48, 3, T[1]);
+    rect(c, 4, 55, 48, 1, T[3]);
+    for (const px of [6, 18, 36, 48]) rect(c, px, 58, 2, 3, T[0]);
+    rect(c, 22, 58, 12, 3, T[2]);
+    rect(c, 22, 58, 12, 1, T[3]);
+    // plank walls between corner posts
+    rect(c, 6, 31, 44, 24, T[2]);
+    for (let y = 34; y < 55; y += 3) rect(c, 8, y, 40, 1, T[1]);
+    rect(c, 6, 31, 2, 24, T[0]);
+    rect(c, 48, 31, 2, 24, T[0]);
+    // windows with open shutters and a warm glow inside
+    for (const wx of [11, 39]) {
+      rect(c, wx, 36, 7, 8, T[0]);
+      rect(c, wx + 1, 37, 5, 6, '#ffd98a');
+      rect(c, wx + 1, 37, 5, 2, '#ffeab8');
+      rect(c, wx + 3, 37, 1, 6, T[0]);
+      rect(c, wx - 2, 36, 2, 8, T[3]);
+      rect(c, wx + 7, 36, 2, 8, T[3]);
     }
-    // door
-    rect(c, 21, 40, 14, 20, '#5b3a29');
-    rect(c, 23, 42, 10, 18, '#3a2618');
-    rect(c, 31, 51, 1, 2, '#f2c14e');
-    // roof
-    for (let y = 0; y < 30; y++) {
-      const w = Math.min(56, 8 + y * 2);
-      rect(c, 28 - w / 2, y + 2, w, 1, y % 5 === 4 ? roofD : roof);
+    // a panelled teak door
+    rect(c, 21, 39, 14, 16, T[0]);
+    rect(c, 22, 40, 12, 15, T[1]);
+    rect(c, 23, 41, 4, 6, T[2]);
+    rect(c, 29, 41, 4, 6, T[2]);
+    rect(c, 23, 48, 4, 6, T[2]);
+    rect(c, 29, 48, 4, 6, T[2]);
+    rect(c, 27, 40, 2, 15, T[0]);
+    rect(c, 30, 47, 1, 2, G[3]);
+    // the roof
+    for (let y = 3; y < 31; y++) {
+      const hw = Math.min(28, 3 + (y - 3) * 1.0);
+      for (let x = Math.ceil(28 - hw); x <= Math.floor(28 + hw); x++) {
+        const edge = Math.abs(x - 28) > hw - 1.5;
+        rect(c, x, y, 1, 1, edge ? G[2] : (y - 3) % 4 === 3 ? rr[0] : x < 28 ? rr[3] : rr[2]);
+      }
     }
-    rect(c, 26, 2, 4, 6, roofL);
-    rect(c, 0, 30, 56, 3, roofD);
-    rect(c, 27, 0, 2, 4, '#f2c14e');
-    rect(c, 0, 26, 3, 6, '#f2c14e');
-    rect(c, 53, 26, 3, 6, '#f2c14e');
-    // hanging lantern by the door
-    rect(c, 39, 33, 1, 4, '#3a2618');
-    oval(c, 39, 41, 3, 4, '#e8553e');
-    rect(c, 37, 40, 5, 1, '#f2c14e');
-    rect(c, 39, 40, 1, 3, '#ffb35c');
+    for (let y = 12; y < 29; y++) {
+      const hw = (y - 12) * 0.6;
+      for (let x = Math.ceil(28 - hw); x <= Math.floor(28 + hw); x++) rect(c, x, y, 1, 1, Math.abs(x - 28) % 3 === 0 ? T[1] : T[3]);
+    }
+    rect(c, 0, 29, 56, 2, rr[1]);
+    rect(c, 0, 29, 56, 1, G[2]);
+    rect(c, 27, 0, 2, 4, G[2]);
+    rect(c, 25, 0, 3, 1, G[3]);
+    rect(c, 0, 24, 2, 6, G[2]);
+    rect(c, 1, 23, 2, 1, G[3]);
+    rect(c, 54, 24, 2, 6, G[2]);
+    rect(c, 53, 23, 2, 1, G[3]);
+    // a paper lantern by the door
+    rect(c, 41, 31, 1, 13, T[0]);
+    rect(c, 39, 44, 5, 6, R.roof[2]);
+    rect(c, 39, 44, 2, 6, R.roof[3]);
+    rect(c, 39, 44, 5, 1, G[2]);
+    rect(c, 39, 49, 5, 1, G[2]);
   };
 }
 

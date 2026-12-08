@@ -2,7 +2,7 @@
 // the Sky Ferry dock and the town gates. The style: a storybook western-fantasy town
 // (timber frames, shingle roofs, hanging blade signs) full of Thai daily life
 // (Thai tea, curry pots, garlands, som tam, the motorbike-taxi stand).
-import { innFront } from './pixelkit';
+import { innFront, R } from './pixelkit';
 
 type C = CanvasRenderingContext2D;
 type Painter = (c: C) => void;
@@ -35,64 +35,89 @@ interface Shop {
   sign: Painter;
 }
 
-/** A timber-frame shop: stone base, plaster and dark beams, a shingle roof with Thai gold
- *  finials, a striped awning over an open counter, and a hanging sign. */
+/** A Thai teak shophouse in the new style: a steep tiled gable in the shop's colour with
+ *  a teak sunburst panel and gold chofa, teak plank walls with open shutters and flower
+ *  boxes, the shop's striped awning over an open counter, folding teak doors, and a
+ *  hanging sign. The outline is added when the sprite is generated. */
 function shopfront(s: Shop): Painter {
   return (c) => {
+    const T = R.teak;
+    const G = R.gold;
+    const rr = [shade(s.roof, -0.45), shade(s.roof, -0.2), s.roof, shade(s.roof, 0.25)];
     oval(c, 32, 61, 30, 3, 'rgba(40,25,10,0.25)');
-    // walls: plaster with timber frame
-    rect(c, 4, 22, 56, 38, '#f1e2c4');
-    rect(c, 4, 22, 56, 2, '#5b3a29');
-    rect(c, 4, 22, 2, 38, '#5b3a29');
-    rect(c, 58, 22, 2, 38, '#5b3a29');
-    rect(c, 31, 22, 2, 14, '#5b3a29');
-    for (let i = 0; i < 6; i++) {
-      rect(c, 8 + i * 4, 24 + i * 2, 2, 2, '#5b3a29'); // diagonal braces
-      rect(c, 52 - i * 4, 24 + i * 2, 2, 2, '#5b3a29');
+    // raised teak floor and two steps
+    rect(c, 3, 54, 58, 6, T[1]);
+    rect(c, 3, 54, 58, 1, T[3]);
+    rect(c, 3, 59, 58, 1, T[0]);
+    rect(c, 24, 57, 16, 3, T[2]);
+    rect(c, 24, 57, 16, 1, T[3]);
+    // walls: teak planks between dark corner posts
+    rect(c, 4, 22, 56, 32, T[2]);
+    for (let y = 25; y < 54; y += 3) rect(c, 6, y, 52, 1, T[1]);
+    rect(c, 4, 22, 2, 32, T[0]);
+    rect(c, 58, 22, 2, 32, T[0]);
+    // upstairs windows: open shutters, a light pane, a flower box
+    for (const wx of [10, 34]) {
+      rect(c, wx, 25, 10, 8, T[0]);
+      rect(c, wx + 1, 26, 8, 6, '#9fd0e8');
+      rect(c, wx + 1, 26, 8, 2, '#d4ecf6');
+      rect(c, wx + 4, 26, 1, 6, T[0]);
+      rect(c, wx - 3, 25, 3, 8, T[3]);
+      rect(c, wx + 10, 25, 3, 8, T[3]);
+      rect(c, wx - 1, 33, 12, 2, T[0]);
+      for (let k = 0; k < 6; k++) rect(c, wx + k * 2 - 1, 32, 2, 1, k % 2 ? R.pink[2] : G[3]);
     }
-    // upstairs windows
-    for (const wx of [12, 42]) {
-      rect(c, wx, 26, 10, 8, '#5b3a29');
-      rect(c, wx + 1, 27, 8, 6, '#9fd0e8');
-      rect(c, wx + 1, 27, 8, 2, '#c9e6f4');
-      rect(c, wx + 4, 27, 1, 6, '#5b3a29');
-      rect(c, wx - 1, 34, 12, 2, '#8a5a35'); // flower box
-      for (let k = 0; k < 5; k++) rect(c, wx + k * 2, 33, 1, 1, k % 2 ? '#e8553e' : '#f2c14e');
-    }
-    // stone base
-    rect(c, 4, 54, 56, 6, '#a8a29a');
-    for (let x = 5; x < 59; x += 6) rect(c, x, 56, 4, 3, '#bdb7ad');
-    // the open shop counter
-    rect(c, 10, 38, 44, 16, '#3a2618');
-    rect(c, 11, 39, 42, 10, '#5b3a29');
+    // the open shop: dark inside, the goods, folding doors at the sides, a counter
+    rect(c, 8, 40, 48, 14, '#3a2618');
+    rect(c, 9, 40, 46, 9, '#4a3020');
     s.goods(c);
-    rect(c, 8, 49, 48, 5, '#a86a3d');
-    rect(c, 8, 49, 48, 1, '#c98b5a');
-    // striped awning
-    for (let i = 0; i < 12; i++) rect(c, 6 + i * 4.5, 35, 5, 4, i % 2 ? s.awning[1] : s.awning[0]);
-    rect(c, 6, 38, 54, 1, shade(s.awning[0], -0.3));
-    for (let i = 0; i < 12; i++) rect(c, 7 + i * 4.5, 39, 3, 1, i % 2 ? s.awning[1] : s.awning[0]);
-    // shingle roof with Thai gold finials on the gables
-    const rd = shade(s.roof, -0.25);
-    for (let y = 0; y < 22; y++) {
-      const w = Math.min(64, 18 + y * 2.2);
-      rect(c, 32 - w / 2, y + 2, w, 1, y % 3 === 2 ? rd : s.roof);
+    for (const dx of [6, 54]) {
+      rect(c, dx, 40, 4, 14, T[2]);
+      rect(c, dx + 2, 40, 1, 14, T[1]);
+      rect(c, dx, 40, 1, 14, T[3]);
     }
-    rect(c, 0, 22, 64, 2, rd);
-    rect(c, 30, 0, 4, 4, '#f2c14e');
-    rect(c, 31, -1, 2, 2, '#f2c14e');
-    rect(c, 1, 18, 3, 6, '#f2c14e');
-    rect(c, 60, 18, 3, 6, '#f2c14e');
-    // chimney
-    rect(c, 44, 4, 5, 8, '#8a7a6a');
-    rect(c, 43, 3, 7, 2, '#6b5d50');
-    // hanging blade sign
-    rect(c, 48, 18, 14, 1, '#3a2618');
-    rect(c, 50, 19, 1, 3, '#3a2618');
-    rect(c, 59, 19, 1, 3, '#3a2618');
-    rect(c, 48, 22, 14, 12, '#5b3a29');
-    rect(c, 49, 23, 12, 10, '#fdf6e3');
+    rect(c, 8, 49, 48, 5, T[1]);
+    rect(c, 8, 49, 48, 1, T[3]);
+    rect(c, 8, 53, 48, 1, T[0]);
+    // the striped awning with a scalloped edge
+    for (let x = 5; x < 59; x++) {
+      const col = Math.floor((x - 5) / 5) % 2 ? s.awning[1] : s.awning[0];
+      rect(c, x, 36, 1, 4, col);
+      if ((x - 5) % 5 !== 4) rect(c, x, 40, 1, (x - 5) % 5 === 0 || (x - 5) % 5 === 3 ? 1 : 2, col);
+    }
+    rect(c, 5, 36, 54, 1, shade(s.awning[0], 0.3));
+    // the roof: a steep Thai gable in the shop's colour, rows of tiles, gold trim
+    for (let y = 3; y < 23; y++) {
+      const hw = Math.min(32, 5 + (y - 3) * 1.45);
+      for (let x = Math.ceil(32 - hw); x <= Math.floor(32 + hw); x++) {
+        const edge = Math.abs(x - 32) > hw - 1.5;
+        rect(c, x, y, 1, 1, edge ? G[2] : (y - 3) % 3 === 2 ? rr[0] : x < 32 ? rr[3] : rr[2]);
+      }
+    }
+    // the gable's teak sunburst panel
+    for (let y = 9; y < 21; y++) {
+      const hw = (y - 9) * 0.9;
+      for (let x = Math.ceil(32 - hw); x <= Math.floor(32 + hw); x++) rect(c, x, y, 1, 1, Math.abs(x - 32) % 3 === 0 ? T[1] : T[3]);
+    }
+    rect(c, 0, 21, 64, 2, rr[1]);
+    rect(c, 0, 21, 64, 1, G[2]);
+    // chofa: the gold hook at the top and at both eaves
+    rect(c, 31, 0, 2, 4, G[2]);
+    rect(c, 29, 0, 3, 1, G[3]);
+    rect(c, 0, 16, 2, 6, G[2]);
+    rect(c, 1, 15, 2, 1, G[3]);
+    rect(c, 62, 16, 2, 6, G[2]);
+    rect(c, 61, 15, 2, 1, G[3]);
+    // the hanging sign on a teak bracket
+    rect(c, 47, 23, 15, 1, T[0]);
+    rect(c, 50, 23, 1, 2, T[0]);
+    rect(c, 59, 23, 1, 2, T[0]);
+    rect(c, 48, 22 + 2, 14, 11, T[1]);
+    rect(c, 49, 23 + 2, 12, 9, '#fbf3e0');
+    c.save();
+    c.translate(0, 1);
     s.sign(c);
+    c.restore();
   };
 }
 
