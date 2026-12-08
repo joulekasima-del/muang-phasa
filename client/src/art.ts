@@ -537,25 +537,26 @@ const SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 1, 30, 8, 3, '#f2c14e');
     },
   ],
+  // the Afternoon Tea Sala's cover: a striped market awning with a scalloped edge
   roof: [
-    64,
-    30,
+    72,
+    22,
     (c) => {
-      // Thai gable with golden chofa finials
-      const layers = ['#a8322d', '#d9443a', '#2f6f6a'];
-      layers.forEach((col, i) => {
-        for (let y = 0; y < 8; y++) {
-          const w = 18 + y * 5 - i * 6;
-          rect(c, 32 - w / 2, 6 + y + i * 7, w, 1, col);
+      for (let y = 3; y < 15; y++) {
+        const hw = 30 + (y - 3) * 0.4;
+        for (let x = Math.ceil(36 - hw); x <= Math.floor(36 + hw); x++) {
+          const red = Math.floor((x + 3) / 6) % 2 === 0;
+          const ramp = red ? R.roof : R.cream;
+          rect(c, x, y, 1, 1, ramp[y < 5 ? 3 : y > 12 ? 1 : 2]);
         }
-      });
-      rect(c, 31, 0, 2, 7, '#f2c14e');
-      rect(c, 29, 0, 6, 2, '#f2c14e');
-      rect(c, 4, 18, 3, 10, '#f2c14e');
-      rect(c, 2, 16, 3, 3, '#f2c14e');
-      rect(c, 57, 18, 3, 10, '#f2c14e');
-      rect(c, 59, 16, 3, 3, '#f2c14e');
-      rect(c, 6, 27, 52, 3, '#f2c14e');
+      }
+      for (let x = 2; x < 70; x++) {
+        const k = (x + 3) % 6;
+        if (k > 0 && k < 5 && Math.floor((x + 3) / 6) % 2 === 0) rect(c, x, 15, 1, k === 1 || k === 4 ? 1 : 2, R.roof[1]);
+        else if (k > 0 && k < 5) rect(c, x, 15, 1, k === 1 || k === 4 ? 1 : 2, R.cream[1]);
+      }
+      rect(c, 5, 1, 62, 2, R.gold[2]);
+      rect(c, 5, 1, 62, 1, R.gold[3]);
     },
   ],
   chedi: [
@@ -1634,7 +1635,7 @@ const NEW_STYLE: Record<string, [number, number, Painter]> = {
 
 /** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
  *  new-style pictures that are already outlined. */
-const NO_OUTLINE = new Set(['glow', 'stringlights', 'roof', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
+const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
 
 /** The new style's 1 px warm dark outline around the solid parts of a sprite. Soft
  *  shadows (see-through pixels) are left alone, except right next to the sprite. */

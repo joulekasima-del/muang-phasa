@@ -642,7 +642,7 @@ export function buildWorld(): World {
     [44, 9],
     [56, 9],
   ].forEach(([x, y]) => pillar(x, y));
-  decos.push({ key: 'roof', x: 50.5 * TS, y: 3 * TS + 6, depth: 3 * TS + 30 });
+  decos.push({ key: 'roof', x: 50.5 * TS, y: 3 * TS + 2, depth: 3 * TS + 30 }); // a striped awning over the counter
   decos.push({ key: 'teacounter', x: 50 * TS, y: 5 * TS });
   block(48, 3, 4, 2);
   decos.push({ key: 'pot', x: cx(45), y: bottom(4) });
