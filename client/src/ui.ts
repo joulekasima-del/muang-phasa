@@ -20,7 +20,7 @@ import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
-import { chapterNow, chapterHint, chapterAdvance, hasMap } from './chapters';
+import { chapterNow, chapterAt, chapterHint, chapterAdvance, hasMap } from './chapters';
 import { CHAPTERS } from './chapterdata';
 import { WHO, type Said } from './chapterdata';
 import { storyScene, type SceneLine } from './arrival';
@@ -330,7 +330,7 @@ function districtLine(z: ZoneId) {
 // ---------- Signs ----------
 
 function openSign(id: SignId) {
-  if (id === 'plaza' && chapterNow()?.step.at === 'tree') return void playChapterStep();
+  if (id === 'plaza' && chapterAt() === 'tree') return void playChapterStep();
   const s = SIGNS[id];
   const other = getUiLang() === 'th' ? 'en' : 'th';
   progress('sign');
@@ -359,7 +359,7 @@ function openSign(id: SignId) {
 // ---------- Shopkeepers ----------
 
 function openNpc(id: NpcId) {
-  if (chapterNow()?.step.at === id) return void playChapterStep();
+  if (chapterAt() === id) return void playChapterStep();
   const story = storyNow(app.isNight());
   if (story?.ready && story.step.at === id) return openStory(story.step, story.index);
   if (id === 'fah') {
@@ -1030,7 +1030,7 @@ function openStory(step: Step, index: number) {
 
 // ---------- The main story: The Traveller's Map (chapters.ts) ----------
 
-const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f' };
+const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f', som: 'm', mon: 'f' };
 
 /** A line of a chapter for the story box: the player's own language first. */
 function sceneLine(l: Said): SceneLine {
@@ -1049,7 +1049,7 @@ function sceneLine(l: Said): SceneLine {
 let chapterBusy = false;
 async function playChapterStep() {
   const now = chapterNow();
-  if (!now || chapterBusy) return;
+  if (!now?.ready || chapterBusy) return;
   chapterBusy = true;
   app.modalOpen = true;
   app.joy.x = app.joy.y = 0;

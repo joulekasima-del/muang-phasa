@@ -13,7 +13,13 @@ interface State {
   ch: number; // the chapter you are on (CHAPTERS index)
   step: number; // the next step in it
   inked: ZoneId[]; // places drawn on your map
+  day?: string; // the day the last step was done
 }
+const pad = (n: number) => String(n).padStart(2, '0');
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
@@ -38,12 +44,19 @@ export const inked = () => st.inked.slice();
 export const chaptersDone = () => st.ch;
 
 /** The step you can do now, or null when every written chapter is done. */
-export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: number; last: boolean } | null {
+export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: number; last: boolean; ready: boolean } | null {
   const chapter = CHAPTERS[st.ch];
   if (!chapter || (chapter.opens && !isOpen(chapter.opens))) return null;
   const step = chapter.steps[st.step];
-  return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1 };
+  const ready = !step.nextDay || st.day !== today();
+  return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1, ready };
 }
+
+/** Where the story's next step happens, if you can do it now (not waiting for tomorrow). */
+export const chapterAt = () => {
+  const now = chapterNow();
+  return now?.ready ? now.step.at : null;
+};
 
 /** What the tracker says to do next. */
 export function chapterHint(): { en: string; th: string } | null {
@@ -64,6 +77,7 @@ export function chapterAdvance(): ZoneId[] {
   if (!now) return [];
   if (st.ch === 0 && st.step === 0 && !st.inked.includes('gateway')) st.inked.push('gateway');
   st.step += 1;
+  st.day = today();
   let newly: ZoneId[] = [];
   if (st.step >= now.chapter.steps.length) {
     newly = now.chapter.inks.filter((z) => !st.inked.includes(z));

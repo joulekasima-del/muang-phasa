@@ -15,7 +15,7 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { LOOKS } from './chapterdata';
@@ -61,6 +61,7 @@ type Art = {
   house: HTMLCanvasElement;
   memory: HTMLCanvasElement;
   memoryMarket: HTMLCanvasElement;
+  memoryGarden: HTMLCanvasElement;
   counter: HTMLCanvasElement;
   ladder: HTMLCanvasElement;
   kite: HTMLCanvasElement;
@@ -85,6 +86,7 @@ function getArt(): Art {
     house: house(),
     memory: memoryPicture(),
     memoryMarket: memoryMarketPicture(),
+    memoryGarden: memoryGardenPicture(),
     counter: stallCounter(),
     ladder: ladder(),
     kite: kite(),
@@ -197,6 +199,45 @@ class Stage {
     g.addColorStop(1, 'rgba(40,24,10,0.55)');
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
+  }
+  /** A memory: the Captain and Ada plant the first mango tree by the pond. */
+  private memory3(t: number) {
+    const c = this.c;
+    const a = getArt();
+    c.drawImage(a.memoryGarden, 0, 0);
+    // the sapling, swaying a little, and a watering can
+    const sway = Math.round(Math.sin(t / 700));
+    c.fillStyle = R.teak[1];
+    c.fillRect(147, 112, 2, 18);
+    c.fillStyle = R.leaf[2];
+    c.fillRect(141 + sway, 108, 7, 4);
+    c.fillRect(148 + sway, 104, 7, 4);
+    c.fillStyle = R.leaf[3];
+    c.fillRect(142 + sway, 108, 3, 1);
+    c.fillRect(149 + sway, 104, 3, 1);
+    c.fillStyle = '#8a8f96';
+    c.fillRect(176, 124, 10, 7);
+    c.fillRect(186, 122, 5, 2);
+    // water drops falling from the can, now and then
+    const p = (t / 900) % 1;
+    if (p < 0.6) {
+      c.fillStyle = R.water[3];
+      c.fillRect(170, Math.round(116 + p * 20), 1, 2);
+      c.fillRect(167, Math.round(118 + p * 18), 1, 2);
+    }
+    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
+    big(LOOKS.captain!, 0, 96, 84);
+    big(LOOKS.ada!, 0, 184, 84);
+    this.bird(118, 76, t);
+    // Ada's jasmine: a few white flowers in her hands
+    c.fillStyle = '#fbf3e0';
+    for (const [x, y] of [
+      [194, 112],
+      [198, 110],
+      [201, 113],
+    ])
+      c.fillRect(x, y, 2, 2);
+    this.memoryTint();
   }
   /** A memory: Ada tastes Grandma Ying's curry at the very first stall. */
   private memory2(t: number) {
@@ -400,6 +441,8 @@ class Stage {
       this.memory1(t);
     } else if (this.scene === 'memory2') {
       this.memory2(t);
+    } else if (this.scene === 'memory3') {
+      this.memory3(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
     } else if (this.scene === 'hall') {

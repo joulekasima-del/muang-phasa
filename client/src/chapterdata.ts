@@ -13,7 +13,7 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon';
 export interface Said {
   who: Speaker;
   en: string;
@@ -26,6 +26,8 @@ export interface ChapterStep {
   word: Word;
   /** What to do next (shown in the tracker after this step). */
   next: Bi | null;
+  /** The step opens the day after the one before (a reason to come back). */
+  nextDay?: boolean;
 }
 export interface Chapter {
   id: string;
@@ -54,6 +56,8 @@ export const WHO: Record<Speaker, Bi> = {
   boon: VENDORS.boon.name,
   yai: VENDORS.yai.name,
   grandma: { en: 'Grandma Ying', th: 'ยายหญิง' },
+  som: { en: 'Uncle Som', th: 'ลุงส้ม' },
+  mon: { en: 'Auntie Mon', th: 'ป้ามน' },
 };
 
 /** How the people in the memories look (drawn with the character art). */
@@ -66,6 +70,8 @@ export const LOOKS: Partial<Record<Speaker, Look>> = {
   boon: VENDORS.boon.look,
   yai: VENDORS.yai.look,
   grandma: { skin: 4, hair: 2, hairColor: 7, outfit: 5, style: 2, extra: 'apron', brows: 1 },
+  som: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'farmer' },
+  mon: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 },
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -183,5 +189,63 @@ export const CHAPTERS: Chapter[] = [
       ],
     },
     outro: { who: 'thong', en: 'Market Street is back on the map! A recipe shared is a recipe kept, the Captain used to say.', th: 'ถนนตลาดกลับมาอยู่บนแผนที่แล้ว! กัปตันเคยพูดว่า สูตรที่แบ่งปันคือสูตรที่ไม่มีวันหาย' },
+  },
+  {
+    id: 'ch3',
+    title: { en: 'Chapter 3 · Seeds for the Garden', th: 'บทที่ 3 · เมล็ดพันธุ์ของสวน' },
+    inks: ['garden'],
+    opens: 'thaigarden',
+    start: { en: 'Talk to Uncle Som in the Lotus Temple Garden', th: 'คุยกับลุงส้มที่สวนบัววัดเก่า' },
+    coins: 90,
+    steps: [
+      {
+        at: 'som',
+        lines: [
+          { who: 'som', en: "The old temple garden hasn't flowered in years. I've tried everything.", th: 'สวนวัดเก่านี้ไม่มีดอกไม้บานมาหลายปีแล้ว ลุงลองทุกวิธีแล้วนะ' },
+          { who: 'som', en: 'Then I found this tin of seeds under the temple steps. The label is in Ada’s handwriting, and I can’t read English.', th: 'แล้วลุงก็เจอกระป๋องเมล็ดนี้ใต้บันไดวัด ฉลากเป็นลายมือของเอด้า แต่ลุงอ่านภาษาอังกฤษไม่ออก' },
+          { who: 'som', en: 'Auntie Mon in the Thai Garden can. Her mother learned English from Ada herself.', th: 'ป้ามนที่สวนผักสวนครัวอ่านได้ แม่ของเธอเรียนภาษาอังกฤษจากเอด้าเองเลย' },
+        ],
+        word: { th: 'เมล็ด', rom: 'má-lét', en: 'seed' },
+        next: { en: 'Take the seed tin to Auntie Mon in the Thai Garden', th: 'เอากระป๋องเมล็ดไปให้ป้ามนที่สวนผักสวนครัว' },
+      },
+      {
+        at: 'mon',
+        lines: [
+          { who: 'mon', en: 'Let me see… "Jasmine and mango, from the very first tree. Plant in dark soil, near water, with a friend."', th: 'ขอดูหน่อย… "มะลิกับมะม่วง จากต้นแรกสุด ปลูกในดินดำ ใกล้น้ำ กับเพื่อน"' },
+          { who: 'mon', en: '"With a friend." That’s so like Ada. Here, take some of my best dark soil.', th: '"กับเพื่อน" เหมือนเอด้าจริงๆ เลย เอาดินดำดีๆ ของป้าไปด้วยนะ' },
+        ],
+        word: { th: 'ดิน', rom: 'din', en: 'soil' },
+        next: { en: 'Plant the seeds with Uncle Som by the lotus pond', th: 'ไปปลูกเมล็ดกับลุงส้มข้างสระบัว' },
+      },
+      {
+        at: 'som',
+        lines: [
+          { who: 'som', en: 'Dark soil, near the water… and with a friend. That’s you!', th: 'ดินดำ ใกล้น้ำ… แล้วก็กับเพื่อน นั่นก็คือคุณไง!' },
+          { who: 'som', en: 'Press them in gently. Now a little water from the pond. There. Come back tomorrow, and we’ll see.', th: 'กดลงไปเบาๆ แล้วรดน้ำจากสระนิดหน่อย เรียบร้อย พรุ่งนี้กลับมาดูกันนะ' },
+        ],
+        word: { th: 'ปลูก', rom: 'bplùuk', en: 'to plant' },
+        next: { en: 'Tomorrow: see if the seeds have sprouted (Uncle Som)', th: 'พรุ่งนี้: มาดูว่าเมล็ดงอกหรือยัง (ลุงส้ม)' },
+      },
+      {
+        at: 'som',
+        nextDay: true,
+        lines: [
+          { who: 'som', en: 'Look! Look! Little green leaves, all along the pond!', th: 'ดูสิ ดูสิ! ใบเขียวเล็กๆ ขึ้นเต็มริมสระเลย!' },
+          { who: 'som', en: 'The first new seedlings in this garden for years. Thank you, friend.', th: 'ต้นกล้าต้นแรกในสวนนี้ในรอบหลายปีเลย ขอบคุณนะเพื่อน' },
+        ],
+        word: { th: 'ต้นกล้า', rom: 'dtôn-glâa', en: 'seedling' },
+        next: null,
+      },
+    ],
+    memory: {
+      scene: 'memory3',
+      lines: [
+        { who: 'memory', en: 'On their second morning in Sanuk Lands, the Captain and Ada planted a tree together.', th: 'ในเช้าวันที่สองบนสนุกแลนด์ กัปตันกับเอด้าปลูกต้นไม้ด้วยกัน' },
+        { who: 'captain', en: 'A mango from my mother’s garden. In Thai we say "bplùuk", to plant.', th: 'มะม่วงจากสวนของแม่ผม ภาษาไทยเรียกว่า "ปลูก"' },
+        { who: 'ada', en: 'Bplùuk. And I brought jasmine. My grandmother said it grows best with a friend.', th: 'ปลูก ส่วนฉันเอามะลิมา คุณยายของฉันบอกว่ามันจะโตดีที่สุดถ้ามีเพื่อน' },
+        { who: 'memory', en: 'They kept some of the seeds in a tin, for whoever came next.', th: 'พวกเขาเก็บเมล็ดบางส่วนไว้ในกระป๋อง ให้ใครก็ตามที่มาทีหลัง' },
+      ],
+    },
+    outro: { who: 'thong', en: 'The Lotus Temple Garden is back on the map! The Captain would be so proud of you.', th: 'สวนบัววัดเก่ากลับมาอยู่บนแผนที่แล้ว! กัปตันคงภูมิใจในตัวคุณมากแน่ๆ' },
   },
 ];

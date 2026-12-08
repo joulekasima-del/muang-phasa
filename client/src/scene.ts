@@ -5,7 +5,7 @@ import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
-import { chapterNow } from './chapters';
+import { chapterAt } from './chapters';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
@@ -624,7 +624,7 @@ export class WorldScene extends Phaser.Scene {
     const { x, y } = this.me.info;
     // The main story's Spirit Tree step comes first, at the tree or at its sign
     // (the sign also has a word to find, which would otherwise win)
-    if (chapterNow()?.step.at === 'tree') {
+    if (chapterAt() === 'tree') {
       const sign = this.world.signs.find((s) => s.id === 'plaza');
       const tree = this.world.decos.find((d) => d.key === 'spirit');
       if (sign && (Math.hypot(sign.x - x, sign.y - y) < 30 || (tree && Math.hypot(tree.x - x, tree.y - y) < 48))) return { kind: 'sign', sign, x: sign.x, y: sign.y };
@@ -694,7 +694,7 @@ export class WorldScene extends Phaser.Scene {
       this.storyTimer = 30;
       const s = storyNow(this.isNight);
       const who = s?.ready ? s.step.at : null;
-      const ch = chapterNow()?.step.at ?? null; // the main story comes first
+      const ch = chapterAt(); // the main story comes first
       for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who || n.npc.id === ch ? '❗' : '💬');
       this.pierMark.setVisible(who === 'pier');
       this.treeMark?.setVisible(ch === 'tree');

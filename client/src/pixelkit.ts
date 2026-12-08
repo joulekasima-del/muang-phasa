@@ -1539,3 +1539,36 @@ export function memoryMarketPicture() {
   s.c.drawImage(stallBack(), 0, 0, 50, 38, 150, 54, 100, 76);
   return s.cv;
 }
+
+/** A memory: a quiet green hillside by a pond, where the first mango tree was planted
+ *  (320 x 180). The great tree stands small in the distance. */
+export function memoryGardenPicture() {
+  const s = new Pix(320, 180);
+  drawSky(s.c, 320, 180, [250, 36]);
+  karst(s, 100, '#bcd4cd', 91, [
+    [30, 24, 14],
+    [150, 30, 16],
+    [280, 26, 14],
+  ]);
+  for (let y = 100; y < 180; y++)
+    for (let x = 0; x < 320; x++) {
+      const v = hash(x, y, 92);
+      s.p(x, y, y === 100 ? THAI_GREEN.edge : v < 0.04 ? THAI_GREEN.blade : v > 0.985 ? THAI_GREEN.tip : THAI_GREEN.base);
+    }
+  // the pond, with lilies
+  for (let y = 110; y < 146; y++)
+    for (let x = 200; x < 316; x++) {
+      const k = ((x - 258) / 56) ** 2 + ((y - 128) / 16) ** 2;
+      if (k > 1) continue;
+      s.p(x, y, k > 0.86 ? THAI_GREEN.edge : y < 120 ? R.water[3] : y < 132 ? R.water[2] : R.water[1]);
+    }
+  s.c.drawImage(lily(true), 228, 124);
+  s.c.drawImage(lily(false), 262, 130);
+  s.c.drawImage(lily(true), 286, 122);
+  // the great tree, far away on the hill
+  s.c.drawImage(mangoTree(false, 74), 40, 74, 24, 28);
+  // a patch of freshly dug soil
+  for (let y = 126; y < 136; y++)
+    for (let x = 126; x < 170; x++) if (((x - 148) / 22) ** 2 + ((y - 131) / 5) ** 2 <= 1) s.p(x, y, hash(x, y, 93) < 0.3 ? R.dirt[1] : R.dirt[2]);
+  return s.cv;
+}

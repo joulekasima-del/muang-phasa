@@ -162,6 +162,9 @@ like now.
 2. Chapters 2 and 3. **Chapter 2 built:** Uncle Daeng → Pim → Auntie Boon → Uncle Yai →
    Uncle Daeng, then the `memory2` picture (Grandma Ying's first stall). Each chapter
    waits until its place is open (`opens`), and a toast tells you when it is ready.
+   **Chapter 3 built:** Uncle Som → Auntie Mon (Thai Garden) → plant with Uncle Som →
+   the next day, the seedlings (`nextDay`), then the `memory3` picture (planting the first
+   mango tree by the pond). It opens with the Thai Garden.
 3. Chapters 4 and 5.
 4. Chapter 6 (moving Loy Krathong into the engine) and the finale.
 
