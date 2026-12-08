@@ -170,7 +170,21 @@ like now.
    throw it into the sea, then the `memory4` picture (a sunset beach). The map now shows
    the Thai Garden, Coconut Beach and Misty Mountain as badges under the town; Chapter 3
    also brings back the Thai Garden.
+   **Chapter 5 built:** Khun Thong flies in when the mountain opens → Ranger Pong → the
+   old bell at the wat (a ❗ over the roof; the `bell` step) → the pha khao ma from Pong (the
+   elephant carries it) → ring the bell and the mist lifts, then the `memory5` picture (the
+   Captain gives Ada his compass at the bell pavilion, young Khun Thong on her shoulder).
 4. Chapter 6 (moving Loy Krathong into the engine) and the finale.
+
+## Finding your way back
+
+- **Welcome back:** each time you come back to town (after Chapter 1), Khun Thong says
+  hello, tells you where the story is (the next step, or how many words open the place
+  the next chapter needs), and offers to fly you straight there.
+- **The Story Portal** stands in your room at the Lantern Inn. It lists every chapter:
+  relive the memory of a finished one, or step through to the next part of the story.
+- While a chapter waits for its place to open, the 📜 tracker line says which words to
+  find.
 
 ## Open questions
 

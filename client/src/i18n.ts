@@ -32,6 +32,8 @@ const S = {
   actWatch: { en: 'Watch', th: 'ดู' },
   actMirror: { en: 'Change your look', th: 'แต่งตัว' },
   actChest: { en: 'Open the chest', th: 'เปิดหีบ' },
+  actPortal: { en: 'Story Portal', th: 'ประตูเรื่องเล่า' },
+  actBell: { en: 'The bell', th: 'ระฆัง' },
   actPhoto: { en: 'Photo', th: 'ถ่ายรูป' },
   driveBack: { en: 'Drive back to town', th: 'ขับกลับเข้าเมือง' },
   walkBack: { en: 'Back to town', th: 'กลับเข้าเมือง' },

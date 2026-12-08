@@ -210,7 +210,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -435,7 +435,7 @@ export function buildWorld(): World {
       thing('pot', 1, 8);
       thing('pot', 12, 8);
     } else if (r.id === 'inn') {
-      // your room: a bed, a wardrobe with a mirror, a storage chest, a rug, a plant and a lamp
+      // your room: a bed, the Story Portal, a wardrobe with a mirror, a storage chest, a rug, a plant and a lamp
       fill(rx + 5, ry + 5, 4, 3, TILE.CARPET);
       thing('innbed', 3, 3);
       block(rx + 2, ry + 2, 3, 2);
@@ -444,6 +444,10 @@ export function buildWorld(): World {
       things.push({ id: 'inn.mirror', x: X(9) + 8, y: Y(3) + 10, act: 'mirror', word: '' });
       thing('innchest', 11, 2);
       things.push({ id: 'inn.chest', x: X(11) + 8, y: Y(3) + 10, act: 'chest', word: '' });
+      // the Story Portal: replay the chapters, or step through to where the story goes next
+      decos.push({ key: 'storyportal', x: X(7), y: Y(3) - 1 });
+      block(rx + 6, ry + 2, 2, 1);
+      things.push({ id: 'inn.portal', x: X(7), y: Y(3) + 10, act: 'portal', word: '' });
       thing('innplant', 1, 9, false);
       block(rx + 1, ry + 9);
       thing('innlamp', 12, 9, false);

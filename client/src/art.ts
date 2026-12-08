@@ -28,7 +28,7 @@ export const TILE = {
 const TILE_COUNT = 18;
 
 import { TOWN_SPRITES } from './townart';
-import { innBed, wardrobe, storageChest, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
+import { innBed, wardrobe, storageChest, storyPortal, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
 
 type C = CanvasRenderingContext2D;
@@ -1430,6 +1430,7 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
   innbed: [34, 28, (c) => c.drawImage(innBed(), 0, 0)],
   wardrobe: [26, 36, (c) => c.drawImage(wardrobe(), 0, 0)],
   innchest: [22, 18, (c) => c.drawImage(storageChest(), 0, 0)],
+  storyportal: [32, 46, (c) => c.drawImage(storyPortal(), 0, 0)],
   innplant: [24, 32, (c) => c.drawImage(pottedPlant(), 0, 0)],
   innlamp: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
   arcadecab: [
@@ -1664,7 +1665,7 @@ const NEW_STYLE: Record<string, [number, number, Painter]> = {
 
 /** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
  *  new-style pictures that are already outlined. */
-const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
+const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'storyportal', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
 
 /** The new style's 1 px warm dark outline around the solid parts of a sprite. Soft
  *  shadows (see-through pixels) are left alone, except right next to the sprite. */

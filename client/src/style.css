@@ -3618,6 +3618,75 @@ body.camera-flash::after {
   background: rgba(106, 168, 79, 0.16);
 }
 
+/* The Story Portal in your inn room: the chapters, relive a memory, or go to the next part */
+.portal {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.portal h3 {
+  text-align: center;
+  margin: 0 0 4px;
+}
+.pt-note,
+.pt-dest {
+  text-align: center;
+  margin: 4px 0 8px;
+  opacity: 0.85;
+}
+.pt-dest {
+  opacity: 1;
+}
+.pt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pt-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(90, 92, 180, 0.08);
+}
+.pt-list li > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pt-list li small {
+  opacity: 0.8;
+}
+.pt-list li em {
+  font-style: normal;
+  opacity: 0.6;
+  font-size: 0.85em;
+}
+.pt-list li.done {
+  background: rgba(106, 168, 79, 0.14);
+}
+.pt-list li.now {
+  background: rgba(90, 92, 180, 0.18);
+  box-shadow: inset 0 0 0 2px rgba(90, 92, 180, 0.45);
+}
+.pt-list li.locked {
+  opacity: 0.55;
+}
+.pt-list .pt-ic {
+  font-size: 1.2em;
+}
+.pt-list button {
+  flex-shrink: 0;
+}
+.portal .ob-nav {
+  justify-content: center;
+  margin-top: 10px;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

@@ -13,15 +13,15 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'you';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'you';
 export interface Said {
   who: Speaker;
   en: string;
   th: string;
 }
 export interface ChapterStep {
-  /** Where the step happens: Khun Thong finds you, a person, or the Spirit Tree. */
-  at: 'thong' | 'tree' | NpcId;
+  /** Where the step happens: Khun Thong finds you, a person, the Spirit Tree or the mountain bell. */
+  at: 'thong' | 'tree' | 'bell' | NpcId;
   lines: Said[];
   word: Word;
   /** What to do next (shown in the tracker after this step). */
@@ -62,6 +62,7 @@ export const WHO: Record<Speaker, Bi> = {
   som: { en: 'Uncle Som', th: 'ลุงส้ม' },
   mon: { en: 'Auntie Mon', th: 'ป้ามน' },
   jaeng: VENDORS.jaeng.name,
+  pong: { en: 'Ranger Pong', th: 'พี่ป้อง' },
   you: { en: 'You', th: 'คุณ' },
 };
 
@@ -78,6 +79,7 @@ export const LOOKS: Partial<Record<Speaker, Look>> = {
   som: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'farmer' },
   mon: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 },
   jaeng: VENDORS.jaeng.look,
+  pong: { skin: 2, hair: 0, hairColor: 0, outfit: 2, hat: 1 },
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -313,5 +315,73 @@ export const CHAPTERS: Chapter[] = [
       ],
     },
     outro: { who: 'thong', en: 'Coconut Beach is back on the map! And somewhere out there, two bottles are floating now.', th: 'หาดมะพร้าวกลับมาอยู่บนแผนที่แล้ว! และตอนนี้มีขวดสองใบลอยอยู่ที่ไหนสักแห่ง' },
+  },
+  {
+    id: 'ch5',
+    title: { en: 'Chapter 5 · The Bell on the Mountain', th: 'บทที่ 5 · ระฆังบนภูเขา' },
+    inks: ['mountain'],
+    opens: 'mountain',
+    coins: 120,
+    steps: [
+      {
+        at: 'thong',
+        lines: [
+          { who: 'thong', en: 'The road to Misty Mountain is open! But look up there: the mountain is hidden in mist, all day, every day.', th: 'ทางไปดอยหมอกเปิดแล้ว! แต่ดูข้างบนสิ ภูเขาถูกหมอกบังอยู่ทั้งวันทุกวันเลย' },
+          { who: 'thong', en: 'It wasn’t always so. The Captain hung a bell at the old wat on top. It rang every morning, so the Sky Ferry could find its way.', th: 'แต่ก่อนไม่ได้เป็นแบบนี้ กัปตันแขวนระฆังไว้ที่วัดเก่าบนยอดเขา มันดังทุกเช้า เพื่อให้เรือเหาะหาทางมาได้' },
+          { who: 'thong', en: 'Ranger Pong knows the mountain better than anyone. Go and find him by his hut.', th: 'พี่ป้องรู้จักภูเขานี้ดีที่สุด ไปหาเขาที่กระท่อมสิ' },
+        ],
+        word: { th: 'ภูเขา', rom: 'phuu-khǎo', en: 'mountain' },
+        next: { en: 'Find Ranger Pong by his hut on Misty Mountain', th: 'ไปหาพี่ป้องที่กระท่อมบนดอยหมอก' },
+      },
+      {
+        at: 'pong',
+        lines: [
+          { who: 'pong', en: 'Hello, traveller! You’re here about the mist? It came the year the bell went quiet, and it never left.', th: 'สวัสดีครับ นักเดินทาง! มาเรื่องหมอกใช่ไหม มันมาตั้งแต่ปีที่ระฆังเงียบไป แล้วก็ไม่เคยหายไปอีกเลย' },
+          { who: 'pong', en: 'Let’s climb up to the wat and see. Don’t worry about the elephant: she always follows me.', th: 'ขึ้นไปดูที่วัดกันเถอะ ไม่ต้องห่วงช้างนะ เธอเดินตามผมตลอด' },
+        ],
+        word: { th: 'หมอก', rom: 'mòk', en: 'mist' },
+        next: { en: 'Climb up to the old wat at the top and look at the bell', th: 'ปีนขึ้นไปที่วัดเก่าบนยอดเขา แล้วดูระฆัง' },
+      },
+      {
+        at: 'bell',
+        lines: [
+          { who: 'pong', en: 'Here it is, the Captain’s bell. Oh! The rope has worn right through. That’s why it stopped ringing.', th: 'นี่ไง ระฆังของกัปตัน อ้าว! เชือกขาดหมดแล้ว มันถึงไม่ดังอีกเลย' },
+          { who: 'pong', en: 'We need something strong to tie it with. I have an old pha khao ma cloth at my hut. Will you come and get it with me?', th: 'เราต้องมีอะไรเหนียวๆ มาผูก ผมมีผ้าขาวม้าผืนเก่าอยู่ที่กระท่อม ไปเอากับผมไหม' },
+        ],
+        word: { th: 'ระฆัง', rom: 'rá-khang', en: 'bell' },
+        next: { en: 'Get the pha khao ma cloth from Ranger Pong at his hut', th: 'ไปเอาผ้าขาวม้าจากพี่ป้องที่กระท่อม' },
+      },
+      {
+        at: 'pong',
+        lines: [
+          { who: 'pong', en: 'My grandfather’s pha khao ma: red and white checks, and stronger than any rope. He tied it round his waist every day.', th: 'ผ้าขาวม้าของคุณปู่ผม ลายตารางแดงขาว เหนียวกว่าเชือกเส้นไหนๆ ท่านคาดเอวทุกวันเลย' },
+          { who: 'pong', en: 'Ha! Look, the elephant has taken it in her trunk. She wants to carry it up for you.', th: 'ฮ่าๆ ดูสิ ช้างเอางวงม้วนผ้าไปแล้ว เธออยากถือขึ้นไปให้คุณ' },
+        ],
+        word: { th: 'ช้าง', rom: 'cháang', en: 'elephant' },
+        next: { en: 'Tie the cloth to the bell at the wat, and ring it', th: 'เอาผ้าไปผูกระฆังที่วัด แล้วตีระฆัง' },
+      },
+      {
+        at: 'bell',
+        lines: [
+          { who: 'pong', en: 'There, tied tight. You ring it. Pull, and let go…', th: 'ผูกแน่นแล้ว คุณตีเลย ดึง แล้วปล่อย…' },
+          { who: 'memory', en: 'DONG… The sound rolls down the mountain, and the mist begins to move.', th: 'หง่าง… เสียงระฆังก้องลงไปทั้งภูเขา แล้วหมอกก็เริ่มเคลื่อนตัว' },
+          { who: 'thong', en: 'Look! The mist is lifting! You can see all of Sanuk Lands from here: the dock, the market, the garden, the beach!', th: 'ดูสิ! หมอกจางไปแล้ว! จากตรงนี้มองเห็นสนุกแลนด์ทั้งหมดเลย ท่าเรือ ตลาด สวน ชายหาด!' },
+          { who: 'pong', en: 'The wat feels awake again. Thank you, my friend.', th: 'วัดเหมือนตื่นขึ้นมาอีกครั้ง ขอบคุณนะเพื่อน' },
+        ],
+        word: { th: 'วัด', rom: 'wát', en: 'temple' },
+        next: null,
+      },
+    ],
+    memory: {
+      scene: 'memory5',
+      lines: [
+        { who: 'memory', en: 'Long ago, on a misty morning, the Captain and Ada climbed to the bell together for the last time.', th: 'นานมาแล้ว ในเช้าที่มีหมอก กัปตันกับเอด้าปีนขึ้นมาที่ระฆังด้วยกันเป็นครั้งสุดท้าย' },
+        { who: 'captain', en: 'This is my last trip, Ada. My eyes are old now. I want you to have my compass.', th: 'นี่เป็นการเดินทางครั้งสุดท้ายของผมแล้ว เอด้า ตาผมแก่แล้ว ผมอยากให้คุณเก็บเข็มทิศของผมไว้' },
+        { who: 'captain', en: 'Keep the map bright. Teach the words to everyone who comes.', th: 'ช่วยดูแลให้แผนที่สว่างอยู่เสมอนะ สอนคำต่างๆ ให้ทุกคนที่มาที่นี่' },
+        { who: 'ada', en: 'I will. And when the bell rings, I’ll think of you.', th: 'ฉันสัญญา และทุกครั้งที่ระฆังดัง ฉันจะคิดถึงคุณ' },
+        { who: 'memory', en: 'On Ada’s shoulder, a young myna bird listened to every word, in both languages.', th: 'บนไหล่ของเอด้า นกขุนทองตัวน้อยฟังทุกคำ ทั้งสองภาษา' },
+      ],
+    },
+    outro: { who: 'thong', en: 'Misty Mountain is back on the map. That young bird was me, you know. I remember that morning. Thank you for ringing the bell again.', th: 'ดอยหมอกกลับมาอยู่บนแผนที่แล้ว รู้ไหม นกตัวน้อยตัวนั้นก็คือฉันเอง ฉันจำเช้าวันนั้นได้ ขอบคุณที่ทำให้ระฆังดังอีกครั้งนะ' },
   },
 ];

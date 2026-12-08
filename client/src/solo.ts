@@ -7,6 +7,7 @@
 import type { App } from './app';
 import type { Thing } from './map';
 import { esc } from './util';
+import { chapterAt } from './chapters';
 import { speak } from './speech';
 import { earn, spend, stats } from './rewards';
 import { VENDORS, type VendorId } from './vendors';
@@ -266,4 +267,4 @@ export function onThing(t: Thing) {
 
 /** What the action button says at a thing. */
 export const thingLabel = (t: Thing) =>
-  t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : t.act === 'arcade' ? (t.id === 'arcade.dash' ? 'actDash' : 'actPop') : t.act === 'cinema' ? 'actWatch' : t.act === 'mirror' ? 'actMirror' : t.act === 'chest' ? 'actChest' : 'actPick';
+  t.id === 'photo.wat' && chapterAt() === 'bell' ? 'actBell' : t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : t.act === 'arcade' ? (t.id === 'arcade.dash' ? 'actDash' : 'actPop') : t.act === 'cinema' ? 'actWatch' : t.act === 'mirror' ? 'actMirror' : t.act === 'chest' ? 'actChest' : t.act === 'portal' ? 'actPortal' : 'actPick';

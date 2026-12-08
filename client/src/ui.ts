@@ -20,13 +20,14 @@ import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
-import { chapterNow, chapterAt, chapterHint, chapterAdvance, hasMap } from './chapters';
+import { chapterNow, chapterAt, chapterHint, chapterAdvance, chapterWaiting, chaptersDone, hasMap } from './chapters';
 import { CHAPTERS } from './chapterdata';
 import { WHO, type Said } from './chapterdata';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import type { PlayState } from '../../shared/protocol';
-import { HALL_TABLE_COUNT } from './map';
+import { HALL_TABLE_COUNT, ZONES, ROOMS } from './map';
+import { TS } from './art';
 import { BOT_GAMES, type GameId, type TableMeta, type CkState } from '../../shared/games';
 
 import { esc } from './util';
@@ -1030,7 +1031,7 @@ function openStory(step: Step, index: number) {
 
 // ---------- The main story: The Traveller's Map (chapters.ts) ----------
 
-const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f', som: 'm', mon: 'f', jaeng: 'f', you: 'f' };
+const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f', som: 'm', mon: 'f', jaeng: 'f', pong: 'm', you: 'f' };
 
 /** A line of a chapter for the story box: the player's own language first. */
 function sceneLine(l: Said): SceneLine {
@@ -1076,7 +1077,7 @@ function openChapterWord(now: NonNullable<ReturnType<typeof chapterNow>>) {
   const total = chapter.steps.length;
   const voice = SPEAKER_VOICE[step.at] ?? 'f';
   const who =
-    step.at === 'tree' ? bi({ en: 'The Spirit Tree', th: 'ต้นไม้ศักดิ์สิทธิ์' }) : step.at === 'thong' ? 'Khun Thong · ขุนทอง' : bi(NPC_NAMES[step.at]);
+    step.at === 'tree' ? bi({ en: 'The Spirit Tree', th: 'ต้นไม้ศักดิ์สิทธิ์' }) : step.at === 'bell' ? bi({ en: 'The old bell', th: 'ระฆังเก่า' }) : step.at === 'thong' ? 'Khun Thong · ขุนทอง' : bi(NPC_NAMES[step.at]);
   const w = step.word;
   const { body, close } = openModal(
     `<div class="npc story">
@@ -1089,11 +1090,7 @@ function openChapterWord(now: NonNullable<ReturnType<typeof chapterNow>>) {
     </div>`,
     () => {
       chapterBusy = false;
-      startChapterWhenFree();
-  bus.on('districtOpen', () => {
-    announceChapter();
-    refreshStats();
-  }); // closed without keeping the word: Khun Thong comes back later
+      startChapterWhenFree(); // closed without keeping the word: Khun Thong comes back later
     },
   );
   // a stray tap left over from the story box must not close the card: only its buttons do
@@ -1152,6 +1149,169 @@ function startChapterWhenFree() {
     void playChapterStep();
   };
   setTimeout(tick, 2500);
+}
+
+/** While the next chapter waits for its place to open: how to open it. */
+function chapterWaitHint(short = false): { en: string; th: string } | null {
+  const ch = chapterWaiting();
+  if (!ch?.opens) return null;
+  const n = CHAPTERS.indexOf(ch) + 1;
+  const place = ZONE_NAMES[ch.opens];
+  const newest = newestDistrict();
+  const next = nextDistrict();
+  if (!newest || !next) return { en: `Chapter ${n} starts when ${place.en} opens`, th: `บทที่ ${n} จะเริ่มเมื่อ${place.th}เปิด` };
+  const p = districtWords(newest);
+  const need = Math.max(1, Math.min(TO_OPEN, p.total) - p.got);
+  const from = ZONE_NAMES[newest];
+  const to = ZONE_NAMES[next];
+  if (short)
+    return next === ch.opens
+      ? { en: `Find ${need} more word${need === 1 ? '' : 's'} in ${from.en} and it opens`, th: `หาคำอีก ${need} คำใน${from.th} แล้วที่นั่นจะเปิด` }
+      : { en: `First find ${need} more word${need === 1 ? '' : 's'} in ${from.en} to open ${to.en}, then keep going`, th: `ก่อนอื่นหาคำอีก ${need} คำใน${from.th} เพื่อเปิด${to.th} แล้วไปต่อกัน` };
+  const then = next === ch.opens ? '' : ` (Chapter ${n} starts at ${place.en})`;
+  const thenTh = next === ch.opens ? '' : ` (บทที่ ${n} จะเริ่มที่${place.th})`;
+  return {
+    en: `Find ${need} more word${need === 1 ? '' : 's'} in ${from.en} to open ${to.en}${then}`,
+    th: `หาคำอีก ${need} คำใน${from.th} เพื่อเปิด${to.th}${thenTh}`,
+  };
+}
+
+/** Where to stand for a place: a town district's middle, or the way into a region. */
+function placeSpot(z: ZoneId): { x: number; y: number } | null {
+  const room = ROOMS.find((r) => r.id === z);
+  if (room) return { x: room.inside.x, y: room.inside.y };
+  const r = ZONES.find((x) => x.id === z)?.rect;
+  return r ? { x: (r[0] + r[2] / 2) * TS, y: (r[1] + r[3] / 2) * TS } : null;
+}
+
+/** Where the story goes next, and a way to step straight there (the Story Portal). */
+function storyDestination(): { name: { en: string; th: string }; go: () => void } | null {
+  const info = app.mapInfo();
+  if (!info) return null;
+  const w = info.world;
+  const now = chapterNow();
+  const to = (x: number, y: number) => () => app.travel(x, y);
+  if (now?.ready) {
+    const at = now.step.at;
+    if (at === 'thong') return null;
+    if (at === 'tree') {
+      const tree = w.decos.find((d) => d.key === 'spirit');
+      return tree ? { name: { en: 'The Spirit Tree', th: 'ต้นไม้ศักดิ์สิทธิ์' }, go: to(tree.x, tree.y + 14) } : null;
+    }
+    if (at === 'bell') {
+      const wat = w.things.find((t) => t.id === 'photo.wat');
+      return wat ? { name: { en: 'The old wat on Misty Mountain', th: 'วัดเก่าบนดอยหมอก' }, go: to(wat.x + 36, wat.y + 2) } : null;
+    }
+    const npc = w.npcs.find((n) => n.id === at);
+    return npc ? { name: NPC_NAMES[at], go: to(npc.ix, npc.iy + 10) } : null;
+  }
+  if (now) return null; // the next part opens tomorrow
+  const newest = chapterWaiting() ? newestDistrict() : null;
+  const spot = newest && placeSpot(newest);
+  return spot ? { name: ZONE_NAMES[newest!], go: to(spot.x, spot.y) } : null;
+}
+
+/** One line about where you are in the story, from Khun Thong. */
+function storySoFar(): Said {
+  const now = chapterNow();
+  if (now) {
+    const title = now.chapter.title;
+    if (!now.ready) return { who: 'thong', en: `The next part of “${title.en}” opens tomorrow. Today, go and explore and find new words!`, th: `ตอนต่อไปของ “${title.th}” จะเปิดพรุ่งนี้ วันนี้ไปเที่ยวหาคำใหม่ๆ กันก่อนนะ!` };
+    const hint = chapterHint();
+    if (now.index === 0) return { who: 'thong', en: `“${title.en}” is waiting for you.${hint ? ` ${hint.en}.` : ''}`, th: `“${title.th}” รอคุณอยู่${hint ? ` ${hint.th}` : ''}` };
+    return { who: 'thong', en: `We’re in the middle of “${title.en}”.${hint ? ` Next: ${hint.en}.` : ''}`, th: `เรากำลังอยู่ใน “${title.th}”${hint ? ` ต่อไป: ${hint.th}` : ''}` };
+  }
+  const waiting = chapterWaiting();
+  const hint = chapterWaitHint(true);
+  if (waiting && hint) return { who: 'thong', en: `“${waiting.title.en}” starts in ${ZONE_NAMES[waiting.opens!].en}. ${hint.en}!`, th: `“${waiting.title.th}” จะเริ่มที่${ZONE_NAMES[waiting.opens!].th} ${hint.th}!` };
+  return { who: 'thong', en: 'You’ve finished every chapter so far! More of the story is on its way.', th: 'คุณเล่นจบทุกบทที่มีแล้ว! เรื่องราวต่อไปกำลังจะมานะ' };
+}
+
+/** Back in town: Khun Thong says hello and tells you where the story is. */
+function welcomeBack() {
+  if (!hasMap()) return; // a new player: Chapter 1 starts by itself
+  let tries = 0;
+  const tick = async () => {
+    const now = chapterNow();
+    if (now?.ready && now.step.at === 'thong') return; // Khun Thong is coming with the next part anyway
+    if ((app.modalOpen || chapterBusy || !app.mapInfo()) && ++tries < 20) return void setTimeout(tick, 1500);
+    if (app.modalOpen || chapterBusy) return;
+    chapterBusy = true;
+    app.modalOpen = true;
+    app.joy.x = app.joy.y = 0;
+    const name = app.profile.name;
+    const lines = [
+      sceneLine({ who: 'thong', en: `Welcome back, ${name}! I saved your place on the map.`, th: `ยินดีต้อนรับกลับมา ${name}! ฉันจำไว้แล้วว่าเราถึงตรงไหนบนแผนที่` }),
+      sceneLine(storySoFar()),
+    ];
+    const dest = storyDestination();
+    if (dest) {
+      lines.push(sceneLine({ who: 'thong', en: 'The Story Portal in your room at the inn can take you there any time. Or shall I fly you there now?', th: 'ประตูเรื่องเล่าในห้องของคุณที่โรงเตี๊ยมพาไปได้ทุกเมื่อ หรือจะให้ฉันพาบินไปเลยตอนนี้?' }));
+      const thFirst = app.profile.native === 'th';
+      const opt = (b: { en: string; th: string }) => (thFirst ? `<b lang="th">${esc(b.th)}</b><small>${esc(b.en)}</small>` : `<b>${esc(b.en)}</b><small lang="th">${esc(b.th)}</small>`);
+      lines[lines.length - 1].options = [opt({ en: `🌀 Take me there: ${dest.name.en}`, th: `🌀 พาไปเลย: ${dest.name.th}` }), opt({ en: 'I’ll walk, thanks', th: 'เดินไปเองดีกว่า ขอบคุณนะ' })];
+    }
+    const [pick] = await storyScene(app.sound, lines);
+    app.modalOpen = false;
+    chapterBusy = false;
+    if (dest && pick === 0) {
+      dest.go();
+      app.sound.door();
+    }
+  };
+  setTimeout(tick, 3000);
+}
+
+/** The Story Portal in your room: relive the memories, or step through to the next part. */
+function openPortal() {
+  const done = chaptersDone();
+  const now = chapterNow();
+  const waiting = chapterWaiting();
+  const dest = storyDestination();
+  const rows = CHAPTERS.map((ch, i) => {
+    if (i < done)
+      return `<li class="done"><span class="pt-ic">✅</span><div><b>${esc(bi(ch.title))}</b></div><button class="ghost small" data-relive="${i}">▶ ${esc(bi({ en: 'Relive', th: 'ย้อนดู' }))}</button></li>`;
+    if (i === done && (now || waiting)) {
+      const hint = now ? (now.ready ? (chapterHint() ?? { en: 'Khun Thong will find you soon', th: 'อีกเดี๋ยวขุนทองจะบินมาหาคุณ' }) : { en: 'The next part opens tomorrow', th: 'ตอนต่อไปจะเปิดพรุ่งนี้' }) : chapterWaitHint();
+      const step = now ? ` <em>${now.index + 1}/${now.chapter.steps.length}</em>` : '';
+      return `<li class="now"><span class="pt-ic">📍</span><div><b>${esc(bi(ch.title))}${step}</b>${hint ? `<small>${esc(bi(hint))}</small>` : ''}</div>${
+        dest ? `<button class="primary small" data-go>🌀 ${esc(bi({ en: 'Go', th: 'ไปเลย' }))}</button>` : ''
+      }</li>`;
+    }
+    return `<li class="locked"><span class="pt-ic">🔒</span><div><b>${esc(bi(ch.title))}</b></div></li>`;
+  }).join('');
+  const { body, close } = openModal(`<div class="portal">
+      <h3>🌀 ${esc(bi({ en: 'The Story Portal', th: 'ประตูเรื่องเล่า' }))}</h3>
+      <p class="pt-note">${esc(bi({ en: 'Relive the memories of the chapters you have finished, or step through to where the story goes next.', th: 'ย้อนดูความทรงจำของบทที่เล่นจบแล้ว หรือก้าวผ่านประตูไปยังตอนต่อไปของเรื่อง' }))}</p>
+      ${dest ? `<p class="pt-dest">🌀 ${esc(bi({ en: 'Next stop', th: 'จุดต่อไป' }))}: <b>${esc(bi(dest.name))}</b></p>` : ''}
+      <ul class="pt-list">${rows}</ul>
+      <div class="ob-nav"><button class="ghost" data-map>📜 ${esc(bi({ en: "The Traveller's Map", th: 'แผนที่นักเดินทาง' }))}</button></div>
+    </div>`);
+  body.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.map !== undefined) {
+      close();
+      return void openTravelMap(app, openModal);
+    }
+    if (b.dataset.go !== undefined && dest) {
+      close();
+      app.sound.door();
+      return void dest.go();
+    }
+    if (b.dataset.relive !== undefined) {
+      const ch = CHAPTERS[Number(b.dataset.relive)];
+      if (!ch || chapterBusy) return;
+      close();
+      chapterBusy = true;
+      app.modalOpen = true;
+      app.joy.x = app.joy.y = 0;
+      await storyScene(app.sound, ch.memory.lines.map(sceneLine), ch.memory.scene);
+      app.modalOpen = false;
+      chapterBusy = false;
+      openPortal();
+    }
+  });
 }
 
 // ---------- Lost travellers (visitors.ts) ----------
@@ -1218,7 +1378,7 @@ function refreshStats() {
   const q = questState();
   const next = QUESTS.find((x) => (q.prog[x.id] ?? 0) < x.need);
   const track = $('#questTrack');
-  const story = chapterHint() ?? storyHint();
+  const story = chapterHint() ?? chapterWaitHint() ?? storyHint();
   const done = QUESTS.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
   track.hidden = !next && !story;
   // Small by default ("🎯 3/13 · 📜"); tap to see what to do next
@@ -1336,8 +1496,10 @@ export function initUI(a: App) {
     refreshStats();
   });
   startChapterWhenFree();
+  welcomeBack();
   bus.on('districtOpen', () => {
     announceChapter();
+    startChapterWhenFree();
     refreshStats();
   });
   bus.on('pier', () => {
@@ -1476,7 +1638,11 @@ export function initUI(a: App) {
             ? openMirror(app, openModal)
             : t.act === 'chest'
               ? openChest(app, openModal)
-              : onThing(t),
+              : t.act === 'portal'
+                ? openPortal()
+                : t.id === 'photo.wat' && chapterAt() === 'bell'
+                  ? void playChapterStep()
+                  : onThing(t),
   );
   initStudy(app, openModal, (h, ms, b) => toast(h, ms, b));
   bus.on('classLocked', (c: { title: string; teacherName: string } | undefined) =>

@@ -1598,3 +1598,104 @@ export function memoryBeachPicture() {
     }
   return s.cv;
 }
+
+/** The Story Portal in your room at the inn: a teak arch with gold trim, and a swirl of
+ *  twilight sky inside with a little rolled map floating in it (32 x 46). */
+export function storyPortal() {
+  const s = new Pix(32, 46);
+  const { teak, gold, cream } = R;
+  const SKY = ['#2a1f5a', '#3a3388', '#4a5cb4', '#6f94d6', '#a8cdf0'];
+  const cx = 16;
+  for (let y = 1; y < 41; y++)
+    for (let x = 1; x < 31; x++) {
+      const dx = x + 0.5 - cx;
+      const dy = y < 15 ? 15 - (y + 0.5) : 0;
+      const d = Math.hypot(dx, dy);
+      if (d > 14.6) continue;
+      if (d > 12.6) s.p(x, y, d > 13.8 ? teak[0] : dx < -2 && y > 4 ? teak[3] : teak[2]);
+      else if (d > 11.4) s.p(x, y, y < 9 || dx < 0 ? gold[3] : gold[2]);
+      else {
+        // the swirl: a spiral of lighter sky turning around the middle
+        const k = Math.min(SKY.length - 1, Math.max(0, Math.floor(((y - 3) / 38) * SKY.length)));
+        const ang = Math.atan2(y - 22, x + 0.5 - cx);
+        const r = Math.hypot(y - 22, x + 0.5 - cx);
+        const arm = (((ang * 2 + r * 0.55) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        let col = SKY[k];
+        if (arm < 0.7) col = SKY[Math.min(SKY.length - 1, k + 1)];
+        if (hash(x, y, 311) < 0.035) col = '#fbf3e0';
+        s.p(x, y, col);
+      }
+    }
+  // the little rolled map floating in the middle
+  s.r(11, 21, 10, 6, cream[3]);
+  s.r(11, 21, 10, 1, cream[2]);
+  s.r(10, 20, 2, 8, cream[1]);
+  s.r(20, 20, 2, 8, cream[1]);
+  s.r(13, 23, 3, 2, '#7cb85a');
+  s.r(16, 24, 3, 1, '#4f9ad6');
+  // the gold finial on top, and the stone step
+  s.r(15, 0, 2, 2, gold[2]);
+  s.r(2, 41, 28, 4, cream[2]);
+  s.r(2, 41, 28, 1, cream[3]);
+  s.r(2, 44, 28, 1, cream[0]);
+  return s.outline();
+}
+
+/** The memory of the Captain's last trip: the bell pavilion at the top of Misty
+ *  Mountain at dawn, peaks in the mist below (320 x 180). */
+export function memoryMountainPicture() {
+  const s = new Pix(320, 180);
+  const sky = ['#7f98c4', '#94a8cc', '#adb6d0', '#c6c0cc', '#dcc8c0', '#ecd3b8', '#f4dfb8'];
+  sky.forEach((col, i) => s.r(0, i * 14, 320, 14, col));
+  // the low dawn sun behind the far peaks
+  for (let y = -12; y <= 12; y++) {
+    const w = Math.round(Math.sqrt(144 - y * y));
+    s.r(70 - w, 96 + y, w * 2, 1, '#fff1c8');
+  }
+  karst(s, 106, '#a9b4c8', 51, [
+    [40, 34, 30],
+    [118, 22, 26],
+    [200, 40, 34],
+    [290, 28, 28],
+  ]);
+  karst(s, 124, '#8496b2', 52, [
+    [10, 22, 26],
+    [90, 30, 30],
+    [170, 18, 22],
+    [252, 26, 30],
+  ]);
+  // the mist lying in the valleys
+  for (let i = 0; i < 6; i++) s.r(0, 110 + i * 3, 320, 3, `rgba(255,255,255,${(0.35 - i * 0.04).toFixed(2)})`);
+  // the mountain top: grass and rock
+  for (let y = 128; y < 180; y++)
+    for (let x = 0; x < 320; x++) {
+      const edge = 130 + Math.round(Math.sin(x * 0.03) * 2 + noise(x, 0, 12, 53) * 3);
+      if (y < edge) continue;
+      const v = hash(x, y, 54);
+      s.p(x, y, y === edge ? R.grass[3] : v < 0.05 ? R.cobble[1] : v > 0.95 ? R.grass[3] : y > 160 ? R.grass[1] : R.grass[2]);
+    }
+  // the bell pavilion (ho rakhang): a platform, four teak posts, two tiers of red roof
+  const { teak, roof, gold, cream } = R;
+  s.r(208, 126, 84, 8, cream[2]);
+  s.r(208, 126, 84, 1, cream[3]);
+  s.r(208, 133, 84, 1, cream[0]);
+  for (const x of [216, 232, 268, 282]) {
+    s.r(x, 84, 3, 42, teak[1]);
+    s.r(x, 84, 1, 42, teak[2]);
+  }
+  s.r(212, 82, 78, 3, teak[0]);
+  for (let y = 0; y < 14; y++) {
+    const w = 30 + y * 3;
+    s.r(250 - w, 68 + y, w * 2, 1, y === 13 ? roof[0] : y % 4 === 0 ? roof[3] : roof[1]);
+  }
+  for (let y = 0; y < 12; y++) {
+    const w = 10 + y * 2;
+    s.r(250 - w, 56 + y, w * 2, 1, y % 4 === 0 ? roof[3] : roof[2]);
+  }
+  s.r(206, 80, 88, 2, '#2f7a4a');
+  // gold chofa at the ends and the top
+  s.r(248, 48, 4, 8, gold[2]);
+  s.r(249, 46, 2, 2, gold[3]);
+  for (const x of [204, 294]) s.r(x - 1, 74, 3, 6, gold[2]);
+  return s.cv;
+}
