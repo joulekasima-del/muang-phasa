@@ -15,7 +15,7 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { LOOKS } from './chapterdata';
@@ -60,6 +60,7 @@ type Art = {
   world: HTMLCanvasElement;
   house: HTMLCanvasElement;
   memory: HTMLCanvasElement;
+  memoryMarket: HTMLCanvasElement;
   counter: HTMLCanvasElement;
   ladder: HTMLCanvasElement;
   kite: HTMLCanvasElement;
@@ -83,6 +84,7 @@ function getArt(): Art {
     world: worldPicture(),
     house: house(),
     memory: memoryPicture(),
+    memoryMarket: memoryMarketPicture(),
     counter: stallCounter(),
     ladder: ladder(),
     kite: kite(),
@@ -183,6 +185,11 @@ class Stage {
       c.fillRect(x, 70 + i * 22, 140, 6);
       c.fillRect(x + 20, 76 + i * 22, 90, 4);
     }
+    this.memoryTint();
+  }
+  /** The warm light and soft dark corners every memory has. */
+  private memoryTint() {
+    const c = this.c;
     c.fillStyle = 'rgba(255,214,160,0.16)';
     c.fillRect(0, 0, W, H);
     const g = c.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 200);
@@ -190,6 +197,40 @@ class Stage {
     g.addColorStop(1, 'rgba(40,24,10,0.55)');
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
+  }
+  /** A memory: Ada tastes Grandma Ying's curry at the very first stall. */
+  private memory2(t: number) {
+    const c = this.c;
+    const a = getArt();
+    c.drawImage(a.memoryMarket, 0, 0);
+    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
+    big(LOOKS.grandma!, 0, 184, 70);
+    c.drawImage(a.counter, 0, 0, 50, 16, 150, 98, 100, 32);
+    // the curry pot on the counter, steaming
+    c.fillStyle = '#5a5a5a';
+    c.fillRect(196, 92, 22, 10);
+    c.fillStyle = '#8a8a8a';
+    c.fillRect(196, 92, 22, 2);
+    c.fillStyle = '#e8a33a';
+    c.fillRect(198, 91, 18, 2);
+    for (let i = 0; i < 4; i++) {
+      const p = (t / 1400 + i / 4) % 1;
+      c.fillStyle = `rgba(255,255,255,${(0.5 * (1 - p)).toFixed(2)})`;
+      c.fillRect(Math.round(201 + i * 4 + Math.sin(p * 6 + i) * 2), Math.round(88 - p * 22), 2, 3);
+    }
+    big(LOOKS.captain!, 0, 86, 104);
+    big(LOOKS.ada!, 2, 118, 104);
+    this.bird(108, 96, t);
+    // Ada's bowl, and her cheeks gone red from the chilli
+    c.fillStyle = R.cream[3];
+    c.fillRect(140, 132, 8, 4);
+    c.fillStyle = '#e8a33a';
+    c.fillRect(141, 131, 6, 1);
+    if (Math.floor(t / 400) % 2) {
+      c.fillStyle = '#e8553e';
+      c.fillRect(140, 118, 2, 2);
+    }
+    this.memoryTint();
   }
   /** Sanuk Lands seen from the Sky Ferry: everyone busy with their day. */
   private world(t: number, since: number, ferry: HTMLCanvasElement) {
@@ -357,6 +398,8 @@ class Stage {
       c.restore();
     } else if (this.scene === 'memory1') {
       this.memory1(t);
+    } else if (this.scene === 'memory2') {
+      this.memory2(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
     } else if (this.scene === 'hall') {

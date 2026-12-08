@@ -21,6 +21,7 @@ import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
 import { chapterNow, chapterHint, chapterAdvance, hasMap } from './chapters';
+import { CHAPTERS } from './chapterdata';
 import { WHO, type Said } from './chapterdata';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
@@ -1029,7 +1030,7 @@ function openStory(step: Step, index: number) {
 
 // ---------- The main story: The Traveller's Map (chapters.ts) ----------
 
-const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f' };
+const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f' };
 
 /** A line of a chapter for the story box: the player's own language first. */
 function sceneLine(l: Said): SceneLine {
@@ -1076,7 +1077,11 @@ function openChapterWord(now: NonNullable<ReturnType<typeof chapterNow>>) {
     </div>`,
     () => {
       chapterBusy = false;
-      startChapterWhenFree(); // closed without keeping the word: Khun Thong comes back later
+      startChapterWhenFree();
+  bus.on('districtOpen', () => {
+    announceChapter();
+    refreshStats();
+  }); // closed without keeping the word: Khun Thong comes back later
     },
   );
   // a stray tap left over from the story box must not close the card: only its buttons do
@@ -1114,7 +1119,17 @@ async function finishChapter(chapter: NonNullable<ReturnType<typeof chapterNow>>
   app.sound.fanfare();
   toast(`📜 <b>${esc(bi(chapter.title))}</b> ✅ ${esc(bi({ en: 'A place is back on your map!', th: 'มีที่หนึ่งกลับมาบนแผนที่แล้ว!' }))}`, 8000);
   refreshStats();
+  setTimeout(announceChapter, 8000);
 }
+
+/** Tells you a new chapter is waiting (after the last one, or when its place opens). */
+function announceChapter() {
+  const now = chapterNow();
+  if (!now || now.index !== 0 || now.step.at === 'thong') return;
+  const hint = now.chapter.start;
+  setTimeout(() => toast(`📖 <b>${esc(bi(now.chapter.title))}</b>${hint ? `<br/>${esc(bi(hint))}` : ''}`, 9000), 1500);
+}
+
 
 /** Khun Thong starts the story by himself, once you're in town with nothing open. */
 function startChapterWhenFree() {
@@ -1309,6 +1324,10 @@ export function initUI(a: App) {
     refreshStats();
   });
   startChapterWhenFree();
+  bus.on('districtOpen', () => {
+    announceChapter();
+    refreshStats();
+  });
   bus.on('pier', () => {
     const s = storyNow(app.isNight());
     if (s?.ready && s.step.at === 'pier') openStory(s.step, s.index);

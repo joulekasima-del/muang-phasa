@@ -159,7 +159,9 @@ like now.
    `mp.chapters`), `travelmap.ts` (the 📜 map), story scenes with `storyScene()` in
    `arrival.ts`, and the `memory1` picture. Khun Thong starts Chapter 1 by himself a few
    seconds after you enter town; the Spirit Tree step works at the tree or its sign.
-2. Chapters 2 and 3.
+2. Chapters 2 and 3. **Chapter 2 built:** Uncle Daeng → Pim → Auntie Boon → Uncle Yai →
+   Uncle Daeng, then the `memory2` picture (Grandma Ying's first stall). Each chapter
+   waits until its place is open (`opens`), and a toast tells you when it is ready.
 3. Chapters 4 and 5.
 4. Chapter 6 (moving Loy Krathong into the engine) and the finale.
 

@@ -1516,3 +1516,26 @@ export function memoryPicture() {
     s.c.drawImage(bush(75 + x), x, y);
   return s.cv;
 }
+
+/** A memory: the first stall where Market Street is now, under the trees (320 x 180). */
+export function memoryMarketPicture() {
+  const s = new Pix(320, 180);
+  drawSky(s.c, 320, 180, [262, 30]);
+  karst(s, 104, '#bcd4cd', 81, [
+    [60, 26, 14],
+    [190, 34, 16],
+    [290, 24, 12],
+  ]);
+  for (let y = 104; y < 180; y++)
+    for (let x = 0; x < 320; x++) {
+      const path = Math.abs(y - 150 - Math.sin(x / 40) * 4) < 14;
+      const v = hash(x, y, 82);
+      s.p(x, y, path ? (v < 0.08 ? R.dirt[1] : v > 0.95 ? R.dirt[3] : R.dirt[2]) : y === 104 ? THAI_GREEN.edge : v < 0.04 ? THAI_GREEN.blade : THAI_GREEN.base);
+    }
+  s.c.drawImage(mangoTree(true, 83), 0, 0, 48, 56, 0, 30, 96, 112);
+  s.c.drawImage(mangoTree(false, 84), 248, 58);
+  s.c.drawImage(bananaPlant(), 214, 80);
+  // the stall's awning and posts, twice the size
+  s.c.drawImage(stallBack(), 0, 0, 50, 38, 150, 54, 100, 76);
+  return s.cv;
+}

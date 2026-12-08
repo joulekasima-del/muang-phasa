@@ -4,6 +4,7 @@
 import { bus } from './app';
 import { CHAPTERS, type Chapter, type ChapterStep } from './chapterdata';
 import type { ZoneId } from './map';
+import { isOpen } from './words';
 
 export { CHAPTERS };
 
@@ -39,7 +40,7 @@ export const chaptersDone = () => st.ch;
 /** The step you can do now, or null when every written chapter is done. */
 export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: number; last: boolean } | null {
   const chapter = CHAPTERS[st.ch];
-  if (!chapter) return null;
+  if (!chapter || (chapter.opens && !isOpen(chapter.opens))) return null;
   const step = chapter.steps[st.step];
   return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1 };
 }
@@ -48,7 +49,13 @@ export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: numb
 export function chapterHint(): { en: string; th: string } | null {
   const now = chapterNow();
   if (!now || now.step.at === 'thong') return null;
-  return now.chapter.steps[now.index - 1]?.next ?? null;
+  return now.index === 0 ? (now.chapter.start ?? null) : (now.chapter.steps[now.index - 1]?.next ?? null);
+}
+
+/** The next chapter, waiting for its place to open (or null). */
+export function chapterWaiting(): Chapter | null {
+  const chapter = CHAPTERS[st.ch];
+  return chapter && chapter.opens && !isOpen(chapter.opens) ? chapter : null;
 }
 
 /** Finishes the current step. Returns the places to ink if the chapter is now finished. */

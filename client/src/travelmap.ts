@@ -61,7 +61,6 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
   const vh = window.innerHeight - 300;
   const s = Math.max(3, Math.min(vw / OUT_W, vh / MAP_H, 10));
   const W = Math.round(OUT_W * s);
-  const H = Math.round(MAP_H * s);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const ink = inkVersion(drawStatic(info, s, dpr));
   const paper = parchment(ink.width, ink.height, ink);
@@ -75,7 +74,7 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
       if (!r) return '';
       const name = ZONE_NAMES[z];
       const hidden = reveal.includes(z) ? ' style-hidden' : '';
-      return `<div class="tm-label${hidden}" data-z="${z}" style="left:${(r[0] + r[2] / 2) * s}px;top:${(r[1] + r[3] / 2) * s}px">
+      return `<div class="tm-label${hidden}" data-z="${z}" style="left:${(((r[0] + r[2] / 2) / OUT_W) * 100).toFixed(2)}%;top:${(((r[1] + r[3] / 2) / MAP_H) * 100).toFixed(2)}%">
         <b>${esc(bi(name))}</b><small lang="${other}">${esc(name[other])}</small></div>`;
     })
     .join('');
@@ -88,8 +87,8 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
 
   const { body } = openModal(`<div class="tm">
       <h3>📜 ${esc(bi({ en: "The Traveller's Map", th: 'แผนที่นักเดินทาง' }))} <small class="sub" lang="${other}">${other === 'th' ? 'แผนที่นักเดินทาง' : "The Traveller's Map"}</small></h3>
-      <div class="tm-frame" style="width:${W}px;height:${H}px">
-        <canvas class="tm-canvas" style="width:${W}px;height:${H}px"></canvas>
+      <div class="tm-frame" style="width:${W}px;aspect-ratio:${OUT_W}/${MAP_H}">
+        <canvas class="tm-canvas"></canvas>
         ${labels}
         <div class="tm-compass">N</div>
       </div>
