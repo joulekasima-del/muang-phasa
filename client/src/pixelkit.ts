@@ -1572,3 +1572,29 @@ export function memoryGardenPicture() {
     for (let x = 126; x < 170; x++) if (((x - 148) / 22) ** 2 + ((y - 131) / 5) ** 2 <= 1) s.p(x, y, hash(x, y, 93) < 0.3 ? R.dirt[1] : R.dirt[2]);
   return s.cv;
 }
+
+/** A memory: the beach at sunset, the sun low over the sea (320 x 180). */
+export function memoryBeachPicture() {
+  const s = new Pix(320, 180);
+  const sky = ['#5a6fa8', '#7d78b0', '#b07fa6', '#d88e8e', '#eea57a', '#f4c27a', '#f8dc96'];
+  sky.forEach((col, i) => s.r(0, i * 14, 320, 14, col));
+  // the low sun
+  for (let y = -16; y <= 16; y++) {
+    const w = Math.round(Math.sqrt(256 - y * y));
+    s.r(236 - w, 88 + y, w * 2, 1, y < -6 ? '#fff1c8' : '#ffe2a0');
+  }
+  // the sea, with the sun's path on it
+  for (let y = 96; y < 132; y++)
+    for (let x = 0; x < 320; x++) {
+      const k = (y - 96) / 36;
+      const path = y % 3 === 0 && Math.abs(x - 236 + Math.round((hash(0, y, 104) - 0.5) * 6)) < 3 + k * 14;
+      s.p(x, y, path ? '#ffd48a' : y % 5 === 0 && hash(x, y, 102) < 0.3 ? '#8aa8c8' : k < 0.4 ? '#5f7fae' : '#4a6a9e');
+    }
+  // the sand
+  for (let y = 132; y < 180; y++)
+    for (let x = 0; x < 320; x++) {
+      const v = hash(x, y, 103);
+      s.p(x, y, y === 132 ? '#f4e6c0' : v < 0.06 ? '#c9a878' : v > 0.97 ? '#f4e6c0' : '#dcc08e');
+    }
+  return s.cv;
+}

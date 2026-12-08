@@ -15,10 +15,11 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, memoryBeachPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { LOOKS } from './chapterdata';
+import { REGION_SPRITES } from './regionart';
 import { startTour } from './words';
 import { grant } from './rewards';
 
@@ -62,6 +63,7 @@ type Art = {
   memory: HTMLCanvasElement;
   memoryMarket: HTMLCanvasElement;
   memoryGarden: HTMLCanvasElement;
+  memoryBeach: HTMLCanvasElement;
   counter: HTMLCanvasElement;
   ladder: HTMLCanvasElement;
   kite: HTMLCanvasElement;
@@ -87,6 +89,20 @@ function getArt(): Art {
     memory: memoryPicture(),
     memoryMarket: memoryMarketPicture(),
     memoryGarden: memoryGardenPicture(),
+    memoryBeach: (() => {
+      // the sunset beach, with two palms from the beach's own art
+      const cv = memoryBeachPicture();
+      const c = cv.getContext('2d')!;
+      const [pw, ph, paint] = REGION_SPRITES.palm;
+      const palm = document.createElement('canvas');
+      palm.width = pw;
+      palm.height = ph;
+      paint(palm.getContext('2d')!);
+      c.imageSmoothingEnabled = false;
+      c.drawImage(palm, 0, 0, pw, ph, 14, 52, pw * 2, ph * 2);
+      c.drawImage(palm, 0, 0, pw, ph, 268, 92, pw, ph);
+      return cv;
+    })(),
     counter: stallCounter(),
     ladder: ladder(),
     kite: kite(),
@@ -199,6 +215,29 @@ class Stage {
     g.addColorStop(1, 'rgba(40,24,10,0.55)');
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
+  }
+  /** A memory: the Captain and Ada write a message in a bottle on the beach at sunset. */
+  private memory4(t: number) {
+    const c = this.c;
+    const a = getArt();
+    c.drawImage(a.memoryBeach, 0, 0);
+    // little waves coming in along the shore
+    const k = (t / 2200) % 1;
+    c.fillStyle = 'rgba(255,255,255,0.7)';
+    for (let x = 0; x < W; x += 22) c.fillRect(x + Math.round(Math.sin(x + t / 900) * 3), Math.round(130 + k * 3), 12, 1);
+    const sit = (look: Look, x: number, y: number) => c.drawImage(charCanvas(look, 0, 3), 0, 0, 16, 24, x, y, 32, 48);
+    sit(LOOKS.captain!, 112, 88);
+    sit(LOOKS.ada!, 168, 88);
+    this.bird(130, 84, t);
+    // the bottle between them, with the rolled-up letter inside
+    c.fillStyle = '#5aa27a';
+    c.fillRect(150, 122, 10, 5);
+    c.fillRect(160, 123, 3, 3);
+    c.fillStyle = '#9fd6b4';
+    c.fillRect(151, 122, 8, 1);
+    c.fillStyle = R.cream[3];
+    c.fillRect(152, 124, 6, 2);
+    this.memoryTint();
   }
   /** A memory: the Captain and Ada plant the first mango tree by the pond. */
   private memory3(t: number) {
@@ -443,6 +482,8 @@ class Stage {
       this.memory2(t);
     } else if (this.scene === 'memory3') {
       this.memory3(t);
+    } else if (this.scene === 'memory4') {
+      this.memory4(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
     } else if (this.scene === 'hall') {
@@ -607,11 +648,14 @@ export interface SceneLine {
   html: string;
   sub?: string;
   listen?: () => void;
+  /** Buttons to choose from; the answer is returned by storyScene. */
+  options?: string[];
 }
 
 /** Plays lines in the typed story box over the game, with an optional full picture
  *  (a Stage scene such as a memory). Resolves after the last line is tapped. */
-export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene): Promise<void> {
+export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene): Promise<number[]> {
+  const answers: number[] = [];
   const root = document.createElement('div');
   root.className = `story-scene${scene ? ' with-pic' : ''}`;
   root.innerHTML = `${scene ? '<div class="arr-stage"></div>' : ''}<div class="arr-box"></div>`;
@@ -628,10 +672,12 @@ export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene
   for (const l of lines) {
     const face = l.face ? faces.get(l.face) : undefined;
     if (face) faces.set(l.who, face);
-    await say(ui, l.who, l.html, l.sub ?? '', l.listen);
+    if (l.options) answers.push(await ask(ui, l.who, l.html, l.sub ?? '', l.options, l.listen));
+    else await say(ui, l.who, l.html, l.sub ?? '', l.listen);
   }
   stage?.stop();
   root.remove();
+  return answers;
 }
 
 // ---------- the flow ----------

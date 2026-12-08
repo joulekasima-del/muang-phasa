@@ -13,7 +13,7 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'you';
 export interface Said {
   who: Speaker;
   en: string;
@@ -28,6 +28,9 @@ export interface ChapterStep {
   next: Bi | null;
   /** The step opens the day after the one before (a reason to come back). */
   nextDay?: boolean;
+  /** You choose one of these lines (e.g. what to write); `after` is said once you have. */
+  choices?: Bi[];
+  after?: Said;
 }
 export interface Chapter {
   id: string;
@@ -58,6 +61,8 @@ export const WHO: Record<Speaker, Bi> = {
   grandma: { en: 'Grandma Ying', th: 'ยายหญิง' },
   som: { en: 'Uncle Som', th: 'ลุงส้ม' },
   mon: { en: 'Auntie Mon', th: 'ป้ามน' },
+  jaeng: VENDORS.jaeng.name,
+  you: { en: 'You', th: 'คุณ' },
 };
 
 /** How the people in the memories look (drawn with the character art). */
@@ -72,6 +77,7 @@ export const LOOKS: Partial<Record<Speaker, Look>> = {
   grandma: { skin: 4, hair: 2, hairColor: 7, outfit: 5, style: 2, extra: 'apron', brows: 1 },
   som: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'farmer' },
   mon: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 },
+  jaeng: VENDORS.jaeng.look,
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -193,7 +199,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: 'ch3',
     title: { en: 'Chapter 3 · Seeds for the Garden', th: 'บทที่ 3 · เมล็ดพันธุ์ของสวน' },
-    inks: ['garden'],
+    inks: ['garden', 'thaigarden'],
     opens: 'thaigarden',
     start: { en: 'Talk to Uncle Som in the Lotus Temple Garden', th: 'คุยกับลุงส้มที่สวนบัววัดเก่า' },
     coins: 90,
@@ -247,5 +253,65 @@ export const CHAPTERS: Chapter[] = [
       ],
     },
     outro: { who: 'thong', en: 'The Lotus Temple Garden is back on the map! The Captain would be so proud of you.', th: 'สวนบัววัดเก่ากลับมาอยู่บนแผนที่แล้ว! กัปตันคงภูมิใจในตัวคุณมากแน่ๆ' },
+  },
+  {
+    id: 'ch4',
+    title: { en: 'Chapter 4 · The Message in a Bottle', th: 'บทที่ 4 · จดหมายในขวด' },
+    inks: ['beach'],
+    opens: 'beach',
+    start: { en: 'Talk to Jaeng at the coconut stand on Coconut Beach', th: 'คุยกับแจงที่ร้านมะพร้าวบนหาดมะพร้าว' },
+    coins: 100,
+    steps: [
+      {
+        at: 'jaeng',
+        lines: [
+          { who: 'jaeng', en: 'Look what the tide brought in this morning! A bottle, with a letter inside.', th: 'ดูสิ น้ำทะเลพัดอะไรมาเมื่อเช้า! ขวดที่มีจดหมายอยู่ข้างใน' },
+          { who: 'jaeng', en: 'Half of it is in Thai and half in English, and the ink has faded. Khun Thong reads both, doesn’t he?', th: 'ครึ่งหนึ่งเป็นภาษาไทย อีกครึ่งเป็นภาษาอังกฤษ แล้วหมึกก็จางไปแล้ว ขุนทองอ่านได้ทั้งสองภาษาใช่ไหม' },
+        ],
+        word: { th: 'ขวด', rom: 'khùat', en: 'bottle' },
+        next: { en: 'Khun Thong is on his way to read the letter', th: 'ขุนทองกำลังบินมาอ่านจดหมาย' },
+      },
+      {
+        at: 'thong',
+        lines: [
+          { who: 'thong', en: 'A letter? Let me see… "To whoever runs the coconut stand on the beach. My name is Malai."', th: 'จดหมายเหรอ ขอดูหน่อย… "ถึงใครก็ตามที่ดูแลร้านมะพร้าวบนหาด ฉันชื่อมาลัย"' },
+          { who: 'thong', en: '"I sold coconuts here when I was young, before I moved far away. Is the stand still there? Is the sea still so blue? Please write back."', th: '"ตอนสาวๆ ฉันขายมะพร้าวอยู่ที่นี่ ก่อนจะย้ายไปอยู่ไกล ร้านยังอยู่ไหม ทะเลยังสีฟ้าเหมือนเดิมไหม เขียนตอบมาด้วยนะ"' },
+          { who: 'thong', en: 'Malai! She taught Jaeng’s mother to open a coconut. Let’s help Jaeng write back.', th: 'มาลัย! เธอสอนแม่ของแจงผ่ามะพร้าว ไปช่วยแจงเขียนตอบกันเถอะ' },
+        ],
+        word: { th: 'จดหมาย', rom: 'jòt-mǎai', en: 'letter' },
+        next: { en: 'Help Jaeng write a reply', th: 'ช่วยแจงเขียนจดหมายตอบ' },
+      },
+      {
+        at: 'jaeng',
+        lines: [{ who: 'jaeng', en: 'What should we write back to Malai? You choose the first line.', th: 'เราจะเขียนตอบมาลัยว่าอะไรดี คุณเลือกประโยคแรกเลย' }],
+        choices: [
+          { en: 'The stand is still here, and the coconuts are still sweet.', th: 'ร้านยังอยู่ที่นี่ และมะพร้าวก็ยังหวานเหมือนเดิม' },
+          { en: 'The sea is still blue. Please come and visit!', th: 'ทะเลยังสีฟ้าเหมือนเดิม มาเที่ยวนะ!' },
+          { en: 'Everyone here still remembers you. Thank you.', th: 'ทุกคนที่นี่ยังจำคุณได้ ขอบคุณนะ' },
+        ],
+        after: { who: 'jaeng', en: 'Perfect. I’ll write it in Thai and you write it in English, just like the Captain and Ada did.', th: 'เยี่ยมเลย ฉันเขียนภาษาไทย คุณเขียนภาษาอังกฤษ เหมือนที่กัปตันกับเอด้าเคยทำ' },
+        word: { th: 'ทะเล', rom: 'thá-lee', en: 'sea' },
+        next: { en: 'Throw the bottle into the sea with Jaeng', th: 'โยนขวดลงทะเลกับแจง' },
+      },
+      {
+        at: 'jaeng',
+        lines: [
+          { who: 'jaeng', en: 'Ready? One, two, three… throw!', th: 'พร้อมไหม หนึ่ง สอง สาม… โยน!' },
+          { who: 'jaeng', en: 'Look at it go! All the way to Malai. Here, a fresh coconut for you, from her old stand.', th: 'ดูสิ ลอยไปแล้ว! ไปถึงมาลัยแน่ๆ นี่ มะพร้าวสดสำหรับคุณ จากร้านเก่าของเธอ' },
+        ],
+        word: { th: 'มะพร้าว', rom: 'má-práao', en: 'coconut' },
+        next: null,
+      },
+    ],
+    memory: {
+      scene: 'memory4',
+      lines: [
+        { who: 'memory', en: 'One evening, the Captain and Ada sat on the beach and wrote a letter together.', th: 'เย็นวันหนึ่ง กัปตันกับเอด้านั่งเขียนจดหมายด้วยกันบนชายหาด' },
+        { who: 'ada', en: 'Let’s make a promise. Anyone who finds Sanuk Lands will be welcome here.', th: 'มาสัญญากันเถอะ ใครก็ตามที่มาเจอสนุกแลนด์ จะได้รับการต้อนรับที่นี่' },
+        { who: 'captain', en: '"Everyone is welcome." I’ll write it in Thai, and you write it in English.', th: 'ทุกคนยินดีต้อนรับ ผมจะเขียนเป็นภาษาไทย คุณเขียนเป็นภาษาอังกฤษนะ' },
+        { who: 'memory', en: 'They threw the bottle into the sea. Some say it is still out there, floating from shore to shore.', th: 'พวกเขาโยนขวดลงทะเล บางคนว่ามันยังลอยอยู่ที่ไหนสักแห่ง จากฝั่งหนึ่งไปอีกฝั่งหนึ่ง' },
+      ],
+    },
+    outro: { who: 'thong', en: 'Coconut Beach is back on the map! And somewhere out there, two bottles are floating now.', th: 'หาดมะพร้าวกลับมาอยู่บนแผนที่แล้ว! และตอนนี้มีขวดสองใบลอยอยู่ที่ไหนสักแห่ง' },
   },
 ];

@@ -3543,6 +3543,57 @@ body.camera-flash::after {
   place-items: center;
   background: rgba(243, 226, 188, 0.9);
 }
+.tm-regions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px auto 0;
+  flex-wrap: wrap;
+}
+.tm-region {
+  min-width: 120px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px dashed rgba(110, 74, 36, 0.4);
+  background: rgba(236, 220, 180, 0.5);
+  color: #6e4a24;
+  text-align: center;
+  opacity: 0.55;
+}
+.tm-region span {
+  display: block;
+  font-size: 20px;
+}
+.tm-region b {
+  display: block;
+  font-size: 13px;
+}
+.tm-region small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.tm-region.on {
+  opacity: 1;
+  border-style: solid;
+  background: #f3e2bc;
+}
+.tm-region.new {
+  animation: tm-pop 1.4s ease-out;
+}
+@keyframes tm-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 .tm-note {
   margin: 10px auto 4px;
   max-width: 520px;

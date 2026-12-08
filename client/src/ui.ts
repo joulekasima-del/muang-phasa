@@ -1030,7 +1030,7 @@ function openStory(step: Step, index: number) {
 
 // ---------- The main story: The Traveller's Map (chapters.ts) ----------
 
-const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f', som: 'm', mon: 'f' };
+const SPEAKER_VOICE: Record<string, VoiceG> = { thong: 'm', fah: 'f', captain: 'm', ada: 'f', memory: 'f', daeng: 'm', pim: 'f', boon: 'f', yai: 'm', grandma: 'f', som: 'm', mon: 'f', jaeng: 'f', you: 'f' };
 
 /** A line of a chapter for the story box: the player's own language first. */
 function sceneLine(l: Said): SceneLine {
@@ -1053,7 +1053,19 @@ async function playChapterStep() {
   chapterBusy = true;
   app.modalOpen = true;
   app.joy.x = app.joy.y = 0;
-  await storyScene(app.sound, now.step.lines.map(sceneLine));
+  const lines = now.step.lines.map(sceneLine);
+  const choices = now.step.choices;
+  if (choices) {
+    // the last line asks; you answer with one of the choices (both languages on each)
+    const thFirst = app.profile.native === 'th';
+    lines[lines.length - 1].options = choices.map((c) => (thFirst ? `<b lang="th">${esc(c.th)}</b><small>${esc(c.en)}</small>` : `<b>${esc(c.en)}</b><small lang="th">${esc(c.th)}</small>`));
+  }
+  const [pick] = await storyScene(app.sound, lines);
+  if (choices && pick !== undefined) {
+    const after = [sceneLine({ who: 'you', ...choices[pick] })];
+    if (now.step.after) after.push(sceneLine(now.step.after));
+    await storyScene(app.sound, after);
+  }
   app.modalOpen = false;
   openChapterWord(now);
 }

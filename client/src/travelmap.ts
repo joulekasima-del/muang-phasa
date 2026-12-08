@@ -74,10 +74,22 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
       if (!r) return '';
       const name = ZONE_NAMES[z];
       const hidden = reveal.includes(z) ? ' style-hidden' : '';
-      return `<div class="tm-label${hidden}" data-z="${z}" style="left:${(((r[0] + r[2] / 2) / OUT_W) * 100).toFixed(2)}%;top:${(((r[1] + r[3] / 2) / MAP_H) * 100).toFixed(2)}%">
+      return `<div class="tm-label${hidden}" data-z="${z}" style="left:${Math.min(84, Math.max(16, ((r[0] + r[2] / 2) / OUT_W) * 100)).toFixed(2)}%;top:${Math.min(92, Math.max(8, ((r[1] + r[3] / 2) / MAP_H) * 100)).toFixed(2)}%">
         <b>${esc(bi(name))}</b><small lang="${other}">${esc(name[other])}</small></div>`;
     })
     .join('');
+  // the places outside town: a row of badges under the map
+  const REGIONS: { id: ZoneId; icon: string }[] = [
+    { id: 'thaigarden', icon: '🥬' },
+    { id: 'beach', icon: '🏖️' },
+    { id: 'mountain', icon: '⛰️' },
+  ];
+  const regions = REGIONS.map(({ id, icon }) => {
+    const on = have.includes(id);
+    const name = ZONE_NAMES[id];
+    return `<div class="tm-region${on ? ' on' : ''}${reveal.includes(id) ? ' new' : ''}"><span>${on ? icon : '❔'}</span>
+      <b>${on ? esc(bi(name)) : esc(bi({ en: 'Faded', th: 'ยังจางอยู่' }))}</b>${on ? `<small lang="${other}">${esc(name[other])}</small>` : ''}</div>`;
+  }).join('');
   const done = chaptersDone();
   const now = chapterNow();
   const chapters = CHAPTERS.map((ch, i) => {
@@ -92,6 +104,7 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
         ${labels}
         <div class="tm-compass">N</div>
       </div>
+      <div class="tm-regions">${regions}</div>
       <p class="tm-note">${esc(bi({ en: 'The map remembers what people share. Places come back as you meet people and learn their words.', th: 'แผนที่จะจำสิ่งที่ผู้คนแบ่งปันกัน ที่ต่างๆ จะกลับมาเมื่อคุณได้พบผู้คนและเรียนรู้คำของพวกเขา' }))}</p>
       <ul class="tm-chapters">${chapters}</ul>
     </div>`);

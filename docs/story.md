@@ -165,7 +165,11 @@ like now.
    **Chapter 3 built:** Uncle Som → Auntie Mon (Thai Garden) → plant with Uncle Som →
    the next day, the seedlings (`nextDay`), then the `memory3` picture (planting the first
    mango tree by the pond). It opens with the Thai Garden.
-3. Chapters 4 and 5.
+3. Chapters 4 and 5. **Chapter 4 built:** Jaeng finds the bottle → Khun Thong flies in by
+   himself to read Malai's letter → you choose the first line of the reply (`choices`) →
+   throw it into the sea, then the `memory4` picture (a sunset beach). The map now shows
+   the Thai Garden, Coconut Beach and Misty Mountain as badges under the town; Chapter 3
+   also brings back the Thai Garden.
 4. Chapter 6 (moving Loy Krathong into the engine) and the finale.
 
 ## Open questions

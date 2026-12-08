@@ -30,6 +30,7 @@ function load(): State {
   return { ch: 0, step: 0, inked: [] };
 }
 let st = load();
+if (st.ch >= 3 && !st.inked.includes('thaigarden')) st.inked.push('thaigarden');
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(st));
