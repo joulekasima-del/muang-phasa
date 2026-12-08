@@ -76,6 +76,6 @@ typed dialogue and the music. Phaser can do all of these.
    sprite gets the 1 px warm outline when it is generated (`outlineCanvas`; lights,
    floor pieces and already-outlined pictures are listed in `NO_OUTLINE`). Trees,
    bushes, lanterns, boats and the Sky Ferry at the dock now come from the pixel kit
-   (`NEW_STYLE`). The Market Street shopfronts and the Fun Lane houses are Thai teak buildings with tiled gables, gold chofa and sunburst panels (`shopfront` in `townart.ts`, `house` in `art.ts`). The garden, beach and mountain props are redrawn with the kit too (`kit()` in `regionart.ts`); the ride vehicles are next.
+   (`NEW_STYLE`). The Market Street shopfronts and the Fun Lane houses are Thai teak buildings with tiled gables, gold chofa and sunburst panels (`shopfront` in `townart.ts`, `house` in `art.ts`). The garden, beach and mountain props are redrawn with the kit too (`kit()` in `regionart.ts`), and so are the ride vehicles (bike, scooter, tuk-tuk, songthaew).
 3. Characters (built): new-style figures with the character creator, plus dialogue portraits.
 4. UI: dialogue box, name tab, buttons and panels in the same frame style.

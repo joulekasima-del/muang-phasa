@@ -41,6 +41,19 @@ function gable(s: Pix, cx: number, y0: number, y1: number, hw0: number, hw1: num
   }
   s.r(cx - hw1, y1 - 1, hw1 * 2 + 1, 1, ramp[1]);
 }
+/** A wheel: a dark tyre, a grey rim and a hub (with spokes for a bicycle). */
+function wheel(s: Pix, cx: number, cy: number, r: number, spokes = false) {
+  for (let y = -r; y <= r; y++)
+    for (let x = -r; x <= r; x++) {
+      const d = Math.hypot(x, y);
+      if (d > r + 0.3) continue;
+      if (d > r - 1.2) s.p(cx + x, cy + y, y < 0 ? '#3a3a3a' : '#1e1e1e');
+      else if (!spokes && d > r - 2.2) s.p(cx + x, cy + y, STONE[2]);
+      else if (!spokes) s.p(cx + x, cy + y, STONE[1]);
+      else if (x === 0 || y === 0) s.p(cx + x, cy + y, STONE[2]);
+    }
+  s.p(cx, cy, STONE[3]);
+}
 /** Teak or bamboo planks. */
 function planks(s: Pix, x: number, y: number, w: number, h: number, ramp: Ramp, vertical = false) {
   s.r(x, y, w, h, ramp[2]);
@@ -520,49 +533,87 @@ export const REGION_SPRITES: Record<string, [number, number, Painter]> = {
     s.r(13, 3, 3, 3, R.cream[3]);
   })],
   // ---------- vehicles (side view, facing right) ----------
-  ride_bike: [24, 16, (c) => {
-    for (const x of [5, 19]) {
-      disc(c, x, 11, 4, '#3a2618');
-      disc(c, x, 11, 2, 'rgba(0,0,0,0)');
-      rect(c, x - 1, 10, 2, 2, '#8a8a8a');
+  ride_bike: [24, 16, kit(24, 16, (s) => {
+    for (const x of [5, 19]) wheel(s, x, 11, 4, true);
+    const B = R.blue;
+    // the frame
+    for (let k = 0; k <= 8; k++) s.p(5 + k * 0.75, 11 - k * 0.5, B[2]);
+    s.r(8, 6, 10, 2, B[2]);
+    s.r(8, 6, 10, 1, B[3]);
+    s.r(11, 6, 2, 5, B[1]);
+    s.r(17, 3, 2, 8, B[1]);
+    s.r(17, 3, 1, 8, B[2]);
+    s.r(15, 2, 5, 1, STONE[1]); // handlebar
+    s.r(8, 4, 5, 2, R.teak[1]); // seat
+    s.r(8, 4, 5, 1, R.teak[3]);
+    // a basket of flowers on the front
+    s.r(19, 4, 5, 3, THATCH[2]);
+    s.r(19, 6, 5, 1, THATCH[0]);
+    s.p(20, 3, R.pink[3]);
+    s.p(22, 3, R.gold[3]);
+  })],
+  ride_scooter: [26, 16, kit(26, 16, (s) => {
+    for (const x of [5, 21]) wheel(s, x, 12, 3);
+    const P = R.roof;
+    // the body: a rounded shell with a footboard
+    for (let y = 6; y < 12; y++)
+      for (let x = 3; x < 20; x++) {
+        if (((x - 11) / 8.5) ** 2 + ((y - 9) / 3.4) ** 2 > 1) continue;
+        s.p(x, y, y < 8 ? P[3] : y > 10 ? P[1] : P[2]);
+      }
+    s.r(9, 10, 8, 2, STONE[2]);
+    s.r(18, 2, 3, 9, P[2]);
+    s.r(18, 2, 1, 9, P[3]);
+    s.r(20, 2, 1, 9, P[1]);
+    s.r(17, 1, 6, 2, '#2a2a2a');
+    s.r(4, 5, 9, 2, '#2a2a2a'); // seat
+    s.r(4, 5, 9, 1, '#4a4a4a');
+    s.r(22, 5, 2, 2, '#fff1b0'); // headlight
+  })],
+  ride_tuktuk: [36, 28, kit(36, 28, (s) => {
+    for (const x of [6, 28]) wheel(s, x, 24, 4);
+    const B = R.blue;
+    // the canopy: gold with a red fringe
+    s.r(0, 2, 34, 4, R.gold[2]);
+    s.r(0, 2, 34, 1, R.gold[3]);
+    s.r(0, 5, 34, 1, R.gold[1]);
+    for (let x = 1; x < 34; x += 3) s.r(x, 6, 2, 2, R.roof[2]);
+    for (const px of [2, 30]) {
+      s.r(px, 6, 2, 8, STONE[2]);
+      s.p(px, 6, STONE[3]);
     }
-    rect(c, 5, 7, 14, 2, '#4f86c6');
-    rect(c, 11, 4, 2, 6, '#4f86c6');
-    rect(c, 18, 2, 2, 6, '#5b5b5b');
-    rect(c, 9, 3, 5, 1, '#3a2618');
-  }],
-  ride_scooter: [26, 16, (c) => {
-    disc(c, 5, 12, 3, '#3a2618');
-    disc(c, 21, 12, 3, '#3a2618');
-    oval(c, 11, 9, 8, 3, '#c9483b');
-    rect(c, 18, 2, 3, 9, '#c9483b');
-    rect(c, 17, 1, 6, 2, '#3a2618');
-    rect(c, 5, 6, 8, 2, '#3a2618');
-    rect(c, 22, 5, 2, 2, '#fff1b0');
-  }],
-  ride_tuktuk: [36, 28, (c) => {
-    disc(c, 6, 24, 4, '#3a2618');
-    disc(c, 28, 24, 4, '#3a2618');
-    rect(c, 2, 12, 30, 10, '#2f6fb0');
-    rect(c, 2, 12, 30, 2, '#4f86c6');
-    rect(c, 0, 2, 34, 4, '#f2c14e');
-    rect(c, 2, 6, 2, 8, '#3a2618');
-    rect(c, 30, 6, 2, 8, '#3a2618');
-    rect(c, 32, 14, 4, 4, '#2f6fb0');
-    rect(c, 34, 15, 2, 2, '#fff1b0');
-    for (let x = 4; x < 32; x += 6) rect(c, x, 2, 3, 1, '#c9483b');
-  }],
-  ride_songthaew: [44, 30, (c) => {
-    disc(c, 8, 26, 4, '#3a2618');
-    disc(c, 36, 26, 4, '#3a2618');
-    rect(c, 2, 8, 30, 16, '#c9483b');
-    rect(c, 2, 4, 30, 4, '#a8322d');
-    for (let x = 5; x < 30; x += 7) rect(c, x, 10, 5, 6, '#9fd0e8');
-    rect(c, 32, 12, 10, 12, '#c9483b');
-    rect(c, 33, 13, 6, 5, '#9fd0e8');
-    rect(c, 41, 20, 3, 2, '#fff1b0');
-    rect(c, 2, 20, 40, 2, '#a8322d');
-  }],
+    // the body, a bench seat and the driver's nose
+    s.r(2, 13, 30, 9, B[2]);
+    s.r(2, 13, 30, 2, B[3]);
+    s.r(2, 20, 30, 2, B[1]);
+    s.r(6, 11, 16, 3, R.roof[1]);
+    s.r(6, 11, 16, 1, R.roof[3]);
+    s.r(32, 14, 4, 5, B[2]);
+    s.r(32, 14, 4, 1, B[3]);
+    s.r(34, 15, 2, 2, '#fff1b0');
+    s.r(4, 16, 26, 1, R.gold[2]); // a gold trim line
+  })],
+  ride_songthaew: [44, 30, kit(44, 30, (s) => {
+    for (const x of [8, 36]) wheel(s, x, 26, 4);
+    const P = R.roof;
+    // the covered back with open sides and a bench
+    s.r(2, 4, 30, 3, P[1]);
+    s.r(2, 4, 30, 1, P[3]);
+    s.r(2, 7, 30, 15, P[2]);
+    s.r(2, 7, 30, 1, P[3]);
+    for (let x = 5; x < 30; x += 7) {
+      s.r(x, 9, 5, 6, '#3a2618');
+      s.r(x, 13, 5, 2, R.teak[2]);
+    }
+    s.r(2, 20, 30, 2, P[0]);
+    // the cab with a windscreen
+    s.r(32, 11, 10, 11, P[2]);
+    s.r(32, 11, 10, 1, P[3]);
+    s.r(33, 12, 6, 5, '#9fd0e8');
+    s.r(33, 12, 6, 2, '#d4ecf6');
+    s.r(41, 18, 3, 2, '#fff1b0');
+    s.r(2, 22, 41, 1, STONE[1]); // the bumper line
+  })],
 };
 
 /** Vehicle ids → sprite and how much faster than walking. 0 = on foot. */

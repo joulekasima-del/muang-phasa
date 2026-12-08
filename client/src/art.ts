@@ -1694,7 +1694,7 @@ export function generateArt(scene: Phaser.Scene) {
     if (scene.textures.exists(key)) continue;
     const { cv, c } = makeCanvas(w, h);
     paint(c);
-    if (!NO_OUTLINE.has(key) && !key.startsWith('ride_')) outlineCanvas(cv, c);
+    if (!NO_OUTLINE.has(key)) outlineCanvas(cv, c);
     scene.textures.addCanvas(key, cv);
   }
 }
