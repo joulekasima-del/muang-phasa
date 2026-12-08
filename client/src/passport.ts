@@ -6,7 +6,7 @@ import type { App } from './app';
 import type { ZoneId } from './map';
 import { drawCharPreview } from './art';
 import { ZONE_NAMES } from './content';
-import { QUESTS, questState } from './quests';
+import { openQuests, questState } from './quests';
 
 import { stats, rankOf } from './rewards';
 import { progress } from './quests';
@@ -19,20 +19,6 @@ export type PassportTab = 'passport' | 'words' | 'practice' | 'help';
 type Bi = { en: string; th: string };
 
 /** Goals that happen in one place show only once that place is open; phrase-era goals are gone. */
-const GOAL_PLACE: Record<string, ZoneId | null> = {
-  words: null,
-  speak: null,
-  sit: null,
-  review: null,
-  sign: null,
-  shop: 'plaza',
-  nightmarket: 'market',
-  visit_tea: 'tea',
-  npc: 'tea',
-  chess: 'chess',
-  boardgame: 'chess',
-  room: 'houses',
-};
 
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 
@@ -119,7 +105,7 @@ export function mountPassport({ app, body, bird, sayIt, canMic }: Deps, start: P
           <h3>🏅 ${tr({ en: 'Stamps', th: 'ตราประทับ' })}</h3>
           <div class="pp-stamps">${stamps}</div>
           <h3>🎯 ${tr({ en: "Today's goals", th: 'เป้าหมายวันนี้' })}</h3>
-          <ul class="quests">${QUESTS.filter((q) => q.id in GOAL_PLACE && isOpen(GOAL_PLACE[q.id]))
+          <ul class="quests">${openQuests()
             .slice(0, 5)
             .map((q) => {
               const p = qs.prog[q.id] ?? 0;

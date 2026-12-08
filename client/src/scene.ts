@@ -2,7 +2,7 @@
 
 import Phaser from 'phaser';
 import { thaiMetrics } from './thai';
-import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
+import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
 import { chapterAt } from './chapters';
@@ -38,7 +38,8 @@ type Target =
   | { kind: 'visitor'; x: number; y: number }
   | { kind: 'pier'; x: number; y: number }
   | { kind: 'word'; word: Word; x: number; y: number }
-  | { kind: 'thing'; thing: Thing; x: number; y: number };
+  | { kind: 'thing'; thing: Thing; x: number; y: number }
+  | { kind: 'player'; id: string; x: number; y: number };
 
 class Avatar {
   /** Name tag: name · native language · level. */
@@ -52,6 +53,10 @@ class Avatar {
   sprite: Phaser.GameObjects.Sprite;
   label: Phaser.GameObjects.Text;
   icon: Phaser.GameObjects.Text;
+  /** The Buddy Lantern over the head, while looking for a language buddy. */
+  lantern: Phaser.GameObjects.Text;
+  /** My own native language: lanterns of people who speak the language I learn glow. */
+  static myNative: 'th' | 'en' = 'en';
   key: string;
   tx: number;
   ty: number;
@@ -90,6 +95,7 @@ class Avatar {
       })
       .setOrigin(0.5, 1);
     this.icon = scene.add.text(info.x, info.y, '', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1);
+    this.lantern = scene.add.text(info.x, info.y, '🏮', { fontSize: '11px', resolution: 6 }).setOrigin(0.5, 1).setVisible(false);
     if (!isMe) {
       // Tap / click a player to see who they are (and mute or block them).
       this.sprite.setInteractive({ useHandCursor: true, pixelPerfect: false });
@@ -196,6 +202,16 @@ class Avatar {
     this.label.setAlpha(i.voice ? 1 : 0.75);
     this.icon.setText(i.muted && i.voice ? '🔇' : this.speaking > 0 ? '💬' : '');
     this.icon.setPosition(Math.round(i.x), Math.round(top - (showName ? 7 : 0))).setDepth(100001);
+    // the Buddy Lantern: bobs over the head; bright for someone who speaks the language I learn
+    const lit = !!i.buddy && !this.hidden;
+    this.lantern.setVisible(lit);
+    if (lit) {
+      const match = i.native !== Avatar.myNative;
+      this.lantern
+        .setPosition(Math.round(i.x), Math.round(top - (showName ? 8 : 1) - (this.icon.text ? 8 : 0) + Math.sin(time / 400) * 1.5))
+        .setDepth(100002)
+        .setAlpha(match || this.sprite === null ? 0.75 + Math.sin(time / 250) * 0.25 : 0.45);
+    }
     this.movePet(time);
   }
 
@@ -231,6 +247,7 @@ class Avatar {
     this.sprite.destroy();
     this.label.destroy();
     this.icon.destroy();
+    this.lantern.destroy();
   }
 }
 
@@ -434,6 +451,7 @@ export class WorldScene extends Phaser.Scene {
       marks: [
         ...(this.visitor ? [{ x: this.visitor.x, y: this.visitor.y, icon: '❓', label: 'Lost traveller' }] : []),
         ...(this.pierMark.visible ? [{ x: PIER.x, y: PIER.y, icon: '✨', label: 'Loy Krathong' }] : []),
+        ...[...this.others.values()].filter((a) => !a.hidden && a.info.buddy && a.info.native !== this.me.info.native).map((a) => ({ x: a.info.x, y: a.info.y, icon: '🏮', label: `${a.info.name}: looking for a buddy` })),
       ],
     });
     this.app.travel = (x, y) => {
@@ -471,6 +489,8 @@ export class WorldScene extends Phaser.Scene {
       if (this.app.metas.get(table)?.bot === seat) return '🐦 Khun Thong';
       return null;
     };
+    Avatar.myNative = this.app.profile.native;
+    this.app.players = () => [...this.others.values()].filter((a) => !a.hidden).map((a) => a.info);
     this.app.nameOf = (id) => (id === this.app.net.myId ? this.me.info.name : (this.others.get(id)?.info.name ?? '?'));
 
     this.setupNet();
@@ -504,15 +524,20 @@ export class WorldScene extends Phaser.Scene {
       // Seat may have been lost on reconnect
       if (this.me.info.table) this.app.net.send({ t: 'sit', table: this.me.info.table, seat: this.me.info.seat });
       bus.emit('myStatus');
+      if (this.me.info.buddy) net.send({ t: 'buddy', buddy: this.me.info.buddy }); // my lantern after a reconnect
+      bus.emit('buddyList');
       this.afterSeatsChanged();
     });
     net.on('add', (m) => {
       this.addOther(m.p);
+      bus.emit('buddyList');
       this.afterSeatsChanged();
     });
     net.on('remove', (m) => {
       this.others.get(m.id)?.destroy();
       this.others.delete(m.id);
+      bus.emit('buddyList');
+      bus.emit('buddyGone', m.id);
       this.afterSeatsChanged();
     });
     net.on('move', (m) => {
@@ -546,6 +571,19 @@ export class WorldScene extends Phaser.Scene {
       this.afterSeatsChanged();
     });
     net.on('lvl', (m) => this.others.get(m.id)?.setLevel(m.lvl));
+    net.on('buddy', (m) => {
+      const a = this.others.get(m.id);
+      if (a) a.info.buddy = m.buddy;
+      bus.emit('buddyList');
+    });
+    net.on('bud', (m) => {
+      // a high five shows on their character; everything else is for the buddy panel
+      if (m.data.k === 'hi5') this.others.get(m.from)?.emote('🙌');
+    });
+    bus.on('myBuddy', (b: PlayerInfo['buddy']) => {
+      this.me.info.buddy = b;
+      net.send({ t: 'buddy', buddy: b ?? null });
+    });
     net.on('look', (m) => this.others.get(m.id)?.setLook(m.look));
     bus.on('myLook', (look: PlayerInfo['look']) => {
       this.me.setLook(look);
@@ -664,6 +702,19 @@ export class WorldScene extends Phaser.Scene {
     for (const sign of this.world.signs) consider({ kind: 'sign', sign, x: sign.x, y: sign.y }, 24);
     for (const npc of this.world.npcs) consider({ kind: 'npc', npc, x: npc.ix, y: npc.iy }, 26);
     if (this.visitor) consider({ kind: 'visitor', x: this.visitor.x, y: this.visitor.y }, 26);
+    // a high five, when either of you has the Buddy Lantern lit (it wins over the Buddy Board itself)
+    let mate: Target | null = null;
+    let mateD = 22;
+    for (const a of this.others.values()) {
+      const d = Math.hypot(a.info.x - x, a.info.y - y);
+      if (!a.hidden && !a.info.table && (a.info.buddy || this.me.info.buddy) && d < mateD) {
+        mate = { kind: 'player', id: a.info.id, x: a.info.x, y: a.info.y };
+        mateD = d;
+      }
+    }
+    const near = best as Target | null;
+    if (mate && (!near || (near.kind === 'thing' && near.thing.act === 'buddy'))) return mate;
+    if (mate) consider(mate, 22);
     if (this.pierMark.visible) consider({ kind: 'pier', x: PIER.x, y: PIER.y }, 30);
     for (const s of this.wordSpots) if (s.mark.visible) consider({ kind: 'word', word: s.word, x: s.x, y: s.y }, 30);
     return best;
@@ -693,6 +744,11 @@ export class WorldScene extends Phaser.Scene {
     else if (t.kind === 'visitor') bus.emit('visitor', { g: this.visitor!.g });
     else if (t.kind === 'pier') bus.emit('pier');
     else if (t.kind === 'word') bus.emit('wordTap', t.word);
+    else if (t.kind === 'player') {
+      this.me.emote('🙌');
+      this.app.sound.pop();
+      bus.emit('hi5', t.id);
+    }
     else bus.emit('npc', t.npc.id);
   }
 
@@ -837,6 +893,7 @@ export class WorldScene extends Phaser.Scene {
       const text = `${r.id === 'studylobby' ? '🎓' : r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : r.house ? '🏮' : '📚'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
       const label = this.houseLabels.get(r.id);
       if (label && label.text !== text) label.setText(text);
+      label?.setVisible(!LATER.includes(districtOf(r.id) ?? r.id) || isOpen(r.id)); // places outside the story stay unnamed until they open
     }
   }
 
@@ -924,8 +981,11 @@ export class WorldScene extends Phaser.Scene {
       g.fillStyle(0xf4f7fb, 0.78);
       g.fillRoundedRect(tx * TS + 2, ty * TS + 2, tw * TS - 4, th * TS - 4, 14);
       const name = ZONE_NAMES[z.id];
+      const thai = this.app.profile.native === 'th';
+      // places outside the story: no name, just a promise that they open after the story
+      const text = LATER.includes(z.id) ? `📜\n${thai ? 'เปิดหลังจบเรื่องราว' : 'Opens after the story'}` : `🔒\n${thai ? name.th : name.en}`;
       const label = this.add
-        .text((tx + tw / 2) * TS, (ty + th / 2) * TS, `🔒\n${this.app.profile.native === 'th' ? name.th : name.en}`, {
+        .text((tx + tw / 2) * TS, (ty + th / 2) * TS, text, {
           fontFamily: '"Chakra Petch", sans-serif',
           metrics: thaiMetrics(8),
           fontSize: '8px',
@@ -939,13 +999,15 @@ export class WorldScene extends Phaser.Scene {
     }
     bus.on('word', () => this.refreshWords());
     bus.on('wordTap', (word: Word) => collectWord(word.id));
-    bus.on('districtOpen', (z: ZoneId) => {
+    const clearFog = (z: ZoneId) => {
       const fog = this.fogs.get(z);
       if (!fog) return;
       this.fogs.delete(z);
       this.tweens.add({ targets: fog, alpha: 0, duration: 1400, onComplete: () => fog.forEach((o) => o.destroy()) });
       this.refreshWords();
-    });
+    };
+    bus.on('districtOpen', clearFog);
+    bus.on('laterOpen', () => LATER.forEach(clearFog));
   }
 
   /** Tap spots only for words you haven't collected, in districts that are open. */
@@ -1043,7 +1105,7 @@ export class WorldScene extends Phaser.Scene {
     const tid = this.target ? `${tk}:${this.target.x},${this.target.y}` : tk;
     if (tid !== this.lastTargetKey) {
       this.lastTargetKey = tid;
-      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt', word: 'lookAt' };
+      const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt', word: 'lookAt', player: 'actHi5' };
       const t = this.target;
       const room = t && t.kind === 'exit' ? t.room : null;
       bus.emit('interact', t?.kind === 'thing' ? thingLabel(t.thing) : room && isRegion(room) ? (room.travel === 'drive' ? 'driveBack' : 'walkBack') : (labels[tk] ?? null));

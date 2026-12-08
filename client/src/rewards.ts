@@ -24,6 +24,7 @@ export type Reason =
   | 'story' // a step of a story quest
   | 'visitor' // helped a lost traveller
   | 'thanks' // a thank-you after a conversation (both people)
+  | 'buddy' // finished a buddy mission with another player
   | 'streak' // first practice of the day
   | 'level'; // level-up bonus
 
@@ -43,6 +44,7 @@ const TABLE: Record<Reason, { coins: number; xp: number; dailyCoins: number; dai
   story: { coins: 15, xp: 25, dailyCoins: 999, dailyXp: 999 },
   visitor: { coins: 15, xp: 20, dailyCoins: 60, dailyXp: 80 },
   thanks: { coins: 10, xp: 10, dailyCoins: 50, dailyXp: 50 },
+  buddy: { coins: 30, xp: 40, dailyCoins: 150, dailyXp: 200 },
   streak: { coins: 0, xp: 0, dailyCoins: 999, dailyXp: 999 },
   level: { coins: 0, xp: 0, dailyCoins: 999, dailyXp: 999 },
 };

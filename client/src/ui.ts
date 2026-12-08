@@ -7,7 +7,7 @@ import { birdDataUrl, drawCharPreview } from './art';
 import { SIGNS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, saveProfile, loadProfile, saveSafety } from './storage';
-import { QUESTS, progress, questState } from './quests';
+import { openQuests, progress, questState } from './quests';
 import { stats, talkTick, rankOf, earn, grant, bonus, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
 import { canListen, hear, hearChoice, type Heard } from './listen';
@@ -33,17 +33,19 @@ import { BOT_GAMES, type GameId, type TableMeta, type CkState } from '../../shar
 import { esc } from './util';
 import { VENDORS, isVendor, type VendorId } from './vendors';
 import { initSolo, openHarvest, openPhotos, onThing, errandHtml, errandClick } from './solo';
-import { runRoadTrip } from './roadtrip';
+import { runRoadTrip, type TripDest } from './roadtrip';
 import { initKaraoke } from './karaoke';
 import { initCinema, pickCinemaVideo } from './cinema';
 import { openMirror, openChest } from './room';
+import { initBuddy } from './buddy';
+import { openMuay } from './muay';
 import { initArcade, openArcade } from './arcade';
 import { initStudy, openStudy } from './study';
 import { RIDES } from './regionart';
 import { buy, owns } from './rewards';
 import type { Thing } from './map';
 import { mountPassport, wordCardHtml, wordHtml, wordMeaning, sayWord, type PassportTab } from './passport';
-import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, allWords, wordById, type Word } from './words';
+import { collectWord, hasWord, districtWords, districtOf, firstVisit, isOpen, touring, newestDistrict, nextDistrict, TO_OPEN, WORDS, DISTRICTS, LATER, unlockLater, allWords, wordById, type Word } from './words';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -271,7 +273,7 @@ function openVendor(id: VendorId) {
   });
 }
 
-/** Lek's stand: pick a vehicle (the bicycle is free) and drive to the beach or the mountain. */
+/** Lek's stand: pick a vehicle (the bicycle is free) and drive to the beach, the mountain or the Muay Thai village. */
 function renderTrip(el: HTMLElement) {
   const cur = app.profile.look.ride || 1;
   const coins = stats().coins;
@@ -285,8 +287,8 @@ function renderTrip(el: HTMLElement) {
           <span>${r.icon}</span>${app.learning === 'th' ? `<span class="th-line">${thaiHtml(r.th, r.rom)}</span>` : esc(r.en)}<small>${mine ? (cur === n ? '✓' : trn({ en: 'ride', th: 'ขี่' })) : `🪙 ${r.price}`}</small></button>`;
       })
       .join('')}</div>
-    <div class="trip-go">${(['beach', 'mountain'] as const)
-      .map((d) => `<button class="primary" data-trip="${d}" ${isOpen(d) ? '' : 'disabled'}>${d === 'beach' ? '🏖️' : '⛰️'} ${esc(zn(d))}${isOpen(d) ? '' : ' 🔒'}</button>`)
+    <div class="trip-go">${(['beach', 'mountain', 'muaythai'] as const)
+      .map((d) => `<button class="primary" data-trip="${d}" ${isOpen(d) ? '' : 'disabled'}>${d === 'beach' ? '🏖️' : d === 'muaythai' ? '🥊' : '⛰️'} ${esc(zn(d))}${isOpen(d) ? '' : ' 🔒'}</button>`)
       .join('')}</div>`;
   el.onclick = async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
@@ -304,7 +306,7 @@ function renderTrip(el: HTMLElement) {
       return renderTrip(el);
     }
     if (b.dataset.trip) {
-      const dest = b.dataset.trip as 'beach' | 'mountain';
+      const dest = b.dataset.trip as TripDest;
       if (!app.profile.look.ride) {
         app.profile.look = { ...app.profile.look, ride: 1 };
         saveProfile(app.profile);
@@ -373,6 +375,8 @@ function openNpc(id: NpcId) {
   if (id === 'mon') return openHarvest();
   if (id === 'pong') return openPhotos();
   if (id === 'ploy') return openStudy('classes');
+  if (id === 'kru') return openMuay(app, openModal, sayIt);
+  if (id === 'nam') return openMuay(app, openModal, sayIt, true);
   if (id in PEOPLE) return openWordRound(id as keyof typeof PEOPLE);
 }
 
@@ -384,6 +388,7 @@ const PEOPLE = {
   chai: { zone: 'market', g: 'm' },
   jit: { zone: 'market', g: 'f' },
   som: { zone: 'garden', g: 'm' },
+  bua: { zone: 'muaythai', g: 'f' },
 } satisfies Partial<Record<NpcId, { zone: ZoneId; g: VoiceG }>>;
 const ROUND = 5;
 
@@ -1131,6 +1136,19 @@ async function finishChapter(chapter: NonNullable<ReturnType<typeof chapterNow>>
   toast(`📜 <b>${esc(bi(chapter.title))}</b> ✅ ${esc(bi({ en: 'A place is back on your map!', th: 'มีที่หนึ่งกลับมาบนแผนที่แล้ว!' }))}`, 8000);
   refreshStats();
   setTimeout(announceChapter, 8000);
+  setTimeout(checkStoryDone, 9000);
+}
+
+/** The whole story is finished: the places outside the story open as a reward. */
+function checkStoryDone() {
+  if (!LATER.length || chaptersDone() < CHAPTERS.length || !unlockLater()) return;
+  app.sound.fanfare();
+  toast(
+    `🎉 <b>${trn({ en: 'You finished the story so far!', th: 'คุณเล่นเรื่องราวจบแล้ว!' })}</b><br/>${trn({ en: 'New places are open: Fun Lane, the Board Game Sala, the ramen corner and the Study Center.', th: 'เปิดที่ใหม่แล้ว: ซอยสนุก ศาลาบอร์ดเกม มุมราเมง และศูนย์การเรียน' })}`,
+    12000,
+    [{ label: `🗺️ ${trn({ en: 'Map', th: 'แผนที่' })}`, onClick: () => openWorldMap(app, openModal) }],
+  );
+  refreshStats();
 }
 
 /** Tells you a new chapter is waiting (after the last one, or when its place opens). */
@@ -1378,16 +1396,17 @@ function refreshStats() {
   ($('#stXp') as HTMLElement).style.width = `${Math.round((100 * st.into) / st.need)}%`;
   // The next unfinished quest, as a small reminder under the bar
   const q = questState();
-  const next = QUESTS.find((x) => (q.prog[x.id] ?? 0) < x.need);
+  const quests = openQuests();
+  const next = quests.find((x) => (q.prog[x.id] ?? 0) < x.need);
   const track = $('#questTrack');
   const story = chapterHint() ?? chapterWaitHint() ?? storyHint();
-  const done = QUESTS.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
+  const done = quests.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
   track.hidden = !next && !story;
   // Small by default ("🎯 3/13 · 📜"); tap to see what to do next
   track.classList.toggle('open', questOpen);
   track.innerHTML = questOpen
     ? [story ? `<div>📜 ${esc(bi(story))}</div>` : '', next ? `<div>🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em></div>` : '', `<small>${t('allQuests')} ›</small>`].join('')
-    : `🎯 ${done}/${QUESTS.length}${story ? ' · 📜' : ''} <span class="qc-more">▾</span>`;
+    : `🎯 ${done}/${quests.length}${story ? ' · 📜' : ''} <span class="qc-more">▾</span>`;
 }
 
 /** "+5 🪙" floating up from the stats bar. */
@@ -1499,6 +1518,7 @@ export function initUI(a: App) {
   });
   startChapterWhenFree();
   welcomeBack();
+  checkStoryDone();
   bus.on('districtOpen', () => {
     announceChapter();
     startChapterWhenFree();
@@ -1629,6 +1649,7 @@ export function initUI(a: App) {
   initKaraoke(app, openModal);
   initCinema(app, openModal);
   initArcade(app, openModal);
+  initBuddy(app, openModal, (h, ms, b) => toast(h, ms, b), sayIt);
   bus.on('thing', (t: Thing) =>
     t.act === 'classes'
       ? openStudy('classes')
@@ -1640,8 +1661,12 @@ export function initUI(a: App) {
             ? openMirror(app, openModal)
             : t.act === 'chest'
               ? openChest(app, openModal)
-              : t.act === 'portal'
+              : t.act === 'muay'
+                ? openMuay(app, openModal, sayIt)
+                : t.act === 'portal'
                 ? openPortal()
+                : t.act === 'buddy'
+                  ? bus.emit('buddyBoard')
                 : t.id === 'photo.wat' && chapterAt() === 'bell'
                   ? void playChapterStep()
                   : onThing(t),
@@ -1662,6 +1687,13 @@ export function initUI(a: App) {
     const d = districtOf(z);
     const nw = newestDistrict();
     if (!d) return;
+    if (LATER.includes(d))
+      return void toast(
+        `📜 ${trn({ en: 'This place opens after you finish the story.', th: 'ที่นี่จะเปิดหลังคุณเล่นเรื่องราวจบ' })}<br/><small>${trn({ en: 'Follow the ❗ and the 📜 map to keep going.', th: 'ตามเครื่องหมาย ❗ และแผนที่ 📜 ไปต่อเลย' })}</small>`,
+        4500,
+        [],
+        'zone',
+      );
     const p = nw ? districtWords(nw) : null;
     const left = p ? Math.max(0, Math.min(TO_OPEN, p.total) - p.got) : 0;
     toast(

@@ -1699,3 +1699,39 @@ export function memoryMountainPicture() {
   for (const x of [204, 294]) s.r(x - 1, 74, 3, 6, gold[2]);
   return s.cv;
 }
+
+/** The Buddy Board in Spirit Tree Plaza: a teak notice board with cards pinned in two
+ *  colours (Thai learners and English learners), a little lantern on top (34 x 34). */
+export function buddyBoard() {
+  const s = new Pix(34, 34);
+  const { teak, gold, roof, blue, cream } = R;
+  // two posts and a small roof
+  s.r(4, 10, 3, 24, teak[1]);
+  s.r(27, 10, 3, 24, teak[1]);
+  s.r(4, 10, 1, 24, teak[2]);
+  s.r(27, 10, 1, 24, teak[2]);
+  for (let y = 0; y < 4; y++) s.r(2 + (3 - y), 5 + y, 30 - (3 - y) * 2, 1, y === 3 ? roof[0] : roof[2]);
+  s.r(1, 9, 32, 1, roof[0]);
+  // the cork board
+  s.r(6, 11, 22, 15, '#b88a55');
+  s.r(6, 11, 22, 1, '#d2a874');
+  s.r(6, 25, 22, 1, '#8a6238');
+  // pinned cards: red-white for Thai, blue-white for English
+  const card = (x: number, y: number, col: string) => {
+    s.r(x, y, 6, 5, cream[3]);
+    s.r(x, y, 6, 1, col);
+    s.r(x + 1, y + 2, 4, 1, '#8f7f68');
+    s.p(x + 3, y, gold[3]);
+  };
+  card(8, 13, roof[2]);
+  card(15, 12, blue[2]);
+  card(21, 14, roof[2]);
+  card(11, 19, blue[2]);
+  card(19, 20, blue[2]);
+  // the little lantern hanging on top
+  s.r(16, 0, 2, 2, teak[0]);
+  s.r(14, 2, 6, 4, roof[2]);
+  s.r(15, 2, 2, 3, roof[3]);
+  s.r(15, 6, 4, 1, gold[2]);
+  return s.outline();
+}

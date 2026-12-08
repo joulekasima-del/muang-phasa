@@ -38,6 +38,8 @@ export interface App {
   plays: Map<string, PlayState>;
   /** Current info for another player (filled in by the scene). */
   player: (id: string) => PlayerInfo | undefined;
+  /** Everyone else I can see in town right now (filled in by the scene). */
+  players: () => PlayerInfo[];
   /** Everything the world map needs, read live (filled in by the scene). */
   mapInfo: () => MapInfo | null;
   /** Jump to a spot in town (world map "Go there"). */

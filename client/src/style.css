@@ -3687,6 +3687,365 @@ body.camera-flash::after {
   margin-top: 10px;
 }
 
+/* Keyboard play (keys.ts): the button the arrow keys are on */
+#modal button:focus-visible,
+.arr-choices button:focus-visible,
+.arrival button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #3a2618;
+}
+.arr-choices button:focus-visible {
+  transform: translateX(4px);
+  background: rgba(242, 181, 58, 0.28);
+  border-color: #f2b53a;
+}
+
+/* Language buddies: the Buddy Board, the mission card and the lantern chip (buddy.ts) */
+.buddy-board,
+.buddy-mission {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.buddy-board h3,
+.buddy-board h4 {
+  text-align: center;
+  margin: 0 0 6px;
+}
+.buddy-board h4 {
+  margin-top: 12px;
+}
+.bd-note,
+.bd-empty,
+.bd-met,
+.bd-tip,
+.bd-wait,
+.bd-role {
+  text-align: center;
+  margin: 6px 0;
+}
+.bd-note,
+.bd-tip,
+.bd-wait,
+.bd-empty {
+  opacity: 0.8;
+}
+.bd-me {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.bd-topics-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.bd-topics-pick small {
+  width: 100%;
+  text-align: center;
+  opacity: 0.75;
+}
+.bd-chip {
+  border: 1px solid rgba(110, 74, 36, 0.3);
+  background: transparent;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.bd-chip.on {
+  background: #c9463a;
+  border-color: #c9463a;
+  color: #fff;
+}
+.bd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.bd-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(110, 74, 36, 0.08);
+}
+.bd-list li.match {
+  background: rgba(201, 70, 58, 0.12);
+  box-shadow: inset 0 0 0 2px rgba(201, 70, 58, 0.35);
+}
+.bd-list li > div {
+  flex: 1;
+  min-width: 0;
+}
+.bd-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.bd-topic {
+  font-size: 0.8em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(110, 74, 36, 0.1);
+}
+.bd-thong {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(90, 92, 180, 0.1);
+  text-align: center;
+}
+.bd-thong p {
+  margin: 0 0 8px;
+}
+.bd-head {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.bd-head small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.bd-head em {
+  font-style: normal;
+  opacity: 0.6;
+  margin-left: 6px;
+}
+.bd-word {
+  text-align: center;
+  font-size: 1.6em;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(110, 74, 36, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.bd-word small {
+  font-size: 0.55em;
+  opacity: 0.75;
+}
+.bd-answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bd-answer .kara,
+.bd-answer .th-script {
+  display: block;
+}
+.buddy-mission .ob-nav {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.bd-done {
+  text-align: center;
+}
+.bd-big {
+  font-size: 3em;
+}
+.bd-words {
+  font-size: 1.1em;
+}
+#buddyChip {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 40;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 700;
+  background: #c9463a;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* The Muay Thai Village: Kru Chat's class (muay.ts) */
+.muay {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.mt-head {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.mt-kru {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(110, 74, 36, 0.08);
+}
+.mt-note {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.95em;
+}
+.mt-ring {
+  position: relative;
+  height: 118px;
+  margin: 8px auto;
+  border-radius: 12px;
+  background: linear-gradient(#f3e7c9 0 70%, #2f5c9c 70% 100%);
+  overflow: visible;
+}
+.mt-bag {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 40px;
+  height: 78px;
+  margin-left: -20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e8735c 0 25%, #c9463a 25% 100%);
+  border: 3px solid #1d1410;
+  transform-origin: 50% -20px;
+}
+.mt-bag::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 2px;
+  height: 10px;
+  background: #8a8f96;
+}
+.mt-bag.hit {
+  animation: mt-swing 0.45s ease-out;
+}
+@keyframes mt-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  65% {
+    transform: rotate(7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.mt-pow {
+  position: absolute;
+  left: 58%;
+  top: 22px;
+  font-weight: 800;
+  font-size: 1.3em;
+  color: #c9463a;
+  text-shadow: 2px 2px 0 #fff4dc;
+}
+.mt-combo {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-weight: 700;
+}
+.mt-teach {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mt-big {
+  font-size: 2.6em;
+}
+.mt-word {
+  font-size: 1.4em;
+}
+.mt-word .kara,
+.mt-word .th-script {
+  margin: 0 3px;
+}
+.mt-call {
+  text-align: center;
+  font-size: 1.3em;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(201, 70, 58, 0.1);
+}
+.mt-call small {
+  display: block;
+  font-size: 0.6em;
+  opacity: 0.7;
+}
+.mt-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.mt-move {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 2px solid rgba(110, 74, 36, 0.25);
+  background: #fff8e8;
+  font: inherit;
+  cursor: pointer;
+}
+.mt-move:active {
+  transform: scale(0.96);
+}
+.mt-ic {
+  font-size: 1.6em;
+}
+.mt-move kbd,
+.muay kbd {
+  font-size: 0.7em;
+  opacity: 0.55;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.mt-move kbd {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+}
+.mt-step {
+  text-align: center;
+  opacity: 0.6;
+  margin: 6px 0 0;
+}
+.mt-done {
+  text-align: center;
+}
+.mt-stars {
+  font-size: 2em;
+}
+.mt-learned span {
+  display: inline-block;
+  margin: 2px 6px;
+}
+@media (max-width: 420px) {
+  .mt-pad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

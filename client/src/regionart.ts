@@ -532,6 +532,166 @@ export const REGION_SPRITES: Record<string, [number, number, Painter]> = {
     s.r(3, 4, 10, 1, R.cream[3]);
     s.r(13, 3, 3, 3, R.cream[3]);
   })],
+  // ---------- the Muay Thai village ----------
+  muayring: [
+    84,
+    62,
+    kit(
+      84,
+      62,
+      (s) => {
+        // the raised platform (canvas floor, blue apron) seen from the front
+        s.r(4, 26, 76, 20, '#e9e2cf');
+        for (let y = 28; y < 46; y += 3) s.r(4, y, 76, 1, '#d8cfb8');
+        s.r(4, 46, 76, 12, '#2f5c9c');
+        s.r(4, 46, 76, 2, '#4f84c4');
+        s.r(4, 56, 76, 2, '#1f3d6b');
+        // the banner on the apron: มวยไทย in white letters (a few strokes)
+        s.r(28, 49, 28, 6, '#c9463a');
+        for (const x of [31, 36, 41, 46, 51]) s.r(x, 50, 2, 4, '#fbf3e0');
+        // four corner posts: red and blue corners, white neutral ones
+        const post = (x: number, col: string) => {
+          s.r(x, 8, 4, 40, '#c8ccd0');
+          s.r(x - 1, 10, 6, 7, col);
+          s.r(x - 1, 10, 6, 1, '#ffffff');
+        };
+        post(4, '#c9463a');
+        post(76, '#2f74b8');
+        // three ropes, sagging a little
+        for (const [y, col] of [
+          [14, '#c9463a'],
+          [21, '#fbf3e0'],
+          [28, '#2f74b8'],
+        ] as const)
+          for (let x = 8; x < 76; x++) s.p(x, y + Math.round(Math.sin(((x - 8) / 68) * Math.PI) * 1.5), col);
+        // the little steps up to the ring
+        s.r(36, 58, 12, 4, R.teak[2]);
+        s.r(36, 58, 12, 1, R.teak[3]);
+      },
+      [42, 60, 40],
+    ),
+  ],
+  bagframe: [
+    58,
+    46,
+    kit(
+      58,
+      46,
+      (s) => {
+        // a bamboo frame with three heavy bags
+        s.r(3, 2, 52, 3, BAMBOO[2]);
+        s.r(3, 2, 52, 1, BAMBOO[3]);
+        for (const x of [3, 52]) {
+          s.r(x, 2, 3, 44, BAMBOO[1]);
+          s.r(x, 2, 1, 44, BAMBOO[3]);
+        }
+        for (const [x, col, hi] of [
+          [12, '#c9463a', '#e8735c'],
+          [26, '#2a2a2e', '#55555c'],
+          [40, '#2f5c9c', '#4f84c4'],
+        ] as const) {
+          s.r(x + 3, 5, 1, 6, '#8a8f96');
+          s.r(x, 11, 8, 26, col);
+          s.r(x, 11, 2, 26, hi);
+          s.r(x, 11, 8, 2, '#1d1410');
+          s.r(x, 35, 8, 2, '#1d1410');
+          s.r(x + 1, 22, 6, 1, '#00000033');
+        }
+      },
+      [29, 44, 26],
+    ),
+  ],
+  gloverack: [
+    26,
+    30,
+    kit(
+      26,
+      30,
+      (s) => {
+        s.r(2, 4, 22, 3, R.teak[2]);
+        s.r(2, 4, 22, 1, R.teak[3]);
+        s.r(3, 4, 2, 26, R.teak[1]);
+        s.r(21, 4, 2, 26, R.teak[1]);
+        // gloves hanging by their laces, red and blue
+        for (const [x, col, hi] of [
+          [6, '#c9463a', '#e8735c'],
+          [13, '#2f74b8', '#7ab0e6'],
+        ] as const) {
+          s.r(x + 3, 7, 1, 3, '#fbf3e0');
+          s.r(x, 10, 7, 9, col);
+          s.r(x + 1, 10, 3, 3, hi);
+          s.r(x, 19, 7, 3, '#fbf3e0');
+        }
+        // a mongkhon (the fighter's headband) over the top bar
+        for (let a = 0; a < Math.PI; a += 0.12) s.p(13 + Math.cos(a) * 9, 4 - Math.sin(a) * 3, a % 0.48 < 0.24 ? '#c9463a' : '#fbf3e0');
+      },
+      [13, 28, 11],
+    ),
+  ],
+  klong: [
+    22,
+    20,
+    kit(
+      22,
+      20,
+      (s) => {
+        // a long Thai drum (klong) on its stand
+        s.r(3, 4, 16, 10, '#9c2b25');
+        s.r(3, 4, 16, 2, '#c9463a');
+        s.r(2, 4, 2, 10, '#e6d8bc');
+        s.r(18, 4, 2, 10, '#e6d8bc');
+        for (let x = 5; x < 18; x += 3) s.r(x, 6, 1, 8, R.gold[2]);
+        s.r(5, 14, 2, 6, R.teak[1]);
+        s.r(15, 14, 2, 6, R.teak[1]);
+      },
+      [11, 19, 9],
+    ),
+  ],
+  sanphra: [
+    22,
+    34,
+    kit(
+      22,
+      34,
+      (s) => {
+        // a spirit house on its post, with garlands
+        s.r(9, 18, 4, 16, '#e6d8bc');
+        s.r(3, 16, 16, 3, '#e6d8bc');
+        s.r(5, 7, 12, 9, R.gold[2]);
+        s.r(9, 10, 4, 6, '#7a2a1a');
+        gable(s, 11, 0, 8, 1, 8, R.roof);
+        s.r(10, 0, 2, 2, R.gold[3]);
+        s.r(4, 15, 3, 2, '#f6a8c0');
+        s.r(15, 15, 3, 2, '#fbf3e0');
+      },
+      [11, 33, 8],
+    ),
+  ],
+  stilthouse: [
+    52,
+    50,
+    kit(
+      52,
+      50,
+      (s) => {
+        // a wooden village house up on stilts, a ladder to the porch
+        for (const x of [7, 19, 32, 44]) s.r(x, 32, 3, 18, R.teak[0]);
+        planks(s, 4, 18, 44, 15, R.teak, true);
+        s.r(4, 32, 44, 2, R.teak[0]);
+        s.r(20, 21, 9, 11, R.teak[0]);
+        for (const wx of [8, 35]) {
+          s.r(wx, 22, 7, 6, '#2b1d14');
+          s.r(wx, 22, 7, 1, R.teak[3]);
+        }
+        gable(s, 26, 0, 20, 4, 27, THATCH);
+        // the ladder
+        for (let y = 34; y < 50; y += 3) s.r(23, y, 7, 1, R.teak[2]);
+        s.r(23, 33, 1, 17, R.teak[1]);
+        s.r(29, 33, 1, 17, R.teak[1]);
+      },
+      [26, 48, 24],
+    ),
+  ],
   // ---------- vehicles (side view, facing right) ----------
   ride_bike: [24, 16, kit(24, 16, (s) => {
     for (const x of [5, 19]) wheel(s, x, 11, 4, true);

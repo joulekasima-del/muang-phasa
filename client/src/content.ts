@@ -37,6 +37,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   thaigarden: { en: 'Thai Garden', th: 'สวนผักสวนครัว' },
   beach: { en: 'Coconut Beach', th: 'หาดมะพร้าว' },
   mountain: { en: 'Misty Mountain', th: 'ดอยหมอก' },
+  muaythai: { en: 'Muay Thai Village', th: 'หมู่บ้านมวยไทย' },
 };
 
 export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {
@@ -97,6 +98,9 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   mon: { en: 'Auntie Mon the gardener', th: 'ป้ามน คนสวน' },
   pong: { en: 'Ranger Pong', th: 'พี่ป้อง ผู้พิทักษ์ป่า' },
   ploy: { en: 'Ploy at reception', th: 'พลอย ประชาสัมพันธ์' },
+  kru: { en: 'Kru Chat, the Muay Thai coach', th: 'ครูชาติ ครูมวยไทย' },
+  nam: { en: 'Nong Nam, a young fighter', th: 'น้องน้ำ นักมวยรุ่นเยาว์' },
+  bua: { en: 'Yai Bua at the grill', th: 'ยายบัว ร้านปิ้งย่าง' },
   ...(Object.fromEntries(Object.values(VENDORS).map((v) => [v.id, v.name])) as Record<VendorId, Bi>),
 };
 

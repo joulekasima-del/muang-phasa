@@ -9,7 +9,7 @@ export const OUT_W = 72; // the outdoor town
 export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
 export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mountain) sit below the rooms
 
-export type RegionId = 'thaigarden' | 'beach' | 'mountain';
+export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
 export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | 'inn' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
@@ -78,6 +78,7 @@ const REGION_RECTS: Record<RegionId, { rx: number; ry: number; w: number; h: num
   thaigarden: { rx: 82, ry: 26, w: 40, h: 28 },
   beach: { rx: 128, ry: 26, w: 60, h: 34 },
   mountain: { rx: 194, ry: 26, w: 56, h: 36 },
+  muaythai: { rx: 256, ry: 26, w: 44, h: 32 },
 };
 /** The east gate, where the road to the beach and the mountain starts. */
 export const EAST_GATE = { x: 68 * 16 + 8, y: 19 * 16 };
@@ -89,7 +90,7 @@ for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_
     ...r,
     door: walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
     inside: arrive,
-    exit: { x: arrive.x, y: arrive.y + (walk || id === 'mountain' ? 18 : -18) },
+    exit: { x: arrive.x, y: arrive.y + (walk || id === 'mountain' || id === 'muaythai' ? 18 : -18) },
     house: '',
     mode: 'region',
     travel: walk ? 'walk' : 'drive',
@@ -179,7 +180,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -210,7 +211,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal' | 'buddy' | 'muay';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -591,6 +592,10 @@ export function buildWorld(): World {
     [39, 23],
   ].forEach(([x, y]) => lantern(x, y));
   sign('plaza', 37, 22);
+  // the Buddy Board: find someone who speaks the language you learn
+  decos.push({ key: 'buddyboard', x: 38 * TS, y: bottom(13) });
+  block(37, 13, 2, 1);
+  things.push({ id: 'plaza.buddy', x: 38 * TS, y: bottom(13) + 10, act: 'buddy', word: '' });
   // Nong Fah's stall (the shop): hats, accessories and pets for coins
   decos.push({ key: 'shopstall', x: 29 * TS, y: bottom(14) });
   block(27, 13, 4, 2);
@@ -922,6 +927,45 @@ export function buildWorld(): World {
     things.push({ id: 'photo.waterfall', x: cx(X(46)), y: bottom(Y(17)) + 6, act: 'photo', word: 'mountain.waterfall' });
     put('rangerhut', X(36), Y(r.h - 4), 3, 2);
     npcs.push({ id: 'pong', x: cx(X(33)), y: bottom(Y(r.h - 4)) - 2, ix: cx(X(33)), iy: bottom(Y(r.h - 3)), dir: 0, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, hat: 1 } });
+  }
+
+  // --- The Muay Thai Village (a drive from the east gate): the ring and the gym yard at the
+  // top, the village street, houses on stilts, Yai Bua's grill and tables for everyone
+  {
+    const r = R('muaythai');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    openRegion(r, TILE.GRASS, 'tree');
+    fill(X(19), Y(r.h - 6), 7, 4, TILE.PATH); // where you park
+    put('roadsign', X(17), Y(r.h - 5));
+    fill(X(21), Y(13), 3, r.h - 15, TILE.DIRT); // the village street, up to the gym
+    fill(X(3), Y(17), r.w - 6, 2, TILE.DIRT); // the cross street
+    fill(X(10), Y(3), 24, 11, TILE.SAND); // the gym yard
+    put('muayring', X(22), Y(10), 5, 3);
+    things.push({ id: 'muay.ring', x: cx(X(22)), y: bottom(Y(10)) + 10, act: 'muay', word: '' });
+    put('bagframe', X(14), Y(12), 3, 1);
+    put('gloverack', X(29), Y(11));
+    put('klong', X(31), Y(12));
+    npcs.push({ id: 'kru', x: cx(X(26)), y: bottom(Y(12)) - 2, ix: cx(X(26)), iy: bottom(Y(13)), dir: 0, look: { skin: 3, hair: 0, hairColor: 0, outfit: 7, style: 0, brows: 2, beard: 1 } });
+    npcs.push({ id: 'nam', x: cx(X(12)), y: bottom(Y(13)) - 2, ix: cx(X(12)), iy: bottom(Y(14)), dir: 0, look: { skin: 2, hair: 3, hairColor: 0, outfit: 4, style: 4 } });
+    // the village: houses on stilts, a spirit house, fruit trees
+    put('stilthouse', X(7), Y(25), 3, 2);
+    put('stilthouse', X(36), Y(25), 3, 2);
+    put('stilthouse', X(36), Y(14), 3, 2);
+    put('sanphra', X(30), Y(22));
+    for (const [tx, ty] of [
+      [4, 12],
+      [40, 7],
+      [14, 22],
+      [28, 28],
+      [5, 20],
+    ])
+      put(ty % 2 ? 'tree_banana' : 'tree_mango', X(tx), Y(ty));
+    // Yai Bua's grill, and tables where everyone sits and talks
+    put('nightstall_moo', X(10), Y(16), 3, 1);
+    npcs.push({ id: 'bua', x: cx(X(13)), y: bottom(Y(16)) - 2, ix: cx(X(13)), iy: bottom(Y(16)) + 6, dir: 0, look: { skin: 4, hair: 2, hairColor: 7, outfit: 5, style: 2, extra: 'apron', brows: 1 } });
+    roundTable('muaythai', 1, X(27), Y(20));
+    roundTable('muaythai', 2, X(15), Y(27));
   }
 
   const lights: World['lights'] = [];

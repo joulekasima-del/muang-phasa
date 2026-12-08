@@ -1,4 +1,5 @@
-// The road trip: you drive your vehicle out of the east gate to the beach or the mountain.
+// The road trip: you drive your vehicle out of the east gate to the beach, the mountain or
+// the Muay Thai village.
 // At each fork the road splits; the signs show words in the language you're learning.
 // Pick the road that matches where you're going. A wrong turn is a little silly, and
 // you try again. A solo game in itself (and the way to get there).
@@ -12,7 +13,8 @@ import { ROAD_PLACES } from './worddata';
 type Place = (typeof ROAD_PLACES)[string];
 const P = ROAD_PLACES;
 /** [the right way, the wrong way] at each fork. */
-const FORKS: Record<'beach' | 'mountain', [string, string][]> = {
+export type TripDest = 'beach' | 'mountain' | 'muaythai';
+const FORKS: Record<TripDest, [string, string][]> = {
   beach: [
     ['sea', 'mountain'],
     ['beach', 'rice'],
@@ -22,6 +24,11 @@ const FORKS: Record<'beach' | 'mountain', [string, string][]> = {
     ['mountain', 'sea'],
     ['forest', 'market'],
     ['waterfall', 'rice'],
+  ],
+  muaythai: [
+    ['village', 'sea'],
+    ['rice', 'mountain'],
+    ['boxing', 'temple'],
   ],
 };
 
@@ -34,7 +41,7 @@ const rect = (c: C, x: number, y: number, w: number, h: number, col: string) => 
 };
 const wrap = (v: number, m: number) => ((v % m) + m) % m;
 
-export function runRoadTrip(dest: 'beach' | 'mountain', ride: number, learnTh: boolean, native: 'th' | 'en'): Promise<number> {
+export function runRoadTrip(dest: TripDest, ride: number, learnTh: boolean, native: 'th' | 'en'): Promise<number> {
   return new Promise((resolve) => {
     const root = document.createElement('div');
     root.id = 'roadtrip';
@@ -101,7 +108,7 @@ export function runRoadTrip(dest: 'beach' | 'mountain', ride: number, learnTh: b
     };
     raf = requestAnimationFrame(draw);
 
-    const target = dest === 'beach' ? { en: 'the beach', th: 'ทะเล' } : { en: 'the mountain', th: 'ภูเขา' };
+    const target = dest === 'beach' ? { en: 'the beach', th: 'ทะเล' } : dest === 'muaythai' ? { en: 'the Muay Thai village', th: 'หมู่บ้านมวยไทย' } : { en: 'the mountain', th: 'ภูเขา' };
     const word = (p: Place) => (learnTh ? `<span class="th-line">${thaiPair(p.th, p.rom)}</span>` : `<span lang="en">${esc(p.en)}</span>`);
     const sayP = (p: Place) => speak(learnTh ? p.th : p.en, learnTh ? 'th' : 'en');
     let wrongs = 0;

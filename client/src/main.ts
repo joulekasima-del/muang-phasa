@@ -12,9 +12,11 @@ import { Net } from './net';
 import { Voice } from './voice';
 import { Sound } from './sound';
 import { watchThaiSpacing } from './thai';
+import { installKeys } from './keys';
 
 async function start() {
   watchThaiSpacing(); // Thai text always gets room for its stacked marks
+  installKeys(); // arrows + Enter for choices and windows
   // Wait (briefly) for the Thai-friendly font so names render nicely.
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
 
@@ -55,6 +57,7 @@ async function start() {
     plays: new Map(),
     safety: loadSafety(),
     player: () => undefined,
+    players: () => [],
     mapInfo: () => null,
     travel: () => {},
     isNight: () => false,

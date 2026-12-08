@@ -3,7 +3,7 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
-import type { ChessState, CineState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
+import type { BudData, ChessState, CineState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
 import { ckNew, ckApply, ckMoves, bgNew, bgCall, bgMark, BOT_GAMES, type BingoView, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
 export interface Env {
@@ -399,6 +399,36 @@ export class World implements DurableObject {
         a.lvl = lvl;
         ws.serializeAttachment(a);
         this.broadcast({ t: 'lvl', id: a.id, lvl }, a.id);
+        return;
+      }
+      case 'buddy': {
+        // the Buddy Lantern: on (with a stage and up to 3 topics) or off
+        const now = Date.now();
+        if (now - (this.lastEmote.get('buddy:' + a.id) ?? 0) < 800) return;
+        this.lastEmote.set('buddy:' + a.id, now);
+        const b = m.buddy;
+        a.buddy = b && typeof b === 'object' ? { stage: int(b.stage, 1, 8), topics: (Array.isArray(b.topics) ? b.topics : []).slice(0, 3).map((x) => int(x, 0, 15)) } : null;
+        ws.serializeAttachment(a);
+        this.broadcast({ t: 'buddy', id: a.id, buddy: a.buddy }, a.id);
+        return;
+      }
+      case 'bud': {
+        // a buddy message (wave, high five, mission step) relayed to one player
+        const d = m.data as BudData;
+        if (!d || !['wave', 'hi5', 'plan', 'play', 'got', 'bye'].includes(d.k)) return;
+        // waves and high fives are rate limited each on their own; mission steps get a looser limit
+        const now = Date.now();
+        const key = `bud:${d.k === 'wave' || d.k === 'hi5' ? d.k : 'step'}:${a.id}`;
+        if (now - (this.lastEmote.get(key) ?? 0) < (d.k === 'wave' ? 2000 : d.k === 'hi5' ? 400 : 100)) return;
+        this.lastEmote.set(key, now);
+        const data: BudData =
+          d.k === 'play' || d.k === 'got'
+            ? { k: d.k, i: int(d.i, 0, 20) }
+            : d.k === 'plan'
+              ? { k: 'plan', w: (Array.isArray(d.w) ? d.w : []).slice(0, 8).map((x) => String(x).slice(0, 40)) }
+              : { k: d.k };
+        const target = this.players().find((p) => p.a.id === m.to);
+        if (target && target.a.id !== a.id) this.send(target.ws, { t: 'bud', from: a.id, name: a.name, data });
         return;
       }
       case 'emote': {

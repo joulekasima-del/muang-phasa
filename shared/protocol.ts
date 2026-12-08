@@ -44,6 +44,14 @@ export interface PlayerInfo {
   muted: boolean;
   voice: boolean; // has turned voice on
   lvl?: number; // game level (XP), shown on the name tag
+  /** Looking for a language buddy (the Buddy Lantern): their story stage and the topics they like. */
+  buddy?: Buddy | null;
+}
+
+/** A player's Buddy Lantern: on while they look for someone who speaks the language they learn. */
+export interface Buddy {
+  stage: number; // 1-8, how far they are (picks the buddy mission)
+  topics: number[]; // indexes into BUDDY_TOPICS (client), at most 3
 }
 
 /** One chess game, stored per chess table on the server. */
@@ -70,6 +78,8 @@ export type ClientMsg =
   | { t: 'table'; data: unknown } // table event (conversation card, timer), relayed to the same table
   | ({ t: 'chess'; table: string } & ChessAction)
   | { t: 'emote'; e: number }
+  | { t: 'buddy'; buddy: Buddy | null } // light or put out my Buddy Lantern
+  | { t: 'bud'; to: string; data: BudData } // a buddy message to one player (wave, high five, mission)
   | { t: 'lvl'; lvl: number } // my level went up
   | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'thanks'; to: string } // thank someone after a conversation
@@ -157,6 +167,15 @@ export type StudyAction =
   | { action: 'remove' | 'book' | 'unbook'; id: string }
   | { action: 'board'; room: StudyRoomId; text: string };
 
+/** What buddies send each other. The server only relays it. */
+export type BudData =
+  | { k: 'wave' } // "let's meet at the Buddy Board"
+  | { k: 'hi5' } // a high five (both within 3 seconds starts a mission)
+  | { k: 'plan'; w: string[] } // the mission's words (word ids), sent by whoever leads
+  | { k: 'play'; i: number } // play word i aloud on the learner's side
+  | { k: 'got'; i: number } // the learner got word i (next round)
+  | { k: 'bye' }; // left the mission
+
 export type ServerMsg =
   | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; cine?: CineState; now?: number }
   | { t: 'add'; p: PlayerInfo }
@@ -170,6 +189,8 @@ export type ServerMsg =
   | { t: 'table'; from: string; data: unknown }
   | { t: 'chess'; table: string; s: ChessState }
   | { t: 'emote'; id: string; e: number }
+  | { t: 'buddy'; id: string; buddy: Buddy | null }
+  | { t: 'bud'; from: string; name: string; data: BudData }
   | { t: 'lvl'; id: string; lvl: number }
   | { t: 'look'; id: string; look: Look }
   | { t: 'thanks'; from: string; name: string }

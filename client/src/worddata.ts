@@ -19,7 +19,7 @@ export interface Word {
 }
 
 /** The districts in the order they open (the dock and the plaza are open from the start). */
-export const DISTRICTS: ZoneId[] = ['study', 'gateway', 'plaza', 'market', 'garden', 'thaigarden', 'beach', 'mountain', 'tea', 'houses', 'chess', 'ramen', 'canal'];
+export const DISTRICTS: ZoneId[] = ['study', 'gateway', 'plaza', 'market', 'garden', 'thaigarden', 'beach', 'mountain', 'muaythai', 'tea', 'houses', 'chess', 'ramen', 'canal'];
 
 /** Rooms and halls belong to the district their door is in. */
 export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
@@ -171,6 +171,21 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
     w('mountain', 'forest', 'ป่า', 'bpàa', 'forest', '🌲', { on: 'tree' }),
     w('mountain', 'view', 'วิว', 'wiw', 'view', '🔭', { on: 'binoculars' }),
   ],
+  muaythai: [
+    w('muaythai', 'muaythai', 'มวยไทย', 'muay thai', 'Thai boxing', '🥊', { on: 'muayring' }),
+    w('muaythai', 'bag', 'กระสอบทราย', 'grà-sòrp saai', 'punching bag', '🎯', { on: 'bagframe' }),
+    w('muaythai', 'gloves', 'นวม', 'nuam', 'boxing gloves', '🥊', { on: 'gloverack' }),
+    w('muaythai', 'drum', 'กลอง', 'glorng', 'drum', '🥁', { on: 'klong' }),
+    w('muaythai', 'spirithouse', 'ศาลพระภูมิ', 'sǎan prá-puum', 'spirit house', '🏯', { on: 'sanphra' }),
+    w('muaythai', 'village', 'หมู่บ้าน', 'mùu-bâan', 'village', '🏘️', { on: 'stilthouse' }),
+    // learned in Kru Chat's lesson (no ✨ of their own; see MOVES in muay.ts)
+    w('muaythai', 'punch', 'หมัด', 'màt', 'punch', '👊', {}),
+    w('muaythai', 'kick', 'เตะ', 'dtè', 'kick', '🦵', {}),
+    w('muaythai', 'knee', 'เข่า', 'kào', 'knee', '🦿', {}),
+    w('muaythai', 'elbow', 'ศอก', 'sòrk', 'elbow', '💪', {}),
+    w('muaythai', 'teep', 'ถีบ', 'tìip', 'push kick', '🦶', {}),
+    w('muaythai', 'guard', 'ตั้งการ์ด', 'dtâng gàat', 'guard up', '🛡️', {}),
+  ],
   study: [
     w('study', 'school', 'โรงเรียน', 'rohng-rian', 'school', '🏫', { on: 'studycenter' }),
     w('study', 'teacher', 'ครู', 'kruu', 'teacher', '🧑‍🏫', { npc: 'ploy' }),
@@ -192,6 +207,8 @@ export const ROAD_PLACES: Record<string, { th: string; rom: string; en: string; 
   market: { th: 'ตลาด', rom: 'dtà-làat', en: 'market', icon: '🛍️' },
   waterfall: { th: 'น้ำตก', rom: 'náam-dtòk', en: 'waterfall', icon: '💦' },
   temple: { th: 'วัด', rom: 'wát', en: 'temple', icon: '🛕' },
+  village: { th: 'หมู่บ้าน', rom: 'mùu-bâan', en: 'village', icon: '🏘️' },
+  boxing: { th: 'มวยไทย', rom: 'muay thai', en: 'Thai boxing', icon: '🥊' },
 };
 
 /** What the solo-game hosts say (solo.ts). Auntie Mon speaks in a woman's voice, Ranger Pong a man's. */

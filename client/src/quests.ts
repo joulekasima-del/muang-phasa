@@ -3,6 +3,8 @@
 import { bus } from './app';
 import { loadQuests, saveQuests, type QuestState } from './storage';
 import { earn, type Reason } from './rewards';
+import { isOpen } from './words';
+import type { ZoneId } from './map';
 
 /** Actions that also earn a small reward each time (not only when the quest is done). */
 const EACH: Partial<Record<string, Reason>> = { speak: 'speak', listen: 'listen', save: 'save', review: 'review', sign: 'sign', npc: 'npc', boardgame: 'game', chess: 'game' };
@@ -22,6 +24,24 @@ export const QUESTS = [
   { id: 'sign', need: 2, en: 'Read 2 signs around town', th: 'อ่านป้าย 2 ป้ายในเมือง' },
 ] as const;
 export type QuestId = (typeof QUESTS)[number]['id'];
+
+/** Where each quest happens (null = anywhere). */
+export const QUEST_PLACE: Record<string, ZoneId | null> = {
+  words: null,
+  speak: null,
+  sit: null,
+  review: null,
+  sign: null,
+  shop: 'plaza',
+  nightmarket: 'market',
+  visit_tea: 'tea',
+  npc: 'tea',
+  chess: 'chess',
+  boardgame: 'chess',
+  room: 'houses',
+};
+/** Today's quests you can do now: only in places that are open. */
+export const openQuests = () => QUESTS.filter((q) => isOpen(QUEST_PLACE[q.id] ?? null));
 
 const today = () => new Date().toISOString().slice(0, 10);
 

@@ -20,6 +20,8 @@ interface State {
   open?: ZoneId[];
   /** Districts whose arrival scene was shown. */
   met?: ZoneId[];
+  /** The places outside the story (LATER) are open: you finished the story. */
+  later?: boolean;
 }
 function load(): State {
   try {
@@ -44,15 +46,44 @@ export function startTour() {
   st = { got: st.got, open: ['study', 'gateway', 'plaza'], met: [] }; // the Study Center is open from day one
   save();
 }
-export const touring = () => !!st.open && st.open.length < DISTRICTS.length;
+/** Places that aren't part of the story: hidden in mist until you finish the story, then they
+ *  open as a reward (Fun Lane, the Board Game Sala, the ramen corner and the Study Center). */
+export const LATER_PLACES: ZoneId[] = ['houses', 'chess', 'ramen', 'study'];
+/** Switched off for now (empty): the town redesign removes these places from the world
+ *  instead of hiding them in mist. Set to LATER_PLACES to turn the mist back on. */
+export const LATER: ZoneId[] = [];
+/** The places the story and the word tour open, in order. */
+const TOUR = DISTRICTS.filter((d) => !LATER.includes(d));
+// A place added to the tour later (the Muay Thai village) opens straight away for players
+// who already opened a place after it, so nobody is stuck behind it.
+if (st.open) {
+  const open = st.open;
+  const last = Math.max(...open.map((d) => TOUR.indexOf(d)));
+  const missed = TOUR.slice(0, last).filter((d) => !open.includes(d));
+  if (missed.length) {
+    open.push(...missed);
+    save();
+  }
+}
+export const laterOpen = () => !!st.later;
+/** Opens the LATER places (once the story is finished). Returns true the first time. */
+export function unlockLater() {
+  if (st.later) return false;
+  st.later = true;
+  save();
+  bus.emit('laterOpen');
+  return true;
+}
+export const touring = () => !!st.open && TOUR.some((d) => !st.open!.includes(d));
 export const districtOf = (z: ZoneId | null) => (z ? (DISTRICT_OF[z] ?? z) : null);
 export function isOpen(z: ZoneId | null) {
   const d = districtOf(z);
+  if (d && LATER.includes(d)) return !!st.later;
   return !d || !st.open || !DISTRICTS.includes(d) || st.open.includes(d);
 }
-export const openDistricts = () => st.open ?? DISTRICTS;
-export const newestDistrict = () => (st.open ? st.open[st.open.length - 1] : null);
-export const nextDistrict = () => (st.open ? (DISTRICTS.find((d) => !st.open!.includes(d)) ?? null) : null);
+export const openDistricts = () => (st.open ?? DISTRICTS).filter((d) => isOpen(d));
+export const newestDistrict = () => (st.open ? ([...st.open].reverse().find((d) => !LATER.includes(d)) ?? null) : null);
+export const nextDistrict = () => (st.open ? (TOUR.find((d) => !st.open!.includes(d)) ?? null) : null);
 
 export const hasWord = (id: string) => st.got.includes(id);
 export const wordCount = () => st.got.length;
