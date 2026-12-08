@@ -3467,6 +3467,104 @@ body.camera-flash::after {
   opacity: 0.75;
 }
 
+/* ---------- The main story: story scenes over the game, and the Traveller's Map ---------- */
+.story-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(24, 16, 8, 0.25);
+}
+.story-scene.with-pic {
+  background: #1e140c;
+}
+.story-scene .arr-stage {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.tm h3 .sub {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.tm-frame {
+  position: relative;
+  margin: 8px auto 0;
+  max-width: 100%;
+  border: 4px solid #6e4a24;
+  outline: 2px solid #2b1d14;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 rgba(58, 38, 24, 0.35), inset 0 0 40px rgba(110, 74, 36, 0.35);
+  background: #ecdcb4;
+}
+.tm-canvas {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.tm-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #4a2a12;
+  background: rgba(243, 226, 188, 0.85);
+  border: 1px solid rgba(110, 74, 36, 0.6);
+  border-radius: 8px;
+  padding: 2px 8px;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.tm-label b {
+  display: block;
+  font-size: 13px;
+}
+.tm-label small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.tm-label.style-hidden {
+  opacity: 0;
+}
+.tm-compass {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #6e4a24;
+  color: #6e4a24;
+  font-weight: 700;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(243, 226, 188, 0.9);
+}
+.tm-note {
+  margin: 10px auto 4px;
+  max-width: 520px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.tm-chapters {
+  list-style: none;
+  margin: 6px auto 0;
+  padding: 0;
+  max-width: 520px;
+  display: grid;
+  gap: 4px;
+}
+.tm-chapters li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(110, 74, 36, 0.08);
+}
+.tm-chapters li.done {
+  background: rgba(106, 168, 79, 0.16);
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

@@ -83,7 +83,7 @@ function places(info: MapInfo): Place[] {
 }
 
 /** Draws the town (ground + buildings + trees) once; `s` = pixels per tile. */
-function drawStatic(info: MapInfo, s: number, dpr: number) {
+export function drawStatic(info: MapInfo, s: number, dpr: number) {
   const cv = document.createElement('canvas');
   cv.width = OUT_W * s * dpr;
   cv.height = MAP_H * s * dpr;

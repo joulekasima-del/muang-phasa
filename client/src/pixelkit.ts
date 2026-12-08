@@ -1489,3 +1489,30 @@ export function frangipani() {
   }
   return s.outline();
 }
+
+/** A memory: the island as the first travellers found it, in the mist, with one great
+ *  tree (the Spirit Tree) and nothing built yet (320 x 180). */
+export function memoryPicture() {
+  const s = new Pix(320, 180);
+  drawSky(s.c, 320, 180, [70, 34]);
+  karst(s, 112, '#bcd4cd', 71, [
+    [40, 30, 16],
+    [118, 20, 12],
+    [256, 34, 18],
+    [304, 22, 10],
+  ]);
+  for (let y = 112; y < 180; y++)
+    for (let x = 0; x < 320; x++) {
+      const v = hash(x, y, 72);
+      s.p(x, y, y === 112 ? THAI_GREEN.edge : v < 0.04 ? THAI_GREEN.blade : v > 0.985 ? THAI_GREEN.tip : noise(x, y, 18, 73) > 0.6 ? THAI_GREEN.soft : THAI_GREEN.base);
+    }
+  // the great tree, twice the size of a town tree
+  s.c.drawImage(mangoTree(false, 74), 0, 0, 48, 56, 200, 34, 96, 112);
+  for (const [x, y] of [
+    [40, 150],
+    [92, 164],
+    [292, 160],
+  ])
+    s.c.drawImage(bush(75 + x), x, y);
+  return s.cv;
+}

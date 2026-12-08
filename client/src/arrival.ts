@@ -15,9 +15,10 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
+import { LOOKS } from './chapterdata';
 import { startTour } from './words';
 import { grant } from './rewards';
 
@@ -58,6 +59,7 @@ type Art = {
   clouds: HTMLCanvasElement[];
   world: HTMLCanvasElement;
   house: HTMLCanvasElement;
+  memory: HTMLCanvasElement;
   counter: HTMLCanvasElement;
   ladder: HTMLCanvasElement;
   kite: HTMLCanvasElement;
@@ -80,6 +82,7 @@ function getArt(): Art {
     clouds: [cloud(1), cloud(2), cloud(3)],
     world: worldPicture(),
     house: house(),
+    memory: memoryPicture(),
     counter: stallCounter(),
     ladder: ladder(),
     kite: kite(),
@@ -108,6 +111,7 @@ function initFaces() {
   img.onload = () => bc.drawImage(img, 0, 0, 64, 64);
   img.src = birdDataUrl(1);
   for (const n of ['Khun Thong', 'ขุนทอง', 'Khun Thong · ขุนทอง']) faces.set(n, bird);
+  for (const [k, look] of Object.entries(LOOKS)) faces.set(k, portrait(charCanvas(look!, 0, 0)));
 }
 
 class Stage {
@@ -152,6 +156,40 @@ class Stage {
   }
   private bird(x: number, y: number, t: number) {
     if (birdImg.complete) this.c.drawImage(birdImg, Math.round(x), Math.round(y + Math.sin(t / 220) * 2), 16, 16);
+  }
+  /** A memory: the Captain and Ada meet under the great tree, in a warm, misty light. */
+  private memory1(t: number) {
+    const c = this.c;
+    const a = getArt();
+    c.drawImage(a.memory, 0, 0);
+    const ferry = a.ferry[Math.floor(Math.max(0, t) / 90) % 2];
+    c.drawImage(ferry, 12, Math.round(46 + Math.sin(t / 900) * 2));
+    // the two of them, drawn twice the size: close to the camera
+    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
+    big(LOOKS.captain!, 0, 128, 100);
+    big(LOOKS.ada!, 1, 166, 100);
+    // Ada's map, and the young Khun Thong on the Captain's shoulder
+    c.fillStyle = R.cream[3];
+    c.fillRect(166, 126, 10, 8);
+    c.fillStyle = R.leaf[2];
+    c.fillRect(169, 128, 4, 3);
+    c.fillStyle = R.teak[1];
+    c.fillRect(170, 131, 2, 2);
+    this.bird(150, 94, t);
+    // mist drifting across, a warm memory tint, and soft dark corners
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = 'rgba(255,255,255,0.22)';
+      const x = Math.round(wrap(i * 120 + t / (40 + i * 10), 460) - 140);
+      c.fillRect(x, 70 + i * 22, 140, 6);
+      c.fillRect(x + 20, 76 + i * 22, 90, 4);
+    }
+    c.fillStyle = 'rgba(255,214,160,0.16)';
+    c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 200);
+    g.addColorStop(0, 'rgba(40,24,10,0)');
+    g.addColorStop(1, 'rgba(40,24,10,0.55)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
   }
   /** Sanuk Lands seen from the Sky Ferry: everyone busy with their day. */
   private world(t: number, since: number, ferry: HTMLCanvasElement) {
@@ -317,6 +355,8 @@ class Stage {
       c.scale(-1, 1);
       c.drawImage(a.leaf, 0, 0, 36, 46, -334, 104, 72, 92);
       c.restore();
+    } else if (this.scene === 'memory1') {
+      this.memory1(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
     } else if (this.scene === 'hall') {
@@ -469,6 +509,43 @@ function drawPhoto(panel: HTMLElement, look: Look) {
   c.fillStyle = '#cfe8f5';
   c.fillRect(0, 0, cv.width, cv.height);
   c.drawImage(charCanvas(look, 0, 0), 0, 4, 64, 96);
+}
+
+// ---------- story scenes in the game (chapters) ----------
+
+export interface SceneLine {
+  /** The name tag. */
+  who: string;
+  /** A key into the faces (a LOOKS speaker, or a name tag). */
+  face?: string;
+  html: string;
+  sub?: string;
+  listen?: () => void;
+}
+
+/** Plays lines in the typed story box over the game, with an optional full picture
+ *  (a Stage scene such as a memory). Resolves after the last line is tapped. */
+export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene): Promise<void> {
+  const root = document.createElement('div');
+  root.className = `story-scene${scene ? ' with-pic' : ''}`;
+  root.innerHTML = `${scene ? '<div class="arr-stage"></div>' : ''}<div class="arr-box"></div>`;
+  document.body.appendChild(root);
+  let stage: Stage | null = null;
+  if (scene) {
+    stage = new Stage(root.querySelector('.arr-stage')!);
+    stage.go(scene);
+  }
+  blip = () => sound.blip();
+  initFaces();
+  const box = root.querySelector<HTMLElement>('.arr-box')!;
+  const ui = { root, stage: stage!, box, panel: box, native: 'en' } as Ui;
+  for (const l of lines) {
+    const face = l.face ? faces.get(l.face) : undefined;
+    if (face) faces.set(l.who, face);
+    await say(ui, l.who, l.html, l.sub ?? '', l.listen);
+  }
+  stage?.stop();
+  root.remove();
 }
 
 // ---------- the flow ----------

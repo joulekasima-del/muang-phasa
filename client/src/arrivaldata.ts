@@ -4,7 +4,7 @@ import type { Lang, Look } from '../../shared/protocol';
 import type { VoiceG } from './audiokey';
 
 export type Bi = { en: string; th: string };
-export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk';
+export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk' | 'memory1';
 
 export const FERRY: { scene: Scene; line: Bi }[] = [
   {

@@ -5,6 +5,7 @@ import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { storyNow } from './story';
+import { chapterNow } from './chapters';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
 import { isRegion, EAST_GATE, type Thing } from './map';
@@ -243,6 +244,7 @@ export class WorldScene extends Phaser.Scene {
   private npcSprites: { npc: Npc; sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text }[] = [];
   private readonly isNight = false; // day only for now
   private pierMark!: Phaser.GameObjects.Text;
+  private treeMark?: Phaser.GameObjects.Text;
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
   private storyTimer = 0;
@@ -339,6 +341,12 @@ export class WorldScene extends Phaser.Scene {
     // ✨ at the canal pier when the Loy Krathong story is ready to finish
     // the story spot is marked on the map only, not with a sparkle in the world
     this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false).setAlpha(0);
+    // ❗ over the Spirit Tree's sign when the main story sends you there
+    const treeSign = this.world.signs.find((x) => x.id === 'plaza');
+    if (treeSign) {
+      this.treeMark = this.add.text(treeSign.x, treeSign.y - 22, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
+      this.tweens.add({ targets: this.treeMark, y: treeSign.y - 25, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
     this.setupWords();
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
@@ -614,6 +622,13 @@ export class WorldScene extends Phaser.Scene {
 
   private findTarget(): Target | null {
     const { x, y } = this.me.info;
+    // The main story's Spirit Tree step comes first, at the tree or at its sign
+    // (the sign also has a word to find, which would otherwise win)
+    if (chapterNow()?.step.at === 'tree') {
+      const sign = this.world.signs.find((s) => s.id === 'plaza');
+      const tree = this.world.decos.find((d) => d.key === 'spirit');
+      if (sign && (Math.hypot(sign.x - x, sign.y - y) < 30 || (tree && Math.hypot(tree.x - x, tree.y - y) < 48))) return { kind: 'sign', sign, x: sign.x, y: sign.y };
+    }
     let best: Target | null = null;
     let bestD = Infinity;
     const consider = (t: Target, range: number) => {
@@ -679,8 +694,10 @@ export class WorldScene extends Phaser.Scene {
       this.storyTimer = 30;
       const s = storyNow(this.isNight);
       const who = s?.ready ? s.step.at : null;
-      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who ? '❗' : '💬');
+      const ch = chapterNow()?.step.at ?? null; // the main story comes first
+      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who || n.npc.id === ch ? '❗' : '💬');
       this.pierMark.setVisible(who === 'pier');
+      this.treeMark?.setVisible(ch === 'tree');
     }
     // a lost traveller now and then (outdoors only)
     if (!this.visitor && now > this.visitorAt && !this.area) this.spawnVisitor();
