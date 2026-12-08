@@ -13,7 +13,7 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'you';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'sanuk' | 'you';
 export interface Said {
   who: Speaker;
   en: string;
@@ -26,7 +26,7 @@ export interface ChapterStep {
   word: Word;
   /** What to do next (shown in the tracker after this step). */
   next: Bi | null;
-  /** The step opens the day after the one before (a reason to come back). */
+  /** The step happens the next Sanuk Lands morning (the story jumps there). */
   nextDay?: boolean;
   /** You choose one of these lines (e.g. what to write); `after` is said once you have. */
   choices?: Bi[];
@@ -52,7 +52,7 @@ export const WHO: Record<Speaker, Bi> = {
   thong: { en: 'Khun Thong', th: 'ขุนทอง' },
   fah: { en: 'Nong Fah', th: 'น้องฟ้า' },
   captain: { en: 'Captain Kaew', th: 'กัปตันแก้ว' },
-  ada: { en: 'Ada Finch', th: 'เอด้า ฟินช์' },
+  ada: { en: 'Ada Marlowe', th: 'เอด้า มาร์โลว์' },
   memory: { en: 'A memory', th: 'ความทรงจำ' },
   daeng: VENDORS.daeng.name,
   pim: VENDORS.pim.name,
@@ -63,6 +63,7 @@ export const WHO: Record<Speaker, Bi> = {
   mon: { en: 'Auntie Mon', th: 'ป้ามน' },
   jaeng: VENDORS.jaeng.name,
   pong: { en: 'Ranger Pong', th: 'พี่ป้อง' },
+  sanuk: { en: 'Sanuk Lands', th: 'สนุกแลนด์' },
   you: { en: 'You', th: 'คุณ' },
 };
 
@@ -229,10 +230,10 @@ export const CHAPTERS: Chapter[] = [
         at: 'som',
         lines: [
           { who: 'som', en: 'Dark soil, near the water… and with a friend. That’s you!', th: 'ดินดำ ใกล้น้ำ… แล้วก็กับเพื่อน นั่นก็คือคุณไง!' },
-          { who: 'som', en: 'Press them in gently. Now a little water from the pond. There. Come back tomorrow, and we’ll see.', th: 'กดลงไปเบาๆ แล้วรดน้ำจากสระนิดหน่อย เรียบร้อย พรุ่งนี้กลับมาดูกันนะ' },
+          { who: 'som', en: 'Press them in gently. Now a little water from the pond. There. Let them sleep tonight, and come and see me in the morning.', th: 'กดลงไปเบาๆ แล้วรดน้ำจากสระนิดหน่อย เรียบร้อย ปล่อยให้มันนอนสักคืน แล้วพรุ่งนี้เช้ามาหาลุงนะ' },
         ],
         word: { th: 'ปลูก', rom: 'bplùuk', en: 'to plant' },
-        next: { en: 'Tomorrow: see if the seeds have sprouted (Uncle Som)', th: 'พรุ่งนี้: มาดูว่าเมล็ดงอกหรือยัง (ลุงส้ม)' },
+        next: { en: 'Talk to Uncle Som the next morning: have the seeds sprouted?', th: 'คุยกับลุงส้มในเช้าวันรุ่งขึ้น: เมล็ดงอกหรือยัง' },
       },
       {
         at: 'som',

@@ -1041,7 +1041,7 @@ function sceneLine(l: Said): SceneLine {
   const other = thFirst ? esc(l.en) : `<span class="arr-th" lang="th">${esc(l.th)}</span>`;
   return {
     who: l.who === 'thong' ? 'Khun Thong · ขุนทอง' : `${name.en} · ${name.th}`,
-    face: l.who === 'thong' || l.who === 'memory' ? undefined : l.who,
+    face: l.who === 'thong' || l.who === 'memory' || l.who === 'sanuk' ? undefined : l.who,
     html: `${main}<br/>${other}`,
     listen: () => speak(app.learning === 'th' ? l.th : l.en, app.learning, SPEAKER_VOICE[l.who] ?? 'f'),
   };
@@ -1055,6 +1055,8 @@ async function playChapterStep() {
   app.modalOpen = true;
   app.joy.x = app.joy.y = 0;
   const lines = now.step.lines.map(sceneLine);
+  // the next morning in Sanuk Lands: the story jumps there, so you can carry on now
+  if (now.step.nextDay) lines.unshift(sceneLine({ who: 'sanuk', en: '☀️ The next morning in Sanuk Lands…', th: '☀️ เช้าวันรุ่งขึ้นที่สนุกแลนด์…' }));
   const choices = now.step.choices;
   if (choices) {
     // the last line asks; you answer with one of the choices (both languages on each)

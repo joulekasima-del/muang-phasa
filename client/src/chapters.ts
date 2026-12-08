@@ -49,7 +49,8 @@ export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: numb
   const chapter = CHAPTERS[st.ch];
   if (!chapter || (chapter.opens && !isOpen(chapter.opens))) return null;
   const step = chapter.steps[st.step];
-  const ready = !step.nextDay || st.day !== today();
+  // a nextDay step happens on the next Sanuk Lands morning: the story jumps there, no real waiting
+  const ready = true;
   return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1, ready };
 }
 

@@ -10,7 +10,7 @@ arrival), in both languages, with the karaoke line first for Thai learners.
 Sanuk Lands floats above the clouds. Long ago two friends found it on the first Sky Ferry:
 
 - **Captain Kaew · กัปตันแก้ว**, a Thai boat captain who could steer through any storm.
-- **Ada Finch**, a mapmaker from far away who drew everything she saw.
+- **Ada Marlowe**, a mapmaker from far away who drew everything she saw.
 
 They had no language in common. So they drew the map **together**, and every place got
 two names: one in Thai, one in English, each learned from the other. The map was magic:
@@ -188,7 +188,7 @@ like now.
 
 ## Open questions
 
-- Are the names **Captain Kaew** and **Ada Finch** right, or would you like others?
-- Should some steps wait until the next day (as Loy Krathong does now), or should each
-  chapter be playable in one sitting?
+- Names: **Captain Kaew** and **Ada Marlowe** (renamed from Ada Finch, which another game already uses).
+- Next-day steps: decided. A `nextDay` step happens on the next Sanuk Lands morning; the
+  story jumps there ("☀️ The next morning…"), so every chapter can be played in one sitting.
 - Should story lines have recorded voices (the voice studio), or only text and blips at first?
