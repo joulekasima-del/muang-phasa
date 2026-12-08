@@ -49,9 +49,9 @@ export function startTour() {
 /** Places that aren't part of the story: hidden in mist until you finish the story, then they
  *  open as a reward (Fun Lane, the Board Game Sala, the ramen corner and the Study Center). */
 export const LATER_PLACES: ZoneId[] = ['houses', 'chess', 'ramen', 'study'];
-/** Switched off for now (empty): the town redesign removes these places from the world
- *  instead of hiding them in mist. Set to LATER_PLACES to turn the mist back on. */
-export const LATER: ZoneId[] = [];
+/** The hangout places are out of the world for now (map.ts SHOW_HANGOUTS), so the word
+ *  tour skips them and their daily quests are hidden. */
+export const LATER: ZoneId[] = LATER_PLACES;
 /** The places the story and the word tour open, in order. */
 const TOUR = DISTRICTS.filter((d) => !LATER.includes(d));
 // A place added to the tour later (the Muay Thai village) opens straight away for players

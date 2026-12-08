@@ -180,3 +180,21 @@ Built last, since it touches money.
 | 3 | Thai Garden, road with vehicles, Mountain, Beach, solo mini-games | Fun alone |
 | 4 | Karaoke Hall | Fun together |
 | 5 | Study Center: rooms and class board first, then sign-in and payments | Money, needs your business details |
+
+## The story town (December 2026)
+
+The town is now built around the story, and drawn as natural ground (`client/src/ground.ts`):
+paths and plazas curve, ponds are round, the river has sandy shores and banks. Add
+`?ground=tiles` to the address to see the old square tiles.
+
+- **Kept where they were:** Sky Ferry Dock, Lantern Inn, Spirit Tree Plaza (Buddy Board),
+  Market Street, Lotus Temple Garden, Afternoon Tea Sala.
+- **New:** Ada's Map House at the top of the north street (opens the Story Portal),
+  Festival Field over the bridge in the west (the finale's stage), and the Captain's
+  Boathouse on the river in the south-east (Chapter 6's krathong workshop).
+- **Nature:** the canal is a winding river along the south; a stream runs from the
+  north-west forest into it, and Market Street crosses it on a fenced wooden bridge. The
+  forest edge is a few trees deep in places instead of one straight row.
+- **Out of the world for now:** Fun Lane (Karaoke, Lounge, Arcade, Cinema), the Board Game
+  Sala, the ramen corner and the Study Center. All their code is kept: set `SHOW_HANGOUTS`
+  in `client/src/map.ts` to bring them back (they will return as a hangout street).

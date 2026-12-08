@@ -28,7 +28,7 @@ export const TILE = {
 const TILE_COUNT = 18;
 
 import { TOWN_SPRITES } from './townart';
-import { innBed, wardrobe, storageChest, storyPortal, buddyBoard, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
+import { innBed, wardrobe, storageChest, storyPortal, buddyBoard, mapHouse, boathouse, festivalStage, woodFence, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
 
 type C = CanvasRenderingContext2D;
@@ -1432,6 +1432,10 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
   innchest: [22, 18, (c) => c.drawImage(storageChest(), 0, 0)],
   storyportal: [32, 46, (c) => c.drawImage(storyPortal(), 0, 0)],
   buddyboard: [34, 34, (c) => c.drawImage(buddyBoard(), 0, 0)],
+  maphouse: [96, 92, (c) => c.drawImage(mapHouse(), 0, 0)],
+  boathouse: [104, 76, (c) => c.drawImage(boathouse(), 0, 0)],
+  festivalstage: [88, 58, (c) => c.drawImage(festivalStage(), 0, 0)],
+  fence: [16, 14, (c) => c.drawImage(woodFence(), 0, 0)],
   innplant: [24, 32, (c) => c.drawImage(pottedPlant(), 0, 0)],
   innlamp: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
   arcadecab: [
@@ -1666,7 +1670,7 @@ const NEW_STYLE: Record<string, [number, number, Painter]> = {
 
 /** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
  *  new-style pictures that are already outlined. */
-const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'storyportal', 'buddyboard', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
+const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'storyportal', 'buddyboard', 'maphouse', 'boathouse', 'festivalstage', 'fence', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
 
 /** The new style's 1 px warm dark outline around the solid parts of a sprite. Soft
  *  shadows (see-through pixels) are left alone, except right next to the sprite. */

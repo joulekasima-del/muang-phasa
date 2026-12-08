@@ -26,7 +26,7 @@ import { WHO, type Said } from './chapterdata';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import type { PlayState } from '../../shared/protocol';
-import { HALL_TABLE_COUNT, ZONES, ROOMS } from './map';
+import { HALL_TABLE_COUNT, ZONES, ROOMS, SHOW_HANGOUTS } from './map';
 import { TS } from './art';
 import { BOT_GAMES, type GameId, type TableMeta, type CkState } from '../../shared/games';
 
@@ -1141,7 +1141,8 @@ async function finishChapter(chapter: NonNullable<ReturnType<typeof chapterNow>>
 
 /** The whole story is finished: the places outside the story open as a reward. */
 function checkStoryDone() {
-  if (!LATER.length || chaptersDone() < CHAPTERS.length || !unlockLater()) return;
+  // the hangout places come back with the hangout street (map.ts SHOW_HANGOUTS), not here yet
+  if (!SHOW_HANGOUTS || !LATER.length || chaptersDone() < CHAPTERS.length || !unlockLater()) return;
   app.sound.fanfare();
   toast(
     `🎉 <b>${trn({ en: 'You finished the story so far!', th: 'คุณเล่นเรื่องราวจบแล้ว!' })}</b><br/>${trn({ en: 'New places are open: Fun Lane, the Board Game Sala, the ramen corner and the Study Center.', th: 'เปิดที่ใหม่แล้ว: ซอยสนุก ศาลาบอร์ดเกม มุมราเมง และศูนย์การเรียน' })}`,

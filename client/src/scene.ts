@@ -8,7 +8,7 @@ import { storyNow } from './story';
 import { chapterAt } from './chapters';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { isRegion, EAST_GATE, type Thing } from './map';
+import { isRegion, roomShown, EAST_GATE, type Thing } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
 import { setCine } from './cinema';
@@ -17,6 +17,7 @@ import { RIDES } from './regionart';
 import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
+import { paintGround, naturalGround } from './ground';
 import type { Surface } from './sound';
 import type { PlayerInfo } from '../../shared/protocol';
 import { EMOTES, ZONE_NAMES } from './content';
@@ -297,10 +298,13 @@ export class WorldScene extends Phaser.Scene {
     this.world = buildWorld();
     const w = this.world;
 
-    // Ground
-    const map = this.make.tilemap({ data: w.ground, tileWidth: TS, tileHeight: TS });
-    const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, TILE_MARGIN, TILE_SPACING)!;
-    map.createLayer(0, tileset, 0, 0)!.setDepth(-10);
+    // Ground: painted naturally (ground.ts), or the old square tiles with ?ground=tiles
+    if (naturalGround()) paintGround(this, w.ground);
+    else {
+      const map = this.make.tilemap({ data: w.ground, tileWidth: TS, tileHeight: TS });
+      const tileset = map.addTilesetImage('tiles', 'tiles', TS, TS, TILE_MARGIN, TILE_SPACING)!;
+      map.createLayer(0, tileset, 0, 0)!.setDepth(-10);
+    }
 
     // Day and night (overlay, window glows, fireflies)
     this.atmo = new Atmosphere(this, w, MAP_W * TS, MAP_H * TS);
@@ -332,7 +336,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // Lantern House name tags (with how many people are inside)
     for (const r of ROOMS) {
-      if (r.travel === 'drive') continue;
+      if (r.travel === 'drive' || !roomShown(r)) continue;
       const label = this.add
         .text(r.door.x, r.door.y - (r.id === 'studylobby' ? 100 : r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : r.house ? 74 : 40), '', {
           fontFamily: '"Chakra Petch", sans-serif',
@@ -695,6 +699,7 @@ export class WorldScene extends Phaser.Scene {
     const here = roomAt(x, y);
     for (const th of this.world.things) if (roomAt(th.x, th.y) === here) consider({ kind: 'thing', thing: th, x: th.x, y: th.y }, 26);
     for (const room of ROOMS) {
+      if (!roomShown(room)) continue; // a hangout place that isn't in the world right now
       if (room.travel !== 'drive') consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
       consider({ kind: 'exit', room, x: room.exit.x, y: room.exit.y }, 20);
     }

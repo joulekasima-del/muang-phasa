@@ -33,6 +33,7 @@ const S = {
   actMirror: { en: 'Change your look', th: 'แต่งตัว' },
   actChest: { en: 'Open the chest', th: 'เปิดหีบ' },
   actPortal: { en: 'Story Portal', th: 'ประตูเรื่องเล่า' },
+  actMapHouse: { en: "Ada's Map House", th: 'บ้านแผนที่ของเอด้า' },
   actBuddy: { en: 'Buddy Board', th: 'บอร์ดหาบัดดี้' },
   actTrain: { en: '🥊 Train', th: '🥊 ฝึกมวย' },
   actHi5: { en: '🙌 High five', th: '🙌 ไฮไฟว์' },

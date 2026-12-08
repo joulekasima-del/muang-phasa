@@ -38,6 +38,9 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   beach: { en: 'Coconut Beach', th: 'หาดมะพร้าว' },
   mountain: { en: 'Misty Mountain', th: 'ดอยหมอก' },
   muaythai: { en: 'Muay Thai Village', th: 'หมู่บ้านมวยไทย' },
+  maphouse: { en: "Ada's Map House", th: 'บ้านแผนที่ของเอด้า' },
+  festival: { en: 'Festival Field', th: 'ลานเทศกาล' },
+  boathouse: { en: "The Captain's Boathouse", th: 'โรงเรือของกัปตัน' },
 };
 
 export const SIGNS: Record<SignId, { title: Bi; body: Bi }> = {

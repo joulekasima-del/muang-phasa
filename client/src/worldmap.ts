@@ -3,7 +3,7 @@
 
 import type { App, MapInfo } from './app';
 import { TILE, TS } from './art';
-import { OUT_W, MAP_H, ZONES, ROOMS, STUDY_DOOR, isStudyRoom, zoneAt, type ZoneId, type RoomId } from './map';
+import { OUT_W, MAP_H, ZONES, ROOMS, STUDY_DOOR, isStudyRoom, zoneAt, roomShown, type ZoneId, type RoomId } from './map';
 import { ZONE_NAMES } from './content';
 import { districtWords, isOpen, LATER, districtOf } from './words';
 import { t, bi, getUiLang } from './i18n';
@@ -34,6 +34,9 @@ const PLACE_ICON: Partial<Record<ZoneId, string>> = {
   houses: '🎤',
   market: '🛍️',
   study: '🏗️',
+  maphouse: '🗺️',
+  festival: '🎪',
+  boathouse: '⛵',
 };
 
 type Place = { id: ZoneId; cx: number; cy: number; go: { x: number; y: number } };
@@ -49,6 +52,9 @@ const GO_AT: Partial<Record<ZoneId, [number, number]>> = {
   canal: [24, 37.5],
   houses: [33, 8.5],
   market: [47, 19],
+  maphouse: [33, 10],
+  festival: [11, 27.5],
+  boathouse: [51, 30.5],
 };
 
 // Where each label sits (in tiles): at the edge of the place, so it doesn't hide it.
@@ -63,6 +69,9 @@ const LABEL_AT: Partial<Record<ZoneId, [number, number]>> = {
   canal: [12, 41],
   market: [56, 11.4],
   study: [64, 35.4],
+  maphouse: [33, 2.4],
+  festival: [7.5, 20.6],
+  boathouse: [57, 27.6],
 };
 
 function places(info: MapInfo): Place[] {
@@ -230,7 +239,7 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
   };
   const REGION_ICON: Record<string, string> = { thaigarden: '🥬', beach: '🏖️', mountain: '⛰️', muaythai: '🥊' };
   const hiddenRoom = (id: RoomId) => { const d = districtOf(id); return !!d && LATER.includes(d) && !isOpen(d); };
-  const rooms = ROOMS.filter((r) => (r.house !== '' || r.mode === 'region') && !hiddenRoom(r.id)).map(
+  const rooms = ROOMS.filter((r) => (r.house !== '' || r.mode === 'region') && roomShown(r) && !hiddenRoom(r.id)).map(
     (r) =>
       r.id === 'studylobby'
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 6.4}px"><span>🎓 ${esc(bi(ZONE_NAMES.study))}</span><small lang="${other}">${esc(ZONE_NAMES.study[other])}</small></button>`

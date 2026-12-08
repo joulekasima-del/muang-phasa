@@ -13,7 +13,15 @@ export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
 export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | 'inn' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
-export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
+export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | 'maphouse' | 'festival' | 'boathouse' | RoomId;
+
+/** The hangout places (Fun Lane, the Board Game Sala, the ramen corner, the Study Center)
+ *  are out of the world for now: the town is built around the story first. Their code is
+ *  all still here; set this to true to bring them back (docs/world-reset.md). */
+export const SHOW_HANGOUTS = false;
+const HANGOUT_ROOMS = new Set<string>(['karaoke', 'lounge', 'arcade', 'cinema', 'boardgames', 'studylobby', 'classA', 'classB', 'priv1', 'priv2', 'priv3', 'priv4']);
+/** Is this room in the world right now? (The hangout rooms aren't, unless SHOW_HANGOUTS.) */
+export const roomShown = (r: { id: string }) => SHOW_HANGOUTS || !HANGOUT_ROOMS.has(r.id);
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
 export interface Room {
@@ -174,7 +182,7 @@ export interface Deco {
   /** Shown only by day ('day') or only at night ('night'), e.g. the night market stalls. */
   when?: 'day' | 'night';
 }
-export type SignId = Exclude<ZoneId, RoomId | 'houses' | 'gateway' | 'study'> | 'rooms';
+export type SignId = Exclude<ZoneId, RoomId | 'houses' | 'gateway' | 'study' | 'maphouse' | 'festival' | 'boathouse'> | 'rooms';
 export interface Sign {
   id: SignId;
   x: number;
@@ -222,10 +230,18 @@ export const ZONES: { id: ZoneId; rect: [number, number, number, number] }[] = [
   { id: 'market', rect: [41, 11, 30, 15] },
   { id: 'tea', rect: [44, 2, 15, 9] },
   { id: 'garden', rect: [2, 2, 15, 10] },
-  { id: 'houses', rect: [18, 2, 22, 9] },
-  { id: 'chess', rect: [2, 21, 17, 12] },
-  { id: 'ramen', rect: [44, 28, 13, 9] },
-  { id: 'study', rect: [58, 28, 13, 9] },
+  ...(SHOW_HANGOUTS
+    ? ([
+        { id: 'houses', rect: [18, 2, 22, 9] },
+        { id: 'chess', rect: [2, 21, 17, 12] },
+        { id: 'ramen', rect: [44, 28, 13, 9] },
+        { id: 'study', rect: [58, 28, 13, 9] },
+      ] as { id: ZoneId; rect: [number, number, number, number] }[])
+    : [
+        { id: 'maphouse' as ZoneId, rect: [24, 2, 18, 8] as [number, number, number, number] },
+        { id: 'festival' as ZoneId, rect: [2, 20, 13, 15] as [number, number, number, number] },
+        { id: 'boathouse' as ZoneId, rect: [44, 27, 27, 10] as [number, number, number, number] },
+      ]),
   { id: 'canal', rect: [0, 37, 72, 7] },
 ];
 
@@ -535,34 +551,41 @@ export function buildWorld(): World {
     npcs.push({ id: vendor, x: cx(tx), y: bottom(23) - 22, ix: cx(tx), iy: bottom(23) + 10, dir: 0, look: look ?? VENDORS[vendor as VendorId].look });
   };
 
-  // --- Canal along the south edge
-  fill(0, 37, OUT_W, 1, TILE.SAND);
-  fill(0, 38, OUT_W, 6, TILE.WATER);
-  fill(0, 38, OUT_W, 1, TILE.WATER_EDGE);
-  block(0, 38, OUT_W, 6);
+  // --- The river along the south edge (the old canal): its bank wanders a little, but it
+  // runs straight past the dock and the boathouse so the landings meet the water
+  const bank: number[] = [];
+  for (let x = 0; x < OUT_W; x++) {
+    const wave = Math.round(1.2 * Math.sin(x / 6.5) + 0.7 * Math.sin(x / 2.9 + 1));
+    bank[x] = (x >= 24 && x <= 41) || (x >= 49 && x <= 64) ? 37 : Math.max(36, Math.min(39, 37 + wave));
+    fill(x, bank[x] - 1, 1, 1, TILE.SAND);
+    fill(x, bank[x], 1, MAP_H - bank[x], TILE.WATER);
+    block(x, bank[x], 1, 44 - bank[x]);
+  }
+  fill(0, 44, OUT_W, MAP_H - 44, TILE.VOID);
   decos.push({ key: 'boat', x: 12 * TS, y: 40 * TS, bob: true });
   decos.push({ key: 'boat', x: 62 * TS, y: 41 * TS, bob: true, flip: true });
   decos.push({ key: 'lotus', x: 6 * TS, y: 40 * TS + 4 });
   decos.push({ key: 'lotus', x: 21 * TS, y: 41 * TS });
   decos.push({ key: 'lotus', x: 67 * TS, y: 40 * TS });
   // Auntie Lamai sells mangoes on the canal bank
-  npcs.push({ id: 'lamai', x: cx(15), y: bottom(37) - 2, ix: cx(15), iy: bottom(36) - 6, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' } });
-  decos.push({ key: 'fruitbasket', x: cx(16) + 2, y: bottom(37) - 1 });
-  block(15, 37, 2, 1);
-  sign('canal', 19, 36);
-  // Nok's noodle boat, tied up by the ramen corner
+  npcs.push({ id: 'lamai', x: cx(43), y: bottom(bank[43] - 1) - 2, ix: cx(43), iy: bottom(bank[43] - 2) - 6, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' } });
+  decos.push({ key: 'fruitbasket', x: cx(44) + 2, y: bottom(bank[43] - 1) - 1 });
+  block(43, bank[43] - 1, 2, 1);
+  sign('canal', 22, bank[22] - 2);
+  // Nok's noodle boat, tied up by the boathouse
   decos.push({ key: 'noodleboat', x: cx(50), y: 40 * TS, bob: true });
-  npcs.push({ id: 'nok', x: cx(48), y: bottom(37) - 2, ix: cx(48), iy: bottom(36) - 4, dir: 0, look: VENDORS.nok.look });
+  npcs.push({ id: 'nok', x: cx(48), y: bottom(bank[48] - 1) - 2, ix: cx(48), iy: bottom(bank[48] - 2) - 4, dir: 0, look: VENDORS.nok.look });
 
   // --- Streets
   fill(9, 18, 61, 2, TILE.PATH); // Market Street / main street (west–east)
   fill(32, 9, 2, 28, TILE.PATH); // north–south street: Fun Lane → plaza → the Sky Ferry dock
   fill(9, 12, 2, 6, TILE.PATH); // up to the garden
-  fill(9, 20, 2, 9, TILE.PATH); // down to the Board Game Sala
+  if (SHOW_HANGOUTS) fill(9, 20, 2, 9, TILE.PATH); // down to the Board Game Sala
+  else fill(11, 20, 2, 7, TILE.PATH); // over the bridge and down to Festival Field
   fill(50, 10, 2, 8, TILE.PATH); // up to the tea sala
   fill(34, 24, 36, 2, TILE.PATH); // Market Lane, behind the carts
-  fill(50, 26, 2, 3, TILE.PATH); // down to the ramen corner
-  fill(57, 26, 2, 4, TILE.PATH); // down to the Study Center site
+  fill(50, 26, 2, SHOW_HANGOUTS ? 3 : 5, TILE.PATH); // down to the ramen corner / the boathouse
+  if (SHOW_HANGOUTS) fill(57, 26, 2, 4, TILE.PATH); // down to the Study Center site
 
   // --- The Sky Ferry dock (where everyone arrives)
   fill(26, 29, 14, 8, TILE.WOOD);
@@ -665,18 +688,52 @@ export function buildWorld(): World {
   sign('tea', 49, 11);
 
   // --- Fun Lane (north): the Karaoke Hall, the Cushion Lounge, the cinema and the arcade
-  fill(18, 8, 22, 1, TILE.PATH);
-  for (const r of ROOMS) {
-    if (r.mode !== 'room' || !(r.id in DOORS)) continue; // only the Fun Lane houses
-    const dx = DOORS[r.id as keyof typeof DOORS];
-    decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
-    block(dx - 1, 5, 3, 3);
-    buildRoom(r);
+  if (SHOW_HANGOUTS) {
+    fill(18, 8, 22, 1, TILE.PATH);
+    for (const r of ROOMS) {
+      if (r.mode !== 'room' || !(r.id in DOORS)) continue; // only the Fun Lane houses
+      const dx = DOORS[r.id as keyof typeof DOORS];
+      decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
+      block(dx - 1, 5, 3, 3);
+      buildRoom(r);
+    }
+    sign('rooms', 30, 10);
+  } else {
+    // --- Ada's Map House (north): the mapmaker's old home, at the top of the north street.
+    // Inside are the memories of every chapter (the Story Portal) and the Traveller's Map.
+    decos.push({ key: 'maphouse', x: 33 * TS, y: bottom(8) });
+    block(30, 4, 6, 5);
+    things.push({ id: 'maphouse.door', x: 33 * TS, y: bottom(8) + 10, act: 'portal', word: '' });
+    fill(31, 9, 4, 1, TILE.STONE);
+    for (const [x, y] of [
+      [27, 8],
+      [39, 8],
+      [26, 5],
+    ])
+      decos.push({ key: 'bush', x: cx(x), y: bottom(y) - 2 });
+    for (const x of [28, 37]) {
+      decos.push({ key: 'fence', x: cx(x), y: bottom(9) - 2 });
+      decos.push({ key: 'fence', x: cx(x + 1), y: bottom(9) - 2 });
+    }
   }
-  sign('rooms', 30, 10);
 
   // --- Board Game Sala (south-west): the hall and a courtyard with tables
-  {
+  if (!SHOW_HANGOUTS) {
+    // --- Festival Field (west, over the bridge): the stage where the Festival of Two
+    // Languages is held at the end of the story, and a place to meet any day
+    for (let y = 21; y < 34; y++) for (let x = 2; x < 14; x++) if (hash(x * 5, y * 3) < 18) ground[y][x] = TILE.FLOWERS;
+    decos.push({ key: 'festivalstage', x: cx(6), y: bottom(24) });
+    block(3, 22, 6, 3);
+    roundTable('festival', 1, 5, 29);
+    roundTable('festival', 2, 10, 30);
+    for (const [x, y] of [
+      [2, 26],
+      [12, 25],
+      [2, 33],
+      [12, 33],
+    ])
+      lantern(x, y);
+  } else {
     const hall = ROOMS.find((r) => r.id === 'boardgames')!;
     fill(3, 30, 15, 2, TILE.STONE);
     decos.push({ key: 'gamehall', x: cx(10), y: bottom(28) });
@@ -687,7 +744,25 @@ export function buildWorld(): World {
     sign('chess', 12, 20);
   }
 
+  // --- The Captain's Boathouse (south-east, on the river): where the old Sky Ferry crew
+  // kept their boats; in Chapter 6 you make your krathong here
+  if (!SHOW_HANGOUTS) {
+    fill(46, 31, 18, 5, TILE.DIRT);
+    decos.push({ key: 'boathouse', x: cx(56), y: bottom(35) });
+    block(53, 31, 7, 4);
+    fill(55, 35, 3, 1, TILE.WOOD);
+    // a little pier into the river
+    fill(60, 36, 2, 4, TILE.WOOD);
+    for (let y = 37; y < 40; y++) for (let x = 60; x < 62; x++) blocked[y][x] = false;
+    decos.push({ key: 'pierpost', x: cx(60) - 6, y: bottom(39) });
+    decos.push({ key: 'pierpost', x: cx(61) + 6, y: bottom(39) });
+    decos.push({ key: 'boat', x: cx(63), y: 39 * TS, bob: true, flip: true });
+    roundTable('boathouse', 1, 48, 33);
+    lantern(46, 30);
+    lantern(64, 30);
+  }
   // --- Canal Ramen (south-east, by the water)
+  if (SHOW_HANGOUTS) {
   fill(45, 29, 11, 7, TILE.DIRT);
   decos.push({ key: 'ramencart', x: cx(50), y: 31 * TS });
   block(48, 29, 5, 2);
@@ -695,6 +770,7 @@ export function buildWorld(): World {
   roundTable('ramen', 1, 47, 34);
   roundTable('ramen', 2, 53, 34);
   sign('ramen', 45, 27);
+  }
 
   // --- The Lantern Inn (across from the dock): your own room, with a wardrobe mirror and a chest
   decos.push({ key: 'inn', x: cx(22), y: bottom(27) });
@@ -703,10 +779,12 @@ export function buildWorld(): World {
   buildRoom(ROOMS.find((r) => r.id === 'inn')!);
 
   // --- The Study Center (south-east, by the dock): teachers rent its classrooms
-  decos.push({ key: 'studycenter', x: cx(64), y: bottom(33) + 4 });
-  block(61, 29, 7, 5);
-  fill(62, 34, 5, 2, TILE.STONE);
-  for (const r of ROOMS) if (r.id === 'studylobby' || isStudyRoom(r.id)) buildRoom(r);
+  if (SHOW_HANGOUTS) {
+    decos.push({ key: 'studycenter', x: cx(64), y: bottom(33) + 4 });
+    block(61, 29, 7, 5);
+    fill(62, 34, 5, 2, TILE.STONE);
+    for (const r of ROOMS) if (r.id === 'studylobby' || isStudyRoom(r.id)) buildRoom(r);
+  }
 
   // --- Street lanterns at corners and crossings
   [
@@ -744,7 +822,7 @@ export function buildWorld(): World {
     [69, 27, 'tree2'],
   ].forEach(([x, y, k]) => tree(x as number, y as number, k as 'tree' | 'tree2'));
   [
-    [17, 22],
+    [21, 22],
     [24, 21],
     [40, 21],
     [21, 33],
@@ -761,6 +839,62 @@ export function buildWorld(): World {
     [60, 11, 3, 1],
   ])
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (ground[j]?.[i] === TILE.GRASS || ground[j]?.[i] === TILE.GRASS2) ground[j][i] = TILE.FLOWERS;
+
+  // --- The stream: it comes out of the forest in the north-west, winds south between the
+  // garden and the plaza and runs into the river. Market Street crosses it on a bridge.
+  if (!SHOW_HANGOUTS) {
+    const mid = (y: number) => Math.round(y < 18 ? 19 + 1.5 * Math.sin(y / 4) : 19 - (y - 18) * 0.25 + 1.2 * Math.sin(y / 4));
+    const bridge: number[] = [];
+    for (let y = 2; y < 40; y++) {
+      const c = mid(y);
+      if (y >= bank[c] + 1) break;
+      for (let x = c - 1; x <= c + 1; x++) {
+        if (y === 18 || y === 19) {
+          ground[y][x] = TILE.WOOD; // the bridge
+          blocked[y][x] = false;
+          bridge.push(x);
+        } else {
+          ground[y][x] = TILE.WATER;
+          blocked[y][x] = true;
+        }
+      }
+      // a sandy bank on both sides where the grass meets the water
+      for (const x of [c - 2, c + 2]) if (ground[y][x] === TILE.GRASS || ground[y][x] === TILE.GRASS2 || ground[y][x] === TILE.FLOWERS) ground[y][x] = y > 20 ? TILE.SAND : ground[y][x];
+    }
+    // the bridge's fences, along both sides
+    for (const x of new Set(bridge)) {
+      decos.push({ key: 'fence', x: cx(x), y: bottom(17) - 1 });
+      decos.push({ key: 'fence', x: cx(x), y: bottom(20) - 3, depth: bottom(20) + 4 });
+    }
+  }
+
+  // --- A natural edge: the forest grows a few trees deep in places, so the town's edge is
+  // no straight line. Trees only grow on open grass and never near a seat, a door, a sign
+  // or someone you talk to.
+  {
+    const keep: [number, number][] = [];
+    for (const t of tables) for (const st of t.seats) keep.push([st.x, st.y]);
+    for (const n of npcs) keep.push([n.ix, n.iy], [n.x, n.y]);
+    for (const t of things) keep.push([t.x, t.y]);
+    for (const sg of signs) keep.push([sg.x, sg.y]);
+    for (const r of ROOMS) if (roomShown(r)) keep.push([r.door.x, r.door.y]);
+    keep.push([PIER.x, PIER.y], [DOCK.x, DOCK.y], [EAST_GATE.x, EAST_GATE.y]);
+    const clear = (tx: number, ty: number) => keep.every(([x, y]) => Math.hypot(x - cx(tx), y - cx(ty)) > 40);
+    const open = (tx: number, ty: number) => {
+      const g = ground[ty]?.[tx];
+      return (g === TILE.GRASS || g === TILE.GRASS2 || g === TILE.FLOWERS) && !blocked[ty][tx];
+    };
+    const deep = (t: number, seed: number) => 2 + Math.floor(((Math.sin(t * 0.55 + seed) + Math.sin(t * 0.23 + seed * 2)) * 0.5 + 0.5) * 3);
+    let k = 0;
+    for (let x = 1; x < OUT_W - 1; x++)
+      for (let y = 2; y < 2 + deep(x, 1); y++)
+        if ((x + y) % 2 === 0 && open(x, y) && open(x, y + 1) && clear(x, y)) tree(x, y, ++k % 3 ? 'tree' : 'tree2');
+    for (let y = 3; y < 34; y++) {
+      for (let x = 1; x < deep(y, 4); x++) if ((x + y) % 2 === 0 && open(x, y) && open(x, y + 1) && clear(x, y)) tree(x, y, ++k % 3 ? 'tree2' : 'tree');
+      if (y < 15 || y > 22)
+        for (let x = OUT_W - deep(y, 7); x < OUT_W - 1; x++) if ((x + y) % 2 === 0 && open(x, y) && open(x, y + 1) && clear(x, y)) tree(x, y, ++k % 3 ? 'tree' : 'tree2');
+    }
+  }
 
   // ---------- Regions outside town ----------
   const R = (id: RegionId) => ROOMS.find((r) => r.id === id)!;

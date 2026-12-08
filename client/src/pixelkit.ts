@@ -1735,3 +1735,124 @@ export function buddyBoard() {
   s.r(15, 6, 4, 1, gold[2]);
   return s.outline();
 }
+
+/** Ada's Map House: the mapmaker's old home on the north side of town. The teak house with
+ *  a map hanging on its sign post, a little telescope on the porch (96 x 92). */
+export function mapHouse() {
+  const s = new Pix(96, 92);
+  s.c.drawImage(house(), 6, 6);
+  const { teak, gold, cream, water, leaf } = R;
+  const sign = new Pix(30, 42);
+  sign.r(13, 16, 3, 25, teak[1]);
+  sign.r(13, 16, 1, 25, teak[2]);
+  // a rolled-out map on the sign: parchment, a coast, a dotted route and an X
+  sign.r(1, 1, 28, 17, '#e9d6a6');
+  sign.r(1, 1, 28, 1, '#f6e8c4');
+  sign.r(0, 0, 2, 19, teak[2]);
+  sign.r(28, 0, 2, 19, teak[2]);
+  sign.r(4, 9, 9, 6, water[2]);
+  sign.r(12, 5, 10, 6, leaf[2]);
+  for (const [x, y] of [
+    [6, 5],
+    [9, 4],
+    [13, 12],
+    [17, 13],
+    [21, 12],
+  ])
+    sign.p(x, y, '#7a2a1a');
+  sign.r(22, 6, 3, 1, '#c9463a');
+  sign.r(23, 5, 1, 3, '#c9463a');
+  s.c.drawImage(sign.outline(), 0, 48);
+  // the telescope on its tripod by the door
+  const t = new Pix(18, 24);
+  t.r(3, 3, 12, 4, gold[1]);
+  t.r(3, 3, 12, 1, gold[3]);
+  t.r(14, 2, 3, 6, gold[2]);
+  for (let k = 0; k < 14; k++) {
+    t.p(9 - k * 0.4, 7 + k, teak[1]);
+    t.p(9 + k * 0.4, 7 + k, teak[1]);
+    t.p(9, 7 + k, teak[0]);
+  }
+  void cream;
+  s.c.drawImage(t.outline(), 76, 66);
+  return s.cv;
+}
+
+/** The Captain's Boathouse on the river: a long teak shed with an open front, the old
+ *  ferry boat inside, a thatch roof and a slipway down to the water (104 x 76). */
+export function boathouse() {
+  const s = new Pix(104, 76);
+  const { teak, gold, roof } = R;
+  const THATCH = ['#7a6232', '#a88a48', '#c9ab62', '#e6cf8a'];
+  // posts and plank walls
+  s.r(8, 30, 88, 36, teak[1]);
+  for (let x = 10; x < 96; x += 4) s.r(x, 30, 1, 36, teak[0]);
+  // the open front, dark inside, with the boat resting on its cradle
+  s.r(22, 38, 60, 28, '#2b1d14');
+  s.r(28, 52, 48, 7, roof[1]);
+  s.r(28, 52, 48, 1, roof[3]);
+  s.r(32, 59, 40, 3, teak[2]);
+  for (let x = 32; x < 72; x += 8) s.r(x, 54, 2, 2, gold[3]);
+  s.r(26, 62, 52, 4, teak[2]);
+  // thatch roof: two slopes meeting at a ridge
+  for (let y = 0; y < 30; y++) {
+    const hw = 16 + y * 1.25;
+    for (let x = Math.round(52 - hw); x <= Math.round(52 + hw); x++) s.p(x, 2 + y, (y % 5 === 4 ? THATCH[0] : x < 52 ? THATCH[3] : THATCH[2]));
+  }
+  s.r(34, 1, 36, 3, THATCH[1]);
+  // a lifebuoy and a coil of rope on the wall
+  for (let a = 0; a < Math.PI * 2; a += 0.2) s.p(14 + Math.cos(a) * 4, 44 + Math.sin(a) * 4, a % 1.6 < 0.8 ? '#c9463a' : '#fbf3e0');
+  for (let a = 0; a < Math.PI * 2; a += 0.25) s.p(89 + Math.cos(a) * 3, 46 + Math.sin(a) * 3, R.khaki[2]);
+  // the slipway in front
+  s.r(30, 66, 44, 10, teak[2]);
+  for (let x = 30; x < 74; x += 5) s.r(x, 66, 1, 10, teak[0]);
+  return s.outline();
+}
+
+/** The festival stage on Festival Field: a low teak stage under strings of flags and
+ *  paper lanterns (88 x 58). */
+export function festivalStage() {
+  const s = new Pix(88, 58);
+  const { teak, gold, roof, blue, pink } = R;
+  for (const x of [4, 81]) {
+    s.r(x, 6, 3, 40, teak[1]);
+    s.r(x, 6, 1, 40, teak[3]);
+    s.r(x - 1, 4, 5, 3, gold[2]);
+  }
+  // bunting: little triangles along a sagging string
+  const flags = [roof[2], gold[3], blue[2], pink[2]];
+  for (let x = 7; x < 81; x++) {
+    const y = 8 + Math.round(Math.sin(((x - 7) / 74) * Math.PI) * 6);
+    s.p(x, y, '#3a2618');
+    if ((x - 7) % 7 === 0) for (let k = 0; k < 4; k++) s.r(x + k - 1.5 + k * 0.0, y + 1 + k, 4 - k, 1, flags[((x - 7) / 7) % 4]);
+  }
+  // paper lanterns hanging from the string
+  for (const x of [20, 44, 68]) {
+    const y = 8 + Math.round(Math.sin(((x - 7) / 74) * Math.PI) * 6) + 1;
+    s.r(x - 3, y + 4, 7, 7, roof[2]);
+    s.r(x - 2, y + 4, 2, 7, roof[3]);
+    s.r(x - 1, y + 11, 3, 2, gold[2]);
+  }
+  // the stage
+  s.r(2, 40, 84, 12, teak[2]);
+  s.r(2, 40, 84, 2, teak[3]);
+  for (let x = 2; x < 86; x += 6) s.r(x, 42, 1, 10, teak[1]);
+  s.r(2, 52, 84, 4, teak[0]);
+  s.r(36, 52, 16, 6, teak[1]);
+  s.r(36, 52, 16, 1, teak[3]);
+  return s.outline();
+}
+
+/** A short wooden fence (rail and posts), for bridges and paths (16 x 14). */
+export function woodFence() {
+  const s = new Pix(16, 14);
+  const { teak } = R;
+  s.r(0, 3, 16, 2, teak[2]);
+  s.r(0, 8, 16, 2, teak[2]);
+  s.r(0, 3, 16, 1, teak[3]);
+  for (const x of [1, 12]) {
+    s.r(x, 1, 3, 13, teak[1]);
+    s.r(x, 1, 1, 13, teak[3]);
+  }
+  return s.outline();
+}
