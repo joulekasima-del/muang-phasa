@@ -30,6 +30,7 @@ import { initSolo, openHarvest, openPhotos, onThing, errandHtml, errandClick } f
 import { runRoadTrip } from './roadtrip';
 import { initKaraoke } from './karaoke';
 import { initCinema, pickCinemaVideo } from './cinema';
+import { openMirror, openChest } from './room';
 import { initArcade, openArcade } from './arcade';
 import { initStudy, openStudy } from './study';
 import { RIDES } from './regionart';
@@ -1318,7 +1319,19 @@ export function initUI(a: App) {
   initKaraoke(app, openModal);
   initCinema(app, openModal);
   initArcade(app, openModal);
-  bus.on('thing', (t: Thing) => (t.act === 'classes' ? openStudy('classes') : t.act === 'arcade' ? openArcade(t.id.split('.')[1]) : t.act === 'cinema' ? pickCinemaVideo() : onThing(t)));
+  bus.on('thing', (t: Thing) =>
+    t.act === 'classes'
+      ? openStudy('classes')
+      : t.act === 'arcade'
+        ? openArcade(t.id.split('.')[1])
+        : t.act === 'cinema'
+          ? pickCinemaVideo()
+          : t.act === 'mirror'
+            ? openMirror(app, openModal)
+            : t.act === 'chest'
+              ? openChest(app, openModal)
+              : onThing(t),
+  );
   initStudy(app, openModal, (h, ms, b) => toast(h, ms, b));
   bus.on('classLocked', (c: { title: string; teacherName: string } | undefined) =>
     toast(`🚪 ${trn({ en: 'A class is on in this room right now', th: 'ห้องนี้มีคลาสเรียนอยู่ตอนนี้' })}${c ? `: <b>${esc(c.title)}</b> (${esc(c.teacherName)})` : ''}.<br/><small>${trn({ en: 'Only booked students can go in. Book a class at reception!', th: 'เฉพาะนักเรียนที่จองไว้เข้าได้ จองคลาสได้ที่ประชาสัมพันธ์!' })}</small>`, 5000),

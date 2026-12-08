@@ -350,8 +350,16 @@ export class WorldScene extends Phaser.Scene {
     });
     bus.on('visitorDone', () => this.visitorLeaves());
 
-    // Me
+    // Me (just checked in? Khun Thong has brought you to your room at the inn)
     const p = this.app.profile;
+    const innRoom = ROOMS.find((r) => r.id === 'inn')!;
+    let toInn = false;
+    try {
+      toInn = localStorage.getItem('mp_toInn') === '1';
+      localStorage.removeItem('mp_toInn');
+    } catch {
+      /* storage blocked */
+    }
     this.me = new Avatar(
       this,
       {
@@ -360,8 +368,8 @@ export class WorldScene extends Phaser.Scene {
         look: p.look,
         native: p.native,
         country: p.country,
-        x: w.spawn.x,
-        y: w.spawn.y,
+        x: toInn ? innRoom.inside.x : w.spawn.x,
+        y: toInn ? innRoom.inside.y - 8 : w.spawn.y,
         dir: 0,
         moving: false,
         table: null,
@@ -719,6 +727,7 @@ export class WorldScene extends Phaser.Scene {
 
   private peopleIn(room: Room) {
     let n = 0;
+    if (room.private) return 0; // your own room: nobody else is ever in it
     for (const a of this.others.values()) if (roomAt(a.info.x, a.info.y)?.id === room.id) n++;
     return n;
   }
@@ -795,7 +804,7 @@ export class WorldScene extends Phaser.Scene {
   private updateHouseLabels() {
     for (const r of ROOMS) {
       let n = this.peopleIn(r);
-      if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id) n++;
+      if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id && !r.private) n++;
       const text = `${r.id === 'studylobby' ? '🎓' : r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : r.house ? '🏮' : '📚'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
       const label = this.houseLabels.get(r.id);
       if (label && label.text !== text) label.setText(text);
@@ -1085,10 +1094,12 @@ export class WorldScene extends Phaser.Scene {
     for (const [id, a] of this.others) {
       const o = a.info;
       const pid = o.pid ?? o.id;
-      a.hidden = pid in blocked;
-      if (a.hidden) continue; // blocked: no voice either way
+      const theirRoomObj = roomAt(o.x, o.y);
+      // blocked, or either of you is in your own room at the inn: no seeing, no voice, either way
+      a.hidden = pid in blocked || !!myRoomObj?.private || !!theirRoomObj?.private;
+      if (a.hidden) continue;
       let vol = 0;
-      const theirRoom = roomAt(o.x, o.y)?.id ?? null;
+      const theirRoom = theirRoomObj?.id ?? null;
       if (myRoom !== theirRoom) {
         // walls: people in different rooms (or inside vs outside) can't hear each other
       } else if (myRoom === 'karaoke' && karaSinger()) {

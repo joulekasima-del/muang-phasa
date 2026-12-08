@@ -3,7 +3,8 @@
 // not a lesson: the story types itself out, you choose your lane, fill in your passport,
 // take your passport photo (the character maker) and get your entry stamp.
 
-import { drawChar, birdDataUrl, SKINS, HAIR_COLORS, OUTFITS, HAIR_STYLES } from './art';
+import { drawChar, birdDataUrl, petCanvas } from './art';
+import { mountCreator } from './creator';
 import { COUNTRIES } from './content';
 import type { Profile } from './storage';
 import type { Lang, Look } from '../../shared/protocol';
@@ -14,10 +15,11 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { drawSky, skyFerry, cloud, floatingIsland, townPicture, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { startTour } from './words';
+import { grant } from './rewards';
 
 /** An officer line: what they say (in the language you learn) and its meaning. */
 type Said = { th: string; rom: string; en: string };
@@ -54,9 +56,15 @@ birdImg.src = birdDataUrl(1);
 type Art = {
   ferry: HTMLCanvasElement[];
   clouds: HTMLCanvasElement[];
-  big: HTMLCanvasElement[];
-  island: HTMLCanvasElement;
-  town: HTMLCanvasElement;
+  world: HTMLCanvasElement;
+  house: HTMLCanvasElement;
+  counter: HTMLCanvasElement;
+  ladder: HTMLCanvasElement;
+  kite: HTMLCanvasElement;
+  lamp: HTMLCanvasElement;
+  boat: HTMLCanvasElement;
+  bushes: HTMLCanvasElement[];
+  dog: (HTMLCanvasElement | null)[];
   hall: HTMLCanvasElement;
   desk: HTMLCanvasElement;
   title: HTMLCanvasElement;
@@ -67,15 +75,20 @@ let art: Art | null = null;
 function getArt(): Art {
   if (art) return art;
   const ferry = [skyFerry(0), skyFerry(1)];
-  const island = floatingIsland();
   return (art = {
     ferry,
     clouds: [cloud(1), cloud(2), cloud(3)],
-    big: [cloud(4, true), cloud(5, true)],
-    island,
-    town: townPicture(),
+    world: worldPicture(),
+    house: house(),
+    counter: stallCounter(),
+    ladder: ladder(),
+    kite: kite(),
+    lamp: lantern(),
+    boat: boat(),
+    bushes: [bush(71), bush(72), bush(73)],
+    dog: [petCanvas(2, 0), petCanvas(2, 1)],
     hall: hallPicture(ferry[0]),
-    desk: deskPicture('greeter', island),
+    desk: deskPicture('greeter', floatingIsland()),
     title: titlePicture(),
     leaf: bananaPlant(),
     people: [person('greeter'), person('traveller'), person('backpacker'), person('auntie')],
@@ -125,12 +138,156 @@ class Stage {
   go(s: Scene) {
     if (s !== this.scene) this.sceneAt = performance.now();
     this.scene = s;
+    // the ferry ride is a wider view from high up: a bigger canvas, so everything looks smaller
+    const wide = s === 'world' || s === 'arrive';
+    const [w, h] = wide ? [WORLD_W, WORLD_H] : [W, H];
+    if (this.cv.width !== w) {
+      this.cv.width = w;
+      this.cv.height = h;
+      this.c.imageSmoothingEnabled = false;
+    }
   }
   stop() {
     cancelAnimationFrame(this.raf);
   }
   private bird(x: number, y: number, t: number) {
     if (birdImg.complete) this.c.drawImage(birdImg, Math.round(x), Math.round(y + Math.sin(t / 220) * 2), 16, 16);
+  }
+  /** Sanuk Lands seen from the Sky Ferry: everyone busy with their day. */
+  private world(t: number, since: number, ferry: HTMLCanvasElement) {
+    const c = this.c;
+    const a = getArt();
+    const ch = (look: Look, dir: number, frame: number, x: number, y: number, rows = 24) =>
+      c.drawImage(charCanvas(look, dir, frame), 0, 0, 16, rows, Math.round(x), Math.round(y), 16, rows);
+    const step = (k: number, speed = 130) => [1, 0, 2, 0][Math.floor(t / speed + k) % 4];
+    c.drawImage(a.world, 0, 0);
+    a.clouds.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 220 - t / 120, 640) - 80), 6 + i * 22));
+
+    // the kite, flown from the pier
+    const kx = 118 + Math.sin(t / 1300) * 10;
+    const ky = 66 + Math.sin(t / 900) * 5;
+    c.strokeStyle = 'rgba(43,29,20,0.55)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(kx + 5, ky + 10);
+    c.quadraticCurveTo(kx + 22, ky + 56, 170, 138);
+    c.stroke();
+    c.save();
+    c.translate(Math.round(kx + 5), Math.round(ky));
+    c.rotate(Math.sin(t / 700) * 0.12);
+    c.drawImage(a.kite, -5, 0);
+    c.restore();
+
+    // the Sky Ferry, high over the whole town; on the last line it glides down a little
+    let fx = 196 + Math.sin(t / 3000) * 18;
+    let fy = 10 + Math.sin(t / 750) * 2;
+    if (this.scene === 'arrive') {
+      const e = 1 - (1 - Math.min(1, since / 3600)) ** 3;
+      fx -= e * 46;
+      fy += e * 26;
+    }
+    c.drawImage(ferry, Math.round(fx), Math.round(fy));
+    this.bird(fx + 70, fy + 24, t);
+
+    // farmers planting rice on the terraces, in ngob hats
+    const farmer = (i: number): Look => ({ skin: [3, 5, 1, 6][i], hair: 1, hairColor: 0, outfit: [4, 1, 6, 8][i], style: [0, 2, 3, 0][i], hat: 4 });
+    [298, 322, 346, 370].forEach((x, i) => {
+      const bend = Math.sin(t / 650 + i * 2) > 0.2 ? 2 : 0;
+      ch(farmer(i), i % 2 ? 2 : 1, 0, x, 122 + bend, 19 - bend);
+    });
+
+    // a floating market: fruit boats on the canal, and ducks paddling behind one
+    const boatAt = (bx: number, by: number, flip: boolean) => {
+      c.save();
+      if (flip) {
+        c.translate(Math.round(bx) * 2 + 46, 0);
+        c.scale(-1, 1);
+      }
+      c.drawImage(a.boat, Math.round(bx), by);
+      const stroke = Math.sin(t / 300);
+      c.fillStyle = R.teak[0];
+      for (let k = 0; k < 9; k++) c.fillRect(Math.round(bx + 40 + k * (0.6 + stroke * 0.4)), by + 9 + k, 1, 1);
+      c.restore();
+    };
+    const bx = wrap(560 - t / 40, 620) - 70;
+    const by = 140 + Math.round(Math.sin(t / 500));
+    boatAt(bx, by, false);
+    boatAt(wrap(t / 55 + 200, 620) - 70, 143 + Math.round(Math.sin(t / 560 + 1)), true);
+    for (let d = 0; d < 3; d++) {
+      const dx = Math.round(bx + 54 + d * 7);
+      const dy = 157 + Math.round(Math.sin(t / 260 + d) * 0.6);
+      c.fillStyle = '#fbf3e0';
+      c.fillRect(dx, dy, 4, 2);
+      c.fillRect(dx, dy - 2, 2, 2);
+      c.fillStyle = R.gold[2];
+      c.fillRect(dx - 1, dy - 1, 1, 1);
+    }
+
+    // the kite flyer on the pier
+    const kid: Look = { skin: 2, hair: 5, hairColor: 1, outfit: 3, style: 3 };
+    ch(kid, 1, 0, 164, 128 + (Math.sin(t / 400) > 0.6 ? -1 : 0));
+
+    // the stall: a vendor fanning the grill, smoke curling up
+    const vendor: Look = { skin: 4, hair: 2, hairColor: 0, outfit: 2, style: 2, hat: 1 };
+    ch(vendor, 0, Math.sin(t / 220) > 0 ? 1 : 0, 34, 150);
+    c.drawImage(a.counter, 14, 166);
+    for (let i = 0; i < 5; i++) {
+      const p = (t / 1600 + i / 5) % 1;
+      c.fillStyle = `rgba(245,242,235,${(0.55 * (1 - p)).toFixed(2)})`;
+      const sz = 2 + Math.round(p * 2);
+      c.fillRect(Math.round(54 + Math.sin(p * 6 + i) * 3 + p * 8), Math.round(164 - p * 30), sz, sz);
+    }
+
+    // the raised house: lanterns along the veranda, a neighbour on the ladder putting up one more
+    c.drawImage(a.house, 390, 98);
+    const lit = Math.floor(t / 900) % 8;
+    for (let i = 0; i < 6; i++) {
+      const lx = 408 + i * 11;
+      const ly = 140 + Math.round(Math.sin((i / 5) * Math.PI) * 4);
+      const sway = Math.round(Math.sin(t / 600 + i) * 1);
+      c.drawImage(a.lamp, 0, 0, 14, 10, lx - 7 + sway, ly, 14, 10);
+      if (i < lit) {
+        c.fillStyle = 'rgba(255,214,140,0.35)';
+        c.fillRect(lx - 5 + sway, ly - 1, 10, 11);
+      }
+    }
+    c.drawImage(a.ladder, 394, 136);
+    const climber: Look = { skin: 0, hair: 6, hairColor: 2, outfit: 2, style: 0 };
+    const reach = Math.floor(t / 700) % 2;
+    ch(climber, 2, reach ? 1 : 0, 390, 122 + reach);
+    c.drawImage(a.lamp, 0, 0, 14, 10, 400, 130 - reach * 2 + Math.round(Math.sin(t / 300)), 14, 10);
+
+    // children racing along the path with a dog; a traveller strolling the other way
+    const rx = wrap(t / 22, 580) - 50;
+    const runners: Look[] = [
+      { skin: 6, hair: 7, hairColor: 0, outfit: 5, style: 0 },
+      { skin: 1, hair: 6, hairColor: 4, outfit: 7, style: 1 },
+    ];
+    ch(runners[0], 2, step(0, 90), rx, 164);
+    ch(runners[1], 2, step(1, 90), rx - 20, 166);
+    const dog = a.dog[Math.floor(t / 120) % 2];
+    if (dog) {
+      c.save();
+      c.scale(-1, 1);
+      c.drawImage(dog, -Math.round(rx - 34) - 14, 178);
+      c.restore();
+    }
+    const walker: Look = { skin: 7, hair: 0, hairColor: 6, outfit: 1, style: 0, hat: 3, acc: 5 };
+    ch(walker, 1, step(2, 200), wrap(560 - t / 60, 600) - 40, 172);
+
+    // petals on the breeze, and flowering bushes close to the camera
+    for (let i = 0; i < 20; i++) {
+      const px = wrap(i * 47 + t / 40 + Math.sin(t / 900 + i) * 8, 500) - 10;
+      const py = wrap(i * 29 + t / 30, 290) - 10;
+      c.fillStyle = i % 3 ? '#fbf3e0' : R.pink[3];
+      c.fillRect(Math.round(px), Math.round(py), i % 2 ? 2 : 1, 1);
+    }
+    a.bushes.forEach((b, i) => c.drawImage(b, 0, 0, 24, 16, [-6, 200, 432][i], 236 + (i % 2) * 6, 48, 32));
+    c.drawImage(a.leaf, 0, 0, 36, 46, -18, 186, 72, 92);
+    c.save();
+    c.scale(-1, 1);
+    c.drawImage(a.leaf, 0, 0, 36, 46, -498, 190, 72, 92);
+    c.restore();
   }
   private draw(t: number) {
     const c = this.c;
@@ -160,29 +317,8 @@ class Stage {
       c.scale(-1, 1);
       c.drawImage(a.leaf, 0, 0, 36, 46, -334, 104, 72, 92);
       c.restore();
-    } else if (this.scene === 'sky') {
-      // drifting clouds, a floating island and the Sky Ferry, all in the new style
-      const fast = 2.2;
-      drawSky(c, W, H);
-      a.clouds.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 140 - (t * fast) / 70, 440) - 60), 14 + i * 26));
-      c.drawImage(a.island, 206, Math.round(96 + Math.sin(t / 1900) * 2));
-      c.drawImage(ferry, Math.round(110 + Math.sin(t / 1600) * 6), Math.round(60 + Math.sin(t / 750) * 3));
-      a.big.forEach((cl, i) => c.drawImage(cl, Math.round(wrap(i * 230 - (t * fast) / 28, 520) - 90), 140 + i * 12));
-      this.bird(150, 46, t);
-    } else if (this.scene === 'land') {
-      // the town below; the ferry comes down beside the canal
-      c.drawImage(a.town, 0, -8);
-      const d = Math.min(1, since / 3200);
-      const e = 1 - (1 - d) ** 3;
-      const fx = Math.round(330 - e * 218); // comes in from the right and stops over the middle of town
-      const fy = Math.round(-70 + e * 74 + Math.sin(t / 750) * 2);
-      c.fillStyle = `rgba(30,20,10,${0.12 + e * 0.16})`;
-      for (let y = -4; y <= 4; y++) {
-        const w = Math.round(30 * Math.sqrt(1 - (y * y) / 20.25));
-        c.fillRect(fx + 50 - w, 96 + y, w * 2, 1);
-      }
-      c.drawImage(ferry, fx, fy);
-      this.bird(fx + 20, fy + 6, t);
+    } else if (this.scene === 'world' || this.scene === 'arrive') {
+      this.world(t, since, ferry);
     } else if (this.scene === 'hall') {
       c.drawImage(a.hall, 0, 0);
       this.bird(152, 84, t);
@@ -193,7 +329,7 @@ class Stage {
     }
     if (this.flash > 0) {
       c.fillStyle = `rgba(255,255,255,${this.flash})`;
-      c.fillRect(0, 0, W, H);
+      c.fillRect(0, 0, this.cv.width, this.cv.height);
       this.flash = Math.max(0, this.flash - 0.05);
     }
   }
@@ -360,7 +496,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
     };
     const prof: Profile = {
       name: '',
-      look: { skin: Math.floor(Math.random() * 5), hair: Math.floor(Math.random() * 4), hairColor: Math.floor(Math.random() * 3), outfit: Math.floor(Math.random() * 6) },
+      look: { skin: Math.floor(Math.random() * 8), hair: Math.floor(Math.random() * 8), hairColor: Math.floor(Math.random() * 3), outfit: Math.floor(Math.random() * 9), style: Math.floor(Math.random() * 5), eyes: Math.floor(Math.random() * 4), brows: 1 },
       native: 'en',
       country: '',
       level: 'beginner',
@@ -408,7 +544,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       sound.chime();
       if (existing) return finish(existing);
       card.remove();
-      stage.go('sky');
+      stage.go('world');
       ui.box.hidden = false;
 
       // The Sky Ferry
@@ -428,6 +564,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       speak(GREETER.hello.th, 'th', 'f');
       await say(ui, GREETER.name, `🙏 ${twoWays(GREETER.hello)}`, '', () => speak(GREETER.hello.th, 'th', 'f'));
       sound.chime();
+      grant('acc:4'); // the welcome garland goes into your chest at the inn
       speak(GREETER.garland.th, 'th', 'f');
       await say(ui, GREETER.name, `🌼 ${twoWays(GREETER.garland)}`, '', () => speak(GREETER.garland.th, 'th', 'f'));
 
@@ -506,29 +643,16 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       // 5. Passport photo = make your character
       sayLine(o.photo)();
       await show(ui, o.name, line(o.photo), meaning(o.photo), sayLine(o.photo));
-      const sw = (k: keyof Look, n: number, colors?: string[]) =>
-        `<div class="ob-pick"><div class="swatches">${Array.from({ length: n }, (_, i) =>
-          colors ? `<button class="sw" data-k="${k}" data-v="${i}" style="background:${colors[i]}"></button>` : `<button class="sw num" data-k="${k}" data-v="${i}">${i + 1}</button>`,
-        ).join('')}</div></div>`;
-      showPassport(`<div class="pp-looks">
-          <small>${tr({ en: 'Skin', th: 'สีผิว' })}</small>${sw('skin', SKINS.length, SKINS)}
-          <small>${tr({ en: 'Hair', th: 'ทรงผม' })}</small>${sw('hair', HAIR_STYLES)}
-          <small>${tr({ en: 'Hair colour', th: 'สีผม' })}</small>${sw('hairColor', HAIR_COLORS.length, HAIR_COLORS)}
-          <small>${tr({ en: 'Outfit', th: 'ชุด' })}</small>${sw('outfit', OUTFITS.length, OUTFITS)}
-        </div>
+      showPassport(`<div class="pp-creator"></div>
+        <p class="pp-hint">${tr({ en: 'You can change your look any time at the mirror in your room.', th: 'เปลี่ยนลุคได้ทุกเมื่อที่กระจกในห้องพักของคุณ' })}</p>
         <button class="primary" id="pp-snap">📸 ${tr({ en: 'Take the photo', th: 'ถ่ายรูป' })}</button>`);
-      const mark = () => ui.panel.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) => b.classList.toggle('on', prof.look[b.dataset.k as keyof Look] === Number(b.dataset.v)));
-      mark();
-      await new Promise<void>((r) => {
-        ui.panel.querySelectorAll<HTMLButtonElement>('.sw').forEach((b) =>
-          b.addEventListener('click', () => {
-            (prof.look as unknown as Record<string, number>)[b.dataset.k!] = Number(b.dataset.v);
-            drawPhoto(ui.panel, prof.look);
-            mark();
-          }),
-        );
-        ui.panel.querySelector('#pp-snap')!.addEventListener('click', () => r());
+      ui.panel.classList.add('wide');
+      mountCreator(ui.panel.querySelector('.pp-creator')!, prof.look, native, (l) => {
+        prof.look = l;
+        drawPhoto(ui.panel, l);
       });
+      await new Promise<void>((r) => ui.panel.querySelector('#pp-snap')!.addEventListener('click', () => r()));
+      ui.panel.classList.remove('wide');
       stage.flash = 1;
       sound.pop();
       ui.panel.classList.add('snap');
@@ -568,9 +692,18 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       ui.panel.hidden = true;
       stage.go('hall');
       await thong({
-        en: "Stamped! Welcome to Sanuk Lands. Tap me any time to see your passport. Come on, the town's waiting!",
-        th: 'ประทับตราแล้ว! ยินดีต้อนรับสู่สนุกแลนด์ แตะฉันเมื่อไหร่ก็ดูพาสปอร์ตได้นะ ไปกันเถอะ เมืองรออยู่!',
+        en: 'Stamped! Welcome to Sanuk Lands. Your room at the Lantern Inn is ready, just across from the dock.',
+        th: 'ประทับตราแล้ว! ยินดีต้อนรับสู่สนุกแลนด์ ห้องของคุณที่โรงแรมโคมไฟพร้อมแล้ว อยู่ตรงข้ามท่าเรือเลย',
       });
+      await thong({
+        en: "Only you can go in. Change your look at the mirror, and keep your things in the chest. Your welcome garland is already in there! Let's drop your bags.",
+        th: 'เข้าได้แค่คุณคนเดียวนะ แต่งตัวได้ที่กระจก แล้วเก็บของไว้ในหีบ พวงมาลัยต้อนรับก็อยู่ในหีบแล้ว! ไปวางกระเป๋ากันเลย',
+      });
+      try {
+        localStorage.setItem('mp_toInn', '1'); // the town starts you in your room
+      } catch {
+        /* storage blocked */
+      }
 
       startTour(); // the town opens one district at a time
       finish(prof);

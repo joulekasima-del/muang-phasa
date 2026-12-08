@@ -4,32 +4,32 @@ import type { Lang, Look } from '../../shared/protocol';
 import type { VoiceG } from './audiokey';
 
 export type Bi = { en: string; th: string };
-export type Scene = 'title' | 'sky' | 'land' | 'hall' | 'desk';
+export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk';
 
 export const FERRY: { scene: Scene; line: Bi }[] = [
   {
-    scene: 'sky',
+    scene: 'world',
     line: {
       en: "Wake up, traveller! We're nearly there. I'm Khun Thong, the guide on this Sky Ferry.",
       th: 'ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นไกด์ประจำเรือเหาะลำนี้',
     },
   },
   {
-    scene: 'sky',
+    scene: 'world',
     line: {
       en: 'Below the clouds is Sanuk Lands, a new world dreamed up from the tastes and colours of Thailand: canals, markets, temples and lantern-lit streets.',
       th: 'ใต้ก้อนเมฆนั่นคือสนุกแลนด์ โลกใหม่ที่ได้แรงบันดาลใจจากรสชาติและสีสันของเมืองไทย มีทั้งคลอง ตลาด วัด และถนนที่ประดับโคมไฟ',
     },
   },
   {
-    scene: 'sky',
+    scene: 'world',
     line: {
       en: 'Everyone is welcome here. People speak Thai and English, and they help each other with both.',
       th: 'ที่นี่ต้อนรับทุกคน ผู้คนพูดทั้งภาษาไทยและภาษาอังกฤษ และช่วยกันฝึกทั้งสองภาษา',
     },
   },
   {
-    scene: 'land',
+    scene: 'arrive',
     line: {
       en: "There it is! We'll land by the canal. First, a quick check-in at the arrival hall.",
       th: 'ถึงแล้ว! เราจะลงจอดริมคลอง แวะเช็กอินที่อาคารผู้โดยสารกันก่อนนะ',

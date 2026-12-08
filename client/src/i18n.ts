@@ -30,6 +30,8 @@ const S = {
   actPop: { en: 'Word Pop', th: 'เล่น Word Pop' },
   actDash: { en: 'Tuk-tuk Dash', th: 'เล่น Tuk-tuk Dash' },
   actWatch: { en: 'Watch', th: 'ดู' },
+  actMirror: { en: 'Change your look', th: 'แต่งตัว' },
+  actChest: { en: 'Open the chest', th: 'เปิดหีบ' },
   actPhoto: { en: 'Photo', th: 'ถ่ายรูป' },
   driveBack: { en: 'Drive back to town', th: 'ขับกลับเข้าเมือง' },
   walkBack: { en: 'Back to town', th: 'กลับเข้าเมือง' },

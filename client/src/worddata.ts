@@ -35,6 +35,7 @@ export const DISTRICT_OF: Partial<Record<ZoneId, ZoneId>> = {
   karaoke: 'houses',
   lounge: 'houses',
   arcade: 'houses',
+  inn: 'gateway', // your room at the inn is open from the start
   cinema: 'houses',
 };
 

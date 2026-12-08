@@ -24,15 +24,22 @@ Sanuk Lands is an imaginary world that takes Thailand as its model for taste and
 It's bilingual, and **everyone is welcome**: there are no "Thai" and "visitor" lanes.
 
 - **Title page** (every visit): an illustrated lantern street, the logo, music, Start and Menu.
+- **The ferry ride**: a wide view from high up (a 480 x 270 picture): the Sky Ferry floats high over a busy Sanuk Lands while Khun Thong
+  talks: karst hills, a temple and golden chedi, farmers in the rice terraces, a fruit boat
+  and ducks on the canal, a kite flown from the pier, a vendor at a grill, a neighbour on a
+  ladder hanging lanterns, and children racing a dog along the path. On the last line the
+  ferry comes down by the canal.
 - **Sky Ferry → arrival hall**: one welcome desk for everyone. **Khun Malee**, in chud
   thai, greets you in both languages with a wai and a jasmine garland, then asks which
   language you'd like to practise (a choice, not who you are). Passport: name, Mr. or
   Ms., photo, where you're from (everyone), why you're visiting, then the stamp.
-- **Next: your own room.** After check-in you find your room at the inn. Only you can
+- **Your own room (built).** After check-in Khun Thong takes you to your room at the **Lantern Inn**, across from the dock. Only you can
   enter it. It holds your **storage chest** (the things you collect and buy) and a
   **wardrobe mirror** with a full character creator (skin, eyes, eyebrows, hair style
   and colour, beard, outfit style and colour, a portrait, random, rotate).
-- **Then:** the new-style characters and art across the whole town.
+- **New characters (built):** everyone is drawn in the new style, with eye style and colour,
+  eyebrows, beard, 8 hair styles and 5 outfit styles (tee, dress, chud thai, overalls, hoodie).
+- **Then:** the new art style across the whole town.
 
 The older plan below is kept for reference.
 

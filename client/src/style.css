@@ -3326,6 +3326,147 @@ body.camera-flash::after {
   border-radius: 4px;
 }
 
+/* ---------- Character creator (arrival photo and the wardrobe mirror) ---------- */
+.cc {
+  display: flex;
+  gap: 14px;
+  background: #5b3a22;
+  border: 3px solid #a8744c;
+  outline: 2px solid #2b1d14;
+  border-radius: 6px;
+  padding: 12px;
+  color: #f6ecd9;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cc-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cc-card {
+  border: 3px solid #f6ecd9;
+  outline: 2px solid #2b1d14;
+  border-radius: 4px;
+  padding: 8px 14px 4px;
+}
+.cc-preview {
+  display: block;
+  width: 96px;
+  height: 144px;
+  image-rendering: pixelated;
+}
+.cc-rot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #2b1d14;
+  font-weight: 600;
+  font-size: 13px;
+}
+.cc-face {
+  width: 96px;
+  height: 84px;
+  image-rendering: pixelated;
+  border: 3px solid #f2b93b;
+  outline: 2px solid #2b1d14;
+  border-radius: 4px;
+}
+.cc-rows {
+  display: grid;
+  gap: 4px;
+  min-width: 250px;
+}
+.cc-row {
+  display: grid;
+  grid-template-columns: 1fr 30px 104px 30px;
+  align-items: center;
+  gap: 4px;
+}
+.cc-label {
+  font-size: 15px;
+}
+.cc-val {
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.cc-sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #2b1d14;
+  border-radius: 3px;
+}
+.cc button {
+  border: 2px solid #2b1d14;
+  border-radius: 4px;
+  background: #f2b93b;
+  box-shadow: inset 0 -3px 0 #c98a1e;
+  color: #3a2410;
+  font-weight: 600;
+  min-height: 28px;
+  padding: 0 6px;
+}
+.cc button:hover {
+  background: #f6c85a;
+}
+.cc-random,
+.cc-bg {
+  margin-top: 6px;
+  padding: 4px 12px !important;
+}
+
+.arr-panel.wide {
+  width: min(640px, calc(100% - 24px));
+}
+.pp-hint {
+  font-size: 13px;
+  color: #6b4318;
+  margin: 8px 0;
+}
+
+.room-win h3 {
+  margin: 0 0 10px;
+}
+.room-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chest h4 {
+  margin: 10px 0 6px;
+}
+.chest-list {
+  display: grid;
+  gap: 6px;
+}
+.chest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid var(--brown);
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 10px;
+}
+.chest-item.on {
+  background: #fff4d0;
+}
+.chest-name small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

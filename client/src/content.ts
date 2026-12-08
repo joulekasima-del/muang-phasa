@@ -23,6 +23,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   lounge: { en: 'Cushion Lounge', th: 'ห้องนั่งเล่นหมอนขวาน' },
   arcade: { en: 'Fun Lane Arcade', th: 'ตู้เกมซอยสนุก' },
   cinema: { en: 'Fun Lane Cinema', th: 'โรงหนังซอยสนุก' },
+  inn: { en: 'Lantern Inn · your room', th: 'โรงแรมโคมไฟ · ห้องของคุณ' },
   study: { en: 'Study Center', th: 'ศูนย์เรียนภาษา' },
   studylobby: { en: 'Study Center lobby', th: 'ล็อบบี้ศูนย์เรียนภาษา' },
   classA: { en: 'Classroom A', th: 'ห้องเรียน A' },

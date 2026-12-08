@@ -2,6 +2,7 @@
 // the Sky Ferry dock and the town gates. The style: a storybook western-fantasy town
 // (timber frames, shingle roofs, hanging blade signs) full of Thai daily life
 // (Thai tea, curry pots, garlands, som tam, the motorbike-taxi stand).
+import { innFront } from './pixelkit';
 
 type C = CanvasRenderingContext2D;
 type Painter = (c: C) => void;
@@ -357,6 +358,8 @@ export const TOWN_SPRITES: Record<string, [number, number, Painter]> = {
       for (let x = 8; x < 40; x += 8) rect(c, x, 30, 4, 3, '#c9483b');
     },
   ],
+  // The Lantern Inn by the dock (new style, drawn by pixelkit): everyone's own room is inside
+  inn: [96, 92, (c) => c.drawImage(innFront(), 0, 0)],
   // The Study Center: a two-storey schoolhouse with a Thai roof, big windows and a clock
   studycenter: [
     112,

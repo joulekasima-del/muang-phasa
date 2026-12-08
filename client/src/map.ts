@@ -11,7 +11,7 @@ export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mou
 
 export type RegionId = 'thaigarden' | 'beach' | 'mountain';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
-export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | StudyRoom | RegionId;
+export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | 'inn' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
 export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' | 'canal' | 'houses' | 'market' | 'study' | RoomId;
 
@@ -32,6 +32,8 @@ export interface Room {
   /** Regions: 'walk' = through a gate; 'drive' = by road from the east gate (you ride your vehicle there). */
   travel?: 'walk' | 'drive';
   capacity: number;
+  /** Your own room: only you are in it. Nobody sees or hears you there, and you don't see or hear them. */
+  private?: boolean;
 }
 export const ROOM_CAPACITY = 8;
 const ROOM_W = 14;
@@ -126,6 +128,14 @@ export const STUDY_DOOR = { x: 64 * 16 + 8, y: 34 * 16 + 10 };
   }
 }
 export const isStudyRoom = (id: string | null | undefined): id is Exclude<StudyRoom, 'studylobby'> => !!id && /^(class[AB]|priv[1-4])$/.test(id);
+// The Lantern Inn, across from the Sky Ferry dock: everyone's own room. Every guest walks
+// into the same room, but each only ever sees themselves there (see Room.private).
+export const INN_DOOR = { x: 22 * 16 + 8, y: 28 * 16 + 10 };
+{
+  const I = { rx: 304, ry: 2, w: 14, h: 11 };
+  const inside = { x: (I.rx + 7) * 16, y: (I.ry + I.h - 2) * 16 + 10 };
+  ROOMS.push({ id: 'inn', ...I, door: INN_DOOR, inside, exit: inside, house: 'inn', mode: 'room', capacity: 9999, private: true });
+}
 ROOMS.find((r) => r.id === 'karaoke')!.capacity = 16; // the Karaoke Hall: room for an audience
 ROOMS.find((r) => r.id === 'cinema')!.capacity = 16;
 
@@ -200,7 +210,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -424,6 +434,20 @@ export function buildWorld(): World {
       thing('pot', 12, 3);
       thing('pot', 1, 8);
       thing('pot', 12, 8);
+    } else if (r.id === 'inn') {
+      // your room: a bed, a wardrobe with a mirror, a storage chest, a rug, a plant and a lamp
+      fill(rx + 5, ry + 5, 4, 3, TILE.CARPET);
+      thing('innbed', 3, 3);
+      block(rx + 2, ry + 2, 3, 2);
+      thing('wardrobe', 9, 2);
+      block(rx + 9, ry + 1, 1, 2);
+      things.push({ id: 'inn.mirror', x: X(9) + 8, y: Y(3) + 10, act: 'mirror', word: '' });
+      thing('innchest', 11, 2);
+      things.push({ id: 'inn.chest', x: X(11) + 8, y: Y(3) + 10, act: 'chest', word: '' });
+      thing('innplant', 1, 9, false);
+      block(rx + 1, ry + 9);
+      thing('innlamp', 12, 9, false);
+      block(rx + 12, ry + 9);
     } else if (r.id === 'arcade') {
       // three game cabinets along the back wall, neon and a bench
       fill(rx + 1, ry + 2, w - 2, h - 3, TILE.CARPET);
@@ -634,7 +658,7 @@ export function buildWorld(): World {
   // --- Fun Lane (north): the Karaoke Hall, the Cushion Lounge, the cinema and the arcade
   fill(18, 8, 22, 1, TILE.PATH);
   for (const r of ROOMS) {
-    if (r.mode !== 'room') continue;
+    if (r.mode !== 'room' || !(r.id in DOORS)) continue; // only the Fun Lane houses
     const dx = DOORS[r.id as keyof typeof DOORS];
     decos.push({ key: r.house, x: cx(dx), y: bottom(7) });
     block(dx - 1, 5, 3, 3);
@@ -662,6 +686,12 @@ export function buildWorld(): World {
   roundTable('ramen', 1, 47, 34);
   roundTable('ramen', 2, 53, 34);
   sign('ramen', 45, 27);
+
+  // --- The Lantern Inn (across from the dock): your own room, with a wardrobe mirror and a chest
+  decos.push({ key: 'inn', x: cx(22), y: bottom(27) });
+  block(20, 23, 6, 5);
+  fill(21, 28, 3, 1, TILE.STONE);
+  buildRoom(ROOMS.find((r) => r.id === 'inn')!);
 
   // --- The Study Center (south-east, by the dock): teachers rent its classrooms
   decos.push({ key: 'studycenter', x: cx(64), y: bottom(33) + 4 });

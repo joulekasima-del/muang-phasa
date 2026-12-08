@@ -28,6 +28,7 @@ export const TILE = {
 const TILE_COUNT = 18;
 
 import { TOWN_SPRITES } from './townart';
+import { innBed, wardrobe, storageChest, pottedPlant, lantern } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
 
 type C = CanvasRenderingContext2D;
@@ -615,34 +616,67 @@ export function birdDataUrl(scale = 4) {
 
 // ---------- Characters ----------
 
-export const SKINS = ['#ffe3c8', '#f6c9a0', '#e2a878', '#c08458', '#8a5a3b'];
-export const HAIR_COLORS = ['#2b1d16', '#5b3a29', '#a0653b', '#e6c270', '#b8423a', '#7a62c9'];
-export const OUTFITS = ['#e8834a', '#4f86c6', '#6aa84f', '#d65d8b', '#8e6cc0', '#e9b949'];
-export const HAIR_STYLES = 4;
+export const SKINS = ['#ffe3c8', '#f6c9a0', '#e2a878', '#c08458', '#8a5a3b', '#f9ead8', '#a8704a', '#6e4630'];
+export const HAIR_COLORS = ['#2b1d16', '#5b3a29', '#a0653b', '#e6c270', '#b8423a', '#7a62c9', '#1c1c2c', '#c8c8c8', '#2f7f6f'];
+export const OUTFITS = ['#e8834a', '#4f86c6', '#6aa84f', '#d65d8b', '#8e6cc0', '#e9b949', '#f4efe2', '#2e3446', '#c9483b'];
+export const EYE_COLORS = ['#2b1d16', '#5b3a29', '#3d6fa0', '#4f8a3c', '#8a6a2b', '#6a4a8a'];
+/** short, long, bun, bob, spiky, twin buns, ponytail, crew cut */
+export const HAIR_STYLES = 8;
+export const EYE_STYLES = 4; // dots, big and shiny, smiling, with lashes
+export const BROW_STYLES = 4; // none, thin, thick, arched
+export const BEARD_STYLES = 4; // none, stubble, moustache, full beard
+export const OUTFIT_STYLES = 5; // tee, dress, chud thai, overalls, hoodie
+const LINE = '#2b1d14'; // the new style's warm dark outline
 
-/** dir: 0 down, 1 left, 2 right, 3 up. frame: 0 idle, 1 step A, 2 step B, 3 sitting. Frame is 16x24. */
+/** dir: 0 down, 1 left, 2 right, 3 up. frame: 0 idle, 1 step A, 2 step B, 3 sitting. Frame is 16x24.
+ *  Drawn in the new style (docs/art-style.md): shaded, with a dark outline around the figure. */
 export function drawChar(c: C, ox: number, oy: number, dir: number, frame: number, look: Look) {
+  // the figure is drawn on its own small canvas, outlined, then put down over a soft shadow
+  const fig = document.createElement('canvas');
+  fig.width = 16;
+  fig.height = 24;
+  const f = fig.getContext('2d')!;
+  drawFigure(f, dir, frame, look);
+  const d = f.getImageData(0, 0, 16, 24).data;
+  const a = (x: number, y: number) => (x < 0 || y < 0 || x >= 16 || y >= 24 ? 0 : d[(y * 16 + x) * 4 + 3]);
+  f.fillStyle = LINE;
+  for (let y = 0; y < 24; y++) for (let x = 0; x < 16; x++) if (!a(x, y) && (a(x - 1, y) || a(x + 1, y) || a(x, y - 1) || a(x, y + 1))) f.fillRect(x, y, 1, 1);
+  c.fillStyle = 'rgba(40,25,10,0.25)';
+  c.fillRect(ox + 4, oy + 21, 8, 2);
+  c.drawImage(fig, ox, oy);
+}
+
+function drawFigure(c: C, dir: number, frame: number, look: Look) {
   const flip = dir === 2;
   const side = dir === 1 || dir === 2;
+  const front = dir === 0;
+  const back = dir === 3;
   const P = (x: number, y: number, w: number, h: number, col: string) => {
     c.fillStyle = col;
-    c.fillRect(ox + (flip ? 16 - x - w : x), oy + y, w, h);
+    c.fillRect(flip ? 16 - x - w : x, y, w, h);
   };
   const skin = SKINS[look.skin % SKINS.length];
   const skinD = shade(skin, -0.15);
+  const skinL = shade(skin, 0.08);
   const hc = HAIR_COLORS[look.hairColor % HAIR_COLORS.length];
-  const hd = shade(hc, -0.25);
-  const hl = shade(hc, 0.4);
+  const hd = shade(hc, -0.3);
+  const hl = shade(hc, 0.35);
   const oc = OUTFITS[look.outfit % OUTFITS.length];
   const od = shade(oc, -0.25);
-  const pants = '#4a3a33';
+  const ol = shade(oc, 0.18);
+  const style = (look.style ?? 0) % OUTFIT_STYLES;
+  const skirt = style === 1 || style === 2; // dress or pha sin
+  const pants = style === 3 ? od : '#4a3a33';
   const shoe = '#2c211c';
   const sit = frame === 3;
   const s = sit ? 2 : 0;
 
-  P(4, 21, 8, 2, 'rgba(40,25,10,0.25)');
+  // legs (a long skirt covers them)
   if (!sit) {
-    if (side) {
+    if (skirt) {
+      P(5, 20, 2, 1, shoe);
+      P(9, 20, 2, 1, shoe);
+    } else if (side) {
       if (frame === 1) {
         P(4, 18, 2, 3, pants);
         P(10, 18, 2, 3, pants);
@@ -665,62 +699,142 @@ export function drawChar(c: C, ox: number, oy: number, dir: number, frame: numbe
       P(5, 17 + lh, 2, 1, shoe);
       P(9, 17 + rh, 2, 1, shoe);
     }
-  } else if (dir === 0) {
+  } else if (front) {
     P(5, 20, 2, 1, shoe);
     P(9, 20, 2, 1, shoe);
   }
 
-  // body
-  P(4, 12 + s, 8, 6, oc);
-  P(4, 17 + s, 8, 1, od);
-  if (look.extra === 'apron' && dir !== 3) {
+  // body: lit from the left
+  const bodyH = skirt && !sit ? 8 : 6;
+  P(4, 12 + s, 8, bodyH, oc);
+  P(4, 12 + s, 2, bodyH, ol);
+  P(11, 12 + s, 1, bodyH, od);
+  P(4, 11 + s + bodyH, 8, 1, od);
+  if (style === 1 && !sit) P(4, 16 + s, 8, 1, ol); // the dress's waist
+  if (style === 2) {
+    // chud thai: a gold sabai sash over one shoulder and a gold hem on the pha sin
+    if (!back) for (let k = 0; k < 6; k++) P(4 + k, 12 + s + k, 1, 1, k % 2 ? '#dcae3a' : '#f6dd7a');
+    else for (let k = 0; k < 6; k++) P(11 - k, 12 + s + k, 1, 1, '#dcae3a');
+    if (!sit) P(4, 18 + s, 8, 1, '#dcae3a');
+  }
+  if (style === 3 && !back) {
+    P(5, 12 + s, 1, 3, od); // overall straps and bib
+    P(10, 12 + s, 1, 3, od);
+    P(5, 14 + s, 6, 3, od);
+    P(7, 15 + s, 2, 1, '#f6dd7a');
+  }
+  if (style === 4) {
+    P(4, 12 + s, 8, 1, od); // the hoodie's hood edge and pocket
+    if (front) P(6, 15 + s, 4, 2, od);
+    if (back) P(5, 11 + s, 6, 2, od);
+  }
+  if (style === 0 && front) P(6, 12 + s, 4, 1, skinD); // tee neckline
+  if (look.extra === 'apron' && !back) {
     P(5, 13 + s, 6, 5, '#fdf6e3');
     P(5, 13 + s, 6, 1, '#e8d9b5');
   }
-  if (look.extra === 'chef' && dir !== 3) P(6, 12 + s, 4, 6, '#ffffff');
-  if (dir === 0) P(7, 12 + s, 2, 1, skin);
+  if (look.extra === 'chef' && !back) P(6, 12 + s, 4, 6, '#ffffff');
+  if (front) P(7, 12 + s, 2, 1, skin);
 
   // arms
+  const sleeve = style === 2 ? skin : od;
   if (side) {
     const sw = frame === 1 ? -1 : frame === 2 ? 1 : 0;
-    P(7 + sw, 13 + s, 2, 4, od);
+    P(7 + sw, 13 + s, 2, 4, sleeve);
     P(7 + sw, 17 + s, 2, 1, skin);
   } else {
     const a = frame === 1 ? 1 : 0;
     const b = frame === 2 ? 1 : 0;
-    P(3, 13 + s - a, 1, 4, od);
-    P(12, 13 + s - b, 1, 4, od);
+    P(3, 13 + s - a, 1, 4, style === 2 ? skin : ol);
+    P(12, 13 + s - b, 1, 4, sleeve);
     P(3, 17 + s - a, 1, 1, skin);
-    P(12, 17 + s - b, 1, 1, skin);
+    P(12, 17 + s - b, 1, 1, skinD);
   }
 
-  // head
+  // head: round, lit from the top left
   P(4, 2 + s, 8, 1, skin);
   P(3, 3 + s, 10, 8, skin);
+  P(4, 3 + s, 3, 2, skinL);
+  P(12, 4 + s, 1, 6, skinD);
   P(4, 11 + s, 8, 1, skinD);
 
   // face
-  if (dir === 0) {
-    P(5, 7 + s, 1, 2, '#2b1d16');
-    P(10, 7 + s, 1, 2, '#2b1d16');
+  const eyes = (look.eyes ?? 0) % EYE_STYLES;
+  const iris = EYE_COLORS[(look.eyeColor ?? 0) % EYE_COLORS.length];
+  const brows = (look.brows ?? 0) % BROW_STYLES;
+  const beard = (look.beard ?? 0) % BEARD_STYLES;
+  const eye = (x: number) => {
+    if (eyes === 0) P(x, 7 + s, 1, 2, iris);
+    else if (eyes === 1) {
+      P(x, 6 + s, 1, 3, iris);
+      P(x, 6 + s, 1, 1, '#ffffff');
+    } else if (eyes === 2) {
+      P(x - 1, 8 + s, 1, 1, iris); // a smiling ^ shape
+      P(x, 7 + s, 1, 1, iris);
+      P(x + 1, 8 + s, 1, 1, iris);
+    } else {
+      P(x, 7 + s, 1, 2, iris);
+      P(x + (x < 8 ? -1 : 1), 6 + s, 1, 1, LINE); // lashes
+    }
+  };
+  const brow = (x: number, w: number) => {
+    if (brows === 1) P(x, 5 + s, w, 1, hd);
+    else if (brows === 2) P(x - (x < 8 ? 1 : 0), 5 + s, w + 1, 1, hd);
+    else if (brows === 3) {
+      P(x, 5 + s, w, 1, hd);
+      P(x + (x < 8 ? -1 : w), 6 + s, 1, 1, hd);
+    }
+  };
+  if (front) {
+    eye(5);
+    eye(10);
+    brow(4, 2);
+    brow(10, 2);
     P(4, 9 + s, 1, 1, '#f2a0a0');
     P(11, 9 + s, 1, 1, '#f2a0a0');
+    P(7, 10 + s, 2, 1, shade(skin, -0.3)); // mouth
+    if (beard === 1) for (const x of [5, 7, 9, 10]) P(x, 10 + s, 1, 1, skinD);
+    if (beard === 2) P(6, 9 + s, 4, 1, hc);
+    if (beard === 3) {
+      P(3, 8 + s, 1, 3, hc);
+      P(12, 8 + s, 1, 3, hc);
+      P(4, 10 + s, 8, 2, hc);
+      P(6, 9 + s, 4, 1, hc);
+      P(7, 10 + s, 2, 1, shade(skin, -0.3));
+    }
   } else if (side) {
-    P(4, 7 + s, 1, 2, '#2b1d16');
+    eye(4);
+    brow(3, 2);
     P(3, 9 + s, 1, 1, '#f2a0a0');
-  }
+    if (beard === 2) P(3, 9 + s, 2, 1, hc);
+    if (beard === 3) P(3, 9 + s, 5, 3, hc);
+    if (beard === 1) P(4, 10 + s, 3, 1, skinD);
+  } else if (beard === 3) P(3, 9 + s, 10, 2, hc);
 
   // hair
-  const st = look.hair % HAIR_STYLES; // 0 short, 1 long, 2 bun, 3 bob
-  if (dir === 3) {
+  const st = look.hair % HAIR_STYLES; // 0 short, 1 long, 2 bun, 3 bob, 4 spiky, 5 twin buns, 6 ponytail, 7 crew cut
+  if (st === 7) {
+    // crew cut: a thin cap of hair
+    if (back) P(3, 2 + s, 10, 6, hc);
+    else {
+      P(4, 2 + s, 8, 1, hc);
+      P(3, 3 + s, 10, 1, hc);
+      if (side) P(9, 3 + s, 4, 3, hc);
+    }
+  } else if (back) {
     P(4, 1 + s, 8, 1, hc);
     P(3, 2 + s, 10, 9, hc);
+    P(4, 2 + s, 3, 1, hl);
     P(4, 10 + s, 8, 1, hd);
     if (st === 1) {
       P(3, 11 + s, 10, 3, hc);
       P(3, 13 + s, 10, 1, hd);
     }
     if (st === 3) P(3, 10 + s, 10, 2, hc);
+    if (st === 6) {
+      P(7, 11 + s, 2, 4, hc); // ponytail
+      P(7, 14 + s, 2, 1, hd);
+    }
   } else if (side) {
     P(4, 1 + s, 8, 1, hc);
     P(3, 2 + s, 10, 3, hc);
@@ -729,6 +843,7 @@ export function drawChar(c: C, ox: number, oy: number, dir: number, frame: numbe
     P(5, 2 + s, 3, 1, hl);
     if (st === 1) P(9, 9 + s, 4, 5, hc);
     if (st === 3) P(9, 9 + s, 4, 2, hc);
+    if (st === 6) P(13, 4 + s, 2, 6, hc);
   } else {
     P(4, 1 + s, 8, 1, hc);
     P(3, 2 + s, 10, 3, hc);
@@ -740,16 +855,30 @@ export function drawChar(c: C, ox: number, oy: number, dir: number, frame: numbe
     if (st === 1) {
       P(2, 5 + s, 2, 9, hc);
       P(12, 5 + s, 2, 9, hc);
+      P(2, 13 + s, 2, 1, hd);
+      P(12, 13 + s, 2, 1, hd);
     }
     if (st === 3) {
       P(2, 4 + s, 2, 6, hc);
       P(12, 4 + s, 2, 6, hc);
     }
+    if (st === 6) P(13, 5 + s, 1, 4, hc);
   }
   if (st === 2) {
     if (side) P(10, s, 3, 2, hc);
     else P(6, s, 4, 2, hc);
   }
+  if (st === 4) {
+    // spikes along the top
+    for (const x of side ? [4, 7, 10] : [3, 6, 9, 12]) P(x, s, 1, 2, hc);
+  }
+  if (st === 5 && !side) {
+    // twin buns
+    P(1, 1 + s, 3, 3, hc);
+    P(12, 1 + s, 3, 3, hc);
+    P(1, 1 + s, 1, 1, hl);
+    P(12, 1 + s, 1, 1, hl);
+  } else if (st === 5) P(10, s, 3, 3, hc);
   if (look.extra === 'chef') {
     P(4, s, 8, 3, '#ffffff');
     P(3, 1 + s, 10, 2, '#ffffff');
@@ -1025,7 +1154,7 @@ export function drawPetPreview(cv: HTMLCanvasElement, id: number) {
 }
 
 export function lookKey(l: Look) {
-  return `char_${l.skin}_${l.hair}_${l.hairColor}_${l.outfit}_${l.extra ?? ''}_${l.hat ?? 0}_${l.acc ?? 0}`;
+  return `char_${l.skin}_${l.hair}_${l.hairColor}_${l.outfit}_${l.extra ?? ''}_${l.hat ?? 0}_${l.acc ?? 0}_${l.style ?? 0}_${l.eyes ?? 0}_${l.eyeColor ?? 0}_${l.brows ?? 0}_${l.beard ?? 0}`;
 }
 
 /** Builds (once) a 4x4 sheet for a look: rows = directions, columns = frames. */
@@ -1221,6 +1350,12 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       rect(c, 10, 20, 20, 3, '#f2c14e');
     },
   ],
+  // the Lantern Inn (new style, drawn by pixelkit)
+  innbed: [34, 28, (c) => c.drawImage(innBed(), 0, 0)],
+  wardrobe: [26, 36, (c) => c.drawImage(wardrobe(), 0, 0)],
+  innchest: [22, 18, (c) => c.drawImage(storageChest(), 0, 0)],
+  innplant: [24, 32, (c) => c.drawImage(pottedPlant(), 0, 0)],
+  innlamp: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
   arcadecab: [
     18,
     32,
@@ -1588,4 +1723,13 @@ export function pieceUrl(type: string, color: 'w' | 'b') {
   const url = big.cv.toDataURL();
   pieceCache.set(key, url);
   return url;
+}
+
+/** One frame of a pet (14x12, facing left) on its own canvas, for pictures outside Phaser. */
+export function petCanvas(id: number, f: number): HTMLCanvasElement | null {
+  const draw = PETS[id];
+  if (!draw) return null;
+  const { cv, c } = makeCanvas(14, 12);
+  draw(c, f);
+  return cv;
 }

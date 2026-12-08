@@ -266,4 +266,4 @@ export function onThing(t: Thing) {
 
 /** What the action button says at a thing. */
 export const thingLabel = (t: Thing) =>
-  t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : t.act === 'arcade' ? (t.id === 'arcade.dash' ? 'actDash' : 'actPop') : t.act === 'cinema' ? 'actWatch' : 'actPick';
+  t.act === 'classes' ? 'actClasses' : t.act === 'fish' ? 'actFish' : t.act === 'photo' ? 'actPhoto' : t.act === 'arcade' ? (t.id === 'arcade.dash' ? 'actDash' : 'actPop') : t.act === 'cinema' ? 'actWatch' : t.act === 'mirror' ? 'actMirror' : t.act === 'chest' ? 'actChest' : 'actPick';

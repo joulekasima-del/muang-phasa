@@ -114,6 +114,12 @@ function cleanLook(l: unknown): Look {
     acc: int(o.acc ?? 0, 0, 20),
     pet: int(o.pet ?? 0, 0, 20),
     ride: int(o.ride ?? 0, 0, 4),
+    // the character creator
+    style: int(o.style ?? 0, 0, 9),
+    eyes: int(o.eyes ?? 0, 0, 9),
+    eyeColor: int(o.eyeColor ?? 0, 0, 9),
+    brows: int(o.brows ?? 0, 0, 9),
+    beard: int(o.beard ?? 0, 0, 9),
   };
 }
 

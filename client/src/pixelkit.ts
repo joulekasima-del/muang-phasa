@@ -871,7 +871,7 @@ export function floatingIsland() {
 }
 
 /** A warm, calm sky with a soft sun. */
-export function drawSky(c: CanvasRenderingContext2D, w: number, h: number) {
+export function drawSky(c: CanvasRenderingContext2D, w: number, h: number, sun: [number, number] = [262, 34]) {
   const bands = ['#5fa8dc', '#6fb2e0', '#82bde5', '#97c9ea', '#afd6ee', '#c8e2f0', '#e2ecec', '#f1ead6'];
   bands.forEach((b, i) => {
     c.fillStyle = b;
@@ -885,7 +885,7 @@ export function drawSky(c: CanvasRenderingContext2D, w: number, h: number) {
     c.fillStyle = col;
     for (let y = -r; y <= r; y++) {
       const ww = Math.round(Math.sqrt(r * r - y * y));
-      c.fillRect(262 - ww, 34 + y, ww * 2, 1);
+      c.fillRect(sun[0] - ww, sun[1] + y, ww * 2, 1);
     }
   }
 }
@@ -1130,5 +1130,334 @@ export function titlePicture() {
   s.c.drawImage(bush(22), 62, 132);
   s.c.drawImage(bush(23), 268, 150);
   s.c.drawImage(bush(24), 22, 156);
+  return s.cv;
+}
+
+// ---------- the Lantern Inn: the building and your room's furniture ----------
+
+/** The inn from outside: a Thai house with an inn sign and lanterns (96 x 92). */
+export function innFront() {
+  const s = new Pix(96, 92);
+  s.c.drawImage(house(), 6, 6);
+  const sign = new Pix(26, 40);
+  const { teak, gold, cream, roof } = R;
+  sign.r(11, 14, 3, 25, teak[1]);
+  sign.r(11, 14, 1, 25, teak[2]);
+  sign.r(1, 1, 24, 15, teak[2]);
+  sign.r(1, 1, 24, 1, teak[3]);
+  sign.r(1, 15, 24, 1, teak[0]);
+  sign.r(3, 3, 20, 11, cream[2]);
+  // a little bed on the sign: pillow and a red blanket
+  sign.r(6, 6, 4, 3, '#fbf3e0');
+  sign.r(10, 6, 9, 5, roof[1]);
+  sign.r(10, 6, 9, 1, roof[3]);
+  sign.r(6, 9, 4, 2, roof[1]);
+  sign.r(5, 11, 15, 1, teak[1]);
+  sign.r(3, 3, 20, 1, gold[2]);
+  s.c.drawImage(sign.outline(), 0, 50);
+  s.c.drawImage(lantern(), 80, 58);
+  return s.cv;
+}
+
+/** A teak bed with a red and gold Thai-pattern blanket (34 x 28). */
+export function innBed() {
+  const s = new Pix(34, 28);
+  const { teak, roof, gold } = R;
+  s.r(1, 1, 32, 6, teak[1]); // headboard
+  s.r(1, 1, 32, 1, teak[3]);
+  s.r(3, 3, 28, 2, teak[2]);
+  s.r(1, 7, 32, 19, teak[0]); // frame
+  s.r(2, 7, 30, 17, '#f4efe2'); // sheet
+  s.r(4, 8, 11, 5, '#fbf9f2'); // pillows
+  s.r(19, 8, 11, 5, '#fbf9f2');
+  s.r(4, 12, 11, 1, '#d8d0bc');
+  s.r(19, 12, 11, 1, '#d8d0bc');
+  for (let y = 14; y < 24; y++) s.r(2, y, 30, 1, y === 14 ? roof[3] : y % 4 === 0 ? gold[2] : roof[1]); // the blanket
+  for (let x = 4; x < 32; x += 6) s.r(x, 17, 2, 2, gold[3]);
+  s.r(2, 24, 30, 2, teak[1]);
+  return s.outline();
+}
+
+/** A tall teak wardrobe with a mirror in the middle (26 x 36). */
+export function wardrobe() {
+  const s = new Pix(26, 36);
+  const { teak, gold } = R;
+  s.r(1, 3, 24, 32, teak[1]);
+  s.r(1, 3, 24, 1, teak[3]);
+  s.r(1, 1, 24, 3, teak[2]); // crown
+  s.r(1, 1, 24, 1, gold[2]);
+  s.r(2, 5, 6, 28, teak[2]);
+  s.r(18, 5, 6, 28, teak[2]);
+  s.r(2, 5, 1, 28, teak[3]);
+  // the mirror
+  s.r(9, 6, 8, 25, gold[1]);
+  for (let y = 7; y < 30; y++) s.r(10, y, 6, 1, y < 12 ? '#cfe8f5' : y < 22 ? '#a8d0e6' : '#8ab8d4');
+  for (let k = 0; k < 5; k++) s.p(11 + k, 9 + k * 2, '#ffffff');
+  s.p(7, 19, gold[3]);
+  s.p(18, 19, gold[3]);
+  s.r(1, 33, 24, 2, teak[0]);
+  return s.outline();
+}
+
+/** A storage chest with gold bands and a lock (22 x 18). */
+export function storageChest() {
+  const s = new Pix(22, 18);
+  const { teak, gold } = R;
+  s.r(1, 1, 20, 6, teak[2]); // lid
+  s.r(1, 1, 20, 1, teak[3]);
+  s.r(1, 7, 20, 10, teak[1]);
+  s.r(1, 7, 20, 1, teak[0]);
+  for (const x of [4, 16]) s.r(x, 1, 2, 16, gold[1]);
+  s.r(9, 6, 4, 4, gold[2]);
+  s.p(10, 7, '#2b1d14');
+  s.p(11, 8, '#2b1d14');
+  s.r(1, 16, 20, 1, teak[0]);
+  return s.outline();
+}
+
+/** A plant in a red pot, for rooms (24 x 32). */
+export function pottedPlant() {
+  const s = new Pix(24, 32);
+  plant(s, 12, 31);
+  return s.cv;
+}
+
+// ---------- the world from the Sky Ferry: a lively panorama of Sanuk Lands ----------
+
+/** Limestone karst peaks in the haze, like the hills of Krabi (drawn straight on s). */
+function karst(s: Pix, base: number, col: string, seed: number, peaks: [number, number, number][]) {
+  for (let x = 0; x < s.w; x++) {
+    let top = base - noise(x, 0, 14, seed) * 5;
+    for (const [px, h, w] of peaks) {
+      const d = Math.abs(x - px) / w;
+      if (d < 1) top = Math.min(top, base - h * (1 - d ** 4) - noise(x, 3, 4, seed) * 3);
+    }
+    s.r(x, Math.round(top), 1, s.h - Math.round(top), col);
+  }
+}
+
+/** A temple hall (wat): white walls, two tiers of red roof with green trim, gold chofa (72 x 58). */
+export function temple() {
+  const s = new Pix(72, 58);
+  const { roof, gold, cream } = R;
+  const GREEN = ['#1f5a3a', '#2f7a4a'];
+  // the platform and steps
+  s.r(2, 50, 68, 6, cream[2]);
+  s.r(2, 50, 68, 1, cream[3]);
+  s.r(2, 55, 68, 1, cream[0]);
+  s.r(30, 50, 12, 6, cream[1]);
+  for (let i = 0; i < 3; i++) s.r(30, 51 + i * 2, 12, 1, cream[3]);
+  // the walls, with gold doors and windows
+  s.r(10, 31, 52, 19, '#f4efe2');
+  s.r(54, 31, 8, 19, '#d8d0bc');
+  s.r(10, 31, 52, 2, '#bfb6a0');
+  s.r(31, 37, 10, 13, gold[1]);
+  s.r(32, 38, 8, 12, '#7a2a1c');
+  s.r(35, 38, 1, 12, gold[2]);
+  s.r(31, 36, 10, 1, gold[3]);
+  for (const wx of [16, 50]) {
+    s.r(wx, 38, 5, 7, gold[1]);
+    s.r(wx + 1, 39, 3, 5, '#7a2a1c');
+    s.r(wx, 37, 5, 1, gold[3]);
+  }
+  // the lower roof tier
+  for (let y = 22; y < 31; y++) {
+    const hw = 24 + (y - 22) * 1.2;
+    for (let x = Math.ceil(36 - hw); x <= Math.floor(36 + hw); x++) {
+      const e = Math.abs(x - 36) > hw - 2;
+      s.p(x, y, e ? GREEN[1] : y === 30 ? GREEN[0] : (x + y) % 4 === 0 ? roof[1] : x < 36 ? roof[2] : roof[1]);
+    }
+  }
+  // the upper tier, steep, with a gold gable
+  for (let y = 8; y < 23; y++) {
+    const hw = 4 + (y - 8) * 1.25;
+    for (let x = Math.ceil(36 - hw); x <= Math.floor(36 + hw); x++) {
+      const e = Math.abs(x - 36) > hw - 2;
+      s.p(x, y, e ? GREEN[1] : x < 36 ? roof[2] : roof[1]);
+    }
+  }
+  for (let y = 12; y < 22; y++) {
+    const hw = (y - 12) * 0.7;
+    for (let x = Math.ceil(36 - hw); x <= Math.floor(36 + hw); x++) s.p(x, y, (x + y) % 3 ? gold[2] : gold[3]);
+  }
+  // chofa: the gold hooks at the top and the ends of the eaves
+  s.r(35, 3, 2, 6, gold[2]);
+  s.r(33, 2, 3, 2, gold[3]);
+  for (const [x, y, d] of [
+    [8, 28, -1],
+    [63, 28, 1],
+    [14, 20, -1],
+    [57, 20, 1],
+  ] as const) {
+    s.r(x, y - 3, 1, 4, gold[2]);
+    s.p(x + d, y - 4, gold[3]);
+  }
+  return s.outline();
+}
+
+/** A golden chedi (stupa) with rings up its spire (26 x 48). */
+export function chedi() {
+  const s = new Pix(26, 48);
+  const { gold } = R;
+  const cx = 13;
+  const shade = (x: number, hw: number) => {
+    const k = (x - cx) / Math.max(1, hw);
+    return k < -0.45 ? gold[3] : k < 0.25 ? gold[2] : k < 0.7 ? gold[1] : gold[0];
+  };
+  const row = (y: number, hw: number) => {
+    for (let x = Math.ceil(cx - hw); x <= Math.floor(cx + hw); x++) s.p(x, y, shade(x, hw));
+  };
+  for (let y = 42; y < 47; y++) row(y, 11);
+  for (let y = 38; y < 42; y++) row(y, 9);
+  for (let y = 24; y < 38; y++) row(y, 7 * Math.sin(Math.PI * ((y - 22) / 17)) + 1.5); // the bell
+  for (let y = 4; y < 24; y++) row(y, ((y - 3) / 20) * 3.6); // the spire
+  for (const y of [14, 17, 20]) s.r(cx - 3, y, 7, 1, gold[0]);
+  s.r(cx - 11, 42, 22, 1, gold[3]);
+  return s.outline();
+}
+
+/** A market stall's back: a striped awning on teak posts (50 x 38). */
+export function stallBack() {
+  const s = new Pix(50, 38);
+  const { teak, roof, cream } = R;
+  for (const px of [4, 43]) {
+    s.r(px, 10, 3, 27, teak[1]);
+    s.r(px, 10, 1, 27, teak[2]);
+  }
+  for (let y = 2; y < 12; y++) {
+    const hw = 18 + (y - 2) * 0.7;
+    for (let x = Math.ceil(25 - hw); x <= Math.floor(25 + hw); x++) {
+      const band = Math.floor((x + 40) / 5) % 2 ? roof : cream;
+      s.p(x, y, band[y < 4 ? 3 : y > 9 ? 1 : 2]);
+    }
+  }
+  // the scalloped edge
+  for (let x = 1; x < 50; x++) if (Math.floor((x + 40) / 5) % 2 && x % 5 !== 0) s.p(x, 12, roof[0]);
+  return s.outline();
+}
+
+/** The stall's front counter with fruit, and a little charcoal grill (50 x 16). */
+export function stallCounter() {
+  const s = new Pix(50, 16);
+  const { teak, gold } = R;
+  s.r(3, 5, 44, 10, teak[1]);
+  s.r(3, 5, 44, 2, teak[3]);
+  s.r(3, 14, 44, 1, teak[0]);
+  for (let x = 6; x < 34; x += 3) {
+    const f = ['#e8a63a', '#d23c3c', R.plum[2], '#7cb85a', gold[3]][Math.floor(hash(x, 4, 51) * 5)];
+    s.r(x, 2 + (x % 2), 3, 3, f);
+    s.p(x, 2 + (x % 2), '#fff3d0');
+  }
+  s.r(36, 1, 10, 4, '#3a3a3a'); // the grill
+  s.r(37, 2, 8, 1, '#e8603a');
+  s.r(38, 1, 2, 1, gold[3]);
+  s.r(42, 1, 2, 1, gold[3]);
+  return s.outline();
+}
+
+/** A bamboo ladder (10 x 44). */
+export function ladder() {
+  const s = new Pix(10, 44);
+  const B = R.bamboo;
+  for (let y = 0; y < 44; y++) {
+    s.p(1, y, B[2]);
+    s.p(8, y, B[1]);
+  }
+  for (let y = 3; y < 44; y += 6) s.r(1, y, 8, 1, B[3]);
+  return s.outline();
+}
+
+/** A paper kite with a ribbon tail (10 x 18). */
+export function kite() {
+  const s = new Pix(10, 18);
+  for (let y = 0; y < 11; y++) {
+    const hw = y < 4 ? y * 1.1 : (10 - y) * 0.7;
+    for (let x = Math.ceil(5 - hw); x <= Math.floor(5 + hw); x++) s.p(x, y, x < 5 ? R.roof[2] : R.gold[2]);
+  }
+  for (let y = 11; y < 18; y++) s.p(5 + Math.round(Math.sin(y * 0.9)), y, y % 3 ? R.pink[2] : R.blue[2]);
+  return s.outline();
+}
+
+/** The still parts of the world below the Sky Ferry, seen wide from high up (480 x 270, a
+ *  wider view than the other scenes): karst hills, a temple and a golden chedi, rice
+ *  terraces, a canal with a pier, and the near bank with a path and a market stall.
+ *  The house, people, boats and lanterns are drawn on top by the arrival stage so they can move. */
+export const WORLD_W = 480;
+export const WORLD_H = 270;
+export function worldPicture() {
+  const s = new Pix(WORLD_W, WORLD_H);
+  drawSky(s.c, WORLD_W, WORLD_H, [392, 40]);
+  karst(s, 124, '#a9cbc4', 61, [
+    [36, 40, 18],
+    [84, 26, 12],
+    [176, 46, 15],
+    [212, 30, 12],
+    [300, 38, 18],
+    [352, 28, 12],
+    [446, 44, 18],
+  ]);
+  karst(s, 132, '#8db8a6', 62, [
+    [12, 24, 12],
+    [128, 28, 14],
+    [262, 22, 12],
+    [398, 30, 14],
+    [478, 26, 12],
+  ]);
+  // a band of trees along the far fields
+  for (let x = 0; x < WORLD_W; x++) {
+    const top = Math.round(132 - noise(x, 0, 6, 63) * 7 - Math.sin(x / 9) * 1.5);
+    for (let y = top; y < 140; y++) s.p(x, y, y === top ? R.leaf[3] : noise(x, y, 3, 64) > 0.55 ? R.leaf[2] : R.leaf[1]);
+  }
+  // the far bank: fields on the left, rice terraces on the right
+  for (let y = 136; y < 147; y++)
+    for (let x = 0; x < WORLD_W; x++) {
+      if (x > 286) {
+        const row = (y - 136) % 4;
+        s.p(x, y, row === 0 ? '#bfe0d8' : row === 1 ? THAI_GREEN.edge : hash(x, y, 65) < 0.4 ? THAI_GREEN.tip : '#7fae4a');
+      } else s.p(x, y, hash(x, y, 66) < 0.05 ? THAI_GREEN.blade : THAI_GREEN.base);
+    }
+  s.c.drawImage(mangoTree(), 6, 88);
+  s.c.drawImage(mangoTree(), 56, 92);
+  s.c.drawImage(temple(), 108, 87);
+  s.c.drawImage(chedi(), 186, 97);
+  s.c.drawImage(bananaPlant(), 214, 99);
+  s.c.drawImage(spiritHouse(), 252, 107);
+  // the canal
+  const top = (x: number) => Math.round(146 + Math.sin(x / 23) * 1);
+  const bot = (x: number) => Math.round(166 + Math.sin(x / 31 + 2) * 1.5);
+  for (let x = 0; x < WORLD_W; x++)
+    for (let y = top(x); y < bot(x); y++) {
+      const k = (y - top(x)) / (bot(x) - top(x));
+      s.p(x, y, y === top(x) ? THAI_GREEN.edge : k < 0.25 ? R.water[3] : k < 0.6 ? R.water[2] : R.water[1]);
+    }
+  for (let i = 0; i < 60; i++) {
+    const x = Math.floor(hash(i, 1, 67) * (WORLD_W - 4));
+    const y = 150 + Math.floor(hash(i, 2, 67) * 13);
+    s.r(x, y, 3 + Math.floor(hash(i, 3, 67) * 4), 1, R.water[3]);
+  }
+  s.c.drawImage(lily(true), 230, 158);
+  s.c.drawImage(lily(false), 242, 160);
+  s.c.drawImage(lily(false), 24, 156);
+  s.c.drawImage(lily(true), 330, 157);
+  // the near bank with a dirt path
+  for (let x = 0; x < WORLD_W; x++)
+    for (let y = bot(x); y < WORLD_H; y++) {
+      const p0 = 184 + Math.sin(x / 50) * 3;
+      const onPath = y > p0 && y < p0 + 12;
+      const edge = y === bot(x) || Math.abs(y - p0) < 1 || Math.abs(y - p0 - 12) < 1;
+      s.p(x, y, edge ? (onPath ? R.dirt[0] : THAI_GREEN.edge) : onPath ? (noise(x, y, 6, 68) > 0.62 ? R.dirt[2] : R.dirt[1]) : hash(x, y, 69) < 0.03 ? THAI_GREEN.blade : THAI_GREEN.base);
+    }
+  // the pier, out into the canal
+  const { teak } = R;
+  for (const px of [154, 176]) s.r(px, 152, 2, 12, teak[0]);
+  s.r(150, 150, 30, 4, teak[2]);
+  s.r(150, 150, 30, 1, teak[3]);
+  for (let x = 152; x < 180; x += 5) s.r(x, 151, 1, 3, teak[1]);
+  // a market stall's awning, and life along the lower bank
+  s.c.drawImage(stallBack(), 14, 146);
+  s.c.drawImage(spiritHouse(), 440, 202);
+  s.c.drawImage(mangoTree(), 64, 196);
+  s.c.drawImage(bananaPlant(), 400, 206);
+  for (let x = 96; x < 380; x += 18) s.c.drawImage(fence(), x, 214);
   return s.cv;
 }
