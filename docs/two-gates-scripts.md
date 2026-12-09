@@ -788,7 +788,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **E-D16 · You**
 > *mâi ráp khráp/khâ*
 > ไม่รับครับ/ค่ะ
-> = No, thanks.
+> = No bag, thanks.
 
 **E-D17 · Nong Mint** *(the most famous question in Thailand)*
 > *ráp saa-laa-bpao phôem mǎi khá?*

@@ -199,6 +199,57 @@ const SHOPS: Record<string, Shop> = {
       rect(c, 55, 31, 1, 2, '#6aa84f');
     },
   },
+  // The Seven (ELEVEN-SEVEN): a drinks fridge, a bun steamer, and a steamed bun on the sign.
+  // Its own colours, so it's a wink at a Thai corner shop, not anyone's brand.
+  shop_seven: {
+    roof: '#1f8a8a',
+    awning: ['#f2c14e', '#fdf6e3'],
+    goods: (c) => {
+      // the glass-door drinks fridge
+      rect(c, 12, 38, 16, 12, '#cfe8ef');
+      rect(c, 12, 38, 16, 1, '#ffffff');
+      rect(c, 19, 38, 1, 12, '#8fb7c2');
+      ['#c9483b', '#f2c14e', '#6aa84f', '#4f86c6', '#e8834a', '#ffffff'].forEach((col, i) => {
+        rect(c, 13 + (i % 3) * 2, 40 + Math.floor(i / 3) * 5, 1, 3, col);
+        rect(c, 21 + (i % 3) * 2, 40 + Math.floor(i / 3) * 5, 1, 3, col);
+      });
+      // the bun steamer, with a puff of steam
+      rect(c, 34, 42, 12, 7, '#b9c2c9');
+      rect(c, 34, 42, 12, 1, '#e3e8ec');
+      disc(c, 37, 45, 1, '#fdf6e3');
+      disc(c, 40, 45, 1, '#fdf6e3');
+      disc(c, 43, 45, 1, '#fdf6e3');
+      rect(c, 38, 39, 1, 2, 'rgba(255,255,255,0.7)');
+      rect(c, 42, 38, 1, 2, 'rgba(255,255,255,0.7)');
+    },
+    sign: (c) => {
+      // a steamed bun (salapao) with its little twist on top
+      oval(c, 55, 29, 4, 3, '#fdf6e3');
+      oval(c, 55, 30, 4, 1, '#e3d3b0');
+      rect(c, 54, 26, 2, 1, '#c9483b');
+    },
+  },
+};
+
+/** Khao Tom, the Seven dog: round, brown, asleep belly-up on the doormat (24 x 12). */
+const sleepingDog: Painter = (c) => {
+  oval(c, 12, 10, 10, 2, 'rgba(40,25,10,0.25)');
+  oval(c, 11, 7, 8, 4, '#a8693a'); // the round body
+  oval(c, 11, 6, 6, 2, '#e9c99a'); // pale belly, up
+  disc(c, 19, 6, 3, '#a8693a'); // head
+  rect(c, 20, 3, 2, 2, '#7a4524'); // ear
+  rect(c, 21, 6, 1, 1, '#3a2618'); // closed eye
+  rect(c, 22, 7, 1, 1, '#3a2618'); // nose
+  for (const x of [8, 14]) {
+    rect(c, x, 2, 2, 2, '#a8693a'); // two round paws in the air
+    rect(c, x, 2, 2, 1, '#e9c99a');
+  }
+  rect(c, 2, 6, 2, 1, '#a8693a'); // tail
+  rect(c, 1, 5, 1, 1, '#a8693a');
+  // "z"
+  rect(c, 21, 0, 2, 1, '#ffffff');
+  rect(c, 22, 1, 1, 1, '#ffffff');
+  rect(c, 21, 2, 2, 1, '#ffffff');
 };
 
 // ---------- street carts (44 x 40) ----------
@@ -227,6 +278,7 @@ function cart(roof: string, goods: Painter, wheels = false): Painter {
 
 export const TOWN_SPRITES: Record<string, [number, number, Painter]> = {
   ...Object.fromEntries(Object.entries(SHOPS).map(([k, s]) => [k, [64, 64, shopfront(s)]])),
+  sleepdog: [24, 12, sleepingDog],
   // Som tam: a clay mortar, green papayas, chillies, lime
   cart_somtam: [
     44,

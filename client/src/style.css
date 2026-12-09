@@ -4046,6 +4046,13 @@ body.camera-flash::after {
   }
 }
 
+/* Two Gates pictures on tall screens: show most of the picture (crop at most ~20%), above the story box */
+@media (orientation: portrait) {
+  .story-scene.with-pic .arr-stage {
+    inset: 0 0 auto 0;
+    height: min(62vh, calc(100vw * 9 / 16 * 1.25));
+  }
+}
 /* Two Gates: a phrase being learned in the story box (karaoke first on the English Gate) */
 .gt-phrase { display: inline-flex; flex-direction: column; gap: .15rem; margin-top: .25rem; padding: .3rem .6rem; border-radius: 8px; background: rgba(255, 236, 170, .12); border-left: 3px solid #e8b84a; }
 .gt-phrase .kara { color: #ffe08a; font-size: 1.05em; }

@@ -37,7 +37,7 @@ export const SCRIPT_DATA = SCRIPT as ScriptFile;
 export const gateLine = (id: string): GateLine | undefined => SCRIPT_DATA.lines[id];
 
 /** Where a mission step happens: Khun Thong finds you, a person, or a thing (an id with a dot). */
-export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge';
+export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge' | 'gates.seven';
 
 export interface MissionStep {
   at: StoryAt;
@@ -74,14 +74,20 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'E-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
     { id: 'E-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
     { id: 'E-Boss0', title: { en: "Boss · Phaya Naga's Doorbell", th: 'บอส · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Ring Phaya Naga’s doorbell at the bridge over the stream', 'ไปสั่นกริ่งของพญานาคาที่สะพานข้ามลำธาร')], coins: 100, inks: ['plaza', 'gateway'] },
+    // Level 1 · The Floating Market
+    { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
+    { id: 'E-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
   ],
   th: [
     { id: 'T-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
     { id: 'T-0.1', title: { en: '0.1 · Good Morning!', th: '0.1 · Good Morning!' }, intro: 'T-L0', steps: [step('mo', 'Say good morning to Postie Mo in Spirit Tree Plaza', 'ไปทักทายโมพนักงานไปรษณีย์ที่ลานต้นไม้ศักดิ์สิทธิ์')], coins: 30 },
-    { id: 'T-0.2', title: { en: '0.2 · The Rose Garden of Sounds', th: '0.2 · สวนกุหลาบของเสียง' }, steps: [step('taew', "Visit Auntie Ghost Taew's rose garden by the plaza", 'ไปหาป้าผีแต๋วที่สวนกุหลาบข้างลาน')], coins: 30 },
+    { id: 'T-0.2', title: { en: '0.2 · The Rose Garden of Sounds', th: '0.2 · สวนกุหลาบของเสียง' }, steps: [step('taew', "Visit Auntie Ghost Taew's rose garden, by her tea boat at the Floating Hub", 'ไปหาป้าผีแต๋วที่สวนกุหลาบ ข้างเรือน้ำชาของป้าที่ท่าน้ำกลาง')], coins: 30 },
     { id: 'T-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
     { id: 'T-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
     { id: 'T-Boss0', title: { en: "Boss · Phaya Naga's Doorbell", th: 'บอส · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Ring Phaya Naga’s doorbell at the bridge over the stream', 'ไปสั่นกริ่งของพญานาคาที่สะพานข้ามลำธาร')], coins: 100, inks: ['plaza', 'gateway'] },
+    // Level 1 · The Floating Market
+    { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
+    { id: 'T-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
   ],
 };
 
@@ -140,6 +146,18 @@ export const FAILS: Record<string, Fail[]> = {
   'E-B04': [{ learn: 'สวัสดี', rom: 'sà-wàt-dii', react: [r('stage', 'The bell won’t ring. It just goes thunk.'), r('naga', 'Even my BELL has manners.')] }],
   'E-B11': [{ learn: 'ขอโทษครับ/ค่ะ', rom: 'khǒr-thôot khráp/khâ', react: [r('naga', 'SORRY? For what? …Actually, don’t answer that.'), r('thong', 'Thank him instead. Trust me.')] }],
 
+  'E-S08': [{ learn: 'ขอผัดไทยหนึ่งจาน ไม่เป็ดครับ/ค่ะ', rom: 'khǒr phàt-thai nùeng jaan, mâi bpèt khráp/khâ', react: [r('jum', 'No DUCK? There’s no duck in pad thai, dear…'), r('stage', 'A duck pops out of the wok, quacks, offended, and waddles off down the pier.'), r('thong', 'phèt, spicy, has a puff of air. bpèt is a duck.')] }],
+  'E-S12': [
+    { learn: 'ขอเข่าเหนียวสองห่อ กับน้ำหนึ่งขวดครับ/ค่ะ', rom: 'khǒr khào-nǐao sǒong hòr gàp náam nùeng khùat khráp/khâ', react: [r('jum', 'Two sticky KNEES? Darling, I’m a ghost. I haven’t got any knees to give you!'), r('thong', 'khâao, rice, falls like “Oh!”. khào is a knee.')] },
+    { learn: 'ขอข้าวเหนียวสอง กับน้ำหนึ่งครับ/ค่ะ', rom: 'khǒr khâao-nǐao sǒong gàp náam nùeng khráp/khâ', react: [r('stage', 'Two sticky rice arrive glued together as one giant ball.'), r('thong', 'Add the counting words: sǒong hòr, nùeng khùat.')] },
+  ],
+  'E-D08': [
+    { learn: 'ข้าวต้ม ม้านี่!', rom: 'khâao-dtôm, máa nîi!', react: [r('stage', 'Khao Tom looks left, looks right, finds no horse, and goes back to sleep.'), r('thong', 'You called a horse. He checked. maa is flat.')] },
+    { learn: 'หมา มานี่!', rom: 'mǎa, maa nîi!', react: [r('stage', 'Khao Tom turns his back, deeply offended. He knows he’s a dog. He has a NAME.'), r('naga', 'Calling him DOG. Unforgivable.')] },
+  ],
+  'E-D16': [{ learn: 'รับครับ/ค่ะ', rom: 'ráp khráp/khâ', react: [r('stage', 'Nong Mint packs your one toastie into three bags.'), r('thong', 'You already have a bag! mâi ráp: no thanks.')] }],
+  'E-D18': [{ learn: 'เอาครับ/ค่ะ', rom: 'ao khráp/khâ', react: [r('stage', 'Twelve steamed buns, a member card, a phone top-up and a calendar land on the counter. Khao Tom is suddenly wide awake.'), r('thong', 'Saying no politely is a skill. mâi bpen rai is a kind “no”.')] }],
+
   // ---------- Thai Gate ----------
   'T-W05': [{ learn: 'Good night!', react: [r('stage', 'โมหาวยาวๆ แล้วนอนหลับไปบนทางเท้า'), r('thong', 'Good night ใช้ตอนจะเข้านอนเท่านั้น ตอนเช้าใช้ Good morning')] }],
   'T-W08': [
@@ -162,6 +180,15 @@ export const FAILS: Record<string, Fail[]> = {
   'T-M03': [{ learn: 'My name [ชื่อ].', react: [r('krajok', 'My name… IS… [ชื่อ] คำว่า is ตัวจิ๋วนั่นแหละที่ค้ำประโยคไว้ทั้งประโยค'), r('stage', 'ประโยคบนจอล้มลงไปกองกับพื้น')] }],
   'T-M07': [{ learn: 'I’m come from Thailand.', react: [r('naga', 'I’M COME งั้นรึ! จะ I’m from หรือ I come from ก็เลือกมาอย่างเดียว! ไม่ใช่ทั้งสองอย่าง!'), r('stage', 'เสียงตะโกนดังมาจากท่อในห้องน้ำ')] }],
   'T-B04': [{ learn: 'Good night!', react: [r('stage', 'พญานาคาหาว แล้วเกือบหลับไปจริงๆ'), r('thong', 'ตอนนี้พลบค่ำ ใช้ Good evening')] }],
+  'T-S06': [
+    { learn: 'I’d like fish fried rye, please. Not spicy.', react: [r('taew', 'Fried… RYE? A whole loaf of rye bread, fried? How continental!'), r('stage', 'ขนมปังไรย์ร้อนๆ ทั้งก้อนลอยมาวางบนโต๊ะ'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] },
+    { learn: 'I’d like fish fried rice, please. No spicy.', react: [r('naga', 'No spicy คือป้ายติดผนัง! Not spicy, please คือการขอร้อง!')] },
+  ],
+  'T-S09': [{ learn: 'I’d like a orange juice, please.', react: [r('stage', 'น้ำส้มมาแบบไม่มีแก้ว ลอยเป็นก้อนกลมๆ กลางอากาศ'), r('taew', 'No “an”, no glass, darling.'), r('thong', 'orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an')] }],
+  'T-D08': [{ learn: 'You move!', react: [r('stage', 'ข้าวต้มพลิกตัว แล้วนอนทับเท้าคุณ'), r('thong', 'หมาก็ชอบคำว่า please นะ')] }],
+  'T-D11': [{ learn: 'Let’s go outside!', react: [r('stage', 'ข้าวต้มคิดว่าโดนไล่ งอน หันก้นให้'), r('thong', 'Let’s go out! แปลว่าไปเที่ยวกัน ไม่ใช่ไล่ออกไปข้างนอก')] }],
+  'T-D16': [{ learn: 'Yes, please.', react: [r('stage', 'มิ้นท์อีกคนใส่โทสต์ชิ้นเดียวลงถุงสามใบ'), r('thong', 'คุณมีถุงแล้ว! No, thank you. I have one.')] }],
+  'T-D18': [{ learn: 'Yes, please!', react: [r('stage', 'ซาลาเปาสิบสองลูก บัตรสมาชิก เติมเงินมือถือ แล้วก็ปฏิทินหนึ่งเล่มกองอยู่บนเคาน์เตอร์ ข้าวต้มตื่นเต็มตาทันที'), r('thong', 'ปฏิเสธอย่างสุภาพก็เป็นทักษะนะ No, thank you.')] }],
   'T-B11': [{ learn: 'You’re welcome!', react: [r('naga', 'You’re welcome? ข้ายังไม่ได้ขอบคุณเจ้าเลยนะ …กลับหัวกลับหาง'), r('thong', 'เราเป็นคนขอบคุณเขา ใช้ Thank you')] }],
 };
 
@@ -276,3 +303,35 @@ export function addTeachStar() {
   }
   return n;
 }
+
+// ---------- The pictures (gatescenes.ts) ----------
+
+/** Each mission's picture, and the lines that show a different one. */
+export const MISSION_PIC: Record<string, string> = {
+  'E-open': 'window', 'T-open': 'window',
+  'E-0.1': 'plaza', 'T-0.1': 'postbox',
+  'E-0.2': 'garden', 'T-0.2': 'roses',
+  'E-0.3': 'palms', 'T-0.3': 'palms',
+  'E-0.4': 'mirror', 'T-0.4': 'mirror',
+  'E-Boss0': 'bridge', 'T-Boss0': 'bridge',
+  'E-1.1': 'boats', 'T-1.1': 'boats',
+  'E-1.★': 'seven', 'T-1.★': 'seven',
+};
+const both = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).flatMap(([k, v]) => [[`E-${k}`, v], [`T-${k}`, v]]));
+export const LINE_PIC: Record<string, string> = both({
+  P02: 'worlds', P03: 'worlds', P04: 'market', P05: 'market', P06: 'market', P07: 'naga', P08: 'split',
+  P09: 'split', P10: 'worlds', P11: 'worlds', P12: 'worlds', P13: 'window', P14: 'window', P15: 'worlds',
+  L0: 'naga',
+});
+/** Moments that start with a line. */
+export const LINE_FX: Record<string, string> = both({
+  W11: 'skewer', W18: 'wai', G05: 'bloom', C06: 'steal', M06: 'hat',
+  B01: 'thunder', B15: 'span', S16: 'dragon', S19: 'naga', S15: 'naga', D12: 'dogup',
+});
+/** The moment each funny wrong answer plays (in the order of FAILS). */
+export const FAIL_FX: Record<string, string[]> = {
+  'E-W17': ['cloud'], 'E-G04': ['horse'], 'E-C05': ['rainbow', 'steal'], 'E-C08': ['', 'steal'], 'E-M03': ['fog'],
+  'E-S08': ['duck'], 'E-D08': ['', 'offended'], 'E-D16': ['bags'], 'E-D18': ['buns'],
+  'T-W05': ['sleep'], 'T-W08': ['robot'], 'T-W18': ['sleep'], 'T-G04': ['sheep'], 'T-G07': ['leaf'], 'T-G08': ['rye'],
+  'T-C05': ['tree', 'steal'], 'T-C09': ['', 'steal'], 'T-S06': ['rye'], 'T-D11': ['offended'], 'T-D16': ['bags'], 'T-D18': ['buns'],
+};

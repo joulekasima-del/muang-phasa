@@ -17,6 +17,7 @@ import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
 import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, memoryBeachPicture, memoryMountainPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
+import { GateStage, type Pic } from './gatescenes';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { LOOKS } from './chapterdata';
 import { REGION_SPRITES } from './regionart';
@@ -697,32 +698,43 @@ export interface SceneLine {
   listen?: () => void;
   /** Buttons to choose from; the answer is returned by storyScene. */
   options?: string[];
+  /** The main story's picture behind this line (gatescenes.ts), and a moment to play in it. */
+  pic?: Pic;
+  fx?: string;
 }
 
 /** Plays lines in the typed story box over the game, with an optional full picture
  *  (a Stage scene such as a memory). Resolves after the last line is tapped. */
-export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene): Promise<number[]> {
+export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene, me?: Look): Promise<number[]> {
   const answers: number[] = [];
   const root = document.createElement('div');
-  root.className = `story-scene${scene ? ' with-pic' : ''}`;
-  root.innerHTML = `${scene ? '<div class="arr-stage"></div>' : ''}<div class="arr-box"></div>`;
+  const pics = !scene && lines.some((l) => l.pic);
+  root.className = `story-scene${scene || pics ? ' with-pic' : ''}`;
+  root.innerHTML = `${scene || pics ? '<div class="arr-stage"></div>' : ''}<div class="arr-box"></div>`;
   document.body.appendChild(root);
   let stage: Stage | null = null;
+  let gate: GateStage | null = null;
   if (scene) {
     stage = new Stage(root.querySelector('.arr-stage')!);
     stage.go(scene);
+  } else if (pics) {
+    gate = new GateStage(root.querySelector('.arr-stage')!);
+    gate.me = me ?? null;
   }
   blip = () => sound.blip();
   initFaces();
   const box = root.querySelector<HTMLElement>('.arr-box')!;
   const ui = { root, stage: stage!, box, panel: box, native: 'en' } as Ui;
   for (const l of lines) {
+    if (gate && l.pic) gate.show(l.pic);
+    if (gate && l.fx) gate.play(l.fx);
     const face = l.face ? faces.get(l.face) : undefined;
     if (face) faces.set(l.who, face);
     if (l.options) answers.push(await ask(ui, l.who, l.html, l.sub ?? '', l.options, l.listen));
     else await say(ui, l.who, l.html, l.sub ?? '', l.listen);
   }
   stage?.stop();
+  gate?.stop();
   root.remove();
   return answers;
 }

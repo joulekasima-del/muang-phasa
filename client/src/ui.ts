@@ -22,7 +22,8 @@ import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, hasMap, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './chapterdata';
-import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, type Mission } from './gatesdata';
+import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
+import type { Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import type { PlayState } from '../../shared/protocol';
@@ -1061,8 +1062,13 @@ function phraseHtml(l: { learn?: string; rom?: string; mean?: string }) {
 }
 const sayPhrase = (l: { learn?: string }, who: string) => speak(fill(l.learn ?? '', learnLang() === 'th' ? 'th' : 'en'), learnLang(), voiceOf(who));
 
+/** The picture a line shows: its own, or its mission's. */
+const picOf = (id: string, m: Mission) => (LINE_PIC[id] ?? MISSION_PIC[m.id]) as Pic | undefined;
+/** Plays story lines over the picture box (with your own look, for the mirror). */
+const tell = (lines: SceneLine[]) => storyScene(app.sound, lines, undefined, app.profile.look);
+
 /** One script line for the story box. */
-function gateScene(id: string): SceneLine | null {
+function gateScene(id: string, pic?: Pic): SceneLine | null {
   const l = gateLine(id);
   if (!l) return null;
   const lang = gateLang();
@@ -1077,6 +1083,8 @@ function gateScene(id: string): SceneLine | null {
     face: l.who in LOOKS ? l.who : undefined,
     html: parts.join('<br/>'),
     listen: l.learn ? () => sayPhrase(l, l.who) : undefined,
+    pic,
+    fx: LINE_FX[id],
   };
 }
 const thongLine = (b: { en: string; th: string }): SceneLine => ({ who: nameTag('thong'), html: `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(tl(b))}</span>` });
@@ -1098,33 +1106,36 @@ function missionPhrases(m: Mission) {
 async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<number> {
   const l = gateLine(id)!;
   const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
-  const fails = (FAILS[id] ?? []).map((f) => ({ ...f }));
+  const pic = picOf(id, m);
+  const fails = (FAILS[id] ?? []).map((f, i) => ({ ...f, fx: FAIL_FX[id]?.[i] || undefined }));
   // other phrases from the mission, but never one that is also right (e.g. "hello" inside "hello, Phlai Toon")
   const core = (x: string) => fill(x, 'en').replace(/[!?.,·]/g, ' ').replace(/\s+/g, ' ').trim();
   const overlaps = (a: string, b: string) => core(a).includes(core(b)) || core(b).includes(core(a));
   const others = shuffle(missionPhrases(m).filter((o) => !o.learn!.includes(' · ') && !overlaps(o.learn!, l.learn!) && !overlaps(o.mean ?? '', l.mean ?? ''))).map((o) => ({
     learn: o.learn!,
     rom: o.rom,
+    fx: undefined as string | undefined,
     react: [{ who: 'thong', say: HINT[myTrack()]((o.mean ?? '').replace(/[.!?]+$/, '')) }],
   }));
   let wrongs = [...fails, ...others].slice(0, 2);
   const lang = gateLang();
   const th = lang === 'th' ? ' lang="th"' : '';
   // no end punctuation on the choices, so "!" never gives the answer away
-  const bare = (x: string) => x.replace(/[!?.]+$/, '');
+  const bare = (x: string) => x.replace(/[!?.]+$/, '').replace(/[’‘]/g, "'");
   const optHtml = (o: { learn: string; rom?: string }) =>
     myTrack() === 'en' ? `<b class="kara">${esc(bare(fill(o.rom ?? o.learn, 'rom')))}</b><small lang="th">${esc(bare(fill(o.learn, 'th')))}</small>` : `<b lang="en">${esc(bare(fill(o.learn, 'en')))}</b>`;
   const ask = tl({ en: 'Say', th: 'พูดว่า' });
   let mistakes = 0;
   let queue = before;
   for (;;) {
-    const opts = shuffle([{ right: true, learn: l.learn!, rom: l.rom, react: [] as { who: string; say: string }[] }, ...wrongs.map((w) => ({ right: false, ...w }))]);
+    const opts = shuffle([{ right: true, learn: l.learn!, rom: l.rom, fx: undefined as string | undefined, react: [] as { who: string; say: string }[] }, ...wrongs.map((w) => ({ right: false, ...w }))]);
     const prompt: SceneLine = {
       who: nameTag('you'),
       html: `${l.stage ? `<i class="gt-stage"${th}>(${esc(fill(l.stage, lang))})</i><br/>` : ''}<span${th}>🗣️ ${ask}: <b>${esc(fill(l.mean ?? '', lang))}</b></span>`,
       options: opts.map(optHtml),
+      pic,
     };
-    const [pick] = await storyScene(app.sound, [...queue, prompt]);
+    const [pick] = await tell([...queue, prompt]);
     const chosen = opts[pick ?? 0];
     if (chosen.right) {
       sayPhrase(l, 'you');
@@ -1134,7 +1145,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
     mistakes += 1;
     wrongs = wrongs.filter((w) => w.learn !== chosen.learn);
     if (!wrongs.length) wrongs = others.filter((o) => o.learn !== chosen.learn).slice(0, 1);
-    queue = [...chosen.react.map(reactLine), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}<br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you') }];
+    queue = [...chosen.react.map((r, i) => ({ ...reactLine(r), pic, fx: i === 0 ? chosen.fx : undefined })), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}<br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you'), pic }];
   }
 }
 
@@ -1144,9 +1155,10 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
   const step = m.steps[stepIndex];
   const ids = step.lines ?? SCRIPT_DATA.missions[m.id]?.lines ?? [];
   let queue: SceneLine[] = [];
+  const first = ids[0] ? picOf(ids[0], m) : (MISSION_PIC[m.id] as Pic);
   if (stepIndex === 0) {
-    queue.push({ who: '', html: `<b class="gt-title">📖 ${esc(tl(m.title))}</b>` });
-    const intro = m.intro && gateScene(m.intro);
+    queue.push({ who: '', html: `<b class="gt-title">📖 ${esc(tl(m.title))}</b>`, pic: m.intro ? picOf(m.intro, m) : first });
+    const intro = m.intro && gateScene(m.intro, picOf(m.intro, m));
     if (intro) queue.push(intro);
   }
   let mistakes = 0;
@@ -1159,15 +1171,15 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
       queue = [];
       continue;
     }
-    const s = gateScene(id);
+    const s = gateScene(id, picOf(id, m));
     if (s) queue.push(s);
   }
   // the recap from Phaya Naga, after the last step
   if (stepIndex === m.steps.length - 1) {
     const recap = SCRIPT_DATA.missions[m.id]?.recap ?? [];
-    if (recap.length) queue.push({ who: nameTag('naga'), html: recap.map((r) => `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(fill(r, gateLang()))}</span>`).join('<br/>') });
+    if (recap.length) queue.push({ who: nameTag('naga'), html: recap.map((r) => `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(fill(r, gateLang()))}</span>`).join('<br/>'), pic: MISSION_PIC[m.id] as Pic });
   }
-  if (queue.length) await storyScene(app.sound, queue);
+  if (queue.length) await tell(queue);
   if (mistakes && !replay) {
     let n = 0;
     try {

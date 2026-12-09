@@ -13,7 +13,7 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'sanuk' | 'you' | 'jit' | 'chai' | 'mo' | 'taew' | 'barry' | 'kru' | 'lek';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'sanuk' | 'you' | 'jit' | 'chai' | 'mo' | 'taew' | 'barry' | 'kru' | 'lek' | 'jum';
 export interface Said {
   who: Speaker;
   en: string;
@@ -70,6 +70,7 @@ export const WHO: Record<Speaker, Bi> = {
   barry: { en: 'Barry', th: 'แบร์รี่' },
   kru: { en: 'Kru Chat', th: 'ครูชาติ' },
   lek: VENDORS.lek.name,
+  jum: { en: 'Auntie Ghost Jum', th: 'ป้าผีจุ๋ม' },
   sanuk: { en: 'Sanuk Lands', th: 'สนุกแลนด์' },
   you: { en: 'You', th: 'คุณ' },
 };
@@ -96,6 +97,7 @@ export const LOOKS: Partial<Record<Speaker, Look>> = {
   barry: { skin: 5, hair: 1, hairColor: 4, outfit: 2, style: 0 },
   kru: { skin: 3, hair: 0, hairColor: 0, outfit: 7, style: 0, brows: 2, beard: 1 },
   lek: VENDORS.lek.look,
+  jum: { skin: 0, hair: 2, hairColor: 0, outfit: 5, extra: 'apron', style: 2 },
 };
 
 export const CHAPTERS: Chapter[] = [

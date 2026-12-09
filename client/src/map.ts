@@ -188,7 +188,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | 'jum' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -625,15 +625,20 @@ export function buildWorld(): World {
   decos.push({ key: 'shopstall', x: 29 * TS, y: bottom(14) });
   block(27, 13, 4, 2);
   npcs.push({ id: 'fah', x: 29 * TS, y: bottom(14) - 22, ix: 29 * TS, iy: bottom(14) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
-  // Two Gates, Level 0 on the Thai Gate: Postie Mo by the plaza, and Auntie Ghost Taew under her parasol
+  // Two Gates, Level 0 on the Thai Gate: Postie Mo by the plaza
   npcs.push({ id: 'mo', x: cx(40), y: bottom(18) - 2, ix: cx(40), iy: bottom(19) + 4, dir: 0, look: { skin: 5, hair: 3, hairColor: 3, outfit: 6, hat: 1 } });
-  npcs.push({ id: 'taew', x: cx(25), y: bottom(18) - 2, ix: cx(25), iy: bottom(19) + 4, dir: 0, look: { skin: 0, hair: 2, hairColor: 7, outfit: 3, style: 2, acc: 1 } });
 
   // --- Market Street (east): shops on the north side, carts along Market Lane
   shop('shop_chayen', 42, 'pim');
   shop('shop_khaogaeng', 53, 'daeng');
   shop('shop_tailor', 58, 'wan');
   shop('shop_garland', 63, 'dao');
+  // The Seven (ELEVEN-SEVEN), between the tavern and the canteen: Khao Tom sleeps across
+  // its door, right where the cold air comes out (Two Gates: The Dog at the Door)
+  decos.push({ key: 'shop_seven', x: 49 * TS, y: bottom(16) });
+  block(47, 13, 4, 4);
+  decos.push({ key: 'sleepdog', x: 49 * TS, y: bottom(17) + 2 });
+  things.push({ id: 'gates.seven', x: 49 * TS, y: bottom(17) + 6, act: 'story', word: '' });
   stall('nightstall_moo', 45, 'chai', { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'apron' });
   stall('nightstall_roti', 51, 'jit', { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 });
   stall('cart_somtam', 57, 'boon');
@@ -763,6 +768,12 @@ export function buildWorld(): World {
     decos.push({ key: 'pierpost', x: cx(61) + 6, y: bottom(39) });
     decos.push({ key: 'boat', x: cx(63), y: 39 * TS, bob: true, flip: true });
     roundTable('boathouse', 1, 48, 33);
+    // Two Gates: the ghost aunties' boats, side by side on the river at the Floating Hub.
+    // Auntie Ghost Jum's boat kitchen (Thai) and Auntie Ghost Taew's tea boat (English).
+    decos.push({ key: 'boat', x: cx(53), y: 38 * TS, bob: true });
+    npcs.push({ id: 'jum', x: cx(53), y: bottom(36) - 2, ix: cx(53), iy: bottom(34) - 4, dir: 0, look: { skin: 0, hair: 2, hairColor: 0, outfit: 5, extra: 'apron', style: 2 } });
+    decos.push({ key: 'boat', x: cx(57), y: 38 * TS, bob: true, flip: true });
+    npcs.push({ id: 'taew', x: cx(57), y: bottom(36) - 2, ix: cx(57), iy: bottom(34) - 4, dir: 0, look: { skin: 0, hair: 2, hairColor: 7, outfit: 3, style: 2, acc: 1 } });
     lantern(46, 30);
     lantern(64, 30);
   }
