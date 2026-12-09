@@ -1174,6 +1174,7 @@
    "who": "thong",
    "stage": "การ์ดวลี",
    "mean": "สวัสดี",
+   "rom": "เฮลโล · ไฮ",
    "learn": "Hello! · Hi!"
   },
   "T-W03": {
@@ -1184,16 +1185,19 @@
    "who": "mo",
    "stage": "โบกมือ ยิ้มกว้าง",
    "mean": "สวัสดีตอนเช้า",
+   "rom": "กู๊ด มอร์นิ่ง",
    "learn": "Good morning!"
   },
   "T-W05": {
    "who": "you",
    "mean": "สวัสดีตอนเช้า",
+   "rom": "กู๊ด มอร์นิ่ง",
    "learn": "Good morning!"
   },
   "T-W06": {
    "who": "mo",
    "mean": "สบายดีไหม",
+   "rom": "ฮาว อาร์ ยู",
    "learn": "How are you?"
   },
   "T-W07": {
@@ -1204,12 +1208,14 @@
   "T-W08": {
    "who": "you",
    "mean": "สบายดี ขอบคุณ แล้วคุณล่ะ",
+   "rom": "กู๊ด แธงส์ แอนด์ ยู",
    "learn": "Good, thanks! And you?"
   },
   "T-W09": {
    "who": "mo",
    "stage": "หัวเราะ",
    "mean": "ก็ไม่เลว",
+   "rom": "น็อท แบด",
    "learn": "Not bad!"
   },
   "T-W10": {
@@ -1219,17 +1225,20 @@
   "T-W11": {
    "who": "you",
    "mean": "หวัดดี",
+   "rom": "ไฮ",
    "learn": "Hi!"
   },
   "T-W12": {
    "who": "barry",
    "mean": "หวัดดี (แบบคนอังกฤษ)",
+   "rom": "ไฮ-ยา",
    "learn": "Hiya!"
   },
   "T-W13": {
    "who": "taew",
    "stage": "ใต้ร่มลูกไม้",
    "mean": "สวัสดีตอนเย็นจ้ะ ที่รัก",
+   "rom": "กู๊ด อีฟวนิ่ง ดาร์ลิ่ง",
    "learn": "Good evening, darling!"
   },
   "T-W14": {
@@ -1239,6 +1248,7 @@
   "T-W15": {
    "who": "you",
    "mean": "สวัสดีตอนเช้า",
+   "rom": "กู๊ด มอร์นิ่ง",
    "learn": "Good morning!"
   },
   "T-W16": {
@@ -1250,11 +1260,13 @@
    "who": "mo",
    "stage": "สะพายกระเป๋าเดินต่อ",
    "mean": "บาย! แล้วเจอกัน",
+   "rom": "บาย ซี ยู",
    "learn": "Bye! See you!"
   },
   "T-W18": {
    "who": "you",
    "mean": "บาย! แล้วเจอกัน",
+   "rom": "บาย ซี ยู",
    "learn": "Bye! See you!"
   },
   "T-G01": {
@@ -1270,12 +1282,14 @@
    "who": "thong",
    "stage": "การ์ดวลี",
    "mean": "แกะ · เรือ",
+   "rom": "ชีพ (ลากยาว) · ชิพ (สั้นๆ)",
    "learn": "sheep · ship"
   },
   "T-G04": {
    "who": "you",
    "stage": "กับพุ่มกุหลาบรูปแกะ",
    "mean": "แกะ",
+   "rom": "ชีพ (ลากยาว)",
    "learn": "sheep"
   },
   "T-G05": {
@@ -1289,16 +1303,19 @@
   "T-G07": {
    "who": "you",
    "mean": "จักรยาน",
+   "rom": "ไบค์",
    "learn": "bike"
   },
   "T-G08": {
    "who": "you",
    "mean": "ข้าว",
+   "rom": "ไรซ์",
    "learn": "rice"
   },
   "T-G09": {
    "who": "taew",
    "mean": "เยี่ยมมาก ที่รัก!",
+   "rom": "สเปลนดิด ดาร์ลิ่ง",
    "learn": "Splendid, darling!"
   },
   "T-C01": {
@@ -1322,6 +1339,7 @@
    "who": "you",
    "stage": "รับมะพร้าวสามลูก",
    "mean": "สาม",
+   "rom": "ธรี",
    "learn": "three!"
   },
   "T-C06": {
@@ -1340,6 +1358,7 @@
    "who": "you",
    "stage": "ตอนเลขเจ็ด",
    "mean": "เจ็ด",
+   "rom": "เซเวิน",
    "learn": "seven!"
   },
   "T-M01": {
@@ -1354,6 +1373,7 @@
   "T-M03": {
    "who": "you",
    "mean": "ฉัน/ผมชื่อ [ชื่อ]",
+   "rom": "มาย เนม อิส [ชื่อ]",
    "learn": "My name is [ชื่อ]."
   },
   "T-M04": {
@@ -1373,11 +1393,13 @@
   "T-M07": {
    "who": "you",
    "mean": "ฉัน/ผมมาจากประเทศไทย",
+   "rom": "อายม์ ฟรอม ไทแลนด์",
    "learn": "I'm from Thailand."
   },
   "T-M08": {
    "who": "you",
    "mean": "ยินดีที่ได้รู้จัก",
+   "rom": "ไนซ์ ทู มีท ยู",
    "learn": "Nice to meet you."
   },
   "T-M09": {
@@ -1404,6 +1426,7 @@
   "T-B04": {
    "who": "you",
    "mean": "สวัสดีตอนเย็น",
+   "rom": "กู๊ด อีฟวนิ่ง",
    "learn": "Good evening!"
   },
   "T-B05": {
@@ -1413,6 +1436,7 @@
   "T-B06": {
    "who": "you",
    "mean": "ฉัน/ผมชื่อ [ชื่อ] มาจากประเทศไทย",
+   "rom": "มาย เนม อิส [ชื่อ] อายม์ ฟรอม ไทแลนด์",
    "learn": "My name is [ชื่อ]. I'm from Thailand."
   },
   "T-B07": {
@@ -1435,6 +1459,7 @@
   "T-B11": {
    "who": "you",
    "mean": "ขอบคุณ",
+   "rom": "แธงค์ ยู",
    "learn": "Thank you!"
   },
   "T-B12": {
@@ -1468,6 +1493,7 @@
    "who": "taew",
    "stage": "โบกพัดลูกไม้",
    "mean": "สวัสดีจ้ะที่รัก รับอะไรดี",
+   "rom": "กู๊ด อีฟวนิ่ง ดาร์ลิ่ง วอท วูด ยู ไลค์",
    "learn": "Good evening, darling! What would you like?"
   },
   "T-S04": {
@@ -1481,11 +1507,13 @@
   "T-S06": {
    "who": "you",
    "mean": "ขอข้าวผัดปลาหน่อย ไม่เผ็ดนะ",
+   "rom": "อายด์ ไลค์ ฟิช ฟรายด์ ไรซ์ พลีส น็อท สไปซี่",
    "learn": "I'd like fish fried rice, please. Not spicy."
   },
   "T-S07": {
    "who": "taew",
    "mean": "ข้าวผัดปลา ไม่เผ็ด เยี่ยม แล้วจะดื่มอะไร",
+   "rom": "ฟิช ฟรายด์ ไรซ์ น็อท สไปซี่ สเปลนดิด แอนด์ ทู ดริงค์",
    "learn": "Fish fried rice, not spicy. Splendid. And to drink?"
   },
   "T-S08": {
@@ -1495,22 +1523,26 @@
   "T-S09": {
    "who": "you",
    "mean": "ขอน้ำส้มหนึ่งแก้ว",
+   "rom": "อายด์ ไลค์ แอน ออเรนจ์ จูซ พลีส",
    "learn": "I'd like an orange juice, please."
   },
   "T-S10": {
    "who": "taew",
    "stage": "ซับน้ำตาที่เป็นหมอก",
    "mean": "มีคำว่า an ด้วย! โอ๊ย ฉันจะร้องไห้",
+   "rom": "แอน ออเรนจ์ จูซ วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย",
    "learn": "AN orange juice! With the \"an\"! Oh, darling, I could cry."
   },
   "T-S11": {
    "who": "you",
    "mean": "เท่าไหร่",
+   "rom": "ฮาว มัช อิส อิท",
    "learn": "How much is it?"
   },
   "T-S12": {
    "who": "taew",
    "mean": "เก้าสิบบาทจ้ะ หรือจ่ายเป็นมุกตลกดีๆ สักมุกก็ได้",
+   "rom": "ไนน์ตี้ บาท ดาร์ลิ่ง ออร์ วัน เวรี่ กู๊ด โจ๊ค",
    "learn": "Ninety baht, darling. Or one very good joke."
   },
   "T-S13": {
@@ -1521,6 +1553,7 @@
    "who": "you",
    "stage": "ชิมแล้ว",
    "mean": "อร่อยมาก",
+   "rom": "อิทส์ ดิลิเชียส",
    "learn": "It's delicious!"
   },
   "T-S15": {
@@ -1541,6 +1574,7 @@
    "who": "mint2",
    "stage": "พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก",
    "mean": "ยินดีต้อนรับ …อ้าว นอนอยู่อีกแล้ว",
+   "rom": "เวลคัม …โอ ฮีส์ แดร์ อะเกน",
    "learn": "Welcome! …Oh. He's there again."
   },
   "T-D04": {
@@ -1551,6 +1585,7 @@
    "who": "you",
    "stage": "อ่านป้าย",
    "mean": "กรุณาอย่าให้อาหารข้าวต้ม เขากำลังลดน้ำหนัก",
+   "rom": "พลีส ดู น็อท ฟีด ข้าวต้ม ฮี อิส ออน อะ ไดเอ็ท",
    "learn": "Please do not feed Khao Tom. He is on a diet."
   },
   "T-D06": {
@@ -1564,6 +1599,7 @@
   "T-D08": {
    "who": "you",
    "mean": "ขอโทษนะ ช่วยขยับหน่อยได้ไหม",
+   "rom": "เอ็กซ์คิวส์ มี คุด ยู มูฟ พลีส",
    "learn": "Excuse me, could you move, please?"
   },
   "T-D09": {
@@ -1579,6 +1615,7 @@
    "who": "you",
    "stage": "พร้อมกัน",
    "mean": "ไปเที่ยวกัน",
+   "rom": "เล็ทส์ โก เอาท์",
    "learn": "Let's go out!"
   },
   "T-D12": {
@@ -1589,37 +1626,44 @@
    "who": "mint2",
    "stage": "ที่เคาน์เตอร์ ชูโทสต์ขึ้น",
    "mean": "อุ่นไหม",
+   "rom": "วูด ยู ไลค์ อิท ฮีทเท็ด",
    "learn": "Would you like it heated?"
   },
   "T-D14": {
    "who": "you",
    "mean": "อุ่นด้วย",
+   "rom": "เยส พลีส",
    "learn": "Yes, please."
   },
   "T-D15": {
    "who": "mint2",
    "mean": "รับถุงไหม",
+   "rom": "ดู ยู นีด อะ แบ็ก",
    "learn": "Do you need a bag?"
   },
   "T-D16": {
    "who": "you",
    "mean": "ไม่รับ ขอบคุณ มีถุงแล้ว",
+   "rom": "โน แธงค์ ยู อาย แฮฟ วัน",
    "learn": "No, thank you. I have one."
   },
   "T-D17": {
    "who": "mint2",
    "mean": "รับซาลาเปาเพิ่มไหม",
+   "rom": "วูด ยู ไลค์ อะ สตีมด์ บัน วิธ แดท",
    "learn": "Would you like a steamed bun with that?"
   },
   "T-D18": {
    "who": "you",
    "stage": "เลือก",
    "mean": "ไม่เป็นไร ขอบคุณ",
+   "rom": "โน แธงค์ ยู",
    "learn": "No, thank you."
   },
   "T-D19": {
    "who": "mint2",
    "mean": "ทั้งหมด 135 บาท",
+   "rom": "แดทส์ วัน ฮันเดร็ด แอนด์ เธอร์ตี้ไฟว์ บาท",
    "learn": "That's 135 baht."
   },
   "T-D20": {
@@ -1629,6 +1673,7 @@
   "T-D21": {
    "who": "mint2",
    "mean": "พรุ่งนี้เวลาเดิมนะ",
+   "rom": "เซม ไทม์ ทูมอร์โรว์",
    "learn": "Same time tomorrow?"
   },
   "T-K01": {
@@ -1639,6 +1684,7 @@
   "T-K02": {
    "who": "barry",
    "mean": "ผมอยากไปชายหาด ไกลไหม",
+   "rom": "อาย วอนท์ ทู โก ทู เดอะ บีช อิส อิท ฟาร์",
    "learn": "I want to go to the beach. Is it far?"
   },
   "T-K03": {
@@ -1652,6 +1698,7 @@
   "T-K05": {
    "who": "you",
    "mean": "ตรงไปที่ตลาด",
+   "rom": "โก สเตรท ทู เดอะ มาร์เก็ต",
    "learn": "Go straight to the market."
   },
   "T-K06": {
@@ -1666,22 +1713,26 @@
   "T-K08": {
    "who": "you",
    "mean": "เลี้ยวซ้ายที่เซเว่น",
+   "rom": "เทิร์น เลฟท์ แอท เดอะ เซเวิน",
    "learn": "Turn left at the Seven."
   },
   "T-K09": {
    "who": "barry",
    "mean": "เซเว่นไหน มีตั้งสามร้าน",
+   "rom": "วิช เซเวิน แดร์ อาร์ ธรี",
    "learn": "Which Seven? There are three!"
   },
   "T-K10": {
    "who": "khiao",
    "mean": "ร้านที่มีหมา",
+   "rom": "เดอะ วัน… วิธ เดอะ ด็อก",
    "learn": "The one… with the dog!"
   },
   "T-K11": {
    "who": "barry",
    "stage": "มองรอบๆ",
    "mean": "มีหมาทุกร้านเลยนะ",
+   "rom": "เดย์ ออล แฮฟ อะ ด็อก",
    "learn": "They ALL have a dog."
   },
   "T-K12": {
@@ -1691,17 +1742,20 @@
   "T-K13": {
    "who": "you",
    "mean": "เลี้ยวขวาที่สะพาน",
+   "rom": "เทิร์น ไรท์ แอท เดอะ บริดจ์",
    "learn": "Turn right at the bridge."
   },
   "T-K14": {
    "who": "barry",
    "mean": "ใช้เวลานานไหม",
+   "rom": "ฮาว ลอง ดัส อิท เทค",
    "learn": "How long does it take?"
   },
   "T-K15": {
    "who": "you",
    "stage": "ถามลุงเขียวแทนแบร์รี่ แล้วตอบแบร์รี่",
    "mean": "ประมาณห้านาที",
+   "rom": "อะเบาท์ ไฟว์ มินิทส์",
    "learn": "About five minutes."
   },
   "T-K16": {
@@ -1711,6 +1765,7 @@
   "T-K17": {
    "who": "you",
    "mean": "จอดตรงนี้",
+   "rom": "สต็อป เฮียร์ พลีส",
    "learn": "Stop here, please."
   },
   "T-K18": {

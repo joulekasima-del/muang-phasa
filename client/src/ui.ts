@@ -1058,7 +1058,8 @@ const fill = (text: string, kind: 'th' | 'rom' | 'en') => personal(text, kind, m
 function phraseHtml(l: { learn?: string; rom?: string; mean?: string }) {
   if (myTrack() === 'en')
     return `<span class="gt-phrase"><b class="kara">${esc(fill(l.rom ?? '', 'rom'))}</b><span class="gt-learn" lang="th">${esc(fill(l.learn ?? '', 'th'))}</span><small>= ${esc(fill(l.mean ?? '', 'en'))}</small></span>`;
-  return `<span class="gt-phrase"><b class="gt-learn" lang="en">${esc(fill(l.learn ?? '', 'en'))}</b><small lang="th">= ${esc(fill(l.mean ?? '', 'th'))}</small></span>`;
+  // the English, then how it sounds in Thai letters (คำอ่าน), then what it means
+  return `<span class="gt-phrase"><b class="gt-learn" lang="en">${esc(fill(l.learn ?? '', 'en'))}</b>${l.rom ? `<span class="gt-kara-th" lang="th">${esc(fill(l.rom, 'th'))}</span>` : ''}<small lang="th">= ${esc(fill(l.mean ?? '', 'th'))}</small></span>`;
 }
 const sayPhrase = (l: { learn?: string }, who: string) => speak(fill(l.learn ?? '', learnLang() === 'th' ? 'th' : 'en'), learnLang(), voiceOf(who));
 

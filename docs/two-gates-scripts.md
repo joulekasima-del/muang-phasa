@@ -1109,6 +1109,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W02 · ขุนทอง** *(การ์ดวลี)*
 > Hello! · Hi!
+> *เฮลโล · ไฮ*
 > = สวัสดี
 
 **T-W03 · ขุนทอง**
@@ -1116,14 +1117,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W04 · โม** *(โบกมือ ยิ้มกว้าง)*
 > Good morning!
+> *กู๊ด มอร์นิ่ง*
 > = สวัสดีตอนเช้า
 
 **T-W05 · คุณ**
 > Good morning!
+> *กู๊ด มอร์นิ่ง*
 > = สวัสดีตอนเช้า
 
 **T-W06 · โม**
 > How are you?
+> *ฮาว อาร์ ยู*
 > = สบายดีไหม
 
 **T-W07 · ขุนทอง** *(กระซิบ)*
@@ -1131,24 +1135,29 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W08 · คุณ**
 > Good, thanks! And you?
+> *กู๊ด แธงส์ แอนด์ ยู*
 > = สบายดี ขอบคุณ แล้วคุณล่ะ
 
 **T-W09 · โม** *(หัวเราะ)*
 > Not bad!
+> *น็อท แบด*
 > = ก็ไม่เลว
 
 **T-W10 · ฉาก** *(แบร์รี่เดินผ่านมา ยังถือแผนที่กลับหัวอยู่)*
 
 **T-W11 · คุณ**
 > Hi!
+> *ไฮ*
 > = หวัดดี
 
 **T-W12 · แบร์รี่**
 > Hiya!
+> *ไฮ-ยา*
 > = หวัดดี (แบบคนอังกฤษ)
 
 **T-W13 · ป้าผีแต๋ว** *(ใต้ร่มลูกไม้)*
 > Good evening, darling!
+> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง*
 > = สวัสดีตอนเย็นจ้ะ ที่รัก
 
 **T-W14 · ขุนทอง**
@@ -1156,6 +1165,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W15 · คุณ**
 > Good morning!
+> *กู๊ด มอร์นิ่ง*
 > = สวัสดีตอนเช้า
 
 **T-W16 · ป้าผีแต๋ว** *(ตกใจ)*
@@ -1163,10 +1173,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W17 · โม** *(สะพายกระเป๋าเดินต่อ)*
 > Bye! See you!
+> *บาย ซี ยู*
 > = บาย! แล้วเจอกัน
 
 **T-W18 · คุณ**
 > Bye! See you!
+> *บาย ซี ยู*
 > = บาย! แล้วเจอกัน
 
 **6. กับเพื่อน:** เพื่อนจากประตูอังกฤษกำลังเรียนภาษาไทย
@@ -1209,6 +1221,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-G03 · ขุนทอง** *(การ์ดวลี)*
 > sheep · ship
+> *ชีพ (ลากยาว) · ชิพ (สั้นๆ)*
 > = แกะ · เรือ
 
 **รอบฟัง:** ได้ยินคำแล้วแตะรูปให้ถูก กุหลาบจะบานทีละดอก
@@ -1216,6 +1229,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-G04 · คุณ** *(กับพุ่มกุหลาบรูปแกะ)*
 > sheep
+> *ชีพ (ลากยาว)*
 > = แกะ
 
 **T-G05 · ฉาก** *(กุหลาบบานกว้างเหมือนยิ้ม แกะตัวหนึ่งโผล่หน้ามาดูจากหลังรั้ว)*
@@ -1225,14 +1239,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-G07 · คุณ**
 > bike
+> *ไบค์*
 > = จักรยาน
 
 **T-G08 · คุณ**
 > rice
+> *ไรซ์*
 > = ข้าว
 
 **T-G09 · ป้าผีแต๋ว**
 > Splendid, darling!
+> *สเปลนดิด ดาร์ลิ่ง*
 > = เยี่ยมมาก ที่รัก!
 
 **6. กับเพื่อน:**
@@ -1287,6 +1304,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-C05 · คุณ** *(รับมะพร้าวสามลูก)*
 > three!
+> *ธรี*
 > = สาม
 
 **T-C06 · ฉาก** *(เจ้าโจโหนลงมาหยิบมะพร้าวไปสามลูกพอดี ทำหน้าภูมิใจมาก)*
@@ -1299,6 +1317,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-C09 · คุณ** *(ตอนเลขเจ็ด)*
 > seven!
+> *เซเวิน*
 > = เจ็ด
 
 **6. กับเพื่อน:** สลับกันหลังครบห้ารอบ
@@ -1342,6 +1361,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-M03 · คุณ**
 > My name is [ชื่อ].
+> *มาย เนม อิส [ชื่อ]*
 > = ฉัน/ผมชื่อ [ชื่อ]
 
 **T-M04 · คุณกระจก** *(อ่านชื่อคุณผิดอย่างมั่นใจ เช่น "นนทนัตถ์" กลายเป็น "นอน-คะ-นาร์ท")*
@@ -1355,10 +1375,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-M07 · คุณ**
 > I'm from Thailand.
+> *อายม์ ฟรอม ไทแลนด์*
 > = ฉัน/ผมมาจากประเทศไทย
 
 **T-M08 · คุณ**
 > Nice to meet you.
+> *ไนซ์ ทู มีท ยู*
 > = ยินดีที่ได้รู้จัก
 
 **T-M09 · คุณกระจก** *(สายสะพายปรากฏขึ้นบนตัวคุณ)*
@@ -1400,6 +1422,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B04 · คุณ**
 > Good evening!
+> *กู๊ด อีฟวนิ่ง*
 > = สวัสดีตอนเย็น
 
 **T-B05 · พญานาคา**
@@ -1407,6 +1430,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B06 · คุณ**
 > My name is [ชื่อ]. I'm from Thailand.
+> *มาย เนม อิส [ชื่อ] อายม์ ฟรอม ไทแลนด์*
 > = ฉัน/ผมชื่อ [ชื่อ] มาจากประเทศไทย
 
 **T-B07 · พญานาคา**
@@ -1422,6 +1446,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B11 · คุณ**
 > Thank you!
+> *แธงค์ ยู*
 > = ขอบคุณ
 
 **T-B12 · พญานาคา** *(เงียบไปนาน แว่นขึ้นฝ้า)*
@@ -1479,6 +1504,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S03 · ป้าผีแต๋ว** *(โบกพัดลูกไม้)*
 > Good evening, darling! What would you like?
+> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง วอท วูด ยู ไลค์*
 > = สวัสดีจ้ะที่รัก รับอะไรดี
 
 **T-S04 · ใบสั่ง**
@@ -1489,10 +1515,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S06 · คุณ**
 > I'd like fish fried rice, please. Not spicy.
+> *อายด์ ไลค์ ฟิช ฟรายด์ ไรซ์ พลีส น็อท สไปซี่*
 > = ขอข้าวผัดปลาหน่อย ไม่เผ็ดนะ
 
 **T-S07 · ป้าผีแต๋ว**
 > Fish fried rice, not spicy. Splendid. And to drink?
+> *ฟิช ฟรายด์ ไรซ์ น็อท สไปซี่ สเปลนดิด แอนด์ ทู ดริงค์*
 > = ข้าวผัดปลา ไม่เผ็ด เยี่ยม แล้วจะดื่มอะไร
 
 **T-S08 · ขุนทอง**
@@ -1500,24 +1528,29 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S09 · คุณ**
 > I'd like an orange juice, please.
+> *อายด์ ไลค์ แอน ออเรนจ์ จูซ พลีส*
 > = ขอน้ำส้มหนึ่งแก้ว
 
 **T-S10 · ป้าผีแต๋ว** *(ซับน้ำตาที่เป็นหมอก)*
 > AN orange juice! With the "an"! Oh, darling, I could cry.
+> *แอน ออเรนจ์ จูซ วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย*
 > = มีคำว่า an ด้วย! โอ๊ย ฉันจะร้องไห้
 
 **T-S11 · คุณ**
 > How much is it?
+> *ฮาว มัช อิส อิท*
 > = เท่าไหร่
 
 **T-S12 · ป้าผีแต๋ว**
 > Ninety baht, darling. Or one very good joke.
+> *ไนน์ตี้ บาท ดาร์ลิ่ง ออร์ วัน เวรี่ กู๊ด โจ๊ค*
 > = เก้าสิบบาทจ้ะ หรือจ่ายเป็นมุกตลกดีๆ สักมุกก็ได้
 
 **T-S13 · ฉาก** *(อาหารมาถึง ข้าวผัดหอมกรุ่น แต่ทั้งจานโรยพริกไทยดำไว้เป็นรูปมงกุฎ)*
 
 **T-S14 · คุณ** *(ชิมแล้ว)*
 > It's delicious!
+> *อิทส์ ดิลิเชียส*
 > = อร่อยมาก
 
 **T-S15 · พญานาคา** *(ค่อยๆ โผล่หัวขึ้นหลังเรือ แว่นขึ้นไอ)*
@@ -1568,6 +1601,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D03 · มิ้นท์อีกคน** *(พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก)*
 > Welcome! …Oh. He's there again.
+> *เวลคัม …โอ ฮีส์ แดร์ อะเกน*
 > = ยินดีต้อนรับ …อ้าว นอนอยู่อีกแล้ว
 
 **T-D04 · ขุนทอง**
@@ -1575,6 +1609,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D05 · คุณ** *(อ่านป้าย)*
 > Please do not feed Khao Tom. He is on a diet.
+> *พลีส ดู น็อท ฟีด ข้าวต้ม ฮี อิส ออน อะ ไดเอ็ท*
 > = กรุณาอย่าให้อาหารข้าวต้ม เขากำลังลดน้ำหนัก
 
 **T-D06 · ขุนทอง**
@@ -1585,6 +1620,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D08 · คุณ**
 > Excuse me, could you move, please?
+> *เอ็กซ์คิวส์ มี คุด ยู มูฟ พลีส*
 > = ขอโทษนะ ช่วยขยับหน่อยได้ไหม
 
 **T-D09 · ฉาก** *(ข้าวต้มลืมตาข้างเดียว กระดิกหางตุบหนึ่งที แล้วไม่ขยับ)*
@@ -1594,42 +1630,51 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D11 · คุณ + เพื่อน** *(พร้อมกัน)*
 > Let's go out! + "ไปเที่ยวกัน!"
+> *เล็ทส์ โก เอาท์*
 > = ไปเที่ยวกัน
 
 **T-D12 · ฉาก** *(ข้าวต้มเด้งตัวขึ้นเหมือนจุกขวด หมุนสามรอบ แล้ววิ่งเหยาะๆ ไปที่มอเตอร์ไซค์ของเล็ก ติ๊งต่อง)*
 
 **T-D13 · มิ้นท์อีกคน** *(ที่เคาน์เตอร์ ชูโทสต์ขึ้น)*
 > Would you like it heated?
+> *วูด ยู ไลค์ อิท ฮีทเท็ด*
 > = อุ่นไหม
 
 **T-D14 · คุณ**
 > Yes, please.
+> *เยส พลีส*
 > = อุ่นด้วย
 
 **T-D15 · มิ้นท์อีกคน**
 > Do you need a bag?
+> *ดู ยู นีด อะ แบ็ก*
 > = รับถุงไหม
 
 **T-D16 · คุณ**
 > No, thank you. I have one.
+> *โน แธงค์ ยู อาย แฮฟ วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
 **T-D17 · มิ้นท์อีกคน**
 > Would you like a steamed bun with that?
+> *วูด ยู ไลค์ อะ สตีมด์ บัน วิธ แดท*
 > = รับซาลาเปาเพิ่มไหม
 
 **T-D18 · คุณ** *(เลือก)*
 > No, thank you.
+> *โน แธงค์ ยู*
 > = ไม่เป็นไร ขอบคุณ
 
 **T-D19 · มิ้นท์อีกคน**
 > That's 135 baht.
+> *แดทส์ วัน ฮันเดร็ด แอนด์ เธอร์ตี้ไฟว์ บาท*
 > = ทั้งหมด 135 บาท
 
 **T-D20 · ฉาก** *(คุณเดินออกมา ข้าวต้มกลับมานอนบนพรมแล้ว หลับปุ๋ย ติ๊งต่อง)*
 
 **T-D21 · มิ้นท์อีกคน**
 > Same time tomorrow?
+> *เซม ไทม์ ทูมอร์โรว์*
 > = พรุ่งนี้เวลาเดิมนะ
 
 **6. กับเพื่อน:** เพื่อนอยู่ที่เคาน์เตอร์ฝั่งไทยของเซเว่นร้านเดียวกัน
@@ -1676,6 +1721,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K02 · แบร์รี่**
 > I want to go to the beach. Is it far?
+> *อาย วอนท์ ทู โก ทู เดอะ บีช อิส อิท ฟาร์*
 > = ผมอยากไปชายหาด ไกลไหม
 
 **T-K03 · ขุนทอง**
@@ -1686,6 +1732,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K05 · คุณ**
 > Go straight to the market.
+> *โก สเตรท ทู เดอะ มาร์เก็ต*
 > = ตรงไปที่ตลาด
 
 **T-K06 · ลุงเขียว** *(ทวนช้าๆ อย่างภูมิใจ)*
@@ -1696,18 +1743,22 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K08 · คุณ**
 > Turn left at the Seven.
+> *เทิร์น เลฟท์ แอท เดอะ เซเวิน*
 > = เลี้ยวซ้ายที่เซเว่น
 
 **T-K09 · แบร์รี่**
 > Which Seven? There are three!
+> *วิช เซเวิน แดร์ อาร์ ธรี*
 > = เซเว่นไหน มีตั้งสามร้าน
 
 **T-K10 · ลุงเขียว**
 > The one… with the dog!
+> *เดอะ วัน… วิธ เดอะ ด็อก*
 > = ร้านที่มีหมา
 
 **T-K11 · แบร์รี่** *(มองรอบๆ)*
 > They ALL have a dog.
+> *เดย์ ออล แฮฟ อะ ด็อก*
 > = มีหมาทุกร้านเลยนะ
 
 **T-K12 · เพื่อน**
@@ -1715,20 +1766,24 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K13 · คุณ**
 > Turn right at the bridge.
+> *เทิร์น ไรท์ แอท เดอะ บริดจ์*
 > = เลี้ยวขวาที่สะพาน
 
 **T-K14 · แบร์รี่**
 > How long does it take?
+> *ฮาว ลอง ดัส อิท เทค*
 > = ใช้เวลานานไหม
 
 **T-K15 · คุณ** *(ถามลุงเขียวแทนแบร์รี่ แล้วตอบแบร์รี่)*
 > About five minutes.
+> *อะเบาท์ ไฟว์ มินิทส์*
 > = ประมาณห้านาที
 
 **T-K16 · ฉาก** *(นาฬิกากระโดดจากบ่ายสองเป็นบ่ายสาม)*
 
 **T-K17 · คุณ**
 > Stop here, please.
+> *สต็อป เฮียร์ พลีส*
 > = จอดตรงนี้
 
 **T-K18 · ลุงเขียว** *(เบรก ทุกคนไถลไปข้างหน้า)*

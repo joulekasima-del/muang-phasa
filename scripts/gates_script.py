@@ -117,6 +117,11 @@ def main() -> None:
             else:
                 # [ชื่อ] is filled in by the game; "English + "ไทย"" is said together with a partner
                 rest_q = [q.split(" + ")[0].strip() for q in rest_q]
+                # *คำอ่าน*: how the English sounds, in Thai letters
+                kara = [q for q in rest_q if q.startswith("*") and q.endswith("*")]
+                if kara:
+                    entry["rom"] = kara[0].strip("*").strip()
+                rest_q = [q for q in rest_q if q not in kara]
                 eng = [q for q in rest_q if not THAI.search(re.sub(r"\[[^\]]*\]", "", q))]
                 if eng:
                     entry["learn"] = unmark(eng[0])

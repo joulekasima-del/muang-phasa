@@ -577,15 +577,24 @@ let blip: () => void = () => {};
 const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
 /** Types the html out letter by letter (Thai clusters stay whole), with a soft blip.
+ *  The whole line is laid out from the start, with the part not typed yet invisible, so
+ *  lines wrap where the finished text wraps: a Thai word is never split while it types
+ *  (without this, a half-typed "คว" sits on its own and breaks as "คว / าม").
  *  A tap on the box shows the rest at once. */
 function typeInto(el: HTMLElement, html: string, box: HTMLElement): Promise<void> {
   el.innerHTML = html;
-  const nodes: { n: Text; g: string[] }[] = [];
+  const nodes: { shown: Text; rest: Text; g: string[] }[] = [];
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const tn = n as Text;
-    nodes.push({ n: tn, g: [...seg.segment(tn.data)].map((x) => x.segment) });
-    tn.data = '';
+  const texts: Text[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n as Text);
+  for (const tn of texts) {
+    const shown = document.createTextNode('');
+    const hide = document.createElement('span');
+    hide.className = 'arr-untyped';
+    const rest = document.createTextNode(tn.data);
+    hide.appendChild(rest);
+    tn.replaceWith(shown, hide);
+    nodes.push({ shown, rest, g: [...seg.segment(tn.data)].map((x) => x.segment) });
   }
   return new Promise((res) => {
     let i = 0;
@@ -594,7 +603,10 @@ function typeInto(el: HTMLElement, html: string, box: HTMLElement): Promise<void
     let timer = 0;
     const finish = () => {
       clearTimeout(timer);
-      for (const x of nodes) x.n.data = x.g.join('');
+      for (const x of nodes) {
+        x.shown.data = x.g.join('');
+        x.rest.parentElement?.remove();
+      }
       box.removeEventListener('click', skip, true);
       res();
     };
@@ -606,8 +618,10 @@ function typeInto(el: HTMLElement, html: string, box: HTMLElement): Promise<void
     const step = () => {
       while (i < nodes.length && j >= nodes[i].g.length) ((i += 1), (j = 0));
       if (i >= nodes.length) return finish();
-      const g = nodes[i].g[j++];
-      nodes[i].n.data += g;
+      const n = nodes[i];
+      const g = n.g[j++];
+      n.shown.data += g;
+      n.rest.data = n.g.slice(j).join('');
       if (g.trim() && ++count % 2 === 0) blip();
       timer = window.setTimeout(step, /[.!?]/.test(g) ? 200 : 30);
     };

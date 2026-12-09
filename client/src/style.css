@@ -4046,6 +4046,23 @@ body.camera-flash::after {
   }
 }
 
+/* the part of a story line not typed yet: invisible, but laid out, so words wrap where they will end up */
+.arr-untyped {
+  color: transparent;
+}
+.arr-untyped * {
+  color: transparent !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+/* Thai Gate: how an English phrase sounds, in Thai letters */
+.gt-phrase .gt-kara-th {
+  color: #ffe08a;
+  font-size: 0.95em;
+}
+.gt-words .gt-phrase .gt-kara-th {
+  color: #9a6a00;
+}
 /* Sharp sign words, laid exactly over the pixel picture (same grid cell, same cropping) */
 .arr-stage > canvas {
   grid-area: 1 / 1;
