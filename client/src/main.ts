@@ -14,7 +14,26 @@ import { Sound } from './sound';
 import { watchThaiSpacing } from './thai';
 import { installKeys } from './keys';
 
+/**
+ * A fresh start for everyone (Two Gates replaced the old story): the first time a browser
+ * opens this version, its save is cleared, so every player begins again at the Sky Ferry.
+ * Settings (music, language), the block list and the browser's key are kept. Change
+ * RESET_ID to do it again.
+ */
+const RESET_ID = '2026-12-09-two-gates';
+function freshStart() {
+  try {
+    if (localStorage.getItem('mp.reset') === RESET_ID) return;
+    const keep = new Set(['mp_settings', 'mp_safety', 'mp_browser_key']);
+    for (const k of Object.keys(localStorage)) if ((k.startsWith('mp') || k.startsWith('thai-talk-breaks')) && !keep.has(k)) localStorage.removeItem(k);
+    localStorage.setItem('mp.reset', RESET_ID);
+  } catch {
+    /* blocked storage: nothing saved to clear */
+  }
+}
+
 async function start() {
+  freshStart();
   watchThaiSpacing(); // Thai text always gets room for its stacked marks
   installKeys(); // arrows + Enter for choices and windows
   // Wait (briefly) for the Thai-friendly font so names render nicely.
