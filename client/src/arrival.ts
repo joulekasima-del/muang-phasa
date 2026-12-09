@@ -536,6 +536,21 @@ class Stage {
       this.world(t, since, ferry);
     } else if (this.scene === 'hall') {
       c.drawImage(a.hall, 0, 0);
+      // a Thai sign on the left, an English sign on the right: the two sides of town
+      for (const [x, text] of [
+        [18, 'ยินดีต้อนรับ'],
+        [238, 'WELCOME'],
+      ] as [number, string][]) {
+        c.fillStyle = R.teak[0];
+        c.fillRect(x - 2, 30, 68, 20);
+        c.fillStyle = R.cream[3];
+        c.fillRect(x, 32, 64, 16);
+        c.fillStyle = '#3a2618';
+        c.font = '9px "Noto Sans Thai", sans-serif';
+        c.textAlign = 'center';
+        c.fillText(text, x + 32, 44);
+        c.textAlign = 'left';
+      }
       this.bird(152, 84, t);
     } else if (this.scene === 'desk') {
       // a closer camera: the desk is drawn at 160 x 90 and shown at 2x
@@ -818,6 +833,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       // The Sky Ferry
       for (const f of FERRY) {
         stage.go(f.scene);
+        if (f.who) stage.flash = 0.9; // Phaya Naga answers from below: a flash of lightning
         await say(ui, f.who ?? 'Khun Thong · ขุนทอง', both(f.line));
       }
 
@@ -825,6 +841,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       stage.go('hall');
       await say(ui, 'Khun Thong · ขุนทอง', both({ en: "Here's the arrival hall. On the left, a Thai sign. On the right, an English one. Nobody has talked across this room in forty years.", th: 'นี่คืออาคารผู้โดยสาร ทางซ้ายป้ายภาษาไทย ทางขวาป้ายภาษาอังกฤษ สี่สิบปีแล้วที่ไม่มีใครคุยข้ามห้องนี้เลย' }));
       stage.go('desk');
+      await say(ui, 'Khun Thong · ขุนทอง', both({ en: "(whispering) That's Khun Malee. She knows exactly enough of each language to stamp a passport. Not one word more.", th: '(กระซิบ) นั่นคุณมาลี รู้ภาษาละนิดพอแค่ประทับตราพาสปอร์ต ไม่เกินนั้นสักคำ' }));
 
       // Khun Malee greets everyone in both languages, with a wai and a jasmine garland
       setReader({ learnTh: true, voice: undefined, script: true }); // karaoke shows for everyone here

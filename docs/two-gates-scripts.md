@@ -183,8 +183,8 @@ language the player is learning, as now. The opening (B0 / C0) then plays the ne
 ## A1 · On the Sky Ferry
 
 **A-F01 · Khun Thong** *(on the ferry's rail, as the clouds part)*
-> Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only guide in Sanuk Lands who speaks both Thai and English.
-> ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นไกด์ตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษ
+> Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only one in Sanuk Lands who really speaks both Thai and English.
+> ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษจริงๆ
 
 **A-F02 · Khun Thong**
 > Below the clouds is Sanuk Lands: canals, markets, temples and lantern-lit streets. You'll love it.
@@ -207,6 +207,10 @@ language the player is learning, as now. The opening (B0 / C0) then plays the ne
 **A-H01 · Khun Thong**
 > Here's the arrival hall. On the left, a Thai sign. On the right, an English one. Nobody has talked across this room in forty years.
 > นี่คืออาคารผู้โดยสาร ทางซ้ายป้ายภาษาไทย ทางขวาป้ายภาษาอังกฤษ สี่สิบปีแล้วที่ไม่มีใครคุยข้ามห้องนี้เลย
+
+**A-H01b · Khun Thong** *(whispering, as you reach the welcome desk)*
+> That's Khun Malee. She knows exactly enough of each language to stamp a passport. Not one word more.
+> นั่นคุณมาลี รู้ภาษาละนิดพอแค่ประทับตราพาสปอร์ต ไม่เกินนั้นสักคำ
 
 **A-H02 · Khun Malee** *(at the welcome desk, with a wai)*
 > สวัสดีค่ะ ยินดีต้อนรับสู่สนุกแลนด์นะคะ
@@ -284,7 +288,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > That was Phaya Naga, guardian of the river. He loves correct language more than he loves breakfast. And he split Sanuk Lands into two worlds: the English Gate, where you are now, and the Thai Gate, across the bridge.
 
 **E-P10 · Khun Thong**
-> Me? I'm a myna bird. I sat on that bridge for years listening to both sides, so I'm the only one left who speaks both. Which makes me very important. And very tired.
+> Me? I'm a myna bird. I sat on that bridge for years listening to both sides, so I'm the only one left who really speaks both. Khun Malee at the arrival desk only knows her passport phrases. Which makes me very important. And very tired.
 
 **E-P11 · Khun Thong**
 > Here's the secret. The worlds join again when two people, one from each side, help each other. You teach a friend from the Thai Gate some English. They teach you Thai. Every place you fix together joins back up.
@@ -1055,7 +1059,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > นั่นคือพญานาคา ผู้พิทักษ์แม่น้ำ รักภาษาที่ถูกต้องมากกว่าข้าวเช้า แล้วเขาก็แบ่งสนุกแลนด์ออกเป็นสองโลก ประตูไทย ที่คุณอยู่ตอนนี้ กับประตูอังกฤษ ที่อยู่อีกฝั่งสะพาน
 
 **T-P10 · ขุนทอง**
-> ฉันเหรอ ฉันเป็นนกขุนทอง นั่งฟังอยู่บนสะพานนั้นมาหลายปี เลยเป็นตัวเดียวที่ยังพูดได้ทั้งสองภาษา สำคัญมาก แล้วก็เหนื่อยมาก
+> ฉันเหรอ ฉันเป็นนกขุนทอง นั่งฟังอยู่บนสะพานนั้นมาหลายปี เลยเป็นตัวเดียวที่ยังพูดได้ทั้งสองภาษาจริงๆ คุณมาลีที่เคาน์เตอร์รู้แค่ประโยคตรวจพาสปอร์ต สำคัญมาก แล้วก็เหนื่อยมาก
 
 **T-P11 · ขุนทอง**
 > แต่มีความลับนะ สองโลกจะกลับมาต่อกัน เมื่อคนสองคน คนละฝั่ง ช่วยกัน คุณสอนภาษาไทยให้เพื่อนจากประตูอังกฤษ เพื่อนสอนภาษาอังกฤษให้คุณ ทุกที่ที่ช่วยกันซ่อม จะกลับมาเชื่อมกัน

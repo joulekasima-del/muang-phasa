@@ -321,12 +321,12 @@ const both = (m: Record<string, string>) => Object.fromEntries(Object.entries(m)
 export const LINE_PIC: Record<string, string> = both({
   P02: 'worlds', P03: 'worlds', P04: 'market', P05: 'market', P06: 'market', P07: 'naga', P08: 'split',
   P09: 'split', P10: 'worlds', P11: 'worlds', P12: 'worlds', P13: 'window', P14: 'window', P15: 'worlds',
-  L0: 'naga',
+  L0: 'naga', D01: 'ring',
 });
 /** Moments that start with a line. */
 export const LINE_FX: Record<string, string> = both({
   W11: 'skewer', W18: 'wai', G05: 'bloom', C06: 'steal', M06: 'hat',
-  B01: 'thunder', B15: 'span', S16: 'dragon', S19: 'naga', S15: 'naga', D12: 'dogup',
+  B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', S19: 'naga', S15: 'naga', D12: 'dogup',
 });
 /** The moment each funny wrong answer plays (in the order of FAILS). */
 export const FAIL_FX: Record<string, string[]> = {

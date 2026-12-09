@@ -11,8 +11,8 @@ export const FERRY: { scene: Scene; who?: string; line: Bi }[] = [
   {
     scene: 'world',
     line: {
-      en: "Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only guide in Sanuk Lands who speaks both Thai and English.",
-      th: 'ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นไกด์ตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษ',
+      en: "Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only one in Sanuk Lands who really speaks both Thai and English.",
+      th: 'ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษจริงๆ',
     },
   },
   {

@@ -26,7 +26,8 @@ export type Pic =
   | 'postbox'
   | 'roses'
   | 'boats'
-  | 'seven';
+  | 'seven'
+  | 'ring';
 
 const W = 320;
 const H = 180;
@@ -186,56 +187,104 @@ const bigBoat = (c: C, x: number, y: number, flip = false) => {
 
 // ---------- the characters only this story has ----------
 
-/** Phaya Naga: a green-and-gold naga with a crest, whiskers and tiny round reading glasses.
- *  `rise` 0..1 brings him up out of the water; (hx, hy) is where his head ends up. */
-function naga(c: C, hx: number, hy: number, rise: number, t: number, blink = false, scale = 1) {
-  const y0 = hy + (1 - ease(rise)) * 140 * scale;
-  // the body: a fat S-curve of scales coming up out of the water
-  for (let i = 52; i >= 0; i--) {
-    const k = i / 52;
-    const x = hx - 18 * scale - k * 70 * scale + Math.sin(k * 5 + t / 700) * 8 * scale;
-    const y = y0 + 22 * scale + k * 60 * scale + Math.sin(k * 3.2) * 10 * scale;
-    const r = Math.round((11 - k * 4) * scale);
-    disc(c, x, y, r, i % 4 < 2 ? '#2f8f4e' : '#3aa35b');
-    if (i % 4 === 0) disc(c, x - r * 0.3, y - r * 0.45, Math.max(1, Math.round(r * 0.4)), '#f2c14e');
-  }
-  // the head
-  const s = scale;
-  oval(c, hx, y0, 18 * s, 13 * s, '#3aa35b');
-  oval(c, hx + 10 * s, y0 + 6 * s, 12 * s, 7 * s, '#2f8f4e'); // snout
-  oval(c, hx - 4 * s, y0 + 6 * s, 10 * s, 4 * s, '#f2c14e'); // golden jaw
-  // the crest: three gold flames
-  for (let i = 0; i < 3; i++) {
-    const cx = hx - 10 * s + i * 9 * s;
-    c.fillStyle = R.gold[2];
+/** A Thai flame ornament (kranok): a curl of orange flame tongues, pointing up. */
+function flame(c: C, x: number, y: number, h: number, t: number, lean = 0) {
+  const cols = ['#d9622b', '#ef8a3a', '#f6b55a'];
+  for (let i = 0; i < 5; i++) {
+    const k = i / 4;
+    const fx = x + (k - 0.5) * h * 0.55;
+    const tip = y - h * (0.55 + 0.45 * Math.sin(k * Math.PI)) + Math.sin(t / 260 + i) * 2;
+    c.fillStyle = cols[i % 3];
     c.beginPath();
-    c.moveTo(cx - 5 * s, y0 - 10 * s);
-    c.lineTo(cx, y0 - (24 + (i === 1 ? 6 : 0)) * s + Math.sin(t / 300 + i) * 2);
-    c.lineTo(cx + 5 * s, y0 - 10 * s);
+    c.moveTo(fx - h * 0.12, y);
+    c.quadraticCurveTo(fx - h * 0.18 + lean, (y + tip) / 2, fx + lean * 1.6, tip);
+    c.quadraticCurveTo(fx + h * 0.1 + lean, (y + tip) / 2, fx + h * 0.12, y);
     c.fill();
   }
-  // whiskers
-  c.strokeStyle = R.gold[3];
-  c.beginPath();
-  c.moveTo(hx + 18 * s, y0 + 6 * s);
-  c.quadraticCurveTo(hx + 30 * s, y0 + 2 * s + Math.sin(t / 400) * 3, hx + 38 * s, y0 + 10 * s);
-  c.stroke();
+}
+
+/** A point on a cubic curve. */
+const bez = (p: number[][], k: number) => {
+  const u = 1 - k;
+  return [0, 1].map((i) => u * u * u * p[0][i] + 3 * u * u * k * p[1][i] + 3 * u * k * k * p[2][i] + k * k * k * p[3][i]);
+};
+
+/**
+ * Phaya Naga, the river swimmer: a Thai temple naga (green scales, an orange belly ridge,
+ * kranok flames along his back, a jewelled collar, a flame crest, an open mouth with fangs and
+ * a red tongue, a flame-tipped tail, and his tiny round reading glasses) who swims through the
+ * water. His body follows his head through time, so his coils rise out of the water and dip
+ * back in as he travels. `path(time)` is where his head is at that moment; `wl` is the water
+ * line (coils below it are seen through the water). Returns where his tail is.
+ */
+function naga(c: C, t: number, path: (time: number) => [number, number], wl: number, s = 1, opts: { blink?: boolean; rise?: number } = {}) {
+  const N = 46;
+  const DT = 55; // ms between body segments
+  const lift = (1 - ease(opts.rise ?? 1)) * 70 * s; // still coming up out of the water
+  const pts: [number, number][] = [];
+  for (let i = 0; i < N; i++) {
+    const [x, y] = path(t - i * DT);
+    pts.push([x, y + lift]);
+  }
+  // the body, from the tail to the neck
+  for (let i = N - 1; i >= 1; i--) {
+    const [x, y] = pts[i];
+    const [px, py] = pts[i - 1];
+    const k = i / N;
+    const r = (6 - 3.5 * k) * s;
+    const dx = px - x;
+    const dy = py - y;
+    const L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L;
+    const ny = dx / L;
+    const under = y > wl + 1;
+    if (i % 6 === 3 && !under) flame(c, x - nx * r * 0.8, y - ny * r * 0.8, r * 1.7, t + i * 90, 0);
+    c.globalAlpha = under ? 0.35 : 1;
+    disc(c, x, y, r, '#2f8f4e');
+    if (i % 3 === 0) disc(c, x - nx * r * 0.3, y - ny * r * 0.3, r * 0.5, '#3fae60');
+    disc(c, x + nx * r * 0.7, y + ny * r * 0.7, Math.max(1, r * 0.38), '#e0782f');
+    c.globalAlpha = 1;
+    if (i === Math.round(N * 0.12) && !under) {
+      disc(c, x, y, r * 1.15, '#c24e22');
+      disc(c, x, y, Math.max(1, r * 0.45), '#c42a2a');
+    }
+  }
+  const [tx, ty] = pts[N - 1];
+  if (ty <= wl + 1) flame(c, tx, ty, 8 * s, t, 1);
+  // the head, facing the way he swims
+  const [hx, hy] = pts[0];
+  const dir = hx - pts[3][0] >= 0 ? 1 : -1;
+  c.save();
+  c.translate(Math.round(hx), Math.round(hy));
+  if (dir < 0) c.scale(-1, 1);
+  for (let i = 0; i < 3; i++) flame(c, -6 * s + i * 5 * s, -6 * s, 13 * s, t + i * 150, -2); // the crest
+  oval(c, 0, 0, 10 * s, 7 * s, '#2f8f4e');
+  oval(c, 1 * s, -2 * s, 7 * s, 3 * s, '#3fae60');
+  rect(c, 5 * s, -1.5 * s, 11 * s, 4 * s, '#2f8f4e'); // upper jaw
+  rect(c, 5 * s, 2.5 * s, 10 * s, 3 * s, '#a3242a'); // the open mouth
+  rect(c, 4 * s, 5.5 * s, 10 * s, 2.5 * s, '#e0782f'); // lower jaw
+  for (const fx of [8, 11.5, 14]) rect(c, fx * s, 2.5 * s, Math.max(1, s), Math.max(1, 1.5 * s), '#fff6d8'); // fangs
+  const flick = Math.sin(t / 150) * 1.5;
+  rect(c, 14 * s, 4 * s, 5 * s, 1, '#d93636'); // the red tongue
+  rect(c, 18 * s, 3 * s + flick, 2 * s, 1, '#d93636');
   // the eye, behind tiny round glasses
-  const ex = hx + 2 * s;
-  const ey = y0 - 2 * s;
-  disc(c, ex, ey, 5 * s, '#fff6d8');
-  if (blink) rect(c, ex - 5 * s, ey, 10 * s, 1, '#1c2a20');
-  else disc(c, ex + 1 * s, ey, 2.5 * s, '#1c2a20');
+  const ex = 2 * s;
+  const ey = -2.5 * s;
+  const er = 2.6 * s;
+  disc(c, ex, ey, er, '#fff6d8');
+  if (opts.blink) rect(c, ex - er, ey, er * 2, 1, '#1c2a20');
+  else disc(c, ex + 0.6 * s, ey, er * 0.5, '#1c2a20');
   c.strokeStyle = '#3a2618';
-  c.lineWidth = Math.max(1, s);
-  c.beginPath();
-  c.arc(ex, ey, 7 * s, 0, Math.PI * 2);
-  c.stroke();
-  c.beginPath();
-  c.moveTo(ex - 7 * s, ey);
-  c.lineTo(ex - 14 * s, ey - 2 * s);
-  c.stroke();
   c.lineWidth = 1;
+  c.beginPath();
+  c.arc(ex, ey, er + 1.5, 0, Math.PI * 2);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(ex - er - 1.5, ey);
+  c.lineTo(ex - er - 5, ey - 1);
+  c.stroke();
+  c.restore();
+  return [tx, ty] as [number, number];
 }
 
 /** Phlai Toon the elephant (facing left). `trunk` 0 = down, 1 = raised in a wai. */
@@ -449,7 +498,10 @@ const SCENES: Record<Pic, Scene> = {
     disc(c, 268, 34, 12, '#fff2c0');
     disc(c, 264, 31, 12, '#0d1430');
     water(c, 110, t, true);
-    naga(c, 168, 62, since / 1600, t);
+    naga(c, t, (tt) => {
+      const x = 160 + Math.sin(tt / 2400) * 100;
+      return [x, 96 + Math.sin(x / 12) * 14];
+    }, 110, 1.4, { rise: since / 1600 });
     // ripples where he breaks the water
     for (let i = 0; i < 3; i++) oval(c, 150 - i * 10, 120 + i * 5, 30 + i * 14, 2, 'rgba(190,220,255,0.4)');
     lightning(c, since, 1500);
@@ -558,12 +610,15 @@ const SCENES: Record<Pic, Scene> = {
     if (span > 0) rect(c, 110, 112 + (1 - span) * 40, 100, 6, R.gold[2]);
     // Phaya Naga, coiled in the gap; his eye opens when the bell rings
     const awake = fx === 'thunder' || fx === 'span' || since > 1200;
-    naga(c, 176, 70, 1, t, !awake, 0.9);
+    const tail = naga(c, t, (tt) => {
+      const x = 160 + Math.sin(tt / 2600) * 48;
+      return [x, 112 + Math.sin(x / 11) * 12];
+    }, 120, 1.2, { blink: !awake });
     // the bell on the tip of his tail
-    const swing = Math.sin(t / 300) * 3;
-    rect(c, 110 + swing, 96, 2, 6, R.teak[0]);
-    rect(c, 106 + swing, 102, 10, 9, R.gold[1]);
-    rect(c, 105 + swing, 110, 12, 2, R.gold[2]);
+    const swing = Math.sin(t / 300) * 2;
+    rect(c, tail[0] - 1 + swing, tail[1] - 2, 2, 5, R.teak[0]);
+    rect(c, tail[0] - 5 + swing, tail[1] + 3, 10, 8, R.gold[1]);
+    rect(c, tail[0] - 6 + swing, tail[1] + 10, 12, 2, R.gold[2]);
     if (fx === 'thunder') lightning(c, fs, 0);
   },
 
@@ -748,9 +803,31 @@ const SCENES: Record<Pic, Scene> = {
       for (let i = 0; i < 10; i++) disc(c, 100 + i * 4, 90 - i * 3 - Math.sin(i + t / 200) * 3, 3 - i * 0.2, 'rgba(255,120,80,0.6)');
       rect(c, 138, 58, 3, 2, '#ffde8a');
     }
-    if (fx === 'naga') naga(c, 300, 54, ease(fs / 1400), t, false, 0.55);
+    if (fx === 'naga')
+      naga(c, t, (tt) => {
+        const x = 290 + Math.sin(tt / 1800) * 18;
+        return [x, 86 + Math.sin(x / 9) * 8];
+      }, 92, 0.9, { rise: fs / 1400 });
     if (fx === 'rye') oval(c, 216, 96, 10, 5, '#a8733f');
     void since;
+  },
+
+  /** The Muay Thai Village: Kru Chat at the ring, Nong Nam holding her shin by the banana tree. */
+  ring(c, t) {
+    sky(c, '#9fd3ef', '#fdebc0', 70);
+    grass(c, 70);
+    // the ring: posts, three ropes, a canvas floor
+    rect(c, 70, 96, 180, 14, '#4f86c6');
+    rect(c, 70, 94, 180, 3, '#d6e4f0');
+    for (const x of [70, 246]) rect(c, x, 50, 5, 50, '#c9483b');
+    for (let i = 0; i < 3; i++) rect(c, 72, 58 + i * 12, 176, 2, ['#c9483b', '#ffffff', '#4f86c6'][i]);
+    // the banana tree she kicked, perfectly fine
+    rect(c, 274, 40, 6, 70, '#8aa83a');
+    for (const [dx, dy] of [[-18, 4], [14, 0], [-10, -10], [10, -12]]) oval(c, 277 + dx, 40 + dy, 12, 5, R.leaf[2]);
+    person(c, LOOKS.kru, 130, 46);
+    person(c, { skin: 2, hair: 3, hairColor: 0, outfit: 4, style: 4 }, 220, 66, 1, Math.floor(t / 500) % 2);
+    // a little "ow" star over Nong Nam's shin
+    if (Math.floor(t / 400) % 2) rect(c, 246, 104, 3, 3, '#f2c14e');
   },
 
   /** The Seven: sliding glass doors, ding-dong, and Khao Tom across the doormat. */
