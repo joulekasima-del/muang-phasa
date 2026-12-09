@@ -748,7 +748,7 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
     root.className = 'arrival';
     root.innerHTML = `<div class="arr-stage"></div><div class="arr-panel" hidden></div><div class="arr-box" hidden></div>
       <div class="arr-titlecard"><div class="arr-logo"><span class="a">Sanuk</span> <span class="b">Lands</span><small lang="th">สนุกแลนด์</small></div>
-        <div class="arr-tagline">A Thai-inspired world where everyone is welcome<br/><span lang="th">โลกที่ได้แรงบันดาลใจจากเมืองไทย ต้อนรับทุกคน</span></div>
+        <div class="arr-tagline">Two gates. Two languages. One town to put back together.<br/><span lang="th">สองประตู สองภาษา หนึ่งเมืองที่รอให้ต่อกันอีกครั้ง</span></div>
         <div class="arr-tap">✦ Tap to begin · แตะเพื่อเริ่ม ✦</div><div class="arr-menu" hidden></div></div>
       <button class="arr-music" hidden title="Music">🎵</button>`;
     const stage = new Stage(root.querySelector('.arr-stage')!);
@@ -818,12 +818,12 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       // The Sky Ferry
       for (const f of FERRY) {
         stage.go(f.scene);
-        await say(ui, 'Khun Thong · ขุนทอง', both(f.line));
+        await say(ui, f.who ?? 'Khun Thong · ขุนทอง', both(f.line));
       }
 
       // The arrival hall: one welcome desk for everyone
       stage.go('hall');
-      await say(ui, 'Khun Thong · ขุนทอง', both({ en: "Here's the arrival hall. Everyone checks in at the same welcome desk. Come on!", th: 'มาถึงอาคารผู้โดยสารแล้ว ทุกคนเช็กอินที่เคาน์เตอร์ต้อนรับเดียวกัน ไปกันเลย!' }));
+      await say(ui, 'Khun Thong · ขุนทอง', both({ en: "Here's the arrival hall. On the left, a Thai sign. On the right, an English one. Nobody has talked across this room in forty years.", th: 'นี่คืออาคารผู้โดยสาร ทางซ้ายป้ายภาษาไทย ทางขวาป้ายภาษาอังกฤษ สี่สิบปีแล้วที่ไม่มีใครคุยข้ามห้องนี้เลย' }));
       stage.go('desk');
 
       // Khun Malee greets everyone in both languages, with a wai and a jasmine garland
@@ -836,10 +836,10 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       speak(GREETER.garland.th, 'th', 'f');
       await say(ui, GREETER.name, `🌼 ${twoWays(GREETER.garland)}`, '', () => speak(GREETER.garland.th, 'th', 'f'));
 
-      // Which language to practise (a choice, not who you are)
+      // Which gate is yours: the first choice in the story (it decides the language you learn)
       const pick = await ask(ui, GREETER.name, both(GREETER.practise), '', [
-        `<b>ABC · English</b><small lang="th">อยากฝึกภาษาอังกฤษ</small>`,
-        `<b lang="th">กขค · ภาษาไทย</b><small>I'd like to practise Thai</small>`,
+        `<b lang="th">🇹🇭 ประตูไทย</b><small lang="th">ฉันพูดภาษาไทย และกำลังเรียนภาษาอังกฤษ</small>`,
+        `<b>🇬🇧 The English Gate</b><small>I speak English, and I'm learning Thai</small>`,
       ]);
       const native: Lang = pick === 0 ? 'th' : 'en'; // the interface uses the other language
       ui.native = native;
@@ -960,12 +960,16 @@ export function runArrival(sound: Sound, existing: Profile | null): Promise<Prof
       ui.panel.hidden = true;
       stage.go('hall');
       await thong({
-        en: 'Stamped! Welcome to Sanuk Lands. Your room at the Lantern Inn is ready, just across from the dock.',
-        th: 'ประทับตราแล้ว! ยินดีต้อนรับสู่สนุกแลนด์ ห้องของคุณที่โรงแรมโคมไฟพร้อมแล้ว อยู่ตรงข้ามท่าเรือเลย',
+        en: 'Stamped! Welcome, Gate Walker. Tonight you sleep at the Lantern Inn, just across from the dock.',
+        th: 'ประทับตราแล้ว! ยินดีต้อนรับ ผู้เดินผ่านประตู คืนนี้นอนที่โรงแรมโคมไฟก่อนนะ อยู่ตรงข้ามท่าเรือเลย',
       });
       await thong({
-        en: "Only you can go in. Change your look at the mirror, and keep your things in the chest. Your welcome garland is already in there! Let's drop your bags.",
-        th: 'เข้าได้แค่คุณคนเดียวนะ แต่งตัวได้ที่กระจก แล้วเก็บของไว้ในหีบ พวงมาลัยต้อนรับก็อยู่ในหีบแล้ว! ไปวางกระเป๋ากันเลย',
+        en: "Only you can go into your room. Keep your things in the chest. Your welcome garland is already in there. Oh, and the mirror talks. Ignore it. It's very vain.",
+        th: 'ห้องของคุณเข้าได้คนเดียวนะ เก็บของไว้ในหีบ พวงมาลัยต้อนรับก็อยู่ในหีบแล้ว อ้อ แล้วกระจกในห้องพูดได้ ไม่ต้องไปสนใจ หลงตัวเองมาก',
+      });
+      await thong({
+        en: "Sleep well. In the morning I'll tap on your window and tell you what happened to this town.",
+        th: 'หลับฝันดีนะ พรุ่งนี้เช้าฉันจะไปเคาะหน้าต่าง แล้วเล่าให้ฟังว่าเกิดอะไรขึ้นกับเมืองนี้',
       });
       try {
         localStorage.setItem('mp_toInn', '1'); // the town starts you in your room

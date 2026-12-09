@@ -6,33 +6,35 @@ import type { VoiceG } from './audiokey';
 export type Bi = { en: string; th: string };
 export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk' | 'memory1' | 'memory2' | 'memory3' | 'memory4' | 'memory5';
 
-export const FERRY: { scene: Scene; line: Bi }[] = [
+/** On the Sky Ferry (docs/two-gates-scripts.md, A1). Lines are shown in both languages. */
+export const FERRY: { scene: Scene; who?: string; line: Bi }[] = [
   {
     scene: 'world',
     line: {
-      en: "Wake up, traveller! We're nearly there. I'm Khun Thong, the guide on this Sky Ferry.",
-      th: 'ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นไกด์ประจำเรือเหาะลำนี้',
+      en: "Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only guide in Sanuk Lands who speaks both Thai and English.",
+      th: 'ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นไกด์ตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษ',
     },
   },
   {
     scene: 'world',
     line: {
-      en: 'Below the clouds is Sanuk Lands, a new world dreamed up from the tastes and colours of Thailand: canals, markets, temples and lantern-lit streets.',
-      th: 'ใต้ก้อนเมฆนั่นคือสนุกแลนด์ โลกใหม่ที่ได้แรงบันดาลใจจากรสชาติและสีสันของเมืองไทย มีทั้งคลอง ตลาด วัด และถนนที่ประดับโคมไฟ',
+      en: "Below the clouds is Sanuk Lands: canals, markets, temples and lantern-lit streets. You'll love it.",
+      th: 'ใต้ก้อนเมฆนั่นคือสนุกแลนด์ มีทั้งคลอง ตลาด วัด และถนนที่ประดับโคมไฟ รับรองว่าต้องชอบ',
     },
   },
   {
     scene: 'world',
     line: {
-      en: 'Everyone is welcome here. People speak Thai and English, and they help each other with both.',
-      th: 'ที่นี่ต้อนรับทุกคน ผู้คนพูดทั้งภาษาไทยและภาษาอังกฤษ และช่วยกันฝึกทั้งสองภาษา',
+      en: "One small thing. The town has been split in two. One side speaks only Thai, the other only English. A very grumpy river naga did it. Long story. I'll tell you in the morning.",
+      th: 'มีเรื่องนิดหนึ่ง เมืองนี้ถูกแบ่งเป็นสองฝั่ง ฝั่งหนึ่งพูดแต่ภาษาไทย อีกฝั่งพูดแต่ภาษาอังกฤษ ฝีมือพญานาคขี้หงุดหงิดตัวหนึ่ง เรื่องยาว เดี๋ยวพรุ่งนี้เช้าเล่าให้ฟัง',
     },
   },
+  { scene: 'world', who: 'Phaya Naga · พญานาคา', line: { en: '(a rumble of thunder from far below) …I HEARD that.', th: '(เสียงฟ้าร้องดังมาจากข้างล่าง) …ข้าได้ยินนะ' } },
   {
     scene: 'arrive',
     line: {
-      en: "There it is! We'll land by the canal. First, a quick check-in at the arrival hall.",
-      th: 'ถึงแล้ว! เราจะลงจอดริมคลอง แวะเช็กอินที่อาคารผู้โดยสารกันก่อนนะ',
+      en: "We land at the dock, right between the two gates. It's the one place where both sides still meet. Everyone checks in at the same desk.",
+      th: 'เราจะลงจอดที่ท่าเรือ ตรงกลางระหว่างสองประตูพอดี เป็นที่เดียวที่สองฝั่งยังมาเจอกัน ทุกคนเช็กอินที่เคาน์เตอร์เดียวกัน',
     },
   },
 ];
@@ -43,8 +45,8 @@ export const GREETER = {
   hello: { th: 'สวัสดีค่ะ ยินดีต้อนรับสู่สนุกแลนด์นะคะ', rom: 'sà-wàt-dii kâ, yin-dii dtôn-ráp sùu sà-nùk-laen ná ká', en: 'Hello, and welcome to Sanuk Lands!' },
   garland: { th: 'พวงมาลัยดอกมะลิ ต้อนรับค่ะ', rom: 'puang-maa-lai dòk má-lí, dtôn-ráp kâ', en: 'A jasmine garland, to welcome you.' },
   practise: {
-    en: 'Here, everyone helps each other with Thai and English. Which language would you like to practise?',
-    th: 'ที่นี่ทุกคนช่วยกันฝึกทั้งภาษาไทยและภาษาอังกฤษ คุณอยากฝึกภาษาไหนคะ',
+    en: 'Two gates lead into town. Which one is yours?',
+    th: 'มีประตูสองบานที่เข้าเมืองได้ ประตูไหนคือของคุณคะ',
   },
 };
 

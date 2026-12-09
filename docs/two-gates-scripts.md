@@ -160,6 +160,95 @@ Each level has twin missions: one on each gate, teaching the same kind of thing 
 
 ---
 
+# Part A2 · The arrival (landing and check-in)
+
+**Status:** new, for your review. Not in the game yet.
+
+The arrival is the same for everyone until the player chooses their gate, so these lines are shown in
+**both languages** (the player's language on top). After the choice, Khun Malee's check-in is in the
+language the player is learning, as now. The opening (B0 / C0) then plays the next morning.
+
+**What changes:**
+- **The title screen:** a new tagline.
+- **On the Sky Ferry:** Khun Thong now warns you that the town is split, instead of saying everyone helps each other.
+- **"Which language would you like to practise?"** becomes **"Which gate is yours?"**, the first choice in the story.
+- **The goodbye at the inn:** it sets up the next morning's opening and introduces the talking mirror.
+
+## A0 · The title screen
+
+**A-T01 · Tagline**
+> Two gates. Two languages. One town to put back together.
+> สองประตู สองภาษา หนึ่งเมืองที่รอให้ต่อกันอีกครั้ง
+
+## A1 · On the Sky Ferry
+
+**A-F01 · Khun Thong** *(on the ferry's rail, as the clouds part)*
+> Wake up, traveller! We're nearly there. I'm Khun Thong, a myna bird, and the only guide in Sanuk Lands who speaks both Thai and English.
+> ตื่นได้แล้ว นักเดินทาง! ใกล้ถึงแล้วนะ ฉันชื่อขุนทอง เป็นนกขุนทอง และเป็นไกด์ตัวเดียวในสนุกแลนด์ที่พูดได้ทั้งภาษาไทยและภาษาอังกฤษ
+
+**A-F02 · Khun Thong**
+> Below the clouds is Sanuk Lands: canals, markets, temples and lantern-lit streets. You'll love it.
+> ใต้ก้อนเมฆนั่นคือสนุกแลนด์ มีทั้งคลอง ตลาด วัด และถนนที่ประดับโคมไฟ รับรองว่าต้องชอบ
+
+**A-F03 · Khun Thong** *(lowering his voice)*
+> One small thing. The town has been split in two. One side speaks only Thai, the other only English. A very grumpy river naga did it. Long story. I'll tell you in the morning.
+> มีเรื่องนิดหนึ่ง เมืองนี้ถูกแบ่งเป็นสองฝั่ง ฝั่งหนึ่งพูดแต่ภาษาไทย อีกฝั่งพูดแต่ภาษาอังกฤษ ฝีมือพญานาคขี้หงุดหงิดตัวหนึ่ง เรื่องยาว เดี๋ยวพรุ่งนี้เช้าเล่าให้ฟัง
+
+**A-F04 · Phaya Naga** *(a rumble of thunder from far below; the ferry wobbles)*
+> …I HEARD that.
+> …ข้าได้ยินนะ
+
+**A-F05 · Khun Thong** *(as the ferry comes down)*
+> We land at the dock, right between the two gates. It's the one place where both sides still meet. Everyone checks in at the same desk.
+> เราจะลงจอดที่ท่าเรือ ตรงกลางระหว่างสองประตูพอดี เป็นที่เดียวที่สองฝั่งยังมาเจอกัน ทุกคนเช็กอินที่เคาน์เตอร์เดียวกัน
+
+## A2 · The arrival hall
+
+**A-H01 · Khun Thong**
+> Here's the arrival hall. On the left, a Thai sign. On the right, an English one. Nobody has talked across this room in forty years.
+> นี่คืออาคารผู้โดยสาร ทางซ้ายป้ายภาษาไทย ทางขวาป้ายภาษาอังกฤษ สี่สิบปีแล้วที่ไม่มีใครคุยข้ามห้องนี้เลย
+
+**A-H02 · Khun Malee** *(at the welcome desk, with a wai)*
+> สวัสดีค่ะ ยินดีต้อนรับสู่สนุกแลนด์นะคะ
+> *sà-wàt-dii khâ, yin-dii dtôn-ráp sùu sà-nùk-laen ná khá*
+> = Hello, and welcome to Sanuk Lands!
+
+**A-H03 · Khun Malee** *(she puts a jasmine garland round your neck)*
+> พวงมาลัยดอกมะลิ ต้อนรับค่ะ
+> *phuang-maa-lai dòk má-lí, dtôn-ráp khâ*
+> = A jasmine garland, to welcome you.
+
+**A-H04 · Khun Malee** *(the first choice in the story)*
+> Two gates lead into town. Which one is yours?
+> มีประตูสองบานที่เข้าเมืองได้ ประตูไหนคือของคุณคะ
+
+**A-H05 · Choice** *(the player picks one; it decides everything after this)*
+> 🇬🇧 **The English Gate** — I speak English, and I'm learning Thai
+> 🇹🇭 **ประตูไทย** — ฉันพูดภาษาไทย และกำลังเรียนภาษาอังกฤษ
+
+## A3 · Check-in (as now)
+
+Khun Malee checks your passport in the language you're learning: your name, Mr or Ms, the photo,
+where you're from, and why you're visiting. **These lines stay as they are.**
+
+## A4 · Stamped, and off to the inn
+
+**A-S01 · Khun Thong** *(the passport is stamped)*
+> Stamped! Welcome, Gate Walker. Tonight you sleep at the Lantern Inn, just across from the dock.
+> ประทับตราแล้ว! ยินดีต้อนรับ ผู้เดินผ่านประตู คืนนี้นอนที่โรงแรมโคมไฟก่อนนะ อยู่ตรงข้ามท่าเรือเลย
+
+**A-S02 · Khun Thong**
+> Only you can go into your room. Keep your things in the chest. Your welcome garland is already in there. Oh, and the mirror talks. Ignore it. It's very vain.
+> ห้องของคุณเข้าได้คนเดียวนะ เก็บของไว้ในหีบ พวงมาลัยต้อนรับก็อยู่ในหีบแล้ว อ้อ แล้วกระจกในห้องพูดได้ ไม่ต้องไปสนใจ หลงตัวเองมาก
+
+**A-S03 · Khun Thong**
+> Sleep well. In the morning I'll tap on your window and tell you what happened to this town.
+> หลับฝันดีนะ พรุ่งนี้เช้าฉันจะไปเคาะหน้าต่าง แล้วเล่าให้ฟังว่าเกิดอะไรขึ้นกับเมืองนี้
+
+*(Then the opening, B0 / C0, plays the next morning: Khun Thong taps on the window.)*
+
+---
+
 # Part B · The English Gate — for English speakers learning Thai
 
 Everything here is what an English speaker sees. Khun Thong speaks English. Thai appears only for the

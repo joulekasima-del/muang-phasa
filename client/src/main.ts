@@ -20,7 +20,7 @@ import { installKeys } from './keys';
  * Settings (music, language), the block list and the browser's key are kept. Change
  * RESET_ID to do it again.
  */
-const RESET_ID = '2026-12-09-two-gates';
+const RESET_ID = '2026-12-09-new-arrival';
 function freshStart() {
   try {
     if (localStorage.getItem('mp.reset') === RESET_ID) return;
