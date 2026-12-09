@@ -366,6 +366,63 @@ function lanternString(c: C, y: number, t: number) {
   }
 }
 
+// ---------- signs: pixel boards, sharp words ----------
+
+export interface Sign {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  text: string;
+}
+/** A wooden sign board drawn in pixels; its words go on the sharp layer (SignLayer). */
+export function board(c: C, signs: Sign[], x: number, y: number, w: number, h: number, text: string) {
+  rect(c, x - 2, y - 2, w + 4, h + 4, '#5a3a22');
+  rect(c, x, y, w, h, '#fbf3e0');
+  rect(c, x, y + h - 1, w, 1, '#e6d8b8');
+  signs.push({ x, y, w, h, text });
+}
+
+/**
+ * Sharp words over a pixel picture: a second canvas, 4x the size, laid exactly over the
+ * picture (same box, same cropping), so the text on sign boards is crisp at any screen size.
+ */
+export class SignLayer {
+  cv: HTMLCanvasElement;
+  private c: C;
+  private key = '';
+  constructor(parent: HTMLElement, w = W, h = H) {
+    this.cv = document.createElement('canvas');
+    this.cv.width = w * 4;
+    this.cv.height = h * 4;
+    this.cv.className = 'arr-canvas arr-signs';
+    parent.appendChild(this.cv);
+    this.c = this.cv.getContext('2d')!;
+  }
+  draw(signs: Sign[]) {
+    const key = JSON.stringify(signs);
+    if (key === this.key) return;
+    this.key = key;
+    const c = this.c;
+    c.clearRect(0, 0, this.cv.width, this.cv.height);
+    for (const s of signs) {
+      let size = s.h * 4 * 0.62;
+      c.font = `700 ${size}px "Chakra Petch", "Noto Sans Thai", sans-serif`;
+      const room = s.w * 4 * 0.86;
+      const wide = c.measureText(s.text).width;
+      if (wide > room) {
+        size *= room / wide;
+        c.font = `700 ${size}px "Chakra Petch", "Noto Sans Thai", sans-serif`;
+      }
+      c.fillStyle = '#3a2618';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      // Thai marks sit above and below the line: centre a little low so they have room
+      c.fillText(s.text, (s.x + s.w / 2) * 4, (s.y + s.h / 2) * 4 + size * 0.06);
+    }
+  }
+}
+
 // ---------- the stage ----------
 
 export class GateStage {
@@ -379,6 +436,9 @@ export class GateStage {
   private t0 = performance.now();
   /** The player's own look (for the mirror). */
   me: Look | null = null;
+  /** The signs this frame's picture shows (their words go on the sharp layer). */
+  signs: Sign[] = [];
+  private layer: SignLayer;
   /** A picture shown again right after the last one keeps its finished state (no replay). */
   private static last: { pic: Pic; at: number } | null = null;
 
@@ -390,6 +450,7 @@ export class GateStage {
     parent.appendChild(this.cv);
     this.c = this.cv.getContext('2d')!;
     this.c.imageSmoothingEnabled = false;
+    this.layer = new SignLayer(parent);
     const loop = (now: number) => {
       this.draw(now);
       this.raf = requestAnimationFrame(loop);
@@ -422,8 +483,10 @@ export class GateStage {
     const c = this.c;
     c.clearRect(0, 0, W, H);
     const scene = SCENES[this.pic];
+    this.signs = [];
     scene(c, t, since, fx, fs, this);
     vignette(c);
+    this.layer.draw(this.signs);
   }
 }
 
@@ -559,7 +622,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** The two worlds: Thai on one side, English on the other, Khun Thong in between. */
-  worlds(c, t) {
+  worlds(c, t, _since, _fx, _fs, st) {
     sky(c, '#fbd9a0', '#fdeccb', 90);
     c.save();
     c.beginPath();
@@ -572,14 +635,10 @@ const SCENES: Record<Pic, Scene> = {
     c.drawImage(townSprite('shop_khaogaeng'), 40, 30);
     c.drawImage(townSprite('shop_tailor'), 216, 30);
     // signs in each world's language
-    c.font = '8px "Noto Sans Thai", sans-serif';
-    rect(c, 22, 98, 56, 16, '#fbf3e0');
-    rect(c, 240, 98, 60, 16, '#fbf3e0');
     rect(c, 48, 114, 3, 10, R.teak[1]);
     rect(c, 268, 114, 3, 10, R.teak[1]);
-    c.fillStyle = '#3a2618';
-    c.fillText('ร้านข้าวแกง', 28, 110);
-    c.fillText('TAILOR', 256, 109);
+    board(c, st.signs, 18, 94, 64, 20, 'ร้านข้าวแกง');
+    board(c, st.signs, 236, 94, 66, 20, 'TAILOR');
     // a dog on each side, barking at the other
     const d = art.dog(Math.floor(t / 300) % 2);
     if (d) {

@@ -17,7 +17,7 @@ import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
 import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, memoryBeachPicture, memoryMountainPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
-import { GateStage, type Pic } from './gatescenes';
+import { GateStage, SignLayer, board, type Pic, type Sign } from './gatescenes';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
 import { LOOKS } from './chapterdata';
 import { REGION_SPRITES } from './regionart';
@@ -144,6 +144,8 @@ class Stage {
   officer: Officer | null = null;
   me: Look | null = null;
   flash = 0;
+  /** Sharp words for sign boards (the arrival hall's two signs). */
+  private signs: SignLayer;
   private raf = 0;
   private t0 = performance.now();
   private sceneAt = performance.now();
@@ -156,6 +158,7 @@ class Stage {
     parent.appendChild(this.cv);
     this.c = this.cv.getContext('2d')!;
     this.c.imageSmoothingEnabled = false;
+    this.signs = new SignLayer(parent);
     const loop = (now: number) => {
       this.draw(now - this.t0);
       this.raf = requestAnimationFrame(loop);
@@ -534,23 +537,17 @@ class Stage {
       this.memory5(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
+    }
+    if (this.scene !== 'hall') this.signs.draw([]);
+    if (this.scene === 'title') {
+      // drawn above
     } else if (this.scene === 'hall') {
       c.drawImage(a.hall, 0, 0);
       // a Thai sign on the left, an English sign on the right: the two sides of town
-      for (const [x, text] of [
-        [18, 'ยินดีต้อนรับ'],
-        [238, 'WELCOME'],
-      ] as [number, string][]) {
-        c.fillStyle = R.teak[0];
-        c.fillRect(x - 2, 30, 68, 20);
-        c.fillStyle = R.cream[3];
-        c.fillRect(x, 32, 64, 16);
-        c.fillStyle = '#3a2618';
-        c.font = '9px "Noto Sans Thai", sans-serif';
-        c.textAlign = 'center';
-        c.fillText(text, x + 32, 44);
-        c.textAlign = 'left';
-      }
+      const signs: Sign[] = [];
+      board(c, signs, 16, 28, 72, 22, 'ยินดีต้อนรับ');
+      board(c, signs, 232, 28, 72, 22, 'WELCOME');
+      this.signs.draw(signs);
       this.bird(152, 84, t);
     } else if (this.scene === 'desk') {
       // a closer camera: the desk is drawn at 160 x 90 and shown at 2x

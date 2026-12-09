@@ -4046,6 +4046,14 @@ body.camera-flash::after {
   }
 }
 
+/* Sharp sign words, laid exactly over the pixel picture (same grid cell, same cropping) */
+.arr-stage > canvas {
+  grid-area: 1 / 1;
+}
+.arr-signs {
+  image-rendering: auto;
+  pointer-events: none;
+}
 /* Two Gates pictures on tall screens: show most of the picture (crop at most ~20%), above the story box */
 @media (orientation: portrait) {
   .story-scene.with-pic .arr-stage {
