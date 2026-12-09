@@ -13,7 +13,7 @@ export interface Word {
   en: string;
 }
 /** Who says a line: a person's name tag is looked up from WHO. */
-export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'sanuk' | 'you';
+export type Speaker = 'thong' | 'fah' | 'captain' | 'ada' | 'memory' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'sanuk' | 'you' | 'jit' | 'chai' | 'mo' | 'taew' | 'barry' | 'kru' | 'lek';
 export interface Said {
   who: Speaker;
   en: string;
@@ -63,6 +63,13 @@ export const WHO: Record<Speaker, Bi> = {
   mon: { en: 'Auntie Mon', th: 'ป้ามน' },
   jaeng: VENDORS.jaeng.name,
   pong: { en: 'Ranger Pong', th: 'พี่ป้อง' },
+  jit: { en: 'Pa Jit', th: 'ป้าจิต' },
+  chai: { en: 'Uncle Chai', th: 'ลุงชัย' },
+  mo: { en: 'Postie Mo', th: 'โม' },
+  taew: { en: 'Auntie Ghost Taew', th: 'ป้าผีแต๋ว' },
+  barry: { en: 'Barry', th: 'แบร์รี่' },
+  kru: { en: 'Kru Chat', th: 'ครูชาติ' },
+  lek: VENDORS.lek.name,
   sanuk: { en: 'Sanuk Lands', th: 'สนุกแลนด์' },
   you: { en: 'You', th: 'คุณ' },
 };
@@ -81,6 +88,14 @@ export const LOOKS: Partial<Record<Speaker, Look>> = {
   mon: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 },
   jaeng: VENDORS.jaeng.look,
   pong: { skin: 2, hair: 0, hairColor: 0, outfit: 2, hat: 1 },
+  // Two Gates
+  jit: { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 },
+  chai: { skin: 2, hair: 0, hairColor: 0, outfit: 2, extra: 'apron' },
+  mo: { skin: 5, hair: 3, hairColor: 3, outfit: 6, hat: 1 },
+  taew: { skin: 0, hair: 2, hairColor: 7, outfit: 3, style: 2, acc: 1 },
+  barry: { skin: 5, hair: 1, hairColor: 4, outfit: 2, style: 0 },
+  kru: { skin: 3, hair: 0, hairColor: 0, outfit: 7, style: 0, brows: 2, beard: 1 },
+  lek: VENDORS.lek.look,
 };
 
 export const CHAPTERS: Chapter[] = [

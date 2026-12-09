@@ -4046,6 +4046,18 @@ body.camera-flash::after {
   }
 }
 
+/* Two Gates: a phrase being learned in the story box (karaoke first on the English Gate) */
+.gt-phrase { display: inline-flex; flex-direction: column; gap: .15rem; margin-top: .25rem; padding: .3rem .6rem; border-radius: 8px; background: rgba(255, 236, 170, .12); border-left: 3px solid #e8b84a; }
+.gt-phrase .kara { color: #ffe08a; font-size: 1.05em; }
+.gt-phrase .gt-learn { font-size: 1.12em; }
+.gt-phrase small { opacity: .8; text-transform: none; letter-spacing: 0; font-size: .85em; }
+.gt-stage { opacity: .72; }
+.gt-title { color: #ffe08a; }
+.gt-words .story-word { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-block: .4rem; }
+.gt-words .gt-phrase { color: inherit; background: rgba(232, 184, 74, .14); }
+.gt-words .gt-phrase .kara { color: #9a6a00; }
+.gt-word-btns { display: flex; gap: .3rem; }
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need
@@ -4066,6 +4078,7 @@ body.camera-flash::after {
 #zoneChip [data-th] {
   line-height: var(--lh-th);
 }
+
 /* one-line boxes that cut off overflow: a little room above the tallest marks */
 .chip[data-th],
 #zoneChip[data-th] {

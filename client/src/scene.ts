@@ -264,6 +264,8 @@ export class WorldScene extends Phaser.Scene {
   private pierMark!: Phaser.GameObjects.Text;
   private treeMark?: Phaser.GameObjects.Text;
   private bellMark?: Phaser.GameObjects.Text;
+  /** ❗ over the things a story step happens at (an id with a dot, e.g. the mirror). */
+  private storyMarks = new Map<string, Phaser.GameObjects.Text>();
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
   private storyTimer = 0;
@@ -374,6 +376,11 @@ export class WorldScene extends Phaser.Scene {
     if (wat) {
       this.bellMark = this.add.text(wat.x, wat.y - 90, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
       this.tweens.add({ targets: this.bellMark, y: wat.y - 93, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+    for (const th of this.world.things.filter((x) => x.act === 'story' || x.id === 'inn.mirror')) {
+      const m = this.add.text(th.x, th.y - 26, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
+      this.tweens.add({ targets: m, y: th.y - 29, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      this.storyMarks.set(th.id, m);
     }
     this.setupWords();
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
@@ -673,14 +680,10 @@ export class WorldScene extends Phaser.Scene {
     const { x, y } = this.me.info;
     // The main story's Spirit Tree step comes first, at the tree or at its sign
     // (the sign also has a word to find, which would otherwise win)
-    if (chapterAt() === 'tree') {
-      const sign = this.world.signs.find((s) => s.id === 'plaza');
-      const tree = this.world.decos.find((d) => d.key === 'spirit');
-      if (sign && (Math.hypot(sign.x - x, sign.y - y) < 30 || (tree && Math.hypot(tree.x - x, tree.y - y) < 48))) return { kind: 'sign', sign, x: sign.x, y: sign.y };
-    }
-    if (chapterAt() === 'bell') {
-      const wat = this.world.things.find((th) => th.id === 'photo.wat');
-      if (wat && Math.hypot(wat.x - x, wat.y - y) < 44) return { kind: 'thing', thing: wat, x: wat.x, y: wat.y };
+    const at = chapterAt();
+    if (at?.includes('.')) {
+      const th = this.world.things.find((t) => t.id === at);
+      if (th && Math.hypot(th.x - x, th.y - y) < 40) return { kind: 'thing', thing: th, x: th.x, y: th.y };
     }
     let best: Target | null = null;
     let bestD = Infinity;
@@ -769,8 +772,7 @@ export class WorldScene extends Phaser.Scene {
       const ch = chapterAt(); // the main story comes first
       for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who || n.npc.id === ch ? '❗' : '💬');
       this.pierMark.setVisible(who === 'pier');
-      this.treeMark?.setVisible(ch === 'tree');
-      this.bellMark?.setVisible(ch === 'bell');
+      for (const [id, m] of this.storyMarks) m.setVisible(ch === id);
     }
     // a lost traveller now and then (outdoors only)
     if (!this.visitor && now > this.visitorAt && !this.area) this.spawnVisitor();

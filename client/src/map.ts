@@ -188,7 +188,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -219,7 +219,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal' | 'buddy' | 'muay';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal' | 'buddy' | 'muay' | 'story';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -600,6 +600,8 @@ export function buildWorld(): World {
     [39, 36],
   ].forEach(([x, y]) => lantern(x, y));
   decos.push({ key: 'pot', x: cx(28), y: bottom(30) });
+  // Two Gates, Count the Coconuts: the palms by the dock
+  things.push({ id: 'gates.palms', x: cx(29), y: bottom(31), act: 'story', word: '' });
   decos.push({ key: 'pot', x: cx(37), y: bottom(30) });
   block(28, 30);
   block(37, 30);
@@ -623,6 +625,9 @@ export function buildWorld(): World {
   decos.push({ key: 'shopstall', x: 29 * TS, y: bottom(14) });
   block(27, 13, 4, 2);
   npcs.push({ id: 'fah', x: 29 * TS, y: bottom(14) - 22, ix: 29 * TS, iy: bottom(14) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
+  // Two Gates, Level 0 on the Thai Gate: Postie Mo by the plaza, and Auntie Ghost Taew under her parasol
+  npcs.push({ id: 'mo', x: cx(40), y: bottom(18) - 2, ix: cx(40), iy: bottom(19) + 4, dir: 0, look: { skin: 5, hair: 3, hairColor: 3, outfit: 6, hat: 1 } });
+  npcs.push({ id: 'taew', x: cx(25), y: bottom(18) - 2, ix: cx(25), iy: bottom(19) + 4, dir: 0, look: { skin: 0, hair: 2, hairColor: 7, outfit: 3, style: 2, acc: 1 } });
 
   // --- Market Street (east): shops on the north side, carts along Market Lane
   shop('shop_chayen', 42, 'pim');
@@ -861,6 +866,8 @@ export function buildWorld(): World {
       // a sandy bank on both sides where the grass meets the water
       for (const x of [c - 2, c + 2]) if (ground[y][x] === TILE.GRASS || ground[y][x] === TILE.GRASS2 || ground[y][x] === TILE.FLOWERS) ground[y][x] = y > 20 ? TILE.SAND : ground[y][x];
     }
+    // Two Gates: Phaya Naga's doorbell, on the bridge between the two worlds
+    things.push({ id: 'gates.bridge', x: cx(mid(18)), y: bottom(18), act: 'story', word: '' });
     // the bridge's fences, along both sides
     for (const x of new Set(bridge)) {
       decos.push({ key: 'fence', x: cx(x), y: bottom(17) - 1 });

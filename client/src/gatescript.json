@@ -1,0 +1,1731 @@
+{
+ "missions": {
+  "E-open": {
+   "title": "The opening · How the land split",
+   "lines": [
+    "E-P01",
+    "E-P02",
+    "E-P03",
+    "E-P04",
+    "E-P05",
+    "E-P06",
+    "E-P07",
+    "E-P08",
+    "E-P09",
+    "E-P10",
+    "E-P11",
+    "E-P12",
+    "E-P13",
+    "E-P14",
+    "E-P15"
+   ],
+   "recap": []
+  },
+  "E-0.1": {
+   "title": "Wave and Say Hi",
+   "lines": [
+    "E-W01",
+    "E-W02",
+    "E-W03",
+    "E-W04",
+    "E-W05",
+    "E-W06",
+    "E-W07",
+    "E-W08",
+    "E-W09",
+    "E-W10",
+    "E-W11",
+    "E-W12",
+    "E-W13",
+    "E-W14",
+    "E-W15",
+    "E-W16",
+    "E-W17",
+    "E-W18"
+   ],
+   "recap": [
+    "sà-wàt-dii. khòop-khun. khǒr-thôot. And mâi bpen rai, which fixes almost everything. Add khráp or khâ, or the elephant will sulk. I respect the elephant."
+   ]
+  },
+  "E-0.2": {
+   "title": "Sound Garden",
+   "lines": [
+    "E-G01",
+    "E-G02",
+    "E-G03",
+    "E-G04",
+    "E-G05",
+    "E-G06",
+    "E-G07",
+    "E-G08"
+   ],
+   "recap": [
+    "maa: come. máa: horse. mǎa: dog. bpâa: the auntie who feeds you. Five tones, five flowers. Never call your auntie a forest."
+   ]
+  },
+  "E-0.3": {
+   "title": "Count the Coconuts",
+   "lines": [
+    "E-C01",
+    "E-C02",
+    "E-C03",
+    "E-C04",
+    "E-C05",
+    "E-C06",
+    "E-C07",
+    "E-C08",
+    "E-C09"
+   ],
+   "recap": [
+    "nùeng, sǒong, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp. Five is hâa — ha ha ha. Mr Jo: give back my coconut."
+   ]
+  },
+  "E-0.4": {
+   "title": "Who Am I?",
+   "lines": [
+    "E-M01",
+    "E-M02",
+    "E-M03",
+    "E-M04",
+    "E-M05",
+    "E-M06",
+    "E-M07",
+    "E-M08",
+    "E-M09",
+    "E-M10",
+    "E-M11"
+   ],
+   "recap": [
+    "phǒm for a man, chǎn for a woman. chûe for your name, and a chûe-lên because life is short. And yin-dii thîi dâi rúu-jàk. Even to me."
+   ]
+  },
+  "E-Boss0": {
+   "title": "Phaya Naga's Doorbell",
+   "lines": [
+    "E-B01",
+    "E-B02",
+    "E-B03",
+    "E-B04",
+    "E-B05",
+    "E-B06",
+    "E-B07",
+    "E-B08",
+    "E-B09",
+    "E-B10",
+    "E-B11",
+    "E-B12",
+    "E-B13",
+    "E-B14",
+    "E-B15"
+   ],
+   "recap": [
+    "Hello, thank you, sorry, mâi bpen rai. One to ten. Your name. And you said them to someone from the other side. …I hate that it was lovely. Go. Eat. Try not to order a duck."
+   ]
+  },
+  "E-1.1": {
+   "title": "The Spicy Order",
+   "lines": [
+    "E-S01",
+    "E-S02",
+    "E-S03",
+    "E-S04",
+    "E-S05",
+    "E-S06",
+    "E-S07",
+    "E-S08",
+    "E-S09",
+    "E-S10",
+    "E-S11",
+    "E-S12",
+    "E-S13",
+    "E-S14",
+    "E-S15",
+    "E-S16",
+    "E-S17",
+    "E-S18",
+    "E-S19"
+   ],
+   "recap": [
+    "khǒr: may I have. phèt: spicy, with a puff of air. bpèt is a duck. Never order a duck you don't want. And when an auntie says \"a little spicy\"… drink your water first."
+   ]
+  },
+  "E-1.★": {
+   "title": "The Dog at the Door",
+   "lines": [
+    "E-D01",
+    "E-D02",
+    "E-D03",
+    "E-D04",
+    "E-D05",
+    "E-D06",
+    "E-D07",
+    "E-D08",
+    "E-D09",
+    "E-D10",
+    "E-D11",
+    "E-D12",
+    "E-D13",
+    "E-D14",
+    "E-D15",
+    "E-D16",
+    "E-D17",
+    "E-D18",
+    "E-D19",
+    "E-D20",
+    "E-D21"
+   ],
+   "recap": [
+    "maa: come. máa: horse. mǎa: dog. Call a dog by his NAME. And mâi bpen rai is a whole, polite \"no\". Never say bath."
+   ]
+  },
+  "E-2.1": {
+   "title": "The Tuk-Tuk Tour",
+   "lines": [
+    "E-K01",
+    "E-K02",
+    "E-K03",
+    "E-K04",
+    "E-K05",
+    "E-K06",
+    "E-K07",
+    "E-K08",
+    "E-K09",
+    "E-K10",
+    "E-K11",
+    "E-K12",
+    "E-K13",
+    "E-K14",
+    "E-K15",
+    "E-K16",
+    "E-K17"
+   ],
+   "recap": [
+    "dtrong bpai: straight. sáai: left, high, not late. khwǎa: right. glâi: near, glai: far. And \"five minutes\" means one hour."
+   ]
+  },
+  "T-open": {
+   "title": "บทเปิด · วันที่โลกแยกเป็นสอง",
+   "lines": [
+    "T-P01",
+    "T-P02",
+    "T-P03",
+    "T-P04",
+    "T-P05",
+    "T-P06",
+    "T-P07",
+    "T-P08",
+    "T-P09",
+    "T-P10",
+    "T-P11",
+    "T-P12",
+    "T-P13",
+    "T-P14",
+    "T-P15"
+   ],
+   "recap": []
+  },
+  "T-0.1": {
+   "title": "Good Morning!",
+   "lines": [
+    "T-W01",
+    "T-W02",
+    "T-W03",
+    "T-W04",
+    "T-W05",
+    "T-W06",
+    "T-W07",
+    "T-W08",
+    "T-W09",
+    "T-W10",
+    "T-W11",
+    "T-W12",
+    "T-W13",
+    "T-W14",
+    "T-W15",
+    "T-W16",
+    "T-W17",
+    "T-W18"
+   ],
+   "recap": [
+    "Hello กับ Hi ใช้ได้ทั้งวัน Good morning ตอนเช้า ไม่ใช่ Good night How are you? ตอบว่า Good, thanks! ไม่ต้องเป็นหุ่นยนต์ แล้วอย่าลืม Bye! See you! …ข้าไม่ได้ซึ้งนะ"
+   ]
+  },
+  "T-0.2": {
+   "title": "The Rose Garden of Sounds · สวนกุหลาบของเสียง",
+   "lines": [
+    "T-G01",
+    "T-G02",
+    "T-G03",
+    "T-G04",
+    "T-G05",
+    "T-G06",
+    "T-G07",
+    "T-G08",
+    "T-G09"
+   ],
+   "recap": [
+    "sheep ยิ้ม ship แล่น bike มี k ไม่งั้นได้ใบไม้ rice มี s ไม่งั้นได้ขนมปัง เสียงท้ายสำคัญ ซซซ… เหมือนข้าไง"
+   ]
+  },
+  "T-0.3": {
+   "title": "Count the Coconuts · นับมะพร้าว",
+   "lines": [
+    "T-C01",
+    "T-C02",
+    "T-C03",
+    "T-C04",
+    "T-C05",
+    "T-C06",
+    "T-C07",
+    "T-C08",
+    "T-C09"
+   ],
+   "recap": [
+    "one, two, three, four, five, six, seven, eight, nine, ten three ไม่ใช่ tree, six ไม่ใช่ sick เจ้าโจ: เอามะพร้าวข้าคืนมา"
+   ]
+  },
+  "T-0.4": {
+   "title": "Who Am I? · ฉันคือใคร",
+   "lines": [
+    "T-M01",
+    "T-M02",
+    "T-M03",
+    "T-M04",
+    "T-M05",
+    "T-M06",
+    "T-M07",
+    "T-M08",
+    "T-M09",
+    "T-M10"
+   ],
+   "recap": [
+    "My name IS ห้ามลืม is I'm from หรือ I come from เลือกอย่างเดียว แล้วก็ Nice to meet you …ถึงจะเป็นข้าก็เถอะ"
+   ]
+  },
+  "T-Boss0": {
+   "title": "Phaya Naga's Doorbell · กริ่งประตูพญานาคา",
+   "lines": [
+    "T-B01",
+    "T-B02",
+    "T-B03",
+    "T-B04",
+    "T-B05",
+    "T-B06",
+    "T-B07",
+    "T-B08",
+    "T-B09",
+    "T-B10",
+    "T-B11",
+    "T-B12",
+    "T-B13",
+    "T-B14",
+    "T-B15"
+   ],
+   "recap": [
+    "Hello, Good morning, How are you, Thank you, You're welcome หนึ่งถึงสิบ ชื่อของเจ้า แล้วยังพูดกับคนจากอีกฝั่งด้วย …ข้าเกลียดที่มันน่ารัก ไป ไปกินข้าว ระวังอย่าสั่งข้าวไรย์ล่ะ"
+   ]
+  },
+  "T-1.1": {
+   "title": "Tea for Two · น้ำชาสำหรับสอง",
+   "lines": [
+    "T-S01",
+    "T-S02",
+    "T-S03",
+    "T-S04",
+    "T-S05",
+    "T-S06",
+    "T-S07",
+    "T-S08",
+    "T-S09",
+    "T-S10",
+    "T-S11",
+    "T-S12",
+    "T-S13",
+    "T-S14",
+    "T-S15"
+   ],
+   "recap": [
+    "I'd like… please คือขอแบบสุภาพ Not spicy ไม่ใช่ No spicy an orange เพราะ orange ขึ้นต้นด้วยสระ แล้ว rice ต้องมี ซซซ ตอนท้าย เหมือนข้า ภูมิใจมาก"
+   ]
+  },
+  "T-1.★": {
+   "title": "The Dog at the Door · ข้าวต้มนอนขวางประตู",
+   "lines": [
+    "T-D01",
+    "T-D02",
+    "T-D03",
+    "T-D04",
+    "T-D05",
+    "T-D06",
+    "T-D07",
+    "T-D08",
+    "T-D09",
+    "T-D10",
+    "T-D11",
+    "T-D12",
+    "T-D13",
+    "T-D14",
+    "T-D15",
+    "T-D16",
+    "T-D17",
+    "T-D18",
+    "T-D19",
+    "T-D20",
+    "T-D21"
+   ],
+   "recap": [
+    "Could you… please คือขอร้องแบบสุภาพ แม้แต่กับหมา No, thank you คือการปฏิเสธที่ครบถ้วนแล้ว ไม่ต้องรับซาลาเปาทุกครั้ง แล้วห้ามพูดคำว่า bath เด็ดขาด"
+   ]
+  },
+  "T-2.1": {
+   "title": "The Tuk-Tuk Tour · ทัวร์ตุ๊กตุ๊ก",
+   "lines": [
+    "T-K01",
+    "T-K02",
+    "T-K03",
+    "T-K04",
+    "T-K05",
+    "T-K06",
+    "T-K07",
+    "T-K08",
+    "T-K09",
+    "T-K10",
+    "T-K11",
+    "T-K12",
+    "T-K13",
+    "T-K14",
+    "T-K15",
+    "T-K16",
+    "T-K17",
+    "T-K18",
+    "T-K19",
+    "T-K20"
+   ],
+   "recap": [
+    "Go straight ตรงไป Turn left มี t ตอนท้าย Turn right Stop here, please แล้ว straight ไม่ใช่ street ส่วน shocked มี d …ลุงเขียว ข้าภูมิใจมาก"
+   ]
+  }
+ },
+ "order": [
+  "E-open",
+  "E-0.1",
+  "E-0.2",
+  "E-0.3",
+  "E-0.4",
+  "E-Boss0",
+  "E-1.1",
+  "E-1.★",
+  "E-2.1",
+  "T-open",
+  "T-0.1",
+  "T-0.2",
+  "T-0.3",
+  "T-0.4",
+  "T-Boss0",
+  "T-1.1",
+  "T-1.★",
+  "T-2.1"
+ ],
+ "lines": {
+  "E-P01": {
+   "who": "thong",
+   "stage": "tapping on the window with his beak",
+   "say": "Psst. New traveller. Yes, you. Have you noticed anything strange about Sanuk Lands?"
+  },
+  "E-P02": {
+   "who": "thong",
+   "say": "Everything on this side of the stream is in English. Cross the bridge, and everything is in Thai. Nobody understands their neighbours. Even the dogs bark in two languages."
+  },
+  "E-P03": {
+   "who": "thong",
+   "say": "It wasn't always like this. People here used to speak a bit of both, badly and happily. Every street was full of mistakes and laughing."
+  },
+  "E-P04": {
+   "who": "thong",
+   "say": "Then, one afternoon, two things happened at once. On one side of town, someone said \"Yesterday I go market.\" For the thousandth time."
+  },
+  "E-P05": {
+   "who": "thong",
+   "say": "And at the market, a visitor wanted to tell old Yai Bua she looked very beautiful. But they got the tone wrong… and told her she was very unlucky."
+  },
+  "E-P06": {
+   "who": "stage",
+   "stage": "a picture in the story box: Yai Bua drops her grilling tongs. The whole market goes silent. A dog stops chewing. Under the river, two huge eyes open behind tiny round glasses."
+  },
+  "E-P07": {
+   "who": "naga",
+   "stage": "rising out of the river, green and gold, dripping",
+   "say": "UNFORGIVABLE! \"Yesterday I GO\"?! Telling a GRANDMOTHER she is UNLUCKY?! If you can't speak each other's languages properly, then you can each KEEP your own! English over THERE! Thai over THERE!"
+  },
+  "E-P08": {
+   "who": "stage",
+   "stage": "his tail slams down. Thunder. A crack runs through the town and the stream pours into it. A gate rises on each bank, and the bridge between them breaks in the middle."
+  },
+  "E-P09": {
+   "who": "thong",
+   "say": "That was Phaya Naga, guardian of the river. He loves correct language more than he loves breakfast. And he split Sanuk Lands into two worlds: the English Gate, where you are now, and the Thai Gate, across the bridge."
+  },
+  "E-P10": {
+   "who": "thong",
+   "say": "Me? I'm a myna bird. I sat on that bridge for years listening to both sides, so I'm the only one left who speaks both. Which makes me very important. And very tired."
+  },
+  "E-P11": {
+   "who": "thong",
+   "say": "Here's the secret. The worlds join again when two people, one from each side, help each other. You teach a friend from the Thai Gate some English. They teach you Thai. Every place you fix together joins back up."
+  },
+  "E-P12": {
+   "who": "thong",
+   "say": "And mistakes? Here, mistakes are fine. Mistakes are funny. Phaya Naga will shout. Let him shout."
+  },
+  "E-P13": {
+   "who": "naga",
+   "stage": "faintly, from under the floor",
+   "say": "…I heard that, bird."
+  },
+  "E-P14": {
+   "who": "thong",
+   "stage": "ruffling his feathers",
+   "say": "Come on. Let's cross the bridge and say hello to the Thai side."
+  },
+  "E-P15": {
+   "who": "result",
+   "say": "🗺️ New: the Merge Map (📜). Level 0 · Gate Plaza. First mission: Wave and Say Hi."
+  },
+  "E-L0": {
+   "who": "naga",
+   "stage": "his voice booms from the river as Level 0 begins",
+   "say": "Zero Thai? PERFECT. I love a blank page."
+  },
+  "E-W01": {
+   "who": "thong",
+   "say": "On this side, everyone speaks Thai. Let's start with hello. Then add a little polite word at the end: khráp if you're a man, khâ if you're a woman."
+  },
+  "E-W02": {
+   "who": "thong",
+   "stage": "the phrase card",
+   "mean": "Hello (polite)",
+   "rom": "sà-wàt-dii khráp · sà-wàt-dii khâ",
+   "learn": "สวัสดีครับ · สวัสดีค่ะ"
+  },
+  "E-W03": {
+   "who": "thong",
+   "say": "Thai people often say hello with a wai. Press your palms together in front of your chest, fingers pointing up, like a lotus bud. Then bow your head a little. It means hello, thank you and respect, all at once."
+  },
+  "E-W04": {
+   "who": "thong",
+   "say": "Hold your hands a little higher, and bow a little lower, for older people. For a dog, no wai. A smile is fine."
+  },
+  "E-W05": {
+   "who": "jit",
+   "stage": "flour on her hands, waving at you",
+   "mean": "Hello!",
+   "rom": "sà-wàt-dii jâa!",
+   "learn": "สวัสดีจ้า!"
+  },
+  "E-W06": {
+   "who": "you",
+   "stage": "with a wai",
+   "mean": "Hello!",
+   "rom": "sà-wàt-dii khráp/khâ",
+   "learn": "สวัสดีครับ/ค่ะ"
+  },
+  "E-W07": {
+   "who": "jit",
+   "stage": "flipping a roti onto a plate for you",
+   "say": "Oh, so polite! Here, have a roti!"
+  },
+  "E-W08": {
+   "who": "thong",
+   "say": "When someone gives you something, say thank you."
+  },
+  "E-W09": {
+   "who": "you",
+   "mean": "Thank you!",
+   "rom": "khòop-khun khráp/khâ",
+   "learn": "ขอบคุณครับ/ค่ะ"
+  },
+  "E-W10": {
+   "who": "jit",
+   "mean": "You're welcome!",
+   "rom": "mâi bpen rai jâa",
+   "learn": "ไม่เป็นไรจ้า"
+  },
+  "E-W11": {
+   "who": "stage",
+   "stage": "you step back with your roti and bump Uncle Chai's cart. A skewer of moo ping rolls off."
+  },
+  "E-W12": {
+   "who": "thong",
+   "say": "Oops. Say sorry."
+  },
+  "E-W13": {
+   "who": "you",
+   "mean": "Sorry!",
+   "rom": "khǒr-thôot khráp/khâ",
+   "learn": "ขอโทษครับ/ค่ะ"
+  },
+  "E-W14": {
+   "who": "chai",
+   "stage": "catching the skewer just in time",
+   "mean": "That's OK!",
+   "rom": "mâi bpen rai khráp!",
+   "learn": "ไม่เป็นไรครับ!"
+  },
+  "E-W15": {
+   "who": "thong",
+   "say": "Did you hear that? mâi bpen rai again. It answers thank you AND sorry. It's the most useful phrase in Thailand."
+  },
+  "E-W16": {
+   "who": "stage",
+   "stage": "Phlai Toon the elephant blocks the path. His eyes are closed. He is waiting."
+  },
+  "E-W17": {
+   "who": "you",
+   "stage": "with a wai",
+   "mean": "Hello, Phlai Toon!",
+   "rom": "sà-wàt-dii khráp/khâ, phlaai-dtuun",
+   "learn": "สวัสดีครับ/ค่ะ พลายตูน"
+  },
+  "E-W18": {
+   "who": "stage",
+   "stage": "Phlai Toon raises his trunk to his forehead in an elephant wai, and steps aside."
+  },
+  "E-G01": {
+   "who": "som",
+   "stage": "Khun Thong translates",
+   "say": "My flowers only bloom when they hear the right tone. Talk to them. Nicely."
+  },
+  "E-G02": {
+   "who": "thong",
+   "say": "In Thai, the same sound said with a different tone is a different word. Listen: maa, máa, mǎa. Come, horse, dog. Yes, really."
+  },
+  "E-G03": {
+   "who": "thong",
+   "stage": "the phrase card",
+   "mean": "come · horse · dog",
+   "rom": "maa · máa · mǎa",
+   "learn": "มา · ม้า · หมา"
+  },
+  "E-G04": {
+   "who": "you",
+   "stage": "to the dog flowers",
+   "mean": "Dog!",
+   "rom": "mǎa!",
+   "learn": "หมา!"
+  },
+  "E-G05": {
+   "who": "stage",
+   "stage": "the dog flowers dip and shoot up. Khao Tom opens one eye, decides it isn't his name, and goes back to sleep."
+  },
+  "E-G06": {
+   "who": "som",
+   "say": "See? The flowers understood. The dog didn't care. That's dogs."
+  },
+  "E-G07": {
+   "who": "thong",
+   "say": "One more you'll hear every day: bpâa, auntie. Every lady who feeds you in this town is bpâa something."
+  },
+  "E-G08": {
+   "who": "you",
+   "mean": "auntie",
+   "rom": "bpâa",
+   "learn": "ป้า"
+  },
+  "E-C01": {
+   "who": "thong",
+   "say": "Coconuts fall all day here. Your partner calls a number in English; you catch that many and say it in Thai."
+  },
+  "E-C02": {
+   "who": "thong",
+   "stage": "looking up",
+   "say": "And watch out for Mr Jo. He steals exactly the number you just said."
+  },
+  "E-C03": {
+   "who": "jo",
+   "stage": "chatters, and rubs his hands together"
+  },
+  "E-C04": {
+   "who": "partner",
+   "say": "Three!"
+  },
+  "E-C05": {
+   "who": "you",
+   "stage": "catching three coconuts",
+   "mean": "three",
+   "rom": "sǎam!",
+   "learn": "สาม!"
+  },
+  "E-C06": {
+   "who": "stage",
+   "stage": "Mr Jo swings down and takes exactly three coconuts. He looks very pleased with himself."
+  },
+  "E-C07": {
+   "who": "thong",
+   "say": "I told you. Say small numbers."
+  },
+  "E-C08": {
+   "who": "you",
+   "stage": "at five",
+   "mean": "five",
+   "rom": "hâa!",
+   "learn": "ห้า!"
+  },
+  "E-C09": {
+   "who": "thong",
+   "say": "💡 Five is hâa, which sounds like laughing. So when Thai friends type 555, they mean \"hahaha\"."
+  },
+  "E-M01": {
+   "who": "krajok",
+   "stage": "the glass ripples",
+   "say": "Who goes there? Speak clearly, in Thai! I'm a mirror, not a mind-reader."
+  },
+  "E-M02": {
+   "who": "thong",
+   "say": "Say \"my name is\", then your name: phǒm chûe if you're a man, chǎn chûe if you're a woman."
+  },
+  "E-M03": {
+   "who": "you",
+   "mean": "My name is [your name].",
+   "rom": "phǒm/chǎn chûe [your name] khráp/khâ",
+   "learn": "ผม/ฉันชื่อ [ชื่อ] ครับ/ค่ะ"
+  },
+  "E-M04": {
+   "who": "krajok",
+   "stage": "it gets your name wrong, very confidently; \"Michael\" comes out as Mai-KERN",
+   "say": "Lovely to meet you, Mai-KERN!"
+  },
+  "E-M05": {
+   "who": "thong",
+   "say": "Say it again, slowly. It gets closer every time."
+  },
+  "E-M06": {
+   "who": "krajok",
+   "stage": "it finally gets it right, and a hat drops onto your head",
+   "say": "Of course! I knew that. Now, your nickname. Everyone in Thailand has one."
+  },
+  "E-M07": {
+   "who": "thong",
+   "say": "💡 Thai names are long, so everyone uses a short nickname: Lek, Nok, Mint, Pui. Pick one you like. Fruit is popular."
+  },
+  "E-M08": {
+   "who": "you",
+   "mean": "My nickname is Mango.",
+   "rom": "chûe-lên phǒm/chǎn chûe má-mûang khráp/khâ",
+   "learn": "ชื่อเล่นผม/ฉันชื่อมะม่วงครับ/ค่ะ"
+  },
+  "E-M09": {
+   "who": "you",
+   "mean": "I'm from [country].",
+   "rom": "phǒm/chǎn maa jàak [country] khráp/khâ",
+   "learn": "ผม/ฉันมาจาก [ประเทศ] ครับ/ค่ะ"
+  },
+  "E-M10": {
+   "who": "you",
+   "mean": "Nice to meet you.",
+   "rom": "yin-dii thîi dâi rúu-jàk khráp/khâ",
+   "learn": "ยินดีที่ได้รู้จักครับ/ค่ะ"
+  },
+  "E-M11": {
+   "who": "krajok",
+   "stage": "a sash appears on you",
+   "say": "Nice to meet you too. My nickname is \"Gorgeous\"."
+  },
+  "E-B01": {
+   "who": "stage",
+   "stage": "you ring the bell. Thunder. One huge eye opens behind tiny glasses."
+  },
+  "E-B02": {
+   "who": "naga",
+   "say": "WHO rings my doorbell? Two of you? From BOTH sides? …How very strange."
+  },
+  "E-B03": {
+   "who": "naga",
+   "say": "Greet me. You in Thai. Your friend in English."
+  },
+  "E-B04": {
+   "who": "you",
+   "stage": "with a wai",
+   "mean": "Hello!",
+   "rom": "sà-wàt-dii khráp/khâ",
+   "learn": "สวัสดีครับ/ค่ะ"
+  },
+  "E-B05": {
+   "who": "naga",
+   "say": "…Polite. Annoyingly polite. Now: WHO are you?"
+  },
+  "E-B06": {
+   "who": "you",
+   "mean": "My name is [name]. I'm from [country].",
+   "rom": "phǒm/chǎn chûe [name] khráp/khâ. phǒm/chǎn maa jàak [country]",
+   "learn": "ผม/ฉันชื่อ [ชื่อ] ครับ/ค่ะ ผม/ฉันมาจาก [ประเทศ]"
+  },
+  "E-B07": {
+   "who": "naga",
+   "say": "Count my thunder. TOGETHER. One of you, then the other. You say the odd numbers in Thai. Don't you DARE skip one."
+  },
+  "E-B08": {
+   "who": "stage",
+   "stage": "ten claps of thunder. You say nùeng, your partner says \"two\", you say sǎam, they say \"four\"… up to ten."
+  },
+  "E-B09": {
+   "who": "naga",
+   "stage": "at hâa",
+   "say": "Five. Ha. Ha-ha. 555. …I did NOT laugh."
+  },
+  "E-B10": {
+   "who": "naga",
+   "say": "Well? Why are you still here?"
+  },
+  "E-B11": {
+   "who": "you",
+   "stage": "with a wai",
+   "mean": "Thank you!",
+   "rom": "khòop-khun khráp/khâ",
+   "learn": "ขอบคุณครับ/ค่ะ"
+  },
+  "E-B12": {
+   "who": "naga",
+   "stage": "very quiet. His glasses fog up.",
+   "say": "Thank… me? I split your town in two. Nobody has thanked me in forty years."
+  },
+  "E-B13": {
+   "who": "thong",
+   "say": "Say mâi bpen rai, you big noodle."
+  },
+  "E-B14": {
+   "who": "naga",
+   "stage": "sniffing loudly",
+   "say": "…mâi bpen rai. FINE. The Floating Market is open. But I'll be LISTENING."
+  },
+  "E-B15": {
+   "who": "stage",
+   "stage": "one span of the bridge rises from the water and clicks into place. Gate Plaza's signs settle into both languages."
+  },
+  "E-S01": {
+   "who": "thong",
+   "say": "That's Auntie Jum's boat kitchen. Best pad thai in Sanuk Lands. She's been cooking it for about a hundred and twenty years."
+  },
+  "E-S02": {
+   "who": "jum",
+   "stage": "rising out of the steam",
+   "mean": "Have you eaten yet?",
+   "rom": "gin khâao rǔe yang já?",
+   "learn": "กินข้าวหรือยังจ๊ะ"
+  },
+  "E-S03": {
+   "who": "thong",
+   "say": "💡 \"Have you eaten yet?\" is how Thai people say hello. Just smile and say yang (not yet). Then order."
+  },
+  "E-S04": {
+   "who": "thong",
+   "stage": "whispering",
+   "say": "She's a ghost. A wonderful cook. Don't mention the feet."
+  },
+  "E-S05": {
+   "who": "jum",
+   "stage": "she holds up a chilli the size of a cucumber. It bursts into flame.",
+   "say": "Order in Thai and I'll cook it. Say it wrong, and I'll make it EXTRA spicy."
+  },
+  "E-S06": {
+   "who": "ticket",
+   "say": "🍜 1 pad thai, not spicy · 🥗 1 som tam, a little spicy · 🍚 2 sticky rice · 💧 1 water"
+  },
+  "E-S07": {
+   "who": "thong",
+   "say": "Start with khǒr, \"may I have\". Then the food. Then khráp or khâ."
+  },
+  "E-S08": {
+   "who": "you",
+   "mean": "One pad thai, not spicy, please.",
+   "rom": "khǒr phàt-thai nùeng jaan, mâi phèt khráp/khâ",
+   "learn": "ขอผัดไทยหนึ่งจาน ไม่เผ็ดครับ/ค่ะ"
+  },
+  "E-S09": {
+   "who": "jum",
+   "stage": "she throws in a handful of chillies out of habit, sighs, and picks them out one by one",
+   "say": "One pad thai, not spicy. Easy!"
+  },
+  "E-S10": {
+   "who": "you",
+   "mean": "One som tam, a little spicy, please.",
+   "rom": "khǒr sôm-dtam nùeng jaan, phèt nít-nòi khráp/khâ",
+   "learn": "ขอส้มตำหนึ่งจาน เผ็ดนิดหน่อยครับ/ค่ะ"
+  },
+  "E-S11": {
+   "who": "jum",
+   "stage": "a sweet smile. Thunder rumbles far away. Khao Tom covers his nose with his paws.",
+   "say": "A little spicy. Of course, dear. Just a little."
+  },
+  "E-S12": {
+   "who": "you",
+   "mean": "Two sticky rice and one bottle of water, please.",
+   "rom": "khǒr khâao-nǐao sǒong hòr gàp náam nùeng khùat khráp/khâ",
+   "learn": "ขอข้าวเหนียวสองห่อ กับน้ำหนึ่งขวดครับ/ค่ะ"
+  },
+  "E-S13": {
+   "who": "thong",
+   "say": "💡 Notice: every thing has its own counting word. A plate of pad thai (jaan), a packet of sticky rice (hòr), a bottle of water (khùat)."
+  },
+  "E-S14": {
+   "who": "you",
+   "mean": "How much is it?",
+   "rom": "thâo-rài khráp/khá?",
+   "learn": "เท่าไหร่ครับ/คะ"
+  },
+  "E-S15": {
+   "who": "jum",
+   "stage": "she winks",
+   "say": "A hundred and twenty baht. One baht for every year the shop's been open."
+  },
+  "E-S16": {
+   "who": "stage",
+   "stage": "the food arrives. The som tam glows faintly red. A tiny dragon of steam curls up out of it and roars."
+  },
+  "E-S17": {
+   "who": "you",
+   "stage": "after a taste",
+   "mean": "Delicious! …Very spicy!",
+   "rom": "à-ròi! … phèt mâak!",
+   "learn": "อร่อย! …เผ็ดมาก!"
+  },
+  "E-S18": {
+   "who": "jum",
+   "say": "Mai pen rai! That's only a LITTLE spicy. Drink your water."
+  },
+  "E-S19": {
+   "who": "naga",
+   "stage": "his head rises slowly behind the boats; his glasses steam up",
+   "say": "…I'm only here for the pad thai. Carry on."
+  },
+  "E-D01": {
+   "who": "kru",
+   "stage": "at the Muay Thai Village",
+   "say": "Ice! Five bags! Nong Nam kicked the banana tree again. The banana tree is fine. Nong Nam is not. Go to the Seven. And get me a toastie. Don't tell my wife."
+  },
+  "E-D02": {
+   "who": "stage",
+   "stage": "ding-dong. The doors slide open… and shut… and open. Nobody goes in."
+  },
+  "E-D03": {
+   "who": "mint",
+   "stage": "through the glass",
+   "mean": "Hello, come in!",
+   "rom": "sà-wàt-dii khâ, choen khâ!",
+   "learn": "สวัสดีค่ะ เชิญค่ะ!"
+  },
+  "E-D04": {
+   "who": "mint",
+   "say": "…Oh. You can't. He's there again. He's been there since two o'clock. It's where the cold air comes out."
+  },
+  "E-D05": {
+   "who": "thong",
+   "say": "Nobody in Sanuk Lands wakes a sleeping dog. Usually you just step over him… but this one is too round to step over. Call him. By his name. It's on his collar."
+  },
+  "E-D06": {
+   "who": "you",
+   "stage": "reading the collar tag",
+   "mean": "rice porridge (his name)",
+   "rom": "khâao-dtôm",
+   "learn": "ข้าวต้ม"
+  },
+  "E-D07": {
+   "who": "thong",
+   "say": "Seven owners. Seven breakfasts. That's why he's shaped like a sticky-rice basket."
+  },
+  "E-D08": {
+   "who": "you",
+   "mean": "Khao Tom, come here!",
+   "rom": "khâao-dtôm, maa nîi!",
+   "learn": "ข้าวต้ม มานี่!"
+  },
+  "E-D09": {
+   "who": "stage",
+   "stage": "Khao Tom opens one eye. His tail thumps once. He does not move."
+  },
+  "E-D10": {
+   "who": "lek",
+   "stage": "calling from the motorbike-taxi stand across the street, in his orange vest",
+   "say": "Ha! Say \"let's go out!\" He thinks it means a ride on my bike. But he grew up with tourists AND aunties, so he only gets up when he hears it in both languages."
+  },
+  "E-D11": {
+   "who": "you",
+   "stage": "at the same time",
+   "mean": "Let's go out!",
+   "rom": "bpai thîao gan!",
+   "learn": "ไปเที่ยวกัน!"
+  },
+  "E-D12": {
+   "who": "stage",
+   "stage": "Khao Tom springs up like a cork, spins three times, and trots over to Lek's bike. Ding-dong."
+  },
+  "E-D13": {
+   "who": "mint",
+   "stage": "at the counter, holding up the toastie",
+   "mean": "Shall I heat it?",
+   "rom": "ùn mǎi khá?",
+   "learn": "อุ่นไหมคะ"
+  },
+  "E-D14": {
+   "who": "you",
+   "mean": "Yes, heat it, please.",
+   "rom": "ùn dûai khráp/khâ",
+   "learn": "อุ่นด้วยครับ/ค่ะ"
+  },
+  "E-D15": {
+   "who": "mint",
+   "mean": "Do you want a bag?",
+   "rom": "ráp thǔng mǎi khá?",
+   "learn": "รับถุงไหมคะ"
+  },
+  "E-D16": {
+   "who": "you",
+   "mean": "No, thanks.",
+   "rom": "mâi ráp khráp/khâ",
+   "learn": "ไม่รับครับ/ค่ะ"
+  },
+  "E-D17": {
+   "who": "mint",
+   "stage": "the most famous question in Thailand",
+   "mean": "Would you like a steamed bun too?",
+   "rom": "ráp saa-laa-bpao phôem mǎi khá?",
+   "learn": "รับซาลาเปาเพิ่มไหมคะ"
+  },
+  "E-D18": {
+   "who": "you",
+   "stage": "choose",
+   "mean": "No, thank you.",
+   "rom": "mâi bpen rai khráp/khâ",
+   "learn": "ไม่เป็นไรครับ/ค่ะ"
+  },
+  "E-D19": {
+   "who": "mint",
+   "mean": "That's 135 baht altogether.",
+   "rom": "tháng-mòt róoi sǎam-sìp hâa bàat khâ",
+   "learn": "ทั้งหมดร้อยสามสิบห้าบาทค่ะ"
+  },
+  "E-D20": {
+   "who": "stage",
+   "stage": "you step outside. Khao Tom is back on the mat. Asleep. Ding-dong."
+  },
+  "E-D21": {
+   "who": "mint",
+   "say": "Same time tomorrow?"
+  },
+  "E-K01": {
+   "who": "khiao",
+   "stage": "leaning on the tuk-tuk, sunglasses on",
+   "mean": "Where to?",
+   "rom": "bpai nǎi khráp?",
+   "learn": "ไปไหนครับ"
+  },
+  "E-K02": {
+   "who": "thong",
+   "say": "That's Uncle Khiao, Uncle Daeng's little brother. Their mother named her children after colours. Daeng is red, Khiao is green, and their sister Lueang, yellow, drives a yellow songthaew."
+  },
+  "E-K03": {
+   "who": "khiao",
+   "say": "Anywhere! Five minutes! (the clock jumps from 2:00 to 3:00)"
+  },
+  "E-K04": {
+   "who": "thong",
+   "say": "Your partner has the map. They'll tell you the way in English, and you tell Uncle Khiao in Thai."
+  },
+  "E-K05": {
+   "who": "partner",
+   "say": "Go straight to the market."
+  },
+  "E-K06": {
+   "who": "you",
+   "mean": "Straight on to the market, please.",
+   "rom": "dtrong bpai thîi dtà-làat khráp/khâ",
+   "learn": "ตรงไปที่ตลาดครับ/ค่ะ"
+  },
+  "E-K07": {
+   "who": "partner",
+   "say": "Turn left at the Seven."
+  },
+  "E-K08": {
+   "who": "you",
+   "mean": "Turn left at the Seven, please.",
+   "rom": "líao sáai thîi sêh-wên khráp/khâ",
+   "learn": "เลี้ยวซ้ายที่เซเว่นครับ/ค่ะ"
+  },
+  "E-K09": {
+   "who": "khiao",
+   "stage": "Khao Tom is lying in the road. A polite little beep. Nothing. He drives round him.",
+   "say": "He's the boss of this street. We go round."
+  },
+  "E-K10": {
+   "who": "partner",
+   "say": "Turn right at the bridge."
+  },
+  "E-K11": {
+   "who": "you",
+   "mean": "Turn right at the bridge, please.",
+   "rom": "líao khwǎa thîi sà-phaan khráp/khâ",
+   "learn": "เลี้ยวขวาที่สะพานครับ/ค่ะ"
+  },
+  "E-K12": {
+   "who": "khiao",
+   "stage": "turning round in his seat to look at you; the tuk-tuk keeps going",
+   "say": "Right! …My right, or your right?"
+  },
+  "E-K13": {
+   "who": "you",
+   "mean": "Is it far?",
+   "rom": "glai mǎi khráp/khá?",
+   "learn": "ไกลไหมครับ/คะ"
+  },
+  "E-K14": {
+   "who": "khiao",
+   "mean": "Not far! Very near! (the clock jumps to 4:00)",
+   "rom": "mâi glai! glâi glâi!",
+   "learn": "ไม่ไกล! ใกล้ๆ!"
+  },
+  "E-K15": {
+   "who": "you",
+   "mean": "Stop here, please.",
+   "rom": "jòt dtrong-níi khráp/khâ",
+   "learn": "จอดตรงนี้ครับ/ค่ะ"
+  },
+  "E-K16": {
+   "who": "khiao",
+   "stage": "he brakes, and everyone slides forward",
+   "say": "Coconut Beach! Five minutes, just like I promised. (The clock says 5:00. You left at 2:00.)"
+  },
+  "E-K17": {
+   "who": "thong",
+   "say": "💡 Thai people really do give directions by the Seven. \"Turn left at the Seven\" can mean any of four. Ask: the one with the dog? They all have a dog."
+  },
+  "T-P01": {
+   "who": "thong",
+   "stage": "ใช้จะงอยปากเคาะหน้าต่าง",
+   "say": "ชู่ว์… นักเดินทางใหม่ใช่ไหม คุณนั่นแหละ สังเกตเห็นอะไรแปลกๆ ในสนุกแลนด์ไหม"
+  },
+  "T-P02": {
+   "who": "thong",
+   "say": "ฝั่งนี้ของลำธาร ทุกอย่างเป็นภาษาไทย ข้ามสะพานไปฝั่งโน้น ทุกอย่างเป็นภาษาอังกฤษ ไม่มีใครเข้าใจเพื่อนบ้านเลย ขนาดหมายังเห่าคนละภาษา"
+  },
+  "T-P03": {
+   "who": "thong",
+   "say": "เมื่อก่อนไม่ได้เป็นแบบนี้นะ ทุกคนพูดได้นิดหน่อยทั้งสองภาษา ผิดบ้างถูกบ้าง แต่มีความสุข ทุกถนนเต็มไปด้วยคำผิดกับเสียงหัวเราะ"
+  },
+  "T-P04": {
+   "who": "thong",
+   "say": "แล้วบ่ายวันหนึ่ง ก็เกิดเรื่องสองเรื่องพร้อมกัน ฝั่งหนึ่งของเมือง มีคนพูดว่า \"Yesterday I go market\" เป็นครั้งที่พัน"
+  },
+  "T-P05": {
+   "who": "thong",
+   "say": "ส่วนที่ตลาด นักท่องเที่ยวคนหนึ่งอยากชมยายบัวว่า \"สวยมาก\" แต่ออกเสียงผิด กลายเป็น \"ซวยมาก\""
+  },
+  "T-P06": {
+   "who": "stage",
+   "stage": "ภาพในกล่องเรื่อง: ยายบัวทำที่คีบหล่น ทั้งตลาดเงียบกริบ หมาหยุดเคี้ยว ใต้แม่น้ำ ดวงตาใหญ่สองดวงลืมขึ้นหลังแว่นกลมจิ๋ว"
+  },
+  "T-P07": {
+   "who": "naga",
+   "stage": "ผุดขึ้นจากแม่น้ำ ตัวเขียวทอง น้ำหยดติ๋งๆ",
+   "say": "อภัยให้ไม่ได้! \"Yesterday I GO\" งั้นรึ! บอกยายว่า \"ซวยมาก\" งั้นรึ! ถ้าพูดภาษาของกันและกันให้ถูกไม่ได้ ก็เก็บภาษาตัวเองไว้! ภาษาไทยอยู่ฝั่งนี้! ภาษาอังกฤษอยู่ฝั่งโน้น!"
+  },
+  "T-P08": {
+   "who": "stage",
+   "stage": "หางฟาดลงพื้น ฟ้าร้อง รอยแยกวิ่งผ่านกลางเมือง ลำธารไหลลงไปในรอยแยก ประตูโผล่ขึ้นที่ริมฝั่งทั้งสองข้าง สะพานระหว่างนั้นหักกลาง"
+  },
+  "T-P09": {
+   "who": "thong",
+   "say": "นั่นคือพญานาคา ผู้พิทักษ์แม่น้ำ รักภาษาที่ถูกต้องมากกว่าข้าวเช้า แล้วเขาก็แบ่งสนุกแลนด์ออกเป็นสองโลก ประตูไทย ที่คุณอยู่ตอนนี้ กับประตูอังกฤษ ที่อยู่อีกฝั่งสะพาน"
+  },
+  "T-P10": {
+   "who": "thong",
+   "say": "ฉันเหรอ ฉันเป็นนกขุนทอง นั่งฟังอยู่บนสะพานนั้นมาหลายปี เลยเป็นตัวเดียวที่ยังพูดได้ทั้งสองภาษา สำคัญมาก แล้วก็เหนื่อยมาก"
+  },
+  "T-P11": {
+   "who": "thong",
+   "say": "แต่มีความลับนะ สองโลกจะกลับมาต่อกัน เมื่อคนสองคน คนละฝั่ง ช่วยกัน คุณสอนภาษาไทยให้เพื่อนจากประตูอังกฤษ เพื่อนสอนภาษาอังกฤษให้คุณ ทุกที่ที่ช่วยกันซ่อม จะกลับมาเชื่อมกัน"
+  },
+  "T-P12": {
+   "who": "thong",
+   "say": "แล้วถ้าพูดผิดล่ะ ที่นี่ผิดได้ ผิดแล้วขำ พญานาคาจะตะโกน ก็ปล่อยให้ตะโกนไป"
+  },
+  "T-P13": {
+   "who": "naga",
+   "stage": "เสียงลอดพื้นขึ้นมาเบาๆ",
+   "say": "…ข้าได้ยินนะ เจ้านก"
+  },
+  "T-P14": {
+   "who": "thong",
+   "stage": "สะบัดขน",
+   "say": "ไปกันเถอะ ข้ามสะพานไปทักทายฝั่งอังกฤษกัน"
+  },
+  "T-P15": {
+   "who": "result",
+   "say": "🗺️ ใหม่: แผนที่สองฝั่ง (📜) ด่าน 0 · ลานประตู ภารกิจแรก: Good Morning!"
+  },
+  "T-L0": {
+   "who": "naga",
+   "stage": "เสียงก้องมาจากแม่น้ำ ตอนเริ่มด่าน 0",
+   "say": "ภาษาอังกฤษศูนย์? เยี่ยม! ข้าชอบกระดาษเปล่า"
+  },
+  "T-W01": {
+   "who": "thong",
+   "say": "ฝั่งนี้ทุกคนพูดภาษาอังกฤษ เริ่มจากทักทายก่อน คำที่ง่ายที่สุดคือ Hello หรือ Hi ใช้ได้ทั้งวัน กับทุกคน"
+  },
+  "T-W02": {
+   "who": "thong",
+   "stage": "การ์ดวลี",
+   "mean": "สวัสดี",
+   "learn": "Hello! · Hi!"
+  },
+  "T-W03": {
+   "who": "thong",
+   "say": "ภาษาอังกฤษไม่มีครับ ไม่มีค่ะ อยากให้สุภาพ ก็ยิ้มด้วยน้ำเสียง แล้วทักให้ตรงช่วงเวลา ตอนนี้เช้า ใช้ Good morning"
+  },
+  "T-W04": {
+   "who": "mo",
+   "stage": "โบกมือ ยิ้มกว้าง",
+   "mean": "สวัสดีตอนเช้า",
+   "learn": "Good morning!"
+  },
+  "T-W05": {
+   "who": "you",
+   "mean": "สวัสดีตอนเช้า",
+   "learn": "Good morning!"
+  },
+  "T-W06": {
+   "who": "mo",
+   "mean": "สบายดีไหม",
+   "learn": "How are you?"
+  },
+  "T-W07": {
+   "who": "thong",
+   "stage": "กระซิบ",
+   "say": "ทุกคนเคยท่องมาใช่ไหม \"I'm fine, thank you, and you?\" ถูกนะ แต่คนพูดจริงๆ มักตอบสั้นๆ สบายๆ แบบนี้"
+  },
+  "T-W08": {
+   "who": "you",
+   "mean": "สบายดี ขอบคุณ แล้วคุณล่ะ",
+   "learn": "Good, thanks! And you?"
+  },
+  "T-W09": {
+   "who": "mo",
+   "stage": "หัวเราะ",
+   "mean": "ก็ไม่เลว",
+   "learn": "Not bad!"
+  },
+  "T-W10": {
+   "who": "stage",
+   "stage": "แบร์รี่เดินผ่านมา ยังถือแผนที่กลับหัวอยู่"
+  },
+  "T-W11": {
+   "who": "you",
+   "mean": "หวัดดี",
+   "learn": "Hi!"
+  },
+  "T-W12": {
+   "who": "barry",
+   "mean": "หวัดดี (แบบคนอังกฤษ)",
+   "learn": "Hiya!"
+  },
+  "T-W13": {
+   "who": "taew",
+   "stage": "ใต้ร่มลูกไม้",
+   "mean": "สวัสดีตอนเย็นจ้ะ ที่รัก",
+   "learn": "Good evening, darling!"
+  },
+  "T-W14": {
+   "who": "thong",
+   "say": "ป้าผีคิดว่าเป็นตอนเย็นตลอดเวลา บอกป้าหน่อยว่าตอนนี้ยังเช้าอยู่"
+  },
+  "T-W15": {
+   "who": "you",
+   "mean": "สวัสดีตอนเช้า",
+   "learn": "Good morning!"
+  },
+  "T-W16": {
+   "who": "taew",
+   "stage": "ตกใจ",
+   "say": "เช้าแล้วเหรอ ตายจริง! …ก็ตายไปแล้วนี่นะ"
+  },
+  "T-W17": {
+   "who": "mo",
+   "stage": "สะพายกระเป๋าเดินต่อ",
+   "mean": "บาย! แล้วเจอกัน",
+   "learn": "Bye! See you!"
+  },
+  "T-W18": {
+   "who": "you",
+   "mean": "บาย! แล้วเจอกัน",
+   "learn": "Bye! See you!"
+  },
+  "T-G01": {
+   "who": "taew",
+   "stage": "ขุนทองแปลให้",
+   "say": "กุหลาบของฉันบานเฉพาะเวลาได้ยินเสียงที่ถูกต้องเท่านั้นนะ ที่รัก พูดกับมันดีๆ"
+  },
+  "T-G02": {
+   "who": "thong",
+   "say": "ภาษาอังกฤษ ความยาวของสระสำคัญมาก sheep ยาวเหมือนยิ้ม ship สั้นและเร็ว ฟังดีๆ นะ"
+  },
+  "T-G03": {
+   "who": "thong",
+   "stage": "การ์ดวลี",
+   "mean": "แกะ · เรือ",
+   "learn": "sheep · ship"
+  },
+  "T-G04": {
+   "who": "you",
+   "stage": "กับพุ่มกุหลาบรูปแกะ",
+   "mean": "แกะ",
+   "learn": "sheep"
+  },
+  "T-G05": {
+   "who": "stage",
+   "stage": "กุหลาบบานกว้างเหมือนยิ้ม แกะตัวหนึ่งโผล่หน้ามาดูจากหลังรั้ว"
+  },
+  "T-G06": {
+   "who": "thong",
+   "say": "ต่อไป เสียงท้ายคำ คนไทยมักไม่ออกเสียงท้าย แต่ภาษาอังกฤษ เสียงท้ายเปลี่ยนความหมาย bike มีเสียง k ตอนท้าย ไม่งั้นจะกลายเป็นอีกคำ"
+  },
+  "T-G07": {
+   "who": "you",
+   "mean": "จักรยาน",
+   "learn": "bike"
+  },
+  "T-G08": {
+   "who": "you",
+   "mean": "ข้าว",
+   "learn": "rice"
+  },
+  "T-G09": {
+   "who": "taew",
+   "mean": "เยี่ยมมาก ที่รัก!",
+   "learn": "Splendid, darling!"
+  },
+  "T-C01": {
+   "who": "thong",
+   "say": "มะพร้าวหล่นทั้งวัน เพื่อนจะบอกตัวเลขเป็นภาษาไทย คุณรับให้ครบ แล้วนับเป็นภาษาอังกฤษ"
+  },
+  "T-C02": {
+   "who": "thong",
+   "stage": "เงยหน้ามอง",
+   "say": "ระวังเจ้าโจด้วยนะ มันขโมยตามจำนวนที่คุณพูดเป๊ะเลย"
+  },
+  "T-C03": {
+   "who": "jo",
+   "stage": "ส่งเสียงจ๊อกแจ๊ก ถูมือรอ"
+  },
+  "T-C04": {
+   "who": "partner",
+   "say": "สาม!"
+  },
+  "T-C05": {
+   "who": "you",
+   "stage": "รับมะพร้าวสามลูก",
+   "mean": "สาม",
+   "learn": "three!"
+  },
+  "T-C06": {
+   "who": "stage",
+   "stage": "เจ้าโจโหนลงมาหยิบมะพร้าวไปสามลูกพอดี ทำหน้าภูมิใจมาก"
+  },
+  "T-C07": {
+   "who": "thong",
+   "say": "บอกแล้ว พูดเลขน้อยๆ ไว้ก่อน"
+  },
+  "T-C08": {
+   "who": "thong",
+   "say": "💡 three ต้องเอาลิ้นแตะฟันหน้าเบาๆ แล้วเป่าลม ถ้าไม่แตะ จะกลายเป็น tree ที่แปลว่าต้นไม้"
+  },
+  "T-C09": {
+   "who": "you",
+   "stage": "ตอนเลขเจ็ด",
+   "mean": "เจ็ด",
+   "learn": "seven!"
+  },
+  "T-M01": {
+   "who": "krajok",
+   "stage": "กระจกกระเพื่อม",
+   "say": "นั่นใคร พูดให้ชัดๆ เป็นภาษาอังกฤษนะ ฉันเป็นกระจก ไม่ใช่หมอดู"
+  },
+  "T-M02": {
+   "who": "thong",
+   "say": "บอกชื่อว่า My name is แล้วตามด้วยชื่อ อย่าลืมคำว่า is ตัวเล็กๆ ตรงกลาง"
+  },
+  "T-M03": {
+   "who": "you",
+   "mean": "ฉัน/ผมชื่อ [ชื่อ]",
+   "learn": "My name is [ชื่อ]."
+  },
+  "T-M04": {
+   "who": "krajok",
+   "stage": "อ่านชื่อคุณผิดอย่างมั่นใจ เช่น \"นนทนัตถ์\" กลายเป็น \"นอน-คะ-นาร์ท\"",
+   "say": "ยินดีที่ได้รู้จัก นอน-คะ-นาร์ท!"
+  },
+  "T-M05": {
+   "who": "thong",
+   "say": "พูดใหม่ ช้าๆ ชัดๆ เดี๋ยวมันก็ใกล้เข้ามาเอง"
+  },
+  "T-M06": {
+   "who": "krajok",
+   "stage": "อ่านถูกในที่สุด หมวกใบหนึ่งหล่นลงบนหัวคุณ",
+   "say": "อ๋อ แน่นอน รู้อยู่แล้ว แล้วมาจากไหนล่ะ"
+  },
+  "T-M07": {
+   "who": "you",
+   "mean": "ฉัน/ผมมาจากประเทศไทย",
+   "learn": "I'm from Thailand."
+  },
+  "T-M08": {
+   "who": "you",
+   "mean": "ยินดีที่ได้รู้จัก",
+   "learn": "Nice to meet you."
+  },
+  "T-M09": {
+   "who": "krajok",
+   "stage": "สายสะพายปรากฏขึ้นบนตัวคุณ",
+   "say": "ยินดีที่ได้รู้จักเช่นกัน ชื่อเล่นฉันคือ \"สวยเริด\""
+  },
+  "T-M10": {
+   "who": "thong",
+   "say": "💡 ฝรั่งไม่ค่อยมีชื่อเล่นแบบคนไทย ถ้าจะบอกชื่อเล่น พูดว่า You can call me Non. แปลว่า เรียกฉันว่านนท์ก็ได้"
+  },
+  "T-B01": {
+   "who": "stage",
+   "stage": "คุณสั่นกระดิ่ง ฟ้าร้อง ดวงตาใหญ่ลืมขึ้นหลังแว่นจิ๋ว"
+  },
+  "T-B02": {
+   "who": "naga",
+   "say": "ใครสั่นกริ่งของข้า สองคนรึ มาจากทั้งสองฝั่งรึ …แปลกจริง"
+  },
+  "T-B03": {
+   "who": "naga",
+   "say": "ทักทายข้าสิ เจ้าพูดภาษาอังกฤษ เพื่อนเจ้าพูดภาษาไทย"
+  },
+  "T-B04": {
+   "who": "you",
+   "mean": "สวัสดีตอนเย็น",
+   "learn": "Good evening!"
+  },
+  "T-B05": {
+   "who": "naga",
+   "say": "…สุภาพ สุภาพน่ารำคาญ แล้วเจ้าเป็นใคร"
+  },
+  "T-B06": {
+   "who": "you",
+   "mean": "ฉัน/ผมชื่อ [ชื่อ] มาจากประเทศไทย",
+   "learn": "My name is [ชื่อ]. I'm from Thailand."
+  },
+  "T-B07": {
+   "who": "naga",
+   "say": "นับฟ้าร้องของข้า ด้วยกัน คนละตัวเลข เจ้านับเลขคู่เป็นภาษาอังกฤษ ห้ามข้ามเด็ดขาด!"
+  },
+  "T-B08": {
+   "who": "stage",
+   "stage": "ฟ้าร้องสิบครั้ง เพื่อนนับ \"หนึ่ง\" คุณนับ \"two\" เพื่อนนับ \"สาม\" คุณนับ \"four\"… ไปจนถึงสิบ"
+  },
+  "T-B09": {
+   "who": "naga",
+   "stage": "ตอนเลขห้า",
+   "say": "ห้า ฮ่า ฮ่าฮ่า 555 …ข้าไม่ได้หัวเราะนะ"
+  },
+  "T-B10": {
+   "who": "naga",
+   "say": "แล้ว? ยังอยู่ทำไม"
+  },
+  "T-B11": {
+   "who": "you",
+   "mean": "ขอบคุณ",
+   "learn": "Thank you!"
+  },
+  "T-B12": {
+   "who": "naga",
+   "stage": "เงียบไปนาน แว่นขึ้นฝ้า",
+   "say": "ขอบคุณ… ข้าเหรอ ข้าแบ่งเมืองของเจ้าเป็นสองฝั่ง สี่สิบปีไม่มีใครขอบคุณข้าเลย"
+  },
+  "T-B13": {
+   "who": "thong",
+   "say": "ตอบว่า You're welcome สิ เจ้าเส้นหมี่ตัวใหญ่"
+  },
+  "T-B14": {
+   "who": "naga",
+   "stage": "สูดน้ำมูกดังฟืด",
+   "say": "…You're welcome ก็ได้! ตลาดน้ำเปิดแล้ว แต่ข้าจะฟังอยู่นะ!"
+  },
+  "T-B15": {
+   "who": "stage",
+   "stage": "สะพานช่วงหนึ่งลอยขึ้นจากน้ำแล้วต่อเข้าที่ดังกริ๊ก ป้ายในลานประตูกลายเป็นสองภาษาถาวร"
+  },
+  "T-S01": {
+   "who": "thong",
+   "say": "นั่นเรือป้าผีแต๋ว ป้าไปหลอกหลอนอยู่ที่ออกซฟอร์ดตั้งแปดสิบปี กลับมาเลยรับออเดอร์เป็นภาษาอังกฤษอย่างเดียว"
+  },
+  "T-S02": {
+   "who": "jum",
+   "stage": "จากเรือข้างๆ กลอกตา",
+   "say": "ไปเมืองนอกมาครั้งเดียวแหละ ทำเป็นไฮโซ"
+  },
+  "T-S03": {
+   "who": "taew",
+   "stage": "โบกพัดลูกไม้",
+   "mean": "สวัสดีจ้ะที่รัก รับอะไรดี",
+   "learn": "Good evening, darling! What would you like?"
+  },
+  "T-S04": {
+   "who": "ticket",
+   "say": "🐟 ข้าวผัดปลา 1 จาน ไม่เผ็ด · 🍊 น้ำส้ม 1 แก้ว"
+  },
+  "T-S05": {
+   "who": "thong",
+   "say": "ขึ้นต้นว่า I'd like แปลว่า ขอ… แล้วปิดท้ายด้วย please ภาษาอังกฤษใช้ please แทนครับ/ค่ะ"
+  },
+  "T-S06": {
+   "who": "you",
+   "mean": "ขอข้าวผัดปลาหน่อย ไม่เผ็ดนะ",
+   "learn": "I'd like fish fried rice, please. Not spicy."
+  },
+  "T-S07": {
+   "who": "taew",
+   "mean": "ข้าวผัดปลา ไม่เผ็ด เยี่ยม แล้วจะดื่มอะไร",
+   "learn": "Fish fried rice, not spicy. Splendid. And to drink?"
+  },
+  "T-S08": {
+   "who": "thong",
+   "say": "💡 orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an แทน a เป็น an orange juice"
+  },
+  "T-S09": {
+   "who": "you",
+   "mean": "ขอน้ำส้มหนึ่งแก้ว",
+   "learn": "I'd like an orange juice, please."
+  },
+  "T-S10": {
+   "who": "taew",
+   "stage": "ซับน้ำตาที่เป็นหมอก",
+   "mean": "มีคำว่า an ด้วย! โอ๊ย ฉันจะร้องไห้",
+   "learn": "AN orange juice! With the \"an\"! Oh, darling, I could cry."
+  },
+  "T-S11": {
+   "who": "you",
+   "mean": "เท่าไหร่",
+   "learn": "How much is it?"
+  },
+  "T-S12": {
+   "who": "taew",
+   "mean": "เก้าสิบบาทจ้ะ หรือจ่ายเป็นมุกตลกดีๆ สักมุกก็ได้",
+   "learn": "Ninety baht, darling. Or one very good joke."
+  },
+  "T-S13": {
+   "who": "stage",
+   "stage": "อาหารมาถึง ข้าวผัดหอมกรุ่น แต่ทั้งจานโรยพริกไทยดำไว้เป็นรูปมงกุฎ"
+  },
+  "T-S14": {
+   "who": "you",
+   "stage": "ชิมแล้ว",
+   "mean": "อร่อยมาก",
+   "learn": "It's delicious!"
+  },
+  "T-S15": {
+   "who": "naga",
+   "stage": "ค่อยๆ โผล่หัวขึ้นหลังเรือ แว่นขึ้นไอ",
+   "say": "…ข้ามาแค่กินผัดไทย ทำต่อไปเถอะ"
+  },
+  "T-D01": {
+   "who": "kru",
+   "stage": "ที่หมู่บ้านมวยไทย",
+   "say": "น้ำแข็ง ห้าถุง! น้องน้ำเตะต้นกล้วยอีกแล้ว ต้นกล้วยไม่เป็นไร แต่น้องน้ำเป็น ไปเซเว่นหน่อย ซื้อโทสต์ให้ครูด้วย อย่าบอกเมียครูนะ"
+  },
+  "T-D02": {
+   "who": "stage",
+   "stage": "ติ๊งต่อง ประตูเลื่อนเปิด… ปิด… เปิด ไม่มีใครเข้าไปได้"
+  },
+  "T-D03": {
+   "who": "mint2",
+   "stage": "พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก",
+   "mean": "ยินดีต้อนรับ …อ้าว นอนอยู่อีกแล้ว",
+   "learn": "Welcome! …Oh. He's there again."
+  },
+  "T-D04": {
+   "who": "thong",
+   "say": "ข้ามไปก็ไม่ได้ ตัวกลมเกิน ลองอ่านป้ายบนกระจกก่อน"
+  },
+  "T-D05": {
+   "who": "you",
+   "stage": "อ่านป้าย",
+   "mean": "กรุณาอย่าให้อาหารข้าวต้ม เขากำลังลดน้ำหนัก",
+   "learn": "Please do not feed Khao Tom. He is on a diet."
+  },
+  "T-D06": {
+   "who": "thong",
+   "say": "เจ้าของเจ็ดคน อาหารเช้าเจ็ดมื้อ ถึงได้กลมเหมือนกระติบข้าวเหนียว"
+  },
+  "T-D07": {
+   "who": "thong",
+   "say": "ข้าวต้มโตมากับนักท่องเที่ยว ขอร้องเป็นภาษาอังกฤษแบบสุภาพดู"
+  },
+  "T-D08": {
+   "who": "you",
+   "mean": "ขอโทษนะ ช่วยขยับหน่อยได้ไหม",
+   "learn": "Excuse me, could you move, please?"
+  },
+  "T-D09": {
+   "who": "stage",
+   "stage": "ข้าวต้มลืมตาข้างเดียว กระดิกหางตุบหนึ่งที แล้วไม่ขยับ"
+  },
+  "T-D10": {
+   "who": "lek",
+   "stage": "ตะโกนมาจากวินมอเตอร์ไซค์ฝั่งตรงข้าม ในเสื้อกั๊กสีส้ม",
+   "say": "ฮ่าๆ ต้องพูดว่าไปเที่ยวกัน มันคิดว่าจะได้ซ้อนมอเตอร์ไซค์พี่ แต่มันโตมากับทั้งนักท่องเที่ยวทั้งป้าๆ ต้องได้ยินสองภาษาพร้อมกันมันถึงจะลุก"
+  },
+  "T-D11": {
+   "who": "you",
+   "stage": "พร้อมกัน",
+   "mean": "ไปเที่ยวกัน",
+   "learn": "Let's go out!"
+  },
+  "T-D12": {
+   "who": "stage",
+   "stage": "ข้าวต้มเด้งตัวขึ้นเหมือนจุกขวด หมุนสามรอบ แล้ววิ่งเหยาะๆ ไปที่มอเตอร์ไซค์ของเล็ก ติ๊งต่อง"
+  },
+  "T-D13": {
+   "who": "mint2",
+   "stage": "ที่เคาน์เตอร์ ชูโทสต์ขึ้น",
+   "mean": "อุ่นไหม",
+   "learn": "Would you like it heated?"
+  },
+  "T-D14": {
+   "who": "you",
+   "mean": "อุ่นด้วย",
+   "learn": "Yes, please."
+  },
+  "T-D15": {
+   "who": "mint2",
+   "mean": "รับถุงไหม",
+   "learn": "Do you need a bag?"
+  },
+  "T-D16": {
+   "who": "you",
+   "mean": "ไม่รับ ขอบคุณ มีถุงแล้ว",
+   "learn": "No, thank you. I have one."
+  },
+  "T-D17": {
+   "who": "mint2",
+   "mean": "รับซาลาเปาเพิ่มไหม",
+   "learn": "Would you like a steamed bun with that?"
+  },
+  "T-D18": {
+   "who": "you",
+   "stage": "เลือก",
+   "mean": "ไม่เป็นไร ขอบคุณ",
+   "learn": "No, thank you."
+  },
+  "T-D19": {
+   "who": "mint2",
+   "mean": "ทั้งหมด 135 บาท",
+   "learn": "That's 135 baht."
+  },
+  "T-D20": {
+   "who": "stage",
+   "stage": "คุณเดินออกมา ข้าวต้มกลับมานอนบนพรมแล้ว หลับปุ๋ย ติ๊งต่อง"
+  },
+  "T-D21": {
+   "who": "mint2",
+   "mean": "พรุ่งนี้เวลาเดิมนะ",
+   "learn": "Same time tomorrow?"
+  },
+  "T-K01": {
+   "who": "khiao",
+   "stage": "พิงรถ ใส่แว่นดำ",
+   "say": "ขึ้นมาเลย! ฝั่งนี้ลุงรับคำสั่งเป็นภาษาอังกฤษอย่างเดียวนะ หลานลุงอยู่ออสเตรเลีย ลุงต้องฝึก!"
+  },
+  "T-K02": {
+   "who": "barry",
+   "mean": "ผมอยากไปชายหาด ไกลไหม",
+   "learn": "I want to go to the beach. Is it far?"
+  },
+  "T-K03": {
+   "who": "thong",
+   "say": "เพื่อนถือแผนที่อยู่ เพื่อนจะบอกทางเป็นภาษาไทย คุณบอกลุงเขียวเป็นภาษาอังกฤษ"
+  },
+  "T-K04": {
+   "who": "partner",
+   "say": "ตรงไปที่ตลาด"
+  },
+  "T-K05": {
+   "who": "you",
+   "mean": "ตรงไปที่ตลาด",
+   "learn": "Go straight to the market."
+  },
+  "T-K06": {
+   "who": "khiao",
+   "stage": "ทวนช้าๆ อย่างภูมิใจ",
+   "say": "Go… straight! Yes!"
+  },
+  "T-K07": {
+   "who": "partner",
+   "say": "เลี้ยวซ้ายที่เซเว่น"
+  },
+  "T-K08": {
+   "who": "you",
+   "mean": "เลี้ยวซ้ายที่เซเว่น",
+   "learn": "Turn left at the Seven."
+  },
+  "T-K09": {
+   "who": "barry",
+   "mean": "เซเว่นไหน มีตั้งสามร้าน",
+   "learn": "Which Seven? There are three!"
+  },
+  "T-K10": {
+   "who": "khiao",
+   "mean": "ร้านที่มีหมา",
+   "learn": "The one… with the dog!"
+  },
+  "T-K11": {
+   "who": "barry",
+   "stage": "มองรอบๆ",
+   "mean": "มีหมาทุกร้านเลยนะ",
+   "learn": "They ALL have a dog."
+  },
+  "T-K12": {
+   "who": "partner",
+   "say": "เลี้ยวขวาที่สะพาน"
+  },
+  "T-K13": {
+   "who": "you",
+   "mean": "เลี้ยวขวาที่สะพาน",
+   "learn": "Turn right at the bridge."
+  },
+  "T-K14": {
+   "who": "barry",
+   "mean": "ใช้เวลานานไหม",
+   "learn": "How long does it take?"
+  },
+  "T-K15": {
+   "who": "you",
+   "stage": "ถามลุงเขียวแทนแบร์รี่ แล้วตอบแบร์รี่",
+   "mean": "ประมาณห้านาที",
+   "learn": "About five minutes."
+  },
+  "T-K16": {
+   "who": "stage",
+   "stage": "นาฬิกากระโดดจากบ่ายสองเป็นบ่ายสาม"
+  },
+  "T-K17": {
+   "who": "you",
+   "mean": "จอดตรงนี้",
+   "learn": "Stop here, please."
+  },
+  "T-K18": {
+   "who": "khiao",
+   "stage": "เบรก ทุกคนไถลไปข้างหน้า",
+   "say": "Beach! Five minutes! My English is very good! My grandson will be shock!"
+  },
+  "T-K19": {
+   "who": "naga",
+   "stage": "โผล่จากคลองเบาๆ",
+   "say": "ShockED มี d …แต่เก่งมากๆ เลยลุง (ฟ้าร้องเบาๆ อย่างสุภาพ)"
+  },
+  "T-K20": {
+   "who": "thong",
+   "say": "💡 ภาษาอังกฤษบอกทางด้วยชื่อถนนหรือร้าน แต่คนไทยบอกทางด้วยเซเว่น ซึ่งบางทีมีสี่ร้านในซอยเดียว เวลาบอกฝรั่ง เติม next to หรือ opposite ช่วยได้มาก"
+  }
+ }
+}

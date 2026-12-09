@@ -1,13 +1,12 @@
-// The Traveller's Map (the main story, docs/story.md): Captain Kaew's old map of the town
-// on parchment. Places you have brought back are inked in, with their two names; the rest
-// is faded. A newly finished place is inked in with a short animation.
+// The Merge Map (the main story, docs/two-gates-scripts.md): the town on parchment. Places
+// that have joined back together are inked in, with their two names; the rest is faded. A newly finished place is inked in with a short animation.
 
 import type { App } from './app';
 import { OUT_W, MAP_H, ZONES, type ZoneId } from './map';
 import { TS } from './art';
 import { ZONE_NAMES } from './content';
 import { drawStatic } from './worldmap';
-import { CHAPTERS, chaptersDone, chapterNow, inked } from './chapters';
+import { missions, chaptersDone, chapterNow, inked } from './chapters';
 import { bi, getUiLang } from './i18n';
 import { esc } from './util';
 
@@ -92,20 +91,20 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
   }).join('');
   const done = chaptersDone();
   const now = chapterNow();
-  const chapters = CHAPTERS.map((ch, i) => {
+  const chapters = missions().map((ch, i) => {
     const state = i < done ? '✅' : now && i === done ? '📍' : '🔒';
     return `<li class="${i < done ? 'done' : ''}">${state} ${esc(bi(ch.title))}</li>`;
   }).join('');
 
   const { body } = openModal(`<div class="tm">
-      <h3>📜 ${esc(bi({ en: "The Traveller's Map", th: 'แผนที่นักเดินทาง' }))} <small class="sub" lang="${other}">${other === 'th' ? 'แผนที่นักเดินทาง' : "The Traveller's Map"}</small></h3>
+      <h3>📜 ${esc(bi({ en: 'The Merge Map', th: 'แผนที่สองฝั่ง' }))} <small class="sub" lang="${other}">${other === 'th' ? 'แผนที่สองฝั่ง' : 'The Merge Map'}</small></h3>
       <div class="tm-frame" style="width:${W}px;aspect-ratio:${OUT_W}/${MAP_H}">
         <canvas class="tm-canvas"></canvas>
         ${labels}
         <div class="tm-compass">N</div>
       </div>
       <div class="tm-regions">${regions}</div>
-      <p class="tm-note">${esc(bi({ en: 'The map remembers what people share. Places come back as you meet people and learn their words.', th: 'แผนที่จะจำสิ่งที่ผู้คนแบ่งปันกัน ที่ต่างๆ จะกลับมาเมื่อคุณได้พบผู้คนและเรียนรู้คำของพวกเขา' }))}</p>
+      <p class="tm-note">${esc(bi({ en: 'Phaya Naga split the land in two. Each place joins back together when two people, one from each gate, help each other.', th: 'พญานาคาแบ่งแผ่นดินออกเป็นสองฝั่ง แต่ละที่จะกลับมาต่อกันเมื่อคนสองคน คนละประตู ช่วยกัน' }))}</p>
       <ul class="tm-chapters">${chapters}</ul>
     </div>`);
 

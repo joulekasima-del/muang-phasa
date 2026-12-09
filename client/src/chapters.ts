@@ -1,36 +1,32 @@
-// Progress through the main story (The Traveller's Map): which chapter and step you are
-// on, and which places are drawn back onto the map. Saved on this device.
+// Progress through the main story, Two Gates (gatesdata.ts): which mission and step you are
+// on, and which places have joined back together. Saved on this device.
+//
+// Every player is on one track: the English Gate (learning Thai) or the Thai Gate (learning
+// English). The track is set once the profile is known (setTrack).
 
 import { bus } from './app';
-import { CHAPTERS, type Chapter, type ChapterStep } from './chapterdata';
+import { MISSIONS, type Mission, type MissionStep, type Track } from './gatesdata';
 import type { ZoneId } from './map';
-import { isOpen } from './words';
 
-export { CHAPTERS };
-
-const KEY = 'mp.chapters';
+const KEY = 'mp.gates';
 interface State {
-  ch: number; // the chapter you are on (CHAPTERS index)
+  track: Track;
+  ch: number; // the mission you are on (index in the track's list)
   step: number; // the next step in it
-  inked: ZoneId[]; // places drawn on your map
-  day?: string; // the day the last step was done
+  inked: ZoneId[]; // places joined back together
 }
-const pad = (n: number) => String(n).padStart(2, '0');
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-function load(): State {
+let track: Track = 'en';
+let st: State = { track, ch: 0, step: 0, inked: [] };
+
+function load(t: Track): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (s && typeof s.ch === 'number' && typeof s.step === 'number' && Array.isArray(s.inked)) return s;
+    if (s && s.track === t && typeof s.ch === 'number' && typeof s.step === 'number' && Array.isArray(s.inked)) return s;
   } catch {
     /* blocked storage */
   }
-  return { ch: 0, step: 0, inked: [] };
+  return { track: t, ch: 0, step: 0, inked: [] };
 }
-let st = load();
-if (st.ch >= 3 && !st.inked.includes('thaigarden')) st.inked.push('thaigarden');
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(st));
@@ -39,50 +35,55 @@ const save = () => {
   }
 };
 
-/** You have the Traveller's Map once Khun Thong has given it to you. */
+/** Which gate this player came through: learning Thai → the English Gate. */
+export function setTrack(t: Track) {
+  track = t;
+  st = load(t);
+}
+export const myTrack = () => track;
+/** This player's missions, in order. */
+export const missions = (): Mission[] => MISSIONS[track];
+
+/** You have the Merge Map once the opening has played. */
 export const hasMap = () => st.ch > 0 || st.step > 0;
 export const inked = () => st.inked.slice();
 export const chaptersDone = () => st.ch;
 
-/** The step you can do now, or null when every written chapter is done. */
-export function chapterNow(): { chapter: Chapter; step: ChapterStep; index: number; last: boolean; ready: boolean } | null {
-  const chapter = CHAPTERS[st.ch];
-  if (!chapter || (chapter.opens && !isOpen(chapter.opens))) return null;
+export interface Now {
+  chapter: Mission;
+  step: MissionStep;
+  index: number;
+  last: boolean;
+  ready: boolean;
+}
+/** The step you can do now, or null when every written mission is done. */
+export function chapterNow(): Now | null {
+  const chapter = missions()[st.ch];
+  if (!chapter) return null;
   const step = chapter.steps[st.step];
-  // a nextDay step happens on the next Sanuk Lands morning: the story jumps there, no real waiting
-  const ready = true;
-  return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1, ready };
+  return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1, ready: true };
 }
 
-/** Where the story's next step happens, if you can do it now (not waiting for tomorrow). */
-export const chapterAt = () => {
-  const now = chapterNow();
-  return now?.ready ? now.step.at : null;
-};
+/** Where the story's next step happens. */
+export const chapterAt = () => chapterNow()?.step.at ?? null;
 
 /** What the tracker says to do next. */
 export function chapterHint(): { en: string; th: string } | null {
   const now = chapterNow();
-  if (!now || now.step.at === 'thong') return null;
-  return now.index === 0 ? (now.chapter.start ?? null) : (now.chapter.steps[now.index - 1]?.next ?? null);
+  return now && now.step.at !== 'thong' ? now.step.go : null;
 }
 
-/** The next chapter, waiting for its place to open (or null). */
-export function chapterWaiting(): Chapter | null {
-  const chapter = CHAPTERS[st.ch];
-  return chapter && chapter.opens && !isOpen(chapter.opens) ? chapter : null;
-}
+/** Missions open one after another, so nothing ever waits for a place to open. */
+export const chapterWaiting = (): null => null;
 
-/** Finishes the current step. Returns the places to ink if the chapter is now finished. */
+/** Finishes the current step. Returns the places that joined back together if a mission ended. */
 export function chapterAdvance(): ZoneId[] {
   const now = chapterNow();
   if (!now) return [];
-  if (st.ch === 0 && st.step === 0 && !st.inked.includes('gateway')) st.inked.push('gateway');
   st.step += 1;
-  st.day = today();
   let newly: ZoneId[] = [];
   if (st.step >= now.chapter.steps.length) {
-    newly = now.chapter.inks.filter((z) => !st.inked.includes(z));
+    newly = (now.chapter.inks ?? []).filter((z) => !st.inked.includes(z));
     st.inked.push(...newly);
     st.ch += 1;
     st.step = 0;
