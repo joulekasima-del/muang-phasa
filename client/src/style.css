@@ -4057,6 +4057,8 @@ body.camera-flash::after {
 .gt-words .gt-phrase { color: inherit; background: rgba(232, 184, 74, .14); }
 .gt-words .gt-phrase .kara { color: #9a6a00; }
 .gt-word-btns { display: flex; gap: .3rem; }
+.gt-partner { margin: .6rem 0 .2rem; font-size: .9em; opacity: .85; }
+.bd-stars { font-weight: 600; }
 
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra

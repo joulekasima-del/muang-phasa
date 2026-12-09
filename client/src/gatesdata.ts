@@ -212,3 +212,67 @@ export function personal(text: string, kind: 'th' | 'rom' | 'en', who: { name: s
     .replace(/khráp\/(khâ|khá)/g, (_, f: string) => (m ? 'khráp' : f))
     .replace(/phǒm\/chǎn/g, m ? 'phǒm' : 'chǎn');
 }
+
+// ---------- Teaching a partner (buddy.ts) ----------
+//
+// Two players from different gates teach each other the phrases of their twin missions:
+// a Thai speaker teaches the Thai that the English Gate learns, and an English speaker
+// teaches the English that the Thai Gate learns.
+
+export interface TeachWord {
+  id: string; // "gate:E-W06"
+  th: string;
+  rom: string;
+  en: string;
+  icon: string;
+}
+/** "ครับ/ค่ะ" → "ครับ / ค่ะ", so a voice reads only the first and both forms stay visible. */
+const spaced = (s: string) => s.replace(/\s*\/\s*/g, ' / ');
+const clean = (s: string) => s.replace(/[!?.]+$/, '');
+
+function teachWord(id: string): TeachWord | null {
+  const l = SCRIPT_DATA.lines[id];
+  if (!l?.learn || l.learn.includes('[') || l.learn.includes(' · ')) return null;
+  if (id.startsWith('E-'))
+    // Thai, taught by a Thai speaker: the Thai and its karaoke, with the English meaning
+    return { id: `gate:${id}`, th: spaced(clean(l.learn)), rom: spaced(clean(l.rom ?? '')), en: clean(l.mean ?? ''), icon: '🗣️' };
+  // English, taught by an English speaker, with the Thai meaning
+  return { id: `gate:${id}`, en: spaced(clean(l.learn)), th: clean(l.mean ?? ''), rom: '', icon: '🗣️' };
+}
+export const teachWordById = (id: string) => (id.startsWith('gate:') ? teachWord(id.slice(5)) : null);
+
+/**
+ * The phrases two partners can teach each other once `done` missions are finished (the
+ * lower of the two): `th` are taught by the Thai speaker, `en` by the English speaker.
+ */
+export function teachWords(done: number): { th: TeachWord[]; en: TeachWord[] } {
+  const pick = (t: Track) => {
+    const seen = new Set<string>();
+    return MISSIONS[t]
+      .slice(0, Math.max(0, done))
+      .flatMap((m) => SCRIPT_DATA.missions[m.id]?.lines ?? [])
+      .filter((id) => SCRIPT_DATA.lines[id]?.who === 'you')
+      .map(teachWord)
+      .filter((w): w is TeachWord => !!w && !seen.has(w.id) && !!seen.add(w.id));
+  };
+  return { th: pick('en'), en: pick('th') };
+}
+
+const STARS = 'mp.teachstars';
+/** ⭐ Teach Stars: one for every phrase a partner learned from you. */
+export function teachStars() {
+  try {
+    return Number(localStorage.getItem(STARS) ?? '0') || 0;
+  } catch {
+    return 0;
+  }
+}
+export function addTeachStar() {
+  const n = teachStars() + 1;
+  try {
+    localStorage.setItem(STARS, String(n));
+  } catch {
+    /* blocked storage */
+  }
+  return n;
+}

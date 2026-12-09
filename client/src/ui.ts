@@ -1234,7 +1234,8 @@ function openMissionWords(m: Mission) {
             <div class="say-result" hidden></div></div>`,
         )
         .join('')}
-      <div class="ob-nav"><button class="primary" data-go>${esc(tl({ en: 'Keep going', th: 'ไปต่อ' }))}</button></div>
+      <p class="gt-partner"${th}>🤝 ${esc(tl({ en: 'Teach these to a partner from the Thai Gate, and learn theirs: light your lantern at the Buddy Board and high five.', th: 'สอนประโยคพวกนี้ให้เพื่อนจากประตูอังกฤษ แล้วเรียนของเขา: จุดโคมที่บอร์ดหาบัดดี้แล้วไฮไฟว์กัน' }))}</p>
+      <div class="ob-nav"><button class="ghost" data-partner>🤝 ${esc(tl({ en: 'Teach a partner', th: 'สอนเพื่อน' }))}</button><button class="primary" data-go>${esc(tl({ en: 'Keep going', th: 'ไปต่อ' }))}</button></div>
     </div>`,
     () => after(newly),
   );
@@ -1245,6 +1246,10 @@ function openMissionWords(m: Mission) {
     if (b.dataset.hear !== undefined) return void sayPhrase(phrases[Number(b.dataset.hear)], 'thong');
     if (b.dataset.micText) return void sayIt(b, b.dataset.micText, b.closest('.story-word')?.querySelector<HTMLElement>('.say-result') ?? null);
     if (b.dataset.go !== undefined) close();
+    if (b.dataset.partner !== undefined) {
+      close();
+      bus.emit('buddyBoard');
+    }
   });
 }
 

@@ -11,7 +11,8 @@ export function gendered(text: string, g?: VoiceG) {
   if (!g) return text;
   return text
     .replace(/ครับ\s*\/\s*(ค่ะ|คะ)/g, (_, f: string) => (g === 'm' ? 'ครับ' : f))
-    .replace(/kráp\s*\/\s*(kâ|ká)/g, (_, f: string) => (g === 'm' ? 'kráp' : f));
+    .replace(/kráp\s*\/\s*(kâ|ká)/g, (_, f: string) => (g === 'm' ? 'kráp' : f))
+    .replace(/khráp\s*\/\s*(khâ|khá)/g, (_, f: string) => (g === 'm' ? 'khráp' : f));
 }
 
 /** "A / B" style alternatives are spoken as the first option only. */

@@ -21,6 +21,7 @@ import { earn } from './rewards';
 import { speak } from './speech';
 import { thaiHtml } from './thai';
 import { esc } from './util';
+import { teachWords, teachWordById, addTeachStar, teachStars } from './gatesdata';
 
 type Bi = { en: string; th: string };
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
@@ -48,6 +49,28 @@ function stageWords(stage: number): Word[] {
 }
 
 const ROUNDS = 6; // three words each
+
+/**
+ * The words for a mission. In the story (Two Gates), partners teach each other the phrases of
+ * their twin missions: the Thai speaker teaches Thai, the English speaker teaches English.
+ * `evenNative` is the language of whoever teaches the even rounds. Before any story phrases,
+ * town words as before.
+ */
+function missionWords(stage: number, evenNative: 'th' | 'en'): { words: Word[]; story: boolean } {
+  const pool = teachWords(stage - 1);
+  if (pool.th.length >= 2 && pool.en.length >= 2) {
+    const th = shuffle(pool.th);
+    const en = shuffle(pool.en);
+    const words = Array.from({ length: ROUNDS }, (_, r) => {
+      const native = r % 2 === 0 ? evenNative : evenNative === 'th' ? 'en' : 'th';
+      const list = native === 'th' ? th : en;
+      return list[Math.floor(r / 2) % list.length] as Word;
+    });
+    return { words, story: true };
+  }
+  return { words: shuffle(stageWords(stage)).slice(0, ROUNDS), story: false };
+}
+const isStory = (ws: Word[]) => ws.some((w) => w.id.startsWith('gate:'));
 
 let app: App;
 let openModal: Modal;
@@ -231,6 +254,7 @@ interface Mission {
   words: Word[];
   round: number;
   played: Set<number>; // rounds where the word was played to the learner
+  stars: number; // ⭐ Teach Stars earned: phrases your buddy learned from you
   body: HTMLElement | null;
   close: (() => void) | null;
 }
@@ -255,10 +279,10 @@ function begin(p: PlayerInfo, words?: Word[]) {
   }
   app.sound.fanfare();
   const leader = !words;
-  mission = { with: p, leader, words: words ?? [], round: 0, played: new Set(), body: null, close: null };
+  mission = { with: p, leader, words: words ?? [], round: 0, played: new Set(), stars: 0, body: null, close: null };
   if (leader) {
     const stage = Math.min(myStage(), p.buddy?.stage ?? myStage());
-    mission.words = shuffle(stageWords(stage)).slice(0, ROUNDS);
+    mission.words = missionWords(stage, app.profile.native).words; // the leader teaches first
     app.net.send({ t: 'bud', to: p.id, data: { k: 'plan', w: mission.words.map((w) => w.id) } });
   }
   openMission();
@@ -278,11 +302,13 @@ const iTeach = (m: Mission, r = m.round) => (m.with ? (r % 2 === 0) === m.leader
 
 function missionHtml(m: Mission) {
   const name = m.with ? m.with.name : tr({ en: 'Khun Thong', th: 'ขุนทอง' });
-  const head = `<div class="bd-head">🤝 ${esc(tr({ en: 'Word Swap', th: 'แลกคำศัพท์' }))} <small>${esc(tr({ en: `with ${name}`, th: `กับ ${name}` }))}</small> <em>${Math.min(m.round + 1, ROUNDS)}/${ROUNDS}</em></div>`;
+  const title = isStory(m.words) ? { en: 'Teach Each Other', th: 'สอนกันและกัน' } : { en: 'Word Swap', th: 'แลกคำศัพท์' };
+  const head = `<div class="bd-head">🤝 ${esc(tr(title))} <small>${esc(tr({ en: `with ${name}`, th: `กับ ${name}` }))}</small> <em>${Math.min(m.round + 1, ROUNDS)}/${ROUNDS}</em></div>`;
   if (!m.words.length) return `<div class="buddy-mission">${head}<p class="bd-wait">⏳ ${esc(tr({ en: `${name} is picking the words…`, th: `${name} กำลังเลือกคำ…` }))}</p></div>`;
   if (m.round >= ROUNDS)
     return `<div class="buddy-mission">${head}<div class="bd-done"><div class="bd-big">🙌</div><p><b>${esc(tr({ en: 'Buddies!', th: 'บัดดี้กันแล้ว!' }))}</b> ${esc(tr({ en: `You and ${name} swapped ${ROUNDS} words.`, th: `คุณกับ ${name} แลกคำกันได้ ${ROUNDS} คำ` }))}</p>
-      <p class="bd-words">${m.words.map((w) => wordIn(w, app.learning)).join(' · ')}</p></div>
+      <p class="bd-words">${m.words.filter((_, r) => !iTeach(m, r)).map((w) => wordIn(w, app.learning)).join(' · ')}</p>
+      ${m.stars ? `<p class="bd-stars">⭐ +${m.stars} ${esc(tr({ en: 'Teach Stars', th: 'ดาวครู' }))} <small>(${esc(tr({ en: `${teachStars()} in all`, th: `รวม ${teachStars()} ดวง` }))})</small></p>` : ''}</div>
       <div class="ob-nav"><button class="primary" data-end>${esc(tr({ en: 'Done', th: 'เสร็จแล้ว' }))}</button></div></div>`;
   const w = m.words[m.round];
   const mineToTeach = iTeach(m);
@@ -358,13 +384,17 @@ function openMission() {
 function learned(m: Mission) {
   const w = m.words[m.round];
   if (!w || iTeach(m)) return;
-  collectWord(w.id);
+  if (!w.id.startsWith('gate:')) collectWord(w.id);
   if (m.with) app.net.send({ t: 'bud', to: m.with.id, data: { k: 'got', i: m.round } });
   next(m, m.round);
 }
 
 function next(m: Mission, i: number) {
   if (m.round !== i) return;
+  if (iTeach(m, i)) {
+    m.stars += 1;
+    addTeachStar();
+  }
   m.round = i + 1;
   app.sound.chime();
   if (m.round >= ROUNDS) finish(m);
@@ -384,8 +414,8 @@ function finish(m: Mission) {
 /** Khun Thong as your buddy: he plays his words to you, and "learns" yours with a nod. */
 function startThong() {
   if (mission) return;
-  const words = shuffle(stageWords(myStage())).slice(0, ROUNDS);
-  mission = { with: null, leader: false, words, round: 0, played: new Set(), body: null, close: null };
+  const words = missionWords(myStage(), app.learning).words;
+  mission = { with: null, leader: false, words, round: 0, played: new Set(), stars: 0, body: null, close: null };
   openMission();
 }
 function thongTurn() {
@@ -434,7 +464,7 @@ function onBud(from: string, name: string, d: BudData) {
   if (d.k === 'plan') {
     // the leader started the mission: join it with their words (only right after a high five)
     if (m || !p || Date.now() - Math.max(sentAt.get(from) ?? 0, gotAt.get(from) ?? 0) > 15_000) return;
-    const words = d.w.map((id) => wordById(id)).filter((w): w is Word => !!w);
+    const words = d.w.map((id) => wordById(id) ?? (teachWordById(id) as Word | null)).filter((w): w is Word => !!w);
     if (words.length) begin(p, words);
     return;
   }
