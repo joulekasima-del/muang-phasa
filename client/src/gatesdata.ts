@@ -55,6 +55,8 @@ export interface Mission {
   coins: number;
   /** Places that join back together when it's done (a boss). */
   inks?: ZoneId[];
+  /** A Buddy Trial (trial.ts): played with a buddy from the other gate; passing it opens the next level. */
+  trial?: number;
 }
 
 /** A wrong answer you can pick, and what happens. */
@@ -73,10 +75,11 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'E-0.2', title: { en: '0.2 · Sound Garden', th: '0.2 · สวนเสียง' }, steps: [step('som', "Visit Uncle Som's flower beds in the temple garden", 'ไปหาลุงส้มที่แปลงดอกไม้ในสวนวัด')], coins: 30 },
     { id: 'E-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
     { id: 'E-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
-    { id: 'E-Boss0', title: { en: "Boss · Phaya Naga's Doorbell", th: 'บอส · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Ring Phaya Naga’s doorbell at the bridge over the stream', 'ไปสั่นกริ่งของพญานาคาที่สะพานข้ามลำธาร')], coins: 100, inks: ['plaza', 'gateway'] },
+    { id: 'E-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the Thai Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูไทยไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
     { id: 'E-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
+    { id: 'E-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('jum', 'Bring a buddy from the Thai Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
   ],
   th: [
     { id: 'T-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
@@ -84,10 +87,11 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'T-0.2', title: { en: '0.2 · The Rose Garden of Sounds', th: '0.2 · สวนกุหลาบของเสียง' }, steps: [step('taew', "Visit Auntie Ghost Taew's rose garden, by her tea boat at the Floating Hub", 'ไปหาป้าผีแต๋วที่สวนกุหลาบ ข้างเรือน้ำชาของป้าที่ท่าน้ำกลาง')], coins: 30 },
     { id: 'T-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
     { id: 'T-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
-    { id: 'T-Boss0', title: { en: "Boss · Phaya Naga's Doorbell", th: 'บอส · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Ring Phaya Naga’s doorbell at the bridge over the stream', 'ไปสั่นกริ่งของพญานาคาที่สะพานข้ามลำธาร')], coins: 100, inks: ['plaza', 'gateway'] },
+    { id: 'T-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the English Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
     { id: 'T-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
+    { id: 'T-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('taew', 'Bring a buddy from the English Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
   ],
 };
 
@@ -316,6 +320,7 @@ export const MISSION_PIC: Record<string, string> = {
   'E-Boss0': 'bridge', 'T-Boss0': 'bridge',
   'E-1.1': 'boats', 'T-1.1': 'boats',
   'E-1.★': 'seven', 'T-1.★': 'seven',
+  'E-Boss1': 'boats', 'T-Boss1': 'boats',
 };
 const both = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).flatMap(([k, v]) => [[`E-${k}`, v], [`T-${k}`, v]]));
 export const LINE_PIC: Record<string, string> = both({

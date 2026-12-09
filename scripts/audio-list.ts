@@ -4,7 +4,6 @@ import { SIGNS } from '../client/src/content.ts';
 import { audioKey, spoken, type VoiceG } from '../client/src/audiokey.ts';
 import { WORDS, SPY_PAIRS } from '../shared/words.ts';
 import { CATALOG } from '../client/src/catalog.ts';
-import { LOY_KRATHONG } from '../client/src/storydata.ts';
 import { allWords, ROAD_PLACES, SOLO_LINES } from '../client/src/worddata.ts';
 import { VENDORS } from '../client/src/vendors.ts';
 import { OFFICER } from '../client/src/arrivaldata.ts';
@@ -44,8 +43,6 @@ for (const p of SPY_PAIRS)
     add(w.th, 'th');
   }
 // the story's words and its reward
-for (const st of LOY_KRATHONG.steps) both(st.word);
-add(LOY_KRATHONG.reward.item.th, 'th');
 for (const i of CATALOG) {
   add(i.en, 'en');
   add(i.th, 'th');

@@ -48,6 +48,17 @@ export function karaoke(r: string) {
     .normalize('NFC');
 }
 
+/**
+ * English in Thai letters (คำอ่าน) for Thai speakers. A final sound written {ค} must be said:
+ * it is shown highlighted, never with ์ (which tells a Thai reader to drop it, the very
+ * ending-sound error Thai learners of English fight). Returns HTML.
+ */
+export function enKaraHtml(s: string) {
+  return esc(s).replace(/\{([\u0E00-\u0E7F]+)\}/g, '<b class="end-snd" title="ออกเสียงท้ายนี้ด้วย อย่ากลืนเสียง · say this ending">$1</b>');
+}
+/** The same reading as plain text (for places that can't show HTML). */
+export const enKaraText = (s: string) => s.replace(/[{}]/g, '');
+
 /** Karaoke for a Thai text, in the reader's polite form, if we have it. */
 export function romOf(text: string, rom?: string) {
   const r = rom || ROM.get(text.trim()) || ROM.get(speakable(text));

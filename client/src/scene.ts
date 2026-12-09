@@ -4,7 +4,6 @@ import Phaser from 'phaser';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
-import { storyNow } from './story';
 import { chapterAt } from './chapters';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
@@ -14,7 +13,7 @@ import { setKara, karaSinger } from './karaoke';
 import { setCine } from './cinema';
 import { setStudy, studyError, classroomGate } from './study';
 import { RIDES } from './regionart';
-import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, PIER, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
+import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
 import { paintGround, naturalGround } from './ground';
@@ -37,7 +36,6 @@ type Target =
   | { kind: 'exit'; room: Room; x: number; y: number }
   | { kind: 'lobby'; x: number; y: number }
   | { kind: 'visitor'; x: number; y: number }
-  | { kind: 'pier'; x: number; y: number }
   | { kind: 'word'; word: Word; x: number; y: number }
   | { kind: 'thing'; thing: Thing; x: number; y: number }
   | { kind: 'player'; id: string; x: number; y: number };
@@ -261,9 +259,6 @@ export class WorldScene extends Phaser.Scene {
   // Night-only things (night market) and story / visitor markers
   private npcSprites: { npc: Npc; sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text }[] = [];
   private readonly isNight = false; // day only for now
-  private pierMark!: Phaser.GameObjects.Text;
-  private treeMark?: Phaser.GameObjects.Text;
-  private bellMark?: Phaser.GameObjects.Text;
   /** ❗ over the things a story step happens at (an id with a dot, e.g. the mirror). */
   private storyMarks = new Map<string, Phaser.GameObjects.Text>();
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
@@ -362,21 +357,6 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.npcSprites.push({ npc: n, sprite, bubble });
     }
-    // ✨ at the canal pier when the Loy Krathong story is ready to finish
-    // the story spot is marked on the map only, not with a sparkle in the world
-    this.pierMark = this.add.text(PIER.x, PIER.y - 6, '✨', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false).setAlpha(0);
-    // ❗ over the Spirit Tree's sign when the main story sends you there
-    const treeSign = this.world.signs.find((x) => x.id === 'plaza');
-    if (treeSign) {
-      this.treeMark = this.add.text(treeSign.x, treeSign.y - 22, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
-      this.tweens.add({ targets: this.treeMark, y: treeSign.y - 25, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    }
-    // ❗ over the old wat on Misty Mountain when the story sends you to its bell
-    const wat = this.world.things.find((x) => x.id === 'photo.wat');
-    if (wat) {
-      this.bellMark = this.add.text(wat.x, wat.y - 90, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
-      this.tweens.add({ targets: this.bellMark, y: wat.y - 93, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    }
     for (const th of this.world.things.filter((x) => x.act === 'story' || x.id === 'inn.mirror')) {
       const m = this.add.text(th.x, th.y - 26, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
       this.tweens.add({ targets: m, y: th.y - 29, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -385,7 +365,6 @@ export class WorldScene extends Phaser.Scene {
     this.setupWords();
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
-    bus.on('floatKrathong', () => this.floatKrathong());
     // arriving somewhere by road (the road trip ends here)
     bus.on('travel', (id: string) => {
       const r = ROOMS.find((x) => x.id === id);
@@ -461,10 +440,10 @@ export class WorldScene extends Phaser.Scene {
         .map((a) => ({ x: a.info.x, y: a.info.y, room: roomAt(a.info.x, a.info.y)?.id ?? null })),
       marks: [
         ...(this.visitor ? [{ x: this.visitor.x, y: this.visitor.y, icon: '❓', label: 'Lost traveller' }] : []),
-        ...(this.pierMark.visible ? [{ x: PIER.x, y: PIER.y, icon: '✨', label: 'Loy Krathong' }] : []),
         ...[...this.others.values()].filter((a) => !a.hidden && a.info.buddy && a.info.native !== this.me.info.native).map((a) => ({ x: a.info.x, y: a.info.y, icon: '🏮', label: `${a.info.name}: looking for a buddy` })),
       ],
     });
+    bus.on('safeExit', () => this.app.travel(this.world.spawn.x, this.world.spawn.y));
     this.app.travel = (x, y) => {
       if (this.me.info.table) this.standUp(true);
       // land on the nearest walkable spot
@@ -635,6 +614,8 @@ export class WorldScene extends Phaser.Scene {
       bus.emit('chess', m.table);
     });
     net.onConn(() => bus.emit('count', this.others.size + 1));
+    // under 18: the whole story with Khun Thong, but no other players for now (no connection at all)
+    if (!this.app.profile.adult) return;
     net.connect(() => ({
       t: 'join',
       name: this.me.info.name,
@@ -645,6 +626,7 @@ export class WorldScene extends Phaser.Scene {
       y: this.me.info.y,
       dir: this.me.info.dir,
       lvl: stats().level,
+      adult: true,
     }));
   }
 
@@ -723,7 +705,6 @@ export class WorldScene extends Phaser.Scene {
     const near = best as Target | null;
     if (mate && (!near || (near.kind === 'thing' && near.thing.act === 'buddy'))) return mate;
     if (mate) consider(mate, 22);
-    if (this.pierMark.visible) consider({ kind: 'pier', x: PIER.x, y: PIER.y }, 30);
     for (const s of this.wordSpots) if (s.mark.visible) consider({ kind: 'word', word: s.word, x: s.x, y: s.y }, 30);
     return best;
   }
@@ -750,7 +731,6 @@ export class WorldScene extends Phaser.Scene {
     }
     else if (t.kind === 'thing') bus.emit('thing', t.thing);
     else if (t.kind === 'visitor') bus.emit('visitor', { g: this.visitor!.g });
-    else if (t.kind === 'pier') bus.emit('pier');
     else if (t.kind === 'word') bus.emit('wordTap', t.word);
     else if (t.kind === 'player') {
       this.me.emote('🙌');
@@ -767,11 +747,8 @@ export class WorldScene extends Phaser.Scene {
     this.storyTimer -= 1;
     if (this.storyTimer <= 0) {
       this.storyTimer = 30;
-      const s = storyNow(this.isNight);
-      const who = s?.ready ? s.step.at : null;
-      const ch = chapterAt(); // the main story comes first
-      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === who || n.npc.id === ch ? '❗' : '💬');
-      this.pierMark.setVisible(who === 'pier');
+      const ch = chapterAt();
+      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === ch ? '❗' : '💬');
       for (const [id, m] of this.storyMarks) m.setVisible(ch === id);
     }
     // a lost traveller now and then (outdoors only)
@@ -806,15 +783,6 @@ export class WorldScene extends Phaser.Scene {
       v.sprite.destroy();
       v.bubble.destroy();
     } });
-  }
-
-  /** The end of the Loy Krathong story: a krathong drifts away along the canal. */
-  private floatKrathong() {
-    const k = this.add.image(PIER.x, PIER.y + 26, 'krathong').setDepth(PIER.y + 26);
-    const glow = this.atmo.addGlow(PIER.x, PIER.y + 22, 1.4, 1);
-    this.tweens.add({ targets: [k, glow], x: PIER.x + 260, duration: 26_000, ease: 'Sine.inOut' });
-    this.tweens.add({ targets: k, y: PIER.y + 28, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    this.tweens.add({ targets: [k, glow], alpha: 0, delay: 22_000, duration: 4000, onComplete: () => k.destroy() });
   }
 
   private peopleIn(room: Room) {
@@ -1183,8 +1151,9 @@ export class WorldScene extends Phaser.Scene {
     const voice = this.app.voice;
     const desired = new Map<string, number>();
     let nearNoVoice: string | null = null;
+    let nearStranger: string | null = null;
     let nearVoiced = false;
-    const { muted, blocked } = this.app.safety;
+    const { muted, blocked, pals } = this.app.safety;
     const myRoomObj = roomAt(me.x, me.y);
     const myRoom = myRoomObj?.id ?? null;
     this.updateHouseLabels();
@@ -1193,7 +1162,7 @@ export class WorldScene extends Phaser.Scene {
       const pid = o.pid ?? o.id;
       const theirRoomObj = roomAt(o.x, o.y);
       // blocked, or either of you is in your own room at the inn: no seeing, no voice, either way
-      a.hidden = pid in blocked || !!myRoomObj?.private || !!theirRoomObj?.private;
+      a.hidden = pid in blocked || this.app.hiddenIds.has(o.id) || !!myRoomObj?.private || !!theirRoomObj?.private;
       if (a.hidden) continue;
       let vol = 0;
       const theirRoom = theirRoomObj?.id ?? null;
@@ -1207,9 +1176,13 @@ export class WorldScene extends Phaser.Scene {
         // Tables are private bubbles: only people at the same table hear each other.
         if (me.table && me.table === o.table) vol = 1;
       } else {
+        // out in the open: only people you both high fived (tables and rooms are places you chose to join)
         const d = Math.hypot(o.x - me.x, o.y - me.y);
         const limit = voice.isConnected(id) ? HEAR_OFF : HEAR_ON;
-        if (d < limit) vol = d <= FULL_VOL ? 1 : Math.max(0.12, 1 - (d - FULL_VOL) / (HEAR_OFF - FULL_VOL));
+        if (d < limit) {
+          if (pid in pals) vol = d <= FULL_VOL ? 1 : Math.max(0.12, 1 - (d - FULL_VOL) / (HEAR_OFF - FULL_VOL));
+          else if (o.voice) nearStranger = o.name;
+        }
       }
       if (vol > 0) {
         if (o.voice) {
@@ -1242,6 +1215,9 @@ export class WorldScene extends Phaser.Scene {
       } else if (voice.enabled && nearNoVoice) {
         this.hintedNear = now;
         bus.emit('hintNoVoice', nearNoVoice);
+      } else if (voice.enabled && nearStranger) {
+        this.hintedNear = now;
+        bus.emit('hintHi5', nearStranger);
       }
     }
   }

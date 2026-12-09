@@ -6,7 +6,7 @@ import type { TableMeta, CkState, MemView, ChView, SpyView, LadView, BingoView }
 export type Lang = 'th' | 'en';
 
 /** Game version sent when joining. Bump together with MIN_CLIENT on the server. */
-export const CLIENT_VERSION = 3;
+export const CLIENT_VERSION = 4; // 4: the house rules, adults only, reports and server-side blocks
 
 export interface Look {
   skin: number;
@@ -69,7 +69,7 @@ export type ChessAction =
   | { action: 'new' };
 
 export type ClientMsg =
-  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number; lvl?: number }
+  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number; lvl?: number; adult?: boolean }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
   | { t: 'sit'; table: string; seat: number }
   | { t: 'stand' }
@@ -81,6 +81,9 @@ export type ClientMsg =
   | { t: 'buddy'; buddy: Buddy | null } // light or put out my Buddy Lantern
   | { t: 'bud'; to: string; data: BudData } // a buddy message to one player (wave, high five, mission)
   | { t: 'lvl'; lvl: number } // my level went up
+  | { t: 'block'; to: string } // block a player (kept on the server, so a new save can't undo it)
+  | { t: 'unblock'; pid: string }
+  | { t: 'report'; to: string; r: number } // report a player (REPORT_REASONS index); also blocks them
   | { t: 'look'; look: Look } // changed hat, accessory or pet
   | { t: 'thanks'; to: string } // thank someone after a conversation
   | ({ t: 'kara' } & KaraAction) // the Karaoke Hall's mic, queue and song
@@ -174,7 +177,8 @@ export type BudData =
   | { k: 'plan'; w: string[] } // the mission's words (word ids), sent by whoever leads
   | { k: 'play'; i: number } // play word i aloud on the learner's side
   | { k: 'got'; i: number } // the learner got word i (next round)
-  | { k: 'bye' }; // left the mission
+  | { k: 'bye' } // left the mission
+  | { k: 'tr'; a: number; i: number; j: number }; // a Buddy Trial step (trial.ts): action, item, choice
 
 export type ServerMsg =
   | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; cine?: CineState; now?: number }
@@ -200,4 +204,16 @@ export type ServerMsg =
   | { t: 'studyErr'; e: 'full' | 'noroom' | 'time' | 'notteacher' | 'limit' }
   | { t: 'meta'; table: string; meta: TableMeta | null }
   | { t: 'play'; table: string; state: PlayState | null }
-  | { t: 'full' };
+  | { t: 'full' }
+  | { t: 'hide'; id: string } // keep this player apart from you (one of you blocked the other)
+  | { t: 'notice'; k: 'ban' | 'reported'; until?: number };
+
+/** Why a player is reported (index sent to the server). */
+export const REPORT_REASONS = [
+  { en: 'Rude or bullying', th: 'หยาบคายหรือรังแก' },
+  { en: 'Sexual or flirting', th: 'เรื่องทางเพศหรือจีบ' },
+  { en: 'Asked for my contact details', th: 'ขอเบอร์ ไลน์ หรือโซเชียล' },
+  { en: 'Hate (race, religion, gender…)', th: 'ดูถูกเชื้อชาติ ศาสนา เพศ ฯลฯ' },
+  { en: 'Seems to be under 18', th: 'น่าจะอายุไม่ถึง 18' },
+  { en: 'Something else', th: 'อย่างอื่น' },
+] as const;

@@ -37,6 +37,8 @@ export interface Heard {
   score: number; // 0..1, how close to the target
   stars: 0 | 1 | 2 | 3;
   error?: 'no-speech' | 'denied' | 'failed';
+  /** A recording of what you said, to hear next to the model (when this browser can keep one). */
+  clip?: Blob;
 }
 
 // ---------- scoring ----------
@@ -102,19 +104,55 @@ export const starsFor = (score: number): Heard['stars'] => (score >= 0.85 ? 3 : 
 
 let active: Rec | null = null;
 
-type Got = { alts: string[]; error?: Heard['error'] };
+type Got = { alts: string[]; error?: Heard['error']; clip?: Blob };
+
+// ---------- keeping a copy of what you said ----------
+// The browser's recognizer owns the microphone; on phones a second recorder can starve it,
+// so the copy is only kept on computers, and never again on a device where it broke once.
+const TAP_OFF = 'mp.tapOff';
+const tapOk = () => !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && typeof MediaRecorder !== 'undefined' && !localStorage.getItem(TAP_OFF);
+
+async function startTap(): Promise<{ stop: () => Promise<Blob | undefined> } | null> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const rec = new MediaRecorder(stream);
+    const parts: Blob[] = [];
+    rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    rec.start();
+    return {
+      stop: () =>
+        new Promise((resolve) => {
+          rec.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            resolve(parts.length ? new Blob(parts, { type: rec.mimeType }) : undefined);
+          };
+          try {
+            rec.stop();
+          } catch {
+            stream.getTracks().forEach((t) => t.stop());
+            resolve(undefined);
+          }
+        }),
+    };
+  } catch {
+    return null;
+  }
+}
 
 /** Listens once (up to ~7 s) and returns every alternative heard. */
 export async function listen(lang: 'th' | 'en'): Promise<Got> {
   if (!getCtor() || nativeBroken) return recordAndTranscribe(lang);
+  const tap = tapOk() ? await startTap() : null;
   const t0 = performance.now();
   const r = await listenNative(lang);
+  const clip = tap ? await tap.stop() : undefined;
+  if (tap && r.error === 'failed') localStorage.setItem(TAP_OFF, '1'); // maybe the copy got in the way
   // A recognizer with no service behind it gives up within a moment (or says "network").
   if (r.broken || (r.error === 'no-speech' && performance.now() - t0 < 1500)) {
     nativeBroken = true;
     return recordAndTranscribe(lang);
   }
-  return r;
+  return { ...r, clip };
 }
 
 function listenNative(lang: 'th' | 'en'): Promise<Got & { broken?: boolean }> {
@@ -214,12 +252,13 @@ async function recordAndTranscribe(lang: 'th' | 'en'): Promise<Got> {
     proc.connect(ctx.destination); // ScriptProcessor only runs while connected (it outputs silence)
   });
   if (!pcm) return { alts: [], error: 'no-speech' };
+  const clip = toWav(pcm, ctx.sampleRate);
   try {
-    const res = await fetch(`${STT_URL}?lang=${lang}`, { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: toWav(pcm, ctx.sampleRate) });
+    const res = await fetch(`${STT_URL}?lang=${lang}`, { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: clip });
     const j = (await res.json()) as { text?: string };
-    return j.text ? { alts: [j.text] } : { alts: [], error: res.ok ? 'no-speech' : 'failed' };
+    return j.text ? { alts: [j.text], clip } : { alts: [], error: res.ok ? 'no-speech' : 'failed', clip };
   } catch {
-    return { alts: [], error: 'failed' };
+    return { alts: [], error: 'failed', clip };
   }
 }
 
@@ -263,14 +302,14 @@ function toWav(chunks: Float32Array[], rate: number): Blob {
 
 /** Listens and scores against one target sentence (the best of the alternatives). */
 export async function hear(target: string, lang: 'th' | 'en'): Promise<Heard> {
-  const { alts, error } = await listen(lang);
-  if (!alts.length) return { heard: '', score: 0, stars: 0, error: error ?? 'no-speech' };
+  const { alts, error, clip } = await listen(lang);
+  if (!alts.length) return { heard: '', score: 0, stars: 0, error: error ?? 'no-speech', clip };
   let best = { heard: alts[0], score: 0 };
   for (const a of alts) {
     const sc = similarity(a, target, lang);
     if (sc > best.score) best = { heard: a, score: sc };
   }
-  return { ...best, stars: starsFor(best.score) };
+  return { ...best, stars: starsFor(best.score), clip };
 }
 
 /** Listens and finds which of several answers was said (for answering NPCs by voice). */

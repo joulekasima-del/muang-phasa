@@ -4,7 +4,7 @@ import type { Lang, Look } from '../../shared/protocol';
 import type { VoiceG } from './audiokey';
 
 export type Bi = { en: string; th: string };
-export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk' | 'memory1' | 'memory2' | 'memory3' | 'memory4' | 'memory5';
+export type Scene = 'title' | 'world' | 'arrive' | 'hall' | 'desk';
 
 /** On the Sky Ferry (docs/two-gates-scripts.md, A1). Lines are shown in both languages. */
 export const FERRY: { scene: Scene; who?: string; line: Bi }[] = [

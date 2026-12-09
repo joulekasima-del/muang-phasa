@@ -1135,7 +1135,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W08 · คุณ**
 > Good, thanks! And you?
-> *กู๊ด แธงส์ แอนด์ ยู*
+> *กู๊ด แธง{ค}{ส} แอน{ด} ยู*
 > = สบายดี ขอบคุณ แล้วคุณล่ะ
 
 **T-W09 · โม** *(หัวเราะ)*
@@ -1239,12 +1239,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-G07 · คุณ**
 > bike
-> *ไบค์*
+> *ไบ{ค}*
 > = จักรยาน
 
 **T-G08 · คุณ**
 > rice
-> *ไรซ์*
+> *ไร{ซ}*
 > = ข้าว
 
 **T-G09 · ป้าผีแต๋ว**
@@ -1375,12 +1375,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-M07 · คุณ**
 > I'm from Thailand.
-> *อายม์ ฟรอม ไทแลนด์*
+> *อาย{ม} ฟรอม ไทแลน{ด}*
 > = ฉัน/ผมมาจากประเทศไทย
 
 **T-M08 · คุณ**
 > Nice to meet you.
-> *ไนซ์ ทู มีท ยู*
+> *ไน{ซ} ทู มีท ยู*
 > = ยินดีที่ได้รู้จัก
 
 **T-M09 · คุณกระจก** *(สายสะพายปรากฏขึ้นบนตัวคุณ)*
@@ -1430,7 +1430,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B06 · คุณ**
 > My name is [ชื่อ]. I'm from Thailand.
-> *มาย เนม อิส [ชื่อ] อายม์ ฟรอม ไทแลนด์*
+> *มาย เนม อิส [ชื่อ] อาย{ม} ฟรอม ไทแลน{ด}*
 > = ฉัน/ผมชื่อ [ชื่อ] มาจากประเทศไทย
 
 **T-B07 · พญานาคา**
@@ -1446,7 +1446,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B11 · คุณ**
 > Thank you!
-> *แธงค์ ยู*
+> *แธง{ค} ยู*
 > = ขอบคุณ
 
 **T-B12 · พญานาคา** *(เงียบไปนาน แว่นขึ้นฝ้า)*
@@ -1504,7 +1504,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S03 · ป้าผีแต๋ว** *(โบกพัดลูกไม้)*
 > Good evening, darling! What would you like?
-> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง วอท วูด ยู ไลค์*
+> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง วอท วูด ยู ไล{ค}*
 > = สวัสดีจ้ะที่รัก รับอะไรดี
 
 **T-S04 · ใบสั่ง**
@@ -1515,12 +1515,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S06 · คุณ**
 > I'd like fish fried rice, please. Not spicy.
-> *อายด์ ไลค์ ฟิช ฟรายด์ ไรซ์ พลีส น็อท สไปซี่*
+> *อาย{ด} ไล{ค} ฟิช ฟราย{ด} ไร{ซ} พลีส น็อท สไปซี่*
 > = ขอข้าวผัดปลาหน่อย ไม่เผ็ดนะ
 
 **T-S07 · ป้าผีแต๋ว**
 > Fish fried rice, not spicy. Splendid. And to drink?
-> *ฟิช ฟรายด์ ไรซ์ น็อท สไปซี่ สเปลนดิด แอนด์ ทู ดริงค์*
+> *ฟิช ฟราย{ด} ไร{ซ} น็อท สไปซี่ สเปลนดิด แอน{ด} ทู ดริง{ค}*
 > = ข้าวผัดปลา ไม่เผ็ด เยี่ยม แล้วจะดื่มอะไร
 
 **T-S08 · ขุนทอง**
@@ -1528,12 +1528,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S09 · คุณ**
 > I'd like an orange juice, please.
-> *อายด์ ไลค์ แอน ออเรนจ์ จูซ พลีส*
+> *อาย{ด} ไล{ค} แอน ออเรน{จ} จูซ พลีส*
 > = ขอน้ำส้มหนึ่งแก้ว
 
 **T-S10 · ป้าผีแต๋ว** *(ซับน้ำตาที่เป็นหมอก)*
 > AN orange juice! With the "an"! Oh, darling, I could cry.
-> *แอน ออเรนจ์ จูซ วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย*
+> *แอน ออเรน{จ} จูซ วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย*
 > = มีคำว่า an ด้วย! โอ๊ย ฉันจะร้องไห้
 
 **T-S11 · คุณ**
@@ -1543,14 +1543,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S12 · ป้าผีแต๋ว**
 > Ninety baht, darling. Or one very good joke.
-> *ไนน์ตี้ บาท ดาร์ลิ่ง ออร์ วัน เวรี่ กู๊ด โจ๊ค*
+> *ไน{น}ตี้ บาท ดาร์ลิ่ง ออร์ วัน เวรี่ กู๊ด โจ๊ค*
 > = เก้าสิบบาทจ้ะ หรือจ่ายเป็นมุกตลกดีๆ สักมุกก็ได้
 
 **T-S13 · ฉาก** *(อาหารมาถึง ข้าวผัดหอมกรุ่น แต่ทั้งจานโรยพริกไทยดำไว้เป็นรูปมงกุฎ)*
 
 **T-S14 · คุณ** *(ชิมแล้ว)*
 > It's delicious!
-> *อิทส์ ดิลิเชียส*
+> *อิท{ส} ดิลิเชียส*
 > = อร่อยมาก
 
 **T-S15 · พญานาคา** *(ค่อยๆ โผล่หัวขึ้นหลังเรือ แว่นขึ้นไอ)*
@@ -1601,7 +1601,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D03 · มิ้นท์อีกคน** *(พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก)*
 > Welcome! …Oh. He's there again.
-> *เวลคัม …โอ ฮีส์ แดร์ อะเกน*
+> *เวลคัม …โอ ฮี{ส} แดร์ อะเกน*
 > = ยินดีต้อนรับ …อ้าว นอนอยู่อีกแล้ว
 
 **T-D04 · ขุนทอง**
@@ -1620,7 +1620,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D08 · คุณ**
 > Excuse me, could you move, please?
-> *เอ็กซ์คิวส์ มี คุด ยู มูฟ พลีส*
+> *เอ็ก{ซ}คิว{ส} มี คุด ยู มูฟ พลีส*
 > = ขอโทษนะ ช่วยขยับหน่อยได้ไหม
 
 **T-D09 · ฉาก** *(ข้าวต้มลืมตาข้างเดียว กระดิกหางตุบหนึ่งที แล้วไม่ขยับ)*
@@ -1630,14 +1630,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D11 · คุณ + เพื่อน** *(พร้อมกัน)*
 > Let's go out! + "ไปเที่ยวกัน!"
-> *เล็ทส์ โก เอาท์*
+> *เล็ท{ส} โก เอา{ท}*
 > = ไปเที่ยวกัน
 
 **T-D12 · ฉาก** *(ข้าวต้มเด้งตัวขึ้นเหมือนจุกขวด หมุนสามรอบ แล้ววิ่งเหยาะๆ ไปที่มอเตอร์ไซค์ของเล็ก ติ๊งต่อง)*
 
 **T-D13 · มิ้นท์อีกคน** *(ที่เคาน์เตอร์ ชูโทสต์ขึ้น)*
 > Would you like it heated?
-> *วูด ยู ไลค์ อิท ฮีทเท็ด*
+> *วูด ยู ไล{ค} อิท ฮีทเท็ด*
 > = อุ่นไหม
 
 **T-D14 · คุณ**
@@ -1652,29 +1652,29 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D16 · คุณ**
 > No, thank you. I have one.
-> *โน แธงค์ ยู อาย แฮฟ วัน*
+> *โน แธง{ค} ยู อาย แฮฟ วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
 **T-D17 · มิ้นท์อีกคน**
 > Would you like a steamed bun with that?
-> *วูด ยู ไลค์ อะ สตีมด์ บัน วิธ แดท*
+> *วูด ยู ไล{ค} อะ สตีม{ด} บัน วิธ แดท*
 > = รับซาลาเปาเพิ่มไหม
 
 **T-D18 · คุณ** *(เลือก)*
 > No, thank you.
-> *โน แธงค์ ยู*
+> *โน แธง{ค} ยู*
 > = ไม่เป็นไร ขอบคุณ
 
 **T-D19 · มิ้นท์อีกคน**
 > That's 135 baht.
-> *แดทส์ วัน ฮันเดร็ด แอนด์ เธอร์ตี้ไฟว์ บาท*
+> *แดท{ส} วัน ฮันเดร็ด แอน{ด} เธอร์ตี้ไฟ{ฟ} บาท*
 > = ทั้งหมด 135 บาท
 
 **T-D20 · ฉาก** *(คุณเดินออกมา ข้าวต้มกลับมานอนบนพรมแล้ว หลับปุ๋ย ติ๊งต่อง)*
 
 **T-D21 · มิ้นท์อีกคน**
 > Same time tomorrow?
-> *เซม ไทม์ ทูมอร์โรว์*
+> *เซม ไท{ม} ทูมอร์โรว์*
 > = พรุ่งนี้เวลาเดิมนะ
 
 **6. กับเพื่อน:** เพื่อนอยู่ที่เคาน์เตอร์ฝั่งไทยของเซเว่นร้านเดียวกัน
@@ -1721,7 +1721,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K02 · แบร์รี่**
 > I want to go to the beach. Is it far?
-> *อาย วอนท์ ทู โก ทู เดอะ บีช อิส อิท ฟาร์*
+> *อาย วอน{ท} ทู โก ทู เดอะ บีช อิส อิท ฟาร์*
 > = ผมอยากไปชายหาด ไกลไหม
 
 **T-K03 · ขุนทอง**
@@ -1743,7 +1743,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K08 · คุณ**
 > Turn left at the Seven.
-> *เทิร์น เลฟท์ แอท เดอะ เซเวิน*
+> *เทิร์น เลฟ{ท} แอท เดอะ เซเวิน*
 > = เลี้ยวซ้ายที่เซเว่น
 
 **T-K09 · แบร์รี่**
@@ -1766,7 +1766,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K13 · คุณ**
 > Turn right at the bridge.
-> *เทิร์น ไรท์ แอท เดอะ บริดจ์*
+> *เทิร์น ไร{ท} แอท เดอะ บริด{จ}*
 > = เลี้ยวขวาที่สะพาน
 
 **T-K14 · แบร์รี่**
@@ -1776,7 +1776,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K15 · คุณ** *(ถามลุงเขียวแทนแบร์รี่ แล้วตอบแบร์รี่)*
 > About five minutes.
-> *อะเบาท์ ไฟว์ มินิทส์*
+> *อะเบา{ท} ไฟ{ฟ} มินิท{ส}*
 > = ประมาณห้านาที
 
 **T-K16 · ฉาก** *(นาฬิกากระโดดจากบ่ายสองเป็นบ่ายสาม)*
@@ -1808,6 +1808,115 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **9. สรุปจากพญานาคา**
 > Go straight ตรงไป Turn left มี t ตอนท้าย Turn right Stop here, please แล้ว straight ไม่ใช่ street ส่วน shocked มี d …ลุงเขียว ข้าภูมิใจมาก
+
+---
+
+# Part E · Buddy Trials — you can't open the next gate alone
+
+**Status:** new design, for your review. Not in the game yet.
+
+## E0 · The rule
+
+**Each level ends with a Buddy Trial, and the next level only opens when you pass it with a buddy from the other gate.**
+The Trial replaces the level's boss: Phaya Naga won't fix a span of the bridge for one person.
+"One gate can't fix a bridge. Bring me someone from the OTHER side."
+
+- **Your buddy is someone from the other gate on the same level.** The Buddy Board marks them ⭐ Best match.
+  If your levels differ, the Trial uses the lower level, and the stronger player becomes the coach.
+- **Both players pass together,** and both get the next level, the bridge span and ⭐ Teach Stars.
+- **The Trial only works if you help each other.** Each player holds what the other one needs:
+  the Thai speaker can read the Thai, the English speaker can read the English.
+  Nobody can finish it by guessing alone.
+- **Nobody from the other gate online?** Recommended: your lantern stays lit, and the game tells you as soon as
+  someone arrives. If nobody comes within 10 minutes, Khun Thong offers to stand in. With Khun Thong you pass,
+  but you don't get the ⭐ Teach Stars, so a real buddy is always worth more. (See E5.)
+
+## E1 · How a Trial plays (about 10 minutes)
+
+Both players stand at the broken bridge and see the same scene: Phaya Naga, the bell and the gap.
+Each player's screen is in their own language. The Trial has three rounds and a finale.
+
+### Round 1 · Half a Message (the split clue)
+
+Phaya Naga gives each player a sealed scroll **written in their own language**. You can read yours; your buddy can't.
+
+1. **You teach:** you read your scroll aloud (voice chat), or press 🔊 to play it on your buddy's side.
+2. **Your buddy answers:** they see three cards **in the language they're learning** and pick the one that matches what they heard.
+3. **You judge:** you see what they picked, and press ✅ "That's it!" or 🔁 "Listen again". Only the teacher knows the answer.
+
+Turns swap: three scrolls each. Every scroll your buddy gets right puts a plank on the bridge and gives you a ⭐ Teach Star.
+
+> 💡 This is the heart of the game: the person who knows the answer is never the person who has to say it.
+
+### Round 2 · The Thunder Relay (speaking under pressure, gently)
+
+Phaya Naga claps thunder; the two of you answer in turns, **each in the language you're learning**:
+Level 0 counts one to ten (one player says หนึ่ง, the other says "two", then สาม…), Level 1 calls out an order.
+
+- Only the player whose turn it is sees the cue (a picture).
+- The other player sees the right answer, listens, and presses ✅ or 🔁. They are the coach.
+- A 🔁 isn't a fail: Phaya Naga claps again and you try again. No timer, no losing.
+
+### Round 3 · Two Halves (build it together)
+
+Phaya Naga asks for one sentence that needs **both** languages. Each player holds half the tiles:
+- the English Gate player holds the **Thai** tiles (karaoke on top);
+- the Thai Gate player holds the **English** tiles (คำอ่าน underneath).
+
+Phaya Naga's question appears in each player's own language. Each of you builds your half, and the sentence
+only rings the bell when **both** halves are right.
+Example (Level 0): *"Who are you? Tell me in BOTH languages."*
+→ the English Gate player builds **ฉันชื่อ… มาจาก…**, the Thai Gate player builds **My name is… I'm from…**
+
+Under your own tiles you see your buddy's answer, in your own language, so you can coach them: talk them
+through it, or press **💡 Point at the next tile** and their next tile lights up. (Khun Thong points for you
+by himself after a wrong try.)
+
+### Finale · Say It Together
+
+Both players say the level's key line **at the same time**, each in the language they're learning
+(Level 0: thank you to Phaya Naga). The span rises, the bridge clicks into place, and the next level opens
+for both of you.
+
+## E2 · Level 0 Trial · Phaya Naga's Doorbell (for two)
+
+| Round | English Gate player (learning Thai) | Thai Gate player (learning English) |
+|---|---|---|
+| **1 · Half a Message** | Teaches from an English scroll: *Hello · Thank you · Sorry*. Learns from the buddy: สวัสดี · ขอบคุณ · ขอโทษ | Teaches from a Thai scroll: *สวัสดี · ขอบคุณ · ขอโทษ*. Learns: Good morning · How are you? · Bye! See you! |
+| **2 · Thunder Relay** | Says the odd numbers in Thai (หนึ่ง, สาม…) | Says the even numbers in English (two, four…) |
+| **3 · Two Halves** | Builds **ฉัน/ผมชื่อ… มาจาก…** | Builds **My name is… I'm from…** |
+| **Finale** | ขอบคุณครับ/ค่ะ | Thank you! |
+
+Phaya Naga, at the start: *"ONE of you rang. TWO of you came. …Fine. Let's see if you can actually HELP each other."*
+/ *"คนเดียวสั่นกริ่ง สองคนมาถึง …ก็ได้ ลองดูซิว่าช่วยกันได้จริงไหม"*
+
+## E3 · Level 1 Trial · The Great Lunch Rush (for two)
+
+At the Floating Hub, the two ghost aunties' boats are side by side and the lunch queue is long.
+**One of you cooks, one of you orders, then you swap.**
+
+| Round | The customer | The cook |
+|---|---|---|
+| **1 · Taking orders** | Sees pictures of a ghost's order and says it **in the language they're learning** (ขอผัดไทย ไม่เผ็ด… / *I'd like fish fried rice, not spicy*) | Hears it, reads the menu **in their own language**, and serves the matching dish. Serving the wrong one gets the funny reaction (the duck, the rye bread) |
+| **2 · The bill** | Asks *how much* (เท่าไหร่ / *How much is it?*) | Reads the price from their screen and tells it **in the customer's learning language**; the customer picks the coins |
+| **3 · Khao Tom** | Khao Tom only leaves the kitchen door when you call him together: ไปเที่ยวกัน + *Let's go out!* | |
+| **Finale** | Twenty orders served in total, between you. No clock: the queue just gets sillier (a tourist ghost, a monk-cat, a dog who wants only noodles) | |
+
+## E4 · What the game needs (for building)
+
+- **The Trial screen:** a shared scene, where each player sees their own half.
+  The two screens stay in step through the game server we already use for buddies (free).
+- **New buddy messages:** *scroll*, *pick*, *judge*, *tile*, *ready*.
+  The server only passes them along; nothing is stored there.
+- **The level gate:** a level's last mission is its Trial, and the next level's missions stay locked until it's passed.
+- **The Buddy Board ties in:** when your next step is a Trial, the tracker says
+  "🏮 Find a buddy from the other gate on Level 0", and the board lists your best matches first.
+
+## E5 · Decided (built)
+
+- **Nobody from the other gate online:** Khun Thong can stand in after 10 minutes of waiting. You pass, but get no Teach Stars.
+- **Voice:** optional. Talk to each other if you like; 🔊 always works.
+- **Players who already passed** can come back and be the buddy for newer players' Trials (they earn Teach Stars, and the newer player opens their level).
 
 ---
 

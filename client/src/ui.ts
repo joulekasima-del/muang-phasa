@@ -8,25 +8,27 @@ import { SIGNS, NPC_NAMES, ZONE_NAMES, EMOTES, COUNTRIES } from './content';
 import type { ZoneId, SignId, NpcId, Table } from './map';
 import { saveSettings, saveProfile, loadProfile, saveSafety } from './storage';
 import { openQuests, progress, questState } from './quests';
-import { stats, talkTick, rankOf, earn, grant, bonus, type RewardEvent } from './rewards';
+import { stats, talkTick, rankOf, earn, bonus, type RewardEvent } from './rewards';
 import { mountShop } from './shop';
 import { canListen, hear, hearChoice, type Heard } from './listen';
 import { speakable } from './audiokey';
-import { LOY_KRATHONG, storyNow, storyHint, storyAdvance, storyDone, type Step } from './story';
 import type { VoiceG } from './audiokey';
 import { speak, chime, setMyVoice } from './speech';
-import { setReader, thaiHtml, romOf } from './thai';
+import { setReader, thaiHtml, enKaraHtml } from './thai';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, hasMap, missions, myTrack, setTrack } from './chapters';
-import { LOOKS } from './chapterdata';
+import { LOOKS } from './people';
 import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
 import type { Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
-import type { PlayState } from '../../shared/protocol';
+import { REPORT_REASONS, type PlayState } from '../../shared/protocol';
+
+/** Reported by several players today: voice and buddies wait until then (ms). */
+let pausedUntil = 0;
 import { HALL_TABLE_COUNT, ZONES, ROOMS, SHOW_HANGOUTS } from './map';
 import { TS } from './art';
 import { BOT_GAMES, type GameId, type TableMeta, type CkState } from '../../shared/games';
@@ -39,6 +41,7 @@ import { initKaraoke } from './karaoke';
 import { initCinema, pickCinemaVideo } from './cinema';
 import { openMirror, openChest } from './room';
 import { initBuddy } from './buddy';
+import { initTrial, startTrial, inTrial } from './trial';
 import { openMuay } from './muay';
 import { initArcade, openArcade } from './arcade';
 import { initStudy, openStudy } from './study';
@@ -79,6 +82,36 @@ function sayResultHtml(r: Heard) {
   return `<b>${'⭐'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</b> ${msg} <small>${t('heard')}: “${esc(r.heard)}”</small>`;
 }
 
+/** Under a speaking result: hear yourself next to the model, and, when the machine probably
+ *  misheard (it is weak on tones), count it yourself. No percentages, no penalty. */
+function sayControls(slot: HTMLElement, r: Heard, target: string) {
+  const bits: string[] = [];
+  if (r.clip) bits.push(`<button class="ghost small" data-yours>▶ ${t('sayYours')}</button>`);
+  bits.push(`<button class="ghost small" data-model>🔊 ${t('sayModel')}</button>`);
+  if ((!r.error && r.stars <= 1) || r.error === 'failed') bits.push(`<button class="ghost small" data-claim>✅ ${t('saidRight')}</button>`);
+  const row = document.createElement('div');
+  row.className = 'say-ctl';
+  row.innerHTML = bits.join('');
+  slot.append(row);
+  row.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.yours !== undefined && r.clip) {
+      const a = new Audio(URL.createObjectURL(r.clip));
+      a.onended = () => URL.revokeObjectURL(a.src);
+      void a.play();
+    }
+    if (b.dataset.model !== undefined) speak(target, app.learning);
+    if (b.dataset.claim !== undefined) {
+      b.disabled = true;
+      b.textContent = `👍 ${t('saidRightOk')}`;
+      progress('speak');
+      app.sound.coin();
+    }
+  });
+}
+
 /** Listens to the player say `target` (in the language they are learning), shows stars and rewards it. */
 async function sayIt(btn: HTMLButtonElement, target: string, slot: HTMLElement | null): Promise<Heard> {
   const label = btn.innerHTML;
@@ -95,6 +128,7 @@ async function sayIt(btn: HTMLButtonElement, target: string, slot: HTMLElement |
   if (slot) {
     slot.className = `say-result s${r.stars}`;
     slot.innerHTML = sayResultHtml(r);
+    if (r.error !== 'denied') sayControls(slot, r, target);
   }
   if (r.stars >= 2) {
     progress('speak'); // coins + XP, and the daily quest
@@ -367,8 +401,6 @@ function openNpc(id: NpcId) {
     const hi = id === 'mo' ? { en: 'Postie Mo waves: “Post for you! …Oh, not today.”', th: 'โมโบกมือ: “Post for you! …อ้าว วันนี้ไม่มี”' } : { en: 'Auntie Ghost Taew twirls her parasol: “Lovely evening, darling.” (It’s the afternoon.)', th: 'ป้าผีแต๋วหมุนร่ม: “Lovely evening, darling.” (นี่มันตอนบ่าย)' };
     return void toast(esc(tl(hi)), 4000);
   }
-  const story = storyNow(app.isNight());
-  if (story?.ready && story.step.at === id) return openStory(story.step, story.index);
   if (id === 'fah') {
     progress('shop'); // first, so the coins shown include the quest reward
     const { body } = openModal('');
@@ -767,8 +799,18 @@ function openPlayerCard(id: string) {
   const pid = p.pid ?? p.id;
   const s = app.safety;
   let armed = false;
+  let reporting = false;
   const { body, close } = openModal('');
   const render = () => {
+    if (reporting) {
+      body.innerHTML = `<div class="pcard-report">
+        <h3>🚩 ${esc(tl({ en: `Report ${p.name}`, th: `รายงาน ${p.name}` }))}</h3>
+        <p class="tp-help">${esc(tl({ en: 'What happened? Reporting also blocks them.', th: 'เกิดอะไรขึ้น? การรายงานจะบล็อกเขาด้วย' }))}</p>
+        <div class="ob-choices">${REPORT_REASONS.map((r, i) => `<button data-reason="${i}">${esc(tl(r))}</button>`).join('')}</div>
+        <div class="ob-nav"><button class="ghost" data-unreport>${esc(tl({ en: 'Back', th: 'ย้อนกลับ' }))}</button></div>
+      </div>`;
+      return;
+    }
     const isMuted = pid in s.muted;
     const learning = p.native === 'th' ? t('english') : t('thai');
     body.innerHTML = `<div class="pcard">
@@ -782,6 +824,7 @@ function openPlayerCard(id: string) {
     <div class="pcard-btns">
       <button class="ghost" data-mute>${isMuted ? `🔊 ${t('unmutePerson')}` : `🔇 ${t('mutePerson')}`}</button>
       <button class="ghost danger" data-block>${armed ? `⛔ ${t('blockConfirm')}` : `⛔ ${t('blockPerson')}`}</button>
+      <button class="ghost danger" data-report>🚩 ${esc(tl({ en: 'Report', th: 'รายงาน' }))}</button>
     </div>
     <p class="tp-help">${t('muteHelp')}<br/>${t('blockHelp')}</p>`;
     drawCharPreview(body.querySelector('canvas')!, p.look, 0, 0);
@@ -790,6 +833,18 @@ function openPlayerCard(id: string) {
   body.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button');
     if (!b) return;
+    if (b.dataset.report !== undefined || b.dataset.unreport !== undefined) {
+      reporting = b.dataset.report !== undefined;
+      return render();
+    }
+    if (b.dataset.reason !== undefined) {
+      s.blocked[pid] = p.name;
+      delete s.pals[pid];
+      saveSafety(s);
+      app.net.send({ t: 'report', to: p.id, r: Number(b.dataset.reason) });
+      close();
+      return;
+    }
     if (b.dataset.mute !== undefined) {
       if (pid in s.muted) delete s.muted[pid];
       else s.muted[pid] = p.name;
@@ -802,7 +857,9 @@ function openPlayerCard(id: string) {
         return;
       }
       s.blocked[pid] = p.name;
+      delete s.pals[pid];
       saveSafety(s);
+      app.net.send({ t: 'block', to: p.id });
       close();
       toast(`⛔ ${esc(p.name)} ${t('blockedToast')}`, 6000);
     }
@@ -890,6 +947,7 @@ function openSettings() {
     if (b?.dataset.un && b.dataset.pid) {
       delete app.safety[b.dataset.un as 'blocked' | 'muted'][b.dataset.pid];
       saveSafety(app.safety);
+      if (b.dataset.un === 'blocked') app.net.send({ t: 'unblock', pid: b.dataset.pid });
       openSettings();
       return;
     }
@@ -932,7 +990,8 @@ let lastCount = 1;
 function setCount(n = lastCount) {
   lastCount = n;
   const chip = $('#netChip');
-  if (app.net.stopped) chip.textContent = `⛔ ${t('full')}`;
+  if (!app.profile.adult) chip.innerHTML = `🧭<span class="lbl"> ${esc(tl({ en: 'Solo', th: 'เล่นเดี่ยว' }))}</span>`;
+  else if (app.net.stopped) chip.textContent = `⛔ ${t('full')}`;
   else if (app.net.online) chip.innerHTML = `🟢 ${n}<span class="lbl"> ${t('online')}</span>`;
   else chip.innerHTML = `⚪<span class="lbl"> ${t('offline')}</span>`;
 }
@@ -983,61 +1042,6 @@ function setupJoystick() {
 
 // ---------- Init ----------
 
-// ---------- Story quests (story.ts) ----------
-
-const STORY_VOICE: Record<string, VoiceG> = { noi: 'f', som: 'm', lamai: 'f', pier: 'f' };
-
-/** One line in the language being learned (karaoke first for English speakers), with its meaning. */
-function storyLineHtml(l: { th: string; rom: string; en: string }) {
-  const learnTh = app.learning === 'th';
-  return learnTh
-    ? `<div class="line"><div class="p-main kara">${esc(romOf(l.th, l.rom)!)} <button class="icon" data-speak="${esc(l.th)}" data-lang="th">🔊</button></div>
-        ${app.settings.pron ? `<div class="p-script" lang="th">${esc(l.th)}</div>` : ''}<div class="p-mean">${esc(l.en)}</div></div>`
-    : `<div class="line"><div class="p-main" lang="en">${esc(l.en)} <button class="icon" data-speak="${esc(l.en)}" data-lang="en">🔊</button></div>
-        <div class="p-mean">${esc(l.th)}</div></div>`;
-}
-
-function openStory(step: Step, index: number) {
-  const total = LOY_KRATHONG.steps.length;
-  const last = index === total - 1;
-  const voice = STORY_VOICE[step.at] ?? 'f';
-  const who = step.at === 'pier' ? (getUiLang() === 'th' ? 'ท่าน้ำริมคลอง' : 'The canal pier') : bi(NPC_NAMES[step.at]);
-  const w = step.word;
-  const { body, close: closeModal } = openModal(`<div class="npc story">
-      <div class="story-head">📜 ${esc(bi(LOY_KRATHONG.title))} <em>${index + 1}/${total}</em></div>
-      <h3>${esc(who)}</h3>
-      <div class="story-word"><small>${t('storyWord')}</small>${storyLineHtml(w)}${
-        canListen() ? `<button class="ghost small" data-mic-text="${esc(app.learning === 'th' ? w.th : w.en)}">🎤 ${t('sayIt')}</button><div class="say-result" hidden></div>` : ''
-      }</div>
-      ${last ? `<div class="story-reward">🎁 ${t('storyReward')}: <b class="th-line">${thaiHtml(LOY_KRATHONG.reward.item.th, LOY_KRATHONG.reward.item.rom)}</b> ${esc(LOY_KRATHONG.reward.item.en)} + ${LOY_KRATHONG.reward.coins} 🪙</div>` : ''}
-      <div class="ob-nav"><button class="primary" data-go>${last ? t('floatIt') + ' 🏮' : t('storyOk')}</button></div>
-    </div>`);
-  speak(app.learning === 'th' ? w.th : w.en, app.learning, voice);
-  body.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.speak) speak(b.dataset.speak, (b.dataset.lang as 'th' | 'en') ?? app.learning, voice);
-    if (b.dataset.micText) return void sayIt(b, b.dataset.micText, resultSlot(b));
-    if (b.dataset.go === undefined) return;
-    storyAdvance();
-    earn('story');
-    closeModal();
-    if (last) {
-      bus.emit('floatKrathong');
-      const it = LOY_KRATHONG.reward.item;
-      grant(`${it.slot}:${it.id}`);
-      earn('level', 1, { coins: LOY_KRATHONG.reward.coins, xp: 50 });
-      toast(`🏮 <b>${t('storyDone')}</b><br/>${t('storyGot')}: <span class="th-line">${thaiHtml(it.th, it.rom)}</span> (${esc(it.en)}). ${t('storyWearIt')}`, 9000);
-      app.sound.fanfare();
-    } else {
-      const next = step.next;
-      if (next) toast(`📜 <b>${t('storyNext')}</b> ${esc(bi(next))}`, 7000);
-      app.sound.chime();
-    }
-    refreshStats();
-  });
-}
-
 // ---------- The main story: Two Gates (chapters.ts, gatesdata.ts) ----------
 //
 // Each player sees only their own gate's script: English speakers learning Thai get English
@@ -1059,7 +1063,7 @@ function phraseHtml(l: { learn?: string; rom?: string; mean?: string }) {
   if (myTrack() === 'en')
     return `<span class="gt-phrase"><b class="kara">${esc(fill(l.rom ?? '', 'rom'))}</b><span class="gt-learn" lang="th">${esc(fill(l.learn ?? '', 'th'))}</span><small>= ${esc(fill(l.mean ?? '', 'en'))}</small></span>`;
   // the English, then how it sounds in Thai letters (คำอ่าน), then what it means
-  return `<span class="gt-phrase"><b class="gt-learn" lang="en">${esc(fill(l.learn ?? '', 'en'))}</b>${l.rom ? `<span class="gt-kara-th" lang="th">${esc(fill(l.rom, 'th'))}</span>` : ''}<small lang="th">= ${esc(fill(l.mean ?? '', 'th'))}</small></span>`;
+  return `<span class="gt-phrase"><b class="gt-learn" lang="en">${esc(fill(l.learn ?? '', 'en'))}</b>${l.rom ? `<span class="gt-kara-th" lang="th">${enKaraHtml(fill(l.rom, 'th'))}</span>` : ''}<small lang="th">= ${esc(fill(l.mean ?? '', 'th'))}</small></span>`;
 }
 const sayPhrase = (l: { learn?: string }, who: string) => speak(fill(l.learn ?? '', learnLang() === 'th' ? 'th' : 'en'), learnLang(), voiceOf(who));
 
@@ -1100,6 +1104,21 @@ function missionPhrases(m: Mission) {
   return (SCRIPT_DATA.missions[m.id]?.lines ?? [])
     .map((id) => gateLine(id)!)
     .filter((l) => l?.learn && (l.who === 'you' || l.who === 'thong') && !seen.has(l.learn) && seen.add(l.learn));
+}
+
+/** Phrases you picked wrong in a story (line id → when), for spaced review to bring back first. */
+const MISSED_KEY = 'mp.missed';
+export function missedPhrases(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(MISSED_KEY) ?? '{}') ?? {};
+  } catch {
+    return {};
+  }
+}
+function noteMissed(id: string) {
+  const m = missedPhrases();
+  m[id] = Date.now();
+  localStorage.setItem(MISSED_KEY, JSON.stringify(m));
 }
 
 /** You say a phrase: pick it from three. A wrong pick plays its funny reaction, shows the
@@ -1146,7 +1165,10 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
     mistakes += 1;
     wrongs = wrongs.filter((w) => w.learn !== chosen.learn);
     if (!wrongs.length) wrongs = others.filter((o) => o.learn !== chosen.learn).slice(0, 1);
-    queue = [...chosen.react.map((r, i) => ({ ...reactLine(r), pic, fx: i === 0 ? chosen.fx : undefined })), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}<br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you'), pic }];
+    noteMissed(id);
+    // the gag, then your pick and the right one side by side, so the joke ends on the right answer
+    const yours = `<span class="gt-yours"><span${th}>❌ ${esc(tl({ en: 'You said:', th: 'คุณพูดว่า:' }))}</span> ${optHtml(chosen)}</span>`;
+    queue = [...chosen.react.map((r, i) => ({ ...reactLine(r), pic, fx: i === 0 ? chosen.fx : undefined })), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${yours}<span${th}>${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}</span><br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you'), pic }];
   }
 }
 
@@ -1196,10 +1218,22 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
 
 async function playChapterStep() {
   const now = chapterNow();
-  if (!now || chapterBusy) return;
+  if (!now || chapterBusy || inTrial()) return;
   chapterBusy = true;
   app.modalOpen = true;
   app.joy.x = app.joy.y = 0;
+  if (now.chapter.trial !== undefined && trialPassedBefore(now.chapter)) {
+    // passed already (the game closed before the ending): straight to the ending
+    app.modalOpen = false;
+    chapterBusy = false;
+    return void finishTrial(now.chapter);
+  }
+  if (now.chapter.trial !== undefined) {
+    await playTrialScene(now.chapter, 'before');
+    app.modalOpen = false;
+    chapterBusy = false;
+    return openTrialGate(now.chapter);
+  }
   await playMission(now.chapter, now.index);
   app.modalOpen = false;
   if (!now.last) {
@@ -1210,6 +1244,118 @@ async function playChapterStep() {
     return void refreshStats();
   }
   openMissionWords(now.chapter);
+}
+
+// ---------- Buddy Trials (trial.ts) ----------
+
+const TRIAL_WAIT = 10 * 60_000; // Khun Thong stands in after this long with no buddy
+const waitKey = (m: Mission) => `mp_trial_wait_${m.id}`;
+/** Saved the moment a trial is passed, so closing the game before the ending loses nothing. */
+const passKey = (m: Mission) => `mp_trial_passed_${m.id}`;
+const trialPassedBefore = (m: Mission) => {
+  try {
+    return localStorage.getItem(passKey(m)) === '1';
+  } catch {
+    return false;
+  }
+};
+function waitedSince(m: Mission) {
+  try {
+    const v = Number(localStorage.getItem(waitKey(m)));
+    if (v) return v;
+    localStorage.setItem(waitKey(m), String(Date.now()));
+  } catch {
+    /* blocked storage */
+  }
+  return Date.now();
+}
+
+/** The story around a trial: the lines before the first thing you say, or after the last. */
+async function playTrialScene(m: Mission, part: 'before' | 'after') {
+  const ids = SCRIPT_DATA.missions[m.id]?.lines ?? [];
+  const yous = ids.map((id, i) => (gateLine(id)?.who === 'you' ? i : -1)).filter((i) => i >= 0);
+  // before: only the stage directions up to the first word (the bell rings); Phaya Naga speaks once a buddy has come
+  const firstWord = ids.findIndex((id) => gateLine(id)?.who !== 'stage');
+  const pick = part === 'before' ? ids.slice(0, firstWord < 0 ? ids.length : firstWord) : yous.length ? ids.slice(yous[yous.length - 1] + 1) : [];
+  const queue: SceneLine[] = [];
+  if (part === 'before') queue.push({ who: '', html: `<b class="gt-title">🤝 ${esc(tl(m.title))}</b>`, pic: MISSION_PIC[m.id] as Pic });
+  for (const id of pick) {
+    const sc = gateScene(id, picOf(id, m));
+    if (sc) queue.push(sc);
+  }
+  if (part === 'after') {
+    const recap = SCRIPT_DATA.missions[m.id]?.recap ?? [];
+    if (recap.length) queue.push({ who: nameTag('naga'), html: recap.map((r) => `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(fill(r, gateLang()))}</span>`).join('<br/>'), pic: MISSION_PIC[m.id] as Pic });
+  }
+  if (queue.length) await tell(queue);
+}
+
+/** Phaya Naga won't open the next level for one person: find a buddy from the other gate. */
+function openTrialGate(m: Mission) {
+  const other = gateLang() === 'en' ? tl({ en: 'the Thai Gate', th: 'ประตูไทย' }) : tl({ en: 'the English Gate', th: 'ประตูอังกฤษ' });
+  const solo = !app.profile.adult; // under 18: Khun Thong stands in from the start
+  const left = solo ? 0 : Math.max(0, TRIAL_WAIT - (Date.now() - waitedSince(m)));
+  const th = app.profile.native === 'th' ? ' lang="th"' : '';
+  const { body, close } = openModal(
+    `<div class="npc story tr-gate">
+      <div class="story-head">🤝 ${esc(tl(m.title))}</div>
+      <p class="tr-naga"${th}>🐉 ${esc(tl({ en: '“One gate can’t fix a bridge. Bring me someone from the OTHER side.”', th: '“ประตูเดียวซ่อมสะพานไม่ได้ พาคนจากอีกฝั่งมาหาข้า”' }))}</p>
+      ${solo ? `<p class="tr-sub"${th}>${esc(tl({ en: 'For now, meeting other players is for adults (18+). Khun Thong is your buddy, and the whole story is yours to play.', th: 'ตอนนี้การเล่นกับผู้เล่นคนอื่นสำหรับผู้ใหญ่ (18 ปีขึ้นไป) ขุนทองเป็นบัดดี้ให้คุณ และเล่นเนื้อเรื่องได้ครบทั้งหมด' }))}</p>` : `<ol class="bd-steps"${th}>
+        <li>${esc(tl({ en: `Light your lantern 🏮 at the Buddy Board. Look for ⭐: a player from ${other} on your level.`, th: `จุดโคม 🏮 ที่บอร์ดหาบัดดี้ มองหา ⭐: ผู้เล่นจาก${other}ที่อยู่เลเวลเดียวกับคุณ` }))}</li>
+        <li>${esc(tl({ en: 'Wave 👋, meet, stand side by side and both press 🙌 High five.', th: 'โบกมือ 👋 นัดเจอ ยืนข้างกัน แล้วกด 🙌 ไฮไฟว์พร้อมกัน' }))}</li>
+        <li>${esc(tl({ en: 'The trial starts by itself. Teach each other; you pass together, and the next level opens for you both.', th: 'บททดสอบจะเริ่มเอง สอนกันและกัน ผ่านไปด้วยกัน แล้วเลเวลต่อไปจะเปิดให้ทั้งคู่' }))}</li>
+      </ol>`}
+      ${solo ? '' : `<p class="tr-sub"${th}>${esc(
+        left
+          ? tl({ en: `Nobody from ${other} online? In ${Math.ceil(left / 60_000)} min Khun Thong can stand in (no Teach Stars).`, th: `ไม่มีใครจาก${other}ออนไลน์เลยเหรอ อีก ${Math.ceil(left / 60_000)} นาที ขุนทองเล่นแทนได้ (ไม่ได้ดาวครู)` })
+          : tl({ en: `Nobody from ${other} online? Khun Thong can stand in (no Teach Stars).`, th: `ไม่มีใครจาก${other}ออนไลน์เลยเหรอ ขุนทองเล่นแทนได้ (ไม่ได้ดาวครู)` }),
+      )}</p>`}
+      <div class="ob-nav">${left ? '' : `<button class="${solo ? 'primary' : 'ghost'}" data-thong>🦜 ${esc(tl({ en: 'Play with Khun Thong', th: 'เล่นกับขุนทอง' }))}</button>`}${solo ? '' : `<button class="primary" data-board>🏮 ${esc(tl({ en: 'Find a buddy', th: 'หาบัดดี้' }))}</button>`}</div>
+    </div>`,
+  );
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.board !== undefined) {
+      close();
+      bus.emit('buddyBoard');
+    }
+    if (b.dataset.thong !== undefined) {
+      close();
+      startTrial(m.trial!, Math.floor(Math.random() * 1e9), null);
+    }
+  });
+}
+
+/** A trial passed: the story goes on (or, if you came back to help, a thank you). */
+async function onTrialPassed(lv: number) {
+  const now = chapterNow();
+  if (now?.chapter.trial !== lv) {
+    return toast(`🌉 <b>${esc(tl({ en: 'You helped a new arrival open their next level!', th: 'คุณช่วยเพื่อนใหม่เปิดเลเวลถัดไปแล้ว!' }))}</b>`, 7000);
+  }
+  try {
+    localStorage.setItem(passKey(now.chapter), '1');
+  } catch {
+    /* blocked storage */
+  }
+  // wait for the trial screen to close
+  while (inTrial() || app.modalOpen) await new Promise((r) => setTimeout(r, 300));
+  await finishTrial(now.chapter);
+}
+
+/** Phaya Naga's ending, then the level is done. */
+async function finishTrial(m: Mission) {
+  chapterBusy = true;
+  app.modalOpen = true;
+  await playTrialScene(m, 'after');
+  app.modalOpen = false;
+  try {
+    localStorage.removeItem(waitKey(m));
+    localStorage.removeItem(passKey(m));
+  } catch {
+    /* blocked storage */
+  }
+  openMissionWords(m);
 }
 
 /** At the end of a mission: the phrases you learned, to hear and say once more. */
@@ -1240,6 +1386,7 @@ function openMissionWords(m: Mission) {
     `<div class="npc story gt-words">
       <div class="story-head">📖 ${esc(tl(m.title))} ✅</div>
       <h3${th}>${esc(tl({ en: 'What you learned', th: 'สิ่งที่ได้เรียน' }))}</h3>
+      ${phrases.some((p) => p.rom?.includes('{')) && myTrack() === 'th' ? `<p class="end-legend" lang="th">${enKaraHtml('{ค}')} = ${esc(tl({ en: 'say this ending sound, don’t swallow it', th: 'ออกเสียงท้ายนี้ด้วย อย่ากลืนเสียง' }))}</p>` : ''}
       ${phrases
         .map(
           (p, i) => `<div class="story-word">${phraseHtml(p)}
@@ -1442,7 +1589,7 @@ function refreshStats() {
   const quests = openQuests();
   const next = quests.find((x) => (q.prog[x.id] ?? 0) < x.need);
   const track = $('#questTrack');
-  const story = chapterHint() ?? storyHint();
+  const story = chapterHint();
   const done = quests.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
   track.hidden = !next && !story;
   // Small by default ("🎯 3/13 · 📜"); tap to see what to do next
@@ -1524,6 +1671,7 @@ export function initUI(a: App) {
     <div id="emoteTray" class="panel" hidden></div>
     <div class="bottom">
       <button id="btnVoice" class="pill"></button>
+      <button id="btnSafe" class="round" title="Safety: voice off, go home" ${app.profile.adult ? '' : 'hidden'}>🛟</button>
       <button id="btnMic" class="round big" hidden></button>
       <button id="btnEmote" class="round" title="Emotes (1-8)">😊</button>
       <div class="grow"></div>
@@ -1563,10 +1711,6 @@ export function initUI(a: App) {
   startChapterWhenFree();
   welcomeBack();
   bus.on('districtOpen', () => refreshStats());
-  bus.on('pier', () => {
-    const s = storyNow(app.isNight());
-    if (s?.ready && s.step.at === 'pier') openStory(s.step, s.index);
-  });
   bus.on('visitor', (e: { g: VoiceG }) => {
     if (!app.modalOpen) openVisitor(e.g);
   });
@@ -1613,7 +1757,19 @@ export function initUI(a: App) {
     talkTick([...v.levels().values()].some((l) => l > 0.035));
   }, 1000);
   $('#btnAction').addEventListener('click', () => bus.emit('action'));
+  // 🛟 one tap: voice off, out of any window (a buddy is told you left), lantern out, home to the dock
+  $('#btnSafe').addEventListener('click', () => {
+    app.voice.disable();
+    bus.emit('myStatus');
+    const m = $('#modal');
+    if (!m.hidden) (m.querySelector('.x') as HTMLButtonElement).click();
+    bus.emit('safeExit');
+    refreshHud();
+    toast(`🛟 ${esc(tl({ en: 'You’re home at the Sky Ferry dock, and your voice is off. Tap anyone’s name to mute, block or report them.', th: 'กลับถึงท่าเรือเหาะแล้ว และปิดเสียงคุยแล้ว แตะชื่อใครก็ได้เพื่อปิดเสียง บล็อก หรือรายงาน' }))}`, 8000);
+  });
   $('#btnVoice').addEventListener('click', async () => {
+    if (!app.profile.adult) return void toast(`🧭 ${esc(tl({ en: 'Voice with other players is for adults (18+) for now.', th: 'ตอนนี้การคุยด้วยเสียงกับผู้เล่นคนอื่นสำหรับผู้ใหญ่ (18 ปีขึ้นไป)' }))}`, 5000);
+    if (pausedUntil > Date.now()) return void toast(`⏸️ ${esc(tl({ en: 'Voice is paused for now.', th: 'เสียงคุยหยุดไว้ก่อนตอนนี้' }))}`, 4000);
     const err = await app.voice.enable();
     if (err) {
       const key = ({ denied: 'micDenied', nomic: 'micNoMic', busy: 'micBusy', unsupported: 'micUnsupported', insecure: 'micInsecure', embedded: 'micEmbedded' } as const)[err];
@@ -1675,6 +1831,24 @@ export function initUI(a: App) {
     });
   });
   app.net.on('full', () => setCount());
+  // the server keeps blocked pairs apart, even under a new save
+  app.net.on('hide', (m) => {
+    app.hiddenIds.add(m.id);
+    app.voice.close(m.id, false);
+  });
+  app.net.on('notice', (m) => {
+    if (m.k === 'reported')
+      toast(`🚩 ${esc(tl({ en: 'Thank you for telling us. You won’t see or hear them again. When several people report the same player in a day, their voice and buddy features pause for 24 hours.', th: 'ขอบคุณที่บอกเรา คุณจะไม่เห็นและไม่ได้ยินเขาอีก ถ้ามีหลายคนรายงานผู้เล่นคนเดียวกันในวันเดียว เสียงคุยและบัดดี้ของเขาจะหยุดไว้ 24 ชั่วโมง' }))}`, 9000);
+    if (m.k === 'ban') {
+      pausedUntil = m.until ?? 0;
+      app.voice.disable();
+      bus.emit('myStatus');
+      refreshHud();
+      const hrs = Math.max(1, Math.ceil(((m.until ?? 0) - Date.now()) / 3_600_000));
+      openModal(`<h3>⏸️ ${esc(tl({ en: 'Voice and buddies are paused', th: 'เสียงคุยและบัดดี้หยุดไว้ก่อน' }))}</h3>
+        <p>${esc(tl({ en: `Several players reported you today, so voice chat, high fives and Buddy Trials with other players are paused for about ${hrs} hours. The story and Khun Thong are still yours. Please read the house rules again: be kind, and no contact details.`, th: `วันนี้มีผู้เล่นหลายคนรายงานคุณ เสียงคุย ไฮไฟว์ และบททดสอบคู่หูกับผู้เล่นคนอื่นจึงหยุดไว้ประมาณ ${hrs} ชั่วโมง เนื้อเรื่องและขุนทองยังเล่นได้ตามปกติ อ่านกฎของบ้านอีกครั้งนะ: ใจดีต่อกัน และไม่ขอข้อมูลติดต่อ` }))}</p>`);
+    }
+  });
 
   bus.on('toggleMute', () => {
     if (!app.voice.enabled) return;
@@ -1689,6 +1863,8 @@ export function initUI(a: App) {
   initCinema(app, openModal);
   initArcade(app, openModal);
   initBuddy(app, openModal, (h, ms, b) => toast(h, ms, b), sayIt);
+  initTrial(app, openModal, (h, ms, b) => toast(h, ms, b));
+  bus.on('trialPassed', (lv: number) => void onTrialPassed(lv));
   bus.on('thing', (t: Thing) =>
     chapterAt() === t.id
       ? void playChapterStep()
@@ -1821,6 +1997,7 @@ export function initUI(a: App) {
   });
   bus.on('toast', (k: StrKey) => toast(t(k)));
   bus.on('hintNoVoice', (name: string) => toast(`${esc(name)} ${t('noVoiceYet')}`));
+  bus.on('hintHi5', (name: string) => toast(`🙌 ${esc(tl({ en: `To talk with ${name}, stand close and both press High five.`, th: `อยากคุยกับ ${name} ให้ยืนใกล้กันแล้วกดไฮไฟว์พร้อมกัน` }))}`, 6000));
   bus.on('questDone', (q: { en: string; th: string }) => {
     toast(`🎯 <b>${t('questDone')}</b> +20 🪙<br/>${esc(bi(q))}`, 5000);
     app.sound.chime();

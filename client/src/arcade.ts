@@ -163,14 +163,18 @@ function wordDash() {
   const stage = body.querySelector<HTMLElement>('.ar-stage')!;
   const start = () => {
     const words = pool();
+    // a run is a fixed number of word gates: a wrong lane costs nothing, it shows the right word
+    const GATES = 20;
     let score = 0;
-    let lives = 3;
+    let gate = 0;
     let lane = 1;
     let raf = 0;
     let r = round(words, 3);
     let t0 = performance.now();
     let dur = 4200;
-    stage.innerHTML = `<div class="ar-hud"><span class="ar-sign"></span><span class="ar-score">⭐ 0</span><span class="ar-lives">❤️❤️❤️</span></div>
+    let fixTimer = 0;
+    stage.innerHTML = `<div class="ar-hud"><span class="ar-sign"></span><span class="ar-score">⭐ 0</span><span class="ar-lives">🚦 1/${GATES}</span></div>
+      <p class="ar-fix" hidden></p>
       <div class="ar-road"><div class="ar-lanes"></div><div class="ar-tuk">🛺</div></div>
       <p class="tp-help">${tr({ en: 'Drive into the lane with the word for the sign. ← → or tap a lane.', th: 'ขับเข้าเลนที่มีคำตรงกับป้าย กด ← → หรือแตะเลน' })}</p>`;
     const lanes = stage.querySelector<HTMLElement>('.ar-lanes')!;
@@ -205,13 +209,20 @@ function wordDash() {
         app.sound.coin();
         dur = Math.max(2000, dur - 150);
       } else {
-        lives--;
         tuk.classList.add('bump');
         setTimeout(() => tuk.classList.remove('bump'), 400);
+        dur = Math.min(4200, dur + 300); // a little slower after a miss
+        // the right word, shown while its sound plays
+        const fix = stage.querySelector<HTMLElement>('.ar-fix')!;
+        fix.innerHTML = `${r.target.icon} = ${wHtml(r.target)}`;
+        fix.hidden = false;
+        clearTimeout(fixTimer);
+        fixTimer = window.setTimeout(() => (fix.hidden = true), 2200);
       }
+      gate++;
       stage.querySelector('.ar-score')!.textContent = `⭐ ${score}`;
-      stage.querySelector('.ar-lives')!.textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives);
-      if (lives <= 0) {
+      stage.querySelector('.ar-lives')!.textContent = `🚦 ${Math.min(gate + 1, GATES)}/${GATES}`;
+      if (gate >= GATES) {
         stop();
         return finish('dash', score, start, stage, close);
       }

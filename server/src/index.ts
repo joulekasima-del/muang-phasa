@@ -88,11 +88,32 @@ type Att = PlayerInfo & {
   key: string; // random per browser; a newer tab/reconnect replaces the older socket
   lastSeen: number; // last message time (ms)
   v?: number; // game (client) version
+  iph?: string; // a scrambled code of the connection (never the address): keeps blocks working across new saves
+  ban?: number; // reported by several people: no voice or buddy features until then (ms)
 };
+
+/** A block: the blocked player's pid, and their connection code at the time. */
+type Blk = { p: string; i?: string };
+const DAY_MS = 86_400_000;
+/** Different people (connections) reporting one player in a day before their voice and buddy features pause. */
+const REPORTS_TO_PAUSE = 3;
+const PAUSE_MS = DAY_MS;
+const KEEP_REPORTS_DAYS = 30;
+
+/** Not a dating app: phone numbers, LINE / social ids, @handles and links are taken out of names. */
+function scrub(s: string) {
+  return s
+    .replace(/(?:https?:\/\/|www\.)\S+/gi, '•••')
+    .replace(/\b[\w-]+\.(?:com|net|org|me|ly|gg|co|io|th|app|link)\b\S*/gi, '•••')
+    .replace(/@[\w.]{2,}/g, '•••')
+    .replace(/(?:\+?\d[\s.-]?){6,}/g, '•••')
+    .replace(/\b(?:line|ig|insta(?:gram)?|fb|facebook|tiktok|whatsapp|wechat|telegram|snap(?:chat)?|discord|kakao)\b\s*(?:id)?\s*[:=]?\s*[\w.-]{3,}/gi, '•••')
+    .replace(/ไลน์\s*[:=]?\s*[\w.-]{3,}/g, '•••');
+}
 
 // A socket that has sent nothing (not even a keep-alive ping) for this long is a "ghost".
 // Bump when old game versions must reload (they get removed from town and told to update).
-const MIN_CLIENT = 3;
+const MIN_CLIENT = 4;
 const STALE_MS = 150_000; // generous: background tabs only run timers ~once a minute
 const SWEEP_MS = 30_000;
 
@@ -189,6 +210,8 @@ export class World implements DurableObject {
       muted: false,
       voice: false,
     };
+    const ip = req.headers.get('CF-Connecting-IP');
+    if (ip) att.iph = await publicId('ip:' + ip);
     server.serializeAttachment(att);
     await this.ensureSweep();
     return new Response(null, { status: 101, webSocket: client });
@@ -224,8 +247,92 @@ export class World implements DurableObject {
   }
 
   private pub(a: Att): PlayerInfo {
-    const { joined: _j, key: _k, lastSeen: _l, v: _v, ...p } = a;
+    const { joined: _j, key: _k, lastSeen: _l, v: _v, iph: _i, ban: _b, ...p } = a;
     return p;
+  }
+
+  // ---------- Safety: blocks, reports, pauses ----------
+  // Blocks live on the server (by pid and by connection code), so making a new save doesn't undo
+  // them. Blocked pairs can't see each other, hear each other or send each other anything.
+
+  private blocks = new Map<string, Blk[]>();
+
+  private async blocksOf(pid: string): Promise<Blk[]> {
+    let b = this.blocks.get(pid);
+    if (!b) {
+      b = (await this.ctx.storage.get<Blk[]>(`blk:${pid}`)) ?? [];
+      this.blocks.set(pid, b);
+    }
+    return b;
+  }
+
+  /** Did either of these two block the other (under any save)? */
+  private async apart(x: Att, y: Att) {
+    const hit = (list: Blk[], o: Att) => list.some((b) => b.p === (o.pid ?? o.id) || (!!b.i && b.i === o.iph));
+    return hit(await this.blocksOf(x.pid ?? x.id), y) || hit(await this.blocksOf(y.pid ?? y.id), x);
+  }
+
+  /** Tells a newcomer and everyone they are kept apart from to hide each other. */
+  private async keepApart(ws: WebSocket, a: Att) {
+    for (const p of this.players()) {
+      if (p.a.id === a.id || !(await this.apart(a, p.a))) continue;
+      this.send(ws, { t: 'hide', id: p.a.id });
+      this.send(p.ws, { t: 'hide', id: a.id });
+    }
+  }
+
+  private async block(ws: WebSocket, a: Att, t: { ws: WebSocket; a: Att }) {
+    const me = a.pid ?? a.id;
+    const list = await this.blocksOf(me);
+    if (!list.some((b) => b.p === (t.a.pid ?? t.a.id))) {
+      list.push({ p: t.a.pid ?? t.a.id, i: t.a.iph });
+      while (list.length > 300) list.shift();
+      await this.ctx.storage.put(`blk:${me}`, list);
+    }
+    this.send(ws, { t: 'hide', id: t.a.id });
+    this.send(t.ws, { t: 'hide', id: a.id });
+  }
+
+  private paused(a: Att) {
+    return (a.ban ?? 0) > Date.now();
+  }
+  private async pausedUntil(a: Att) {
+    return (await this.ctx.storage.get<number>(`ban:${a.pid ?? a.id}`)) ?? 0;
+  }
+
+  /** Counts a report. Several different people in one day pause the player's voice and buddy features. */
+  private async report(a: Att, t: { ws: WebSocket; a: Att }, reason: number) {
+    const day = new Date().toISOString().slice(0, 10);
+    const key = `rep:${day}:${t.a.pid ?? t.a.id}`;
+    const rec = (await this.ctx.storage.get<{ by: string[]; r: number[] }>(key)) ?? { by: [], r: [] };
+    const who = a.iph ?? a.pid ?? a.id; // one person with several saves counts once
+    if (rec.by.includes(who)) return;
+    rec.by.push(who);
+    rec.r.push(reason);
+    await this.ctx.storage.put(key, rec);
+    if (rec.by.length < REPORTS_TO_PAUSE) return;
+    const until = Date.now() + PAUSE_MS;
+    await this.ctx.storage.put(`ban:${t.a.pid ?? t.a.id}`, until);
+    t.a.ban = until;
+    if (t.a.buddy) {
+      t.a.buddy = null;
+      this.broadcast({ t: 'buddy', id: t.a.id, buddy: null }, t.a.id);
+    }
+    t.ws.serializeAttachment(t.a);
+    this.send(t.ws, { t: 'notice', k: 'ban', until });
+  }
+
+  /** Once a day: forget reports older than KEEP_REPORTS_DAYS and pauses that have ended. */
+  private async forgetOld() {
+    const today = new Date().toISOString().slice(0, 10);
+    if ((await this.ctx.storage.get<string>('cleaned')) === today) return;
+    await this.ctx.storage.put('cleaned', today);
+    const cut = new Date(Date.now() - KEEP_REPORTS_DAYS * DAY_MS).toISOString().slice(0, 10);
+    const reps = await this.ctx.storage.list({ prefix: 'rep:' });
+    const old = [...reps.keys()].filter((k) => k.slice(4, 14) < cut);
+    const bans = await this.ctx.storage.list<number>({ prefix: 'ban:' });
+    for (const [k, v] of bans) if (v < Date.now()) old.push(k);
+    for (let i = 0; i < old.length; i += 128) await this.ctx.storage.delete(old.slice(i, i + 128));
   }
 
   // ---------- Ghost cleanup ----------
@@ -246,6 +353,7 @@ export class World implements DurableObject {
       if (now - last > STALE_MS) this.drop(ws, 4001, 'timeout');
       else if (a?.joined && (a.v ?? 0) < MIN_CLIENT) this.drop(ws, 4003, 'update'); // outdated game version
     }
+    await this.forgetOld();
     if (this.ctx.getWebSockets().length > 0) await this.ctx.storage.setAlarm(Date.now() + SWEEP_MS);
   }
 
@@ -278,12 +386,16 @@ export class World implements DurableObject {
         return;
       }
       a.v = Number(m.v);
+      if (m.adult !== true) {
+        ws.close(4005, 'adults'); // meeting other players is for adults (18+) for now
+        return;
+      }
       if (this.players().length >= MAX_PLAYERS) {
         this.send(ws, { t: 'full' });
         ws.close(1000, 'full');
         return;
       }
-      a.name = String(m.name || 'Guest').slice(0, 16);
+      a.name = scrub(String(m.name || 'Guest').slice(0, 16)).trim() || 'Guest';
       a.look = cleanLook(m.look);
       a.native = m.native === 'th' ? 'th' : 'en';
       a.country = String(m.country || '').slice(0, 24);
@@ -298,6 +410,7 @@ export class World implements DurableObject {
         for (const p of this.players()) if (p.a.key === a.key && p.a.id !== a.id) this.drop(p.ws, 4000, 'replaced');
       }
       a.joined = true;
+      a.ban = await this.pausedUntil(a);
       ws.serializeAttachment(a);
       await this.ensureSweep();
       const others = this.players()
@@ -306,6 +419,8 @@ export class World implements DurableObject {
       this.send(ws, { t: 'welcome', id: a.id, pid: a.pid, players: others, chess: await this.allChess(), metas: await this.allMetas(), plays: await this.allPlays(), kara: await this.getKara(), cine: await this.getCine(), now: Date.now() });
       this.send(ws, { t: 'study', s: await this.studyView(a) });
       this.broadcast({ t: 'add', p: this.pub(a) }, a.id);
+      await this.keepApart(ws, a);
+      if ((a.ban ?? 0) > Date.now()) this.send(ws, { t: 'notice', k: 'ban', until: a.ban });
       return;
     }
     if (!a.joined) return;
@@ -359,7 +474,31 @@ export class World implements DurableObject {
       }
       case 'signal': {
         const target = this.players().find((p) => p.a.id === m.to);
-        if (target) this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
+        if (!target || this.paused(a) || this.paused(target.a) || (await this.apart(a, target.a))) return;
+        this.send(target.ws, { t: 'signal', from: a.id, data: m.data });
+        return;
+      }
+      case 'block': {
+        const target = this.players().find((p) => p.a.id === m.to);
+        if (target && target.a.id !== a.id) await this.block(ws, a, target);
+        return;
+      }
+      case 'unblock': {
+        const me = a.pid ?? a.id;
+        const list = (await this.blocksOf(me)).filter((b) => b.p !== String(m.pid));
+        this.blocks.set(me, list);
+        await this.ctx.storage.put(`blk:${me}`, list);
+        return;
+      }
+      case 'report': {
+        const target = this.players().find((p) => p.a.id === m.to);
+        if (!target || target.a.id === a.id) return;
+        const now = Date.now();
+        if (now - (this.lastEmote.get('report:' + a.id) ?? 0) < 15_000) return;
+        this.lastEmote.set('report:' + a.id, now);
+        await this.block(ws, a, target);
+        await this.report(a, target, int(m.r, 0, 9));
+        this.send(ws, { t: 'notice', k: 'reported' });
         return;
       }
       case 'look': {
@@ -390,7 +529,7 @@ export class World implements DurableObject {
         if (now - (this.lastEmote.get('thanks:' + a.id) ?? 0) < 10_000) return;
         this.lastEmote.set('thanks:' + a.id, now);
         const target = this.players().find((p) => p.a.id === m.to);
-        if (target && target.a.id !== a.id) this.send(target.ws, { t: 'thanks', from: a.id, name: a.name });
+        if (target && target.a.id !== a.id && !(await this.apart(a, target.a))) this.send(target.ws, { t: 'thanks', from: a.id, name: a.name });
         return;
       }
       case 'lvl': {
@@ -406,7 +545,7 @@ export class World implements DurableObject {
         const now = Date.now();
         if (now - (this.lastEmote.get('buddy:' + a.id) ?? 0) < 800) return;
         this.lastEmote.set('buddy:' + a.id, now);
-        const b = m.buddy;
+        const b = this.paused(a) ? null : m.buddy;
         a.buddy = b && typeof b === 'object' ? { stage: int(b.stage, 1, 8), topics: (Array.isArray(b.topics) ? b.topics : []).slice(0, 3).map((x) => int(x, 0, 15)) } : null;
         ws.serializeAttachment(a);
         this.broadcast({ t: 'buddy', id: a.id, buddy: a.buddy }, a.id);
@@ -415,20 +554,23 @@ export class World implements DurableObject {
       case 'bud': {
         // a buddy message (wave, high five, mission step) relayed to one player
         const d = m.data as BudData;
-        if (!d || !['wave', 'hi5', 'plan', 'play', 'got', 'bye'].includes(d.k)) return;
+        if (!d || !['wave', 'hi5', 'plan', 'play', 'got', 'bye', 'tr'].includes(d.k)) return;
         // waves and high fives are rate limited each on their own; mission steps get a looser limit
         const now = Date.now();
         const key = `bud:${d.k === 'wave' || d.k === 'hi5' ? d.k : 'step'}:${a.id}`;
         if (now - (this.lastEmote.get(key) ?? 0) < (d.k === 'wave' ? 2000 : d.k === 'hi5' ? 400 : 100)) return;
         this.lastEmote.set(key, now);
         const data: BudData =
-          d.k === 'play' || d.k === 'got'
+          d.k === 'tr'
+            ? { k: 'tr', a: int(d.a, 0, 20), i: int(d.i, 0, 60), j: int(d.j, 0, 60) }
+            : d.k === 'play' || d.k === 'got'
             ? { k: d.k, i: int(d.i, 0, 20) }
             : d.k === 'plan'
               ? { k: 'plan', w: (Array.isArray(d.w) ? d.w : []).slice(0, 8).map((x) => String(x).slice(0, 40)) }
               : { k: d.k };
         const target = this.players().find((p) => p.a.id === m.to);
-        if (target && target.a.id !== a.id) this.send(target.ws, { t: 'bud', from: a.id, name: a.name, data });
+        if (!target || target.a.id === a.id || this.paused(a) || this.paused(target.a) || (await this.apart(a, target.a))) return;
+        this.send(target.ws, { t: 'bud', from: a.id, name: a.name, data });
         return;
       }
       case 'emote': {

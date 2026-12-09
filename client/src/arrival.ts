@@ -15,12 +15,11 @@ import { setReader, thaiHtml as thaiPair } from './thai';
 const thaiHtml = (text: string, rom?: string) => `<span class="th-line">${thaiPair(text, rom)}</span>`;
 import { speak, setMyVoice } from './speech';
 import type { Sound } from './sound';
-import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, memoryPicture, memoryMarketPicture, memoryGardenPicture, memoryBeachPicture, memoryMountainPicture, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
+import { skyFerry, cloud, floatingIsland, hallPicture, deskPicture, person, portrait, titlePicture, bananaPlant, bush, house, worldPicture, WORLD_W, WORLD_H, stallCounter, ladder, kite, lantern, boat, R } from './pixelkit';
 import { esc } from './util';
 import { GateStage, SignLayer, board, type Pic, type Sign } from './gatescenes';
 import { FERRY, GREETER, OFFICER, type Bi, type Scene } from './arrivaldata';
-import { LOOKS } from './chapterdata';
-import { REGION_SPRITES } from './regionart';
+import { LOOKS } from './people';
 import { startTour } from './words';
 import { grant } from './rewards';
 
@@ -61,11 +60,6 @@ type Art = {
   clouds: HTMLCanvasElement[];
   world: HTMLCanvasElement;
   house: HTMLCanvasElement;
-  memory: HTMLCanvasElement;
-  memoryMarket: HTMLCanvasElement;
-  memoryGarden: HTMLCanvasElement;
-  memoryBeach: HTMLCanvasElement;
-  memoryMountain: HTMLCanvasElement;
   counter: HTMLCanvasElement;
   ladder: HTMLCanvasElement;
   kite: HTMLCanvasElement;
@@ -88,24 +82,6 @@ function getArt(): Art {
     clouds: [cloud(1), cloud(2), cloud(3)],
     world: worldPicture(),
     house: house(),
-    memory: memoryPicture(),
-    memoryMarket: memoryMarketPicture(),
-    memoryGarden: memoryGardenPicture(),
-    memoryBeach: (() => {
-      // the sunset beach, with two palms from the beach's own art
-      const cv = memoryBeachPicture();
-      const c = cv.getContext('2d')!;
-      const [pw, ph, paint] = REGION_SPRITES.palm;
-      const palm = document.createElement('canvas');
-      palm.width = pw;
-      palm.height = ph;
-      paint(palm.getContext('2d')!);
-      c.imageSmoothingEnabled = false;
-      c.drawImage(palm, 0, 0, pw, ph, 14, 52, pw * 2, ph * 2);
-      c.drawImage(palm, 0, 0, pw, ph, 268, 92, pw, ph);
-      return cv;
-    })(),
-    memoryMountain: memoryMountainPicture(),
     counter: stallCounter(),
     ladder: ladder(),
     kite: kite(),
@@ -182,184 +158,6 @@ class Stage {
   }
   private bird(x: number, y: number, t: number) {
     if (birdImg.complete) this.c.drawImage(birdImg, Math.round(x), Math.round(y + Math.sin(t / 220) * 2), 16, 16);
-  }
-  /** A memory: the Captain and Ada meet under the great tree, in a warm, misty light. */
-  private memory1(t: number) {
-    const c = this.c;
-    const a = getArt();
-    c.drawImage(a.memory, 0, 0);
-    const ferry = a.ferry[Math.floor(Math.max(0, t) / 90) % 2];
-    c.drawImage(ferry, 12, Math.round(46 + Math.sin(t / 900) * 2));
-    // the two of them, drawn twice the size: close to the camera
-    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
-    big(LOOKS.captain!, 0, 128, 100);
-    big(LOOKS.ada!, 1, 166, 100);
-    // Ada's map, and the young Khun Thong on the Captain's shoulder
-    c.fillStyle = R.cream[3];
-    c.fillRect(166, 126, 10, 8);
-    c.fillStyle = R.leaf[2];
-    c.fillRect(169, 128, 4, 3);
-    c.fillStyle = R.teak[1];
-    c.fillRect(170, 131, 2, 2);
-    this.bird(150, 94, t);
-    // mist drifting across, a warm memory tint, and soft dark corners
-    for (let i = 0; i < 4; i++) {
-      c.fillStyle = 'rgba(255,255,255,0.22)';
-      const x = Math.round(wrap(i * 120 + t / (40 + i * 10), 460) - 140);
-      c.fillRect(x, 70 + i * 22, 140, 6);
-      c.fillRect(x + 20, 76 + i * 22, 90, 4);
-    }
-    this.memoryTint();
-  }
-  /** The warm light and soft dark corners every memory has. */
-  private memoryTint() {
-    const c = this.c;
-    c.fillStyle = 'rgba(255,214,160,0.16)';
-    c.fillRect(0, 0, W, H);
-    const g = c.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 200);
-    g.addColorStop(0, 'rgba(40,24,10,0)');
-    g.addColorStop(1, 'rgba(40,24,10,0.55)');
-    c.fillStyle = g;
-    c.fillRect(0, 0, W, H);
-  }
-  /** A memory: the Captain's last trip. At the bell on Misty Mountain he gives Ada his compass. */
-  private memory5(t: number) {
-    const c = this.c;
-    const a = getArt();
-    c.drawImage(a.memoryMountain, 0, 0);
-    // the bell, swinging gently under the pavilion
-    const sw = Math.round(Math.sin(t / 520) * 2);
-    c.fillStyle = R.teak[0];
-    c.fillRect(249, 85, 2, 6);
-    c.fillStyle = R.gold[1];
-    c.fillRect(242 + sw, 91, 16, 16);
-    c.fillRect(240 + sw, 105, 20, 3);
-    c.fillStyle = R.gold[2];
-    c.fillRect(244 + sw, 92, 4, 12);
-    c.fillStyle = R.gold[3];
-    c.fillRect(245 + sw, 93, 2, 6);
-    c.fillStyle = R.teak[1];
-    c.fillRect(249 + sw * 2, 108, 2, 4);
-    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
-    big(LOOKS.captain!, 0, 112, 94);
-    big(LOOKS.ada!, 0, 152, 94);
-    // the young Khun Thong on Ada's shoulder
-    this.bird(174, 104, t);
-    // the compass in the Captain's hand, catching the morning light
-    c.fillStyle = R.gold[1];
-    c.fillRect(140, 118, 9, 9);
-    c.fillStyle = R.cream[3];
-    c.fillRect(142, 120, 5, 5);
-    c.fillStyle = '#c9463a';
-    c.fillRect(144, 120, 1, 3);
-    if (Math.floor(t / 500) % 3 === 0) {
-      c.fillStyle = '#fff6d8';
-      c.fillRect(148, 117, 2, 2);
-    }
-    // mist drifting past, thinning
-    for (let i = 0; i < 4; i++) {
-      c.fillStyle = 'rgba(255,255,255,0.2)';
-      const x = Math.round(wrap(i * 130 + t / (45 + i * 12), 480) - 150);
-      c.fillRect(x, 120 + i * 12, 150, 5);
-      c.fillRect(x + 24, 125 + i * 12, 90, 3);
-    }
-    this.memoryTint();
-  }
-  /** A memory: the Captain and Ada write a message in a bottle on the beach at sunset. */
-  private memory4(t: number) {
-    const c = this.c;
-    const a = getArt();
-    c.drawImage(a.memoryBeach, 0, 0);
-    // little waves coming in along the shore
-    const k = (t / 2200) % 1;
-    c.fillStyle = 'rgba(255,255,255,0.7)';
-    for (let x = 0; x < W; x += 22) c.fillRect(x + Math.round(Math.sin(x + t / 900) * 3), Math.round(130 + k * 3), 12, 1);
-    const sit = (look: Look, x: number, y: number) => c.drawImage(charCanvas(look, 0, 3), 0, 0, 16, 24, x, y, 32, 48);
-    sit(LOOKS.captain!, 112, 88);
-    sit(LOOKS.ada!, 168, 88);
-    this.bird(130, 84, t);
-    // the bottle between them, with the rolled-up letter inside
-    c.fillStyle = '#5aa27a';
-    c.fillRect(150, 122, 10, 5);
-    c.fillRect(160, 123, 3, 3);
-    c.fillStyle = '#9fd6b4';
-    c.fillRect(151, 122, 8, 1);
-    c.fillStyle = R.cream[3];
-    c.fillRect(152, 124, 6, 2);
-    this.memoryTint();
-  }
-  /** A memory: the Captain and Ada plant the first mango tree by the pond. */
-  private memory3(t: number) {
-    const c = this.c;
-    const a = getArt();
-    c.drawImage(a.memoryGarden, 0, 0);
-    // the sapling, swaying a little, and a watering can
-    const sway = Math.round(Math.sin(t / 700));
-    c.fillStyle = R.teak[1];
-    c.fillRect(147, 112, 2, 18);
-    c.fillStyle = R.leaf[2];
-    c.fillRect(141 + sway, 108, 7, 4);
-    c.fillRect(148 + sway, 104, 7, 4);
-    c.fillStyle = R.leaf[3];
-    c.fillRect(142 + sway, 108, 3, 1);
-    c.fillRect(149 + sway, 104, 3, 1);
-    c.fillStyle = '#8a8f96';
-    c.fillRect(176, 124, 10, 7);
-    c.fillRect(186, 122, 5, 2);
-    // water drops falling from the can, now and then
-    const p = (t / 900) % 1;
-    if (p < 0.6) {
-      c.fillStyle = R.water[3];
-      c.fillRect(170, Math.round(116 + p * 20), 1, 2);
-      c.fillRect(167, Math.round(118 + p * 18), 1, 2);
-    }
-    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
-    big(LOOKS.captain!, 0, 96, 84);
-    big(LOOKS.ada!, 0, 184, 84);
-    this.bird(118, 76, t);
-    // Ada's jasmine: a few white flowers in her hands
-    c.fillStyle = '#fbf3e0';
-    for (const [x, y] of [
-      [194, 112],
-      [198, 110],
-      [201, 113],
-    ])
-      c.fillRect(x, y, 2, 2);
-    this.memoryTint();
-  }
-  /** A memory: Ada tastes Grandma Ying's curry at the very first stall. */
-  private memory2(t: number) {
-    const c = this.c;
-    const a = getArt();
-    c.drawImage(a.memoryMarket, 0, 0);
-    const big = (look: Look, dir: number, x: number, y: number) => c.drawImage(charCanvas(look, dir, 0), 0, 0, 16, 24, x, y, 32, 48);
-    big(LOOKS.grandma!, 0, 184, 70);
-    c.drawImage(a.counter, 0, 0, 50, 16, 150, 98, 100, 32);
-    // the curry pot on the counter, steaming
-    c.fillStyle = '#5a5a5a';
-    c.fillRect(196, 92, 22, 10);
-    c.fillStyle = '#8a8a8a';
-    c.fillRect(196, 92, 22, 2);
-    c.fillStyle = '#e8a33a';
-    c.fillRect(198, 91, 18, 2);
-    for (let i = 0; i < 4; i++) {
-      const p = (t / 1400 + i / 4) % 1;
-      c.fillStyle = `rgba(255,255,255,${(0.5 * (1 - p)).toFixed(2)})`;
-      c.fillRect(Math.round(201 + i * 4 + Math.sin(p * 6 + i) * 2), Math.round(88 - p * 22), 2, 3);
-    }
-    big(LOOKS.captain!, 0, 86, 104);
-    big(LOOKS.ada!, 2, 118, 104);
-    this.bird(108, 96, t);
-    // Ada's bowl, and her cheeks gone red from the chilli
-    c.fillStyle = R.cream[3];
-    c.fillRect(140, 132, 8, 4);
-    c.fillStyle = '#e8a33a';
-    c.fillRect(141, 131, 6, 1);
-    if (Math.floor(t / 400) % 2) {
-      c.fillStyle = '#e8553e';
-      c.fillRect(140, 118, 2, 2);
-    }
-    this.memoryTint();
   }
   /** Sanuk Lands seen from the Sky Ferry: everyone busy with their day. */
   private world(t: number, since: number, ferry: HTMLCanvasElement) {
@@ -525,16 +323,6 @@ class Stage {
       c.scale(-1, 1);
       c.drawImage(a.leaf, 0, 0, 36, 46, -334, 104, 72, 92);
       c.restore();
-    } else if (this.scene === 'memory1') {
-      this.memory1(t);
-    } else if (this.scene === 'memory2') {
-      this.memory2(t);
-    } else if (this.scene === 'memory3') {
-      this.memory3(t);
-    } else if (this.scene === 'memory4') {
-      this.memory4(t);
-    } else if (this.scene === 'memory5') {
-      this.memory5(t);
     } else if (this.scene === 'world' || this.scene === 'arrive') {
       this.world(t, since, ferry);
     }

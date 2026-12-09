@@ -13,6 +13,10 @@ export interface Profile {
   goal: string;
   /** Man's voice + ครับ, or woman's voice + ค่ะ. Missing on profiles made before this was asked. */
   voice?: VoiceG;
+  /** Said they are 18 or older (asked with the house rules). Only adults meet other players for now. */
+  adult?: boolean;
+  /** Which version of the house rules they agreed to (RULES_V in onboarding.ts). */
+  rulesV?: number;
 }
 
 export interface Settings {
@@ -36,7 +40,7 @@ export const DEFAULT_SETTINGS: Settings = {
   range: true,
   volume: 1,
   deafen: false,
-  ptt: false,
+  ptt: true, // new players start on push-to-talk: nothing is sent until they hold the button
   music: true,
   musicVol: 0.35,
   sfx: true,
@@ -85,8 +89,10 @@ export const saveQuests = (q: QuestState) => write('mp_quests', q);
 export interface Safety {
   muted: Record<string, string>;
   blocked: Record<string, string>;
+  /** People I high fived (both of us, within seconds): out in the open, voice only opens with them. */
+  pals: Record<string, string>;
 }
-export const loadSafety = (): Safety => ({ muted: {}, blocked: {}, ...(read<Safety>('mp_safety') ?? {}) });
+export const loadSafety = (): Safety => ({ muted: {}, blocked: {}, pals: {}, ...(read<Safety>('mp_safety') ?? {}) });
 export const saveSafety = (s: Safety) => write('mp_safety', s);
 
 /** Flashcard progress per phrase id: Leitner box (0-6) and next due day (YYYY-MM-DD). */

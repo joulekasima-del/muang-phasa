@@ -2016,13 +2016,6 @@ body:has(#tablePanel:not([hidden])) #questTrack {
 @keyframes markPulse {
   50% { transform: translate(-50%, -50%) scale(1.3); }
 }
-.si-story {
-  font-size: 11px;
-  font-weight: 700;
-  color: #b07a12;
-  line-height: 1.3;
-}
-
 /* Game title above the first onboarding card */
 .ob-brand {
   text-align: center;
@@ -4046,6 +4039,14 @@ body.camera-flash::after {
   }
 }
 
+/* Buddy Board: how to meet, what you'll swap, and who matches best */
+.bd-steps { margin: 0.4rem 0 0.6rem; padding-left: 1.4rem; font-size: 0.92em; }
+.bd-steps li { margin: 0.15rem 0; }
+.bd-plan { background: rgba(232, 184, 74, 0.14); border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0.4rem 0 0.6rem; font-size: 0.92em; display: grid; gap: 0.2rem; }
+.bd-badge { display: inline-block; margin-left: 0.4rem; font-size: 0.78em; padding: 0.05rem 0.45rem; border-radius: 999px; background: rgba(0, 0, 0, 0.06); }
+.bd-badge.best { background: #f2c14e; color: #4a3300; font-weight: 600; }
+.bd-badge.same { opacity: 0.7; }
+.bd-list li.best { outline: 2px solid #f2c14e; border-radius: 8px; }
 /* the part of a story line not typed yet: invisible, but laid out, so words wrap where they will end up */
 .arr-untyped {
   color: transparent;
@@ -4062,6 +4063,45 @@ body.camera-flash::after {
 }
 .gt-words .gt-phrase .gt-kara-th {
   color: #9a6a00;
+}
+/* A final sound that must be said (English in Thai letters): highlighted, never silenced with ์ */
+.end-snd {
+  font-weight: 800;
+  color: #ff8a3d;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+}
+.gt-words .end-snd,
+.trial .end-snd {
+  color: #c2410c;
+}
+/* After a wrong pick: what you said, quietly, above the right way */
+.gt-yours {
+  display: block;
+  opacity: 0.7;
+  font-size: 0.9em;
+  margin-bottom: 0.35em;
+}
+.gt-yours b,
+.gt-yours small {
+  margin-left: 0.3em;
+}
+/* Under a speaking result: hear yourself, hear the model, or count it yourself */
+.say-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin-top: 0.4em;
+}
+/* Tuk-tuk Dash: the right word after a wrong lane */
+.ar-fix {
+  margin: 0.3em 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+.end-legend {
+  font-size: 0.85em;
+  opacity: 0.85;
 }
 /* Sharp sign words, laid exactly over the pixel picture (same grid cell, same cropping) */
 .arr-stage > canvas {
@@ -4091,6 +4131,47 @@ body.camera-flash::after {
 .gt-word-btns { display: flex; gap: .3rem; }
 .gt-partner { margin: .6rem 0 .2rem; font-size: .9em; opacity: .85; }
 .bd-stars { font-weight: 600; }
+
+/* ---------- Buddy Trials (trial.ts): two players from different gates pass a level together ---------- */
+.trial { display: flex; flex-direction: column; gap: .5rem; }
+.tr-head { font-weight: 700; color: #9a6a00; }
+.tr-head small { font-weight: 400; opacity: .75; margin-left: .3rem; }
+.tr-pic { position: relative; display: grid; aspect-ratio: 16 / 9; max-height: 34vh; border-radius: 10px; overflow: hidden; background: #123; }
+.tr-pic > canvas { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.tr-naga { margin: 0; font-style: italic; opacity: .9; }
+.tr-panel { display: flex; flex-direction: column; gap: .55rem; }
+.tr-round { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .8rem; }
+.tr-planks { flex: 1 1 120px; max-width: 220px; height: 10px; border-radius: 6px; background: rgba(120, 90, 40, .18); overflow: hidden; }
+.tr-planks i { display: block; height: 100%; background: linear-gradient(90deg, #8a5a2b, #c98a4b); transition: width .4s; }
+.tr-tile.hint { outline: 3px solid #2e9e4f; animation: tr-pulse 1s ease-in-out infinite; }
+@keyframes tr-pulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .tr-tile.hint { animation: none; } }
+.bd-trial { background: rgba(46, 158, 79, .14); }
+.tr-coach { display: flex; flex-direction: column; gap: .35rem; padding-top: .4rem; border-top: 1px dashed rgba(120, 90, 40, .35); }
+.tr-role { margin: 0; font-weight: 600; }
+.tr-sub { margin: 0; font-size: .9em; opacity: .8; }
+.tr-cue { display: flex; flex-direction: column; align-items: center; gap: .1rem; font-size: 2rem; padding: .3rem; border-radius: 10px; background: rgba(232, 184, 74, .14); }
+.tr-cue small { font-size: .9rem; opacity: .85; }
+.tr-scroll { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .8rem; padding: .6rem .9rem; border-radius: 10px; background: #fbf1d6; color: #3b2a10; border: 2px solid #e8b84a; font-size: 1.1em; }
+.tr-scroll small { flex-basis: 100%; font-size: .8em; opacity: .75; }
+.tr-cue-small { font-size: 1.3em; }
+.tr-kara { color: #9a6a00; display: block; }
+.tr-opts { display: grid; gap: .4rem; }
+.tr-opt { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; min-height: 44px; padding: .5rem .8rem; text-align: left; border-radius: 10px; }
+.tr-opt.on { outline: 3px solid #e8b84a; }
+.tr-opt .tr-kara { font-weight: 600; }
+.tr-picked { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.tr-picked .ok { color: #2e9e4f; font-weight: 700; }
+.tr-picked .no { color: #c8371e; font-weight: 700; }
+.tr-wait { margin: 0; opacity: .8; }
+.tr-line, .tr-tiles { display: flex; flex-wrap: wrap; gap: .35rem; min-height: 48px; padding: .35rem; border-radius: 10px; }
+.tr-line { background: rgba(232, 184, 74, .16); border: 2px dashed #e8b84a; }
+.tr-empty { opacity: .5; align-self: center; }
+.tr-tile { display: flex; flex-direction: column; align-items: center; min-height: 44px; padding: .3rem .7rem; border-radius: 8px; }
+.tr-tile small { font-size: .75em; }
+.tr-tile.on { background: #e8b84a; color: #3b2a10; }
+.tr-done { text-align: center; }
+.tr-gate .bd-steps li { margin: .3rem 0; }
 
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra

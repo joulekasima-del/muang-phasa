@@ -10,7 +10,7 @@ import type { Look } from '../../shared/protocol';
 import { drawChar, birdDataUrl, petCanvas } from './art';
 import { boat, lantern, stallCounter, house, cloud, R } from './pixelkit';
 import { TOWN_SPRITES } from './townart';
-import { LOOKS } from './chapterdata';
+import { LOOKS } from './people';
 
 export type Pic =
   | 'window'

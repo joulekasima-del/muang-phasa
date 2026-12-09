@@ -21,7 +21,9 @@ import { earn } from './rewards';
 import { speak } from './speech';
 import { thaiHtml } from './thai';
 import { esc } from './util';
-import { teachWords, teachWordById, addTeachStar, teachStars } from './gatesdata';
+import { teachWords, teachWordById, addTeachStar, teachStars, MISSIONS } from './gatesdata';
+import { trialFor, trialNeeded, startTrial, onTrialMsg, trialBuddyLeft, inTrial } from './trial';
+import { saveSafety } from './storage';
 
 type Bi = { en: string; th: string };
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
@@ -40,7 +42,15 @@ export const BUDDY_TOPICS: Bi[] = [
 ];
 
 /** Your stage in the story picks the mission (and its words). */
-export const myStage = () => Math.min(8, 1 + chaptersDone());
+export const myStage = () => Math.min(MISSIONS.en.length + 1, 1 + chaptersDone());
+
+/** The story level a stage is on: -1 = still in the opening, 0 = Level 0 (Gate Plaza), 1 = Level 1… */
+export function levelOf(stage: number) {
+  const m = MISSIONS.en[Math.min(Math.max(0, stage - 1), MISSIONS.en.length - 1)];
+  if (m.id === 'E-open') return -1;
+  const n = /-(?:Boss)?(\d)/.exec(m.id);
+  return n ? Number(n[1]) : 0;
+}
 
 /** Words for a stage: the places you have reached in the story so far. */
 function stageWords(stage: number): Word[] {
@@ -121,30 +131,65 @@ const goToBoard = () => {
 const waved = new Map<string, number>(); // player id → when I last waved (no spamming)
 let boardBody: HTMLElement | null = null;
 
+/** Which gate someone came through: Thai speakers the Thai Gate, English speakers the English Gate. */
+const gateName = (p: { native: string }) => (p.native === 'th' ? tr({ en: '🇹🇭 Thai Gate', th: '🇹🇭 ประตูไทย' }) : tr({ en: '🇬🇧 English Gate', th: '🇬🇧 ประตูอังกฤษ' }));
+const levelName = (lv: number) => (lv < 0 ? tr({ en: 'Opening', th: 'บทเปิด' }) : tr({ en: `Level ${lv}`, th: `ด่าน ${lv}` }));
+/** 2 = the best buddy (the other gate, your level), 1 = the other gate, 0 = your own gate. */
+const matchOf = (p: PlayerInfo) => (!opposite(p) ? 0 : levelOf(p.buddy?.stage ?? 1) === levelOf(myStage()) ? 2 : 1);
+
 function playerCard(p: PlayerInfo) {
-  const lang = p.native === 'th' ? '🇹🇭 ไทย' : '🇬🇧 EN';
   const topics = (p.buddy?.topics ?? []).map((i) => BUDDY_TOPICS[i]).filter(Boolean).map((b) => `<span class="bd-topic">${esc(tr(b))}</span>`).join('');
   const recent = Date.now() - (waved.get(p.id) ?? 0) < 30_000;
-  return `<li class="${opposite(p) ? 'match' : ''}">
-    <div><b>${esc(p.name)}</b> <small>${lang} · ${esc(tr({ en: 'Stage', th: 'ขั้น' }))} ${p.buddy?.stage ?? 1}</small><div class="bd-topics">${topics}</div></div>
-    <button class="${opposite(p) ? 'primary' : 'ghost'} small" data-wave="${esc(p.id)}" ${recent ? 'disabled' : ''}>👋 ${esc(tr(recent ? { en: 'Waved', th: 'โบกแล้ว' } : { en: 'Wave', th: 'โบกมือ' }))}</button>
+  const match = matchOf(p);
+  const lv = levelOf(p.buddy?.stage ?? 1);
+  const badge =
+    match === 2
+      ? `<span class="bd-badge best">⭐ ${esc(tr({ en: 'Best match', th: 'คู่ที่ใช่ที่สุด' }))}</span>`
+      : match === 1
+        ? `<span class="bd-badge">${esc(tr({ en: lv < levelOf(myStage()) ? "Other gate · you'll practise their level" : "Other gate · you'll practise your level", th: lv < levelOf(myStage()) ? 'อีกประตู · จะฝึกด่านของเขา' : 'อีกประตู · จะฝึกด่านของคุณ' }))}</span>`
+        : `<span class="bd-badge same">${esc(tr({ en: 'Same gate: learns what you learn', th: 'ประตูเดียวกัน: เรียนภาษาเดียวกับคุณ' }))}</span>`;
+  return `<li class="${match ? 'match' : ''}${match === 2 ? ' best' : ''}">
+    <div><b>${esc(p.name)}</b> <small>${gateName(p)} · ${esc(levelName(lv))}</small>${badge}<div class="bd-topics">${topics}</div></div>
+    <button class="${match === 2 ? 'primary' : 'ghost'} small" data-wave="${esc(p.id)}" ${recent ? 'disabled' : ''}>👋 ${esc(tr(recent ? { en: 'Waved', th: 'โบกแล้ว' } : { en: 'Wave', th: 'โบกมือ' }))}</button>
   </li>`;
 }
 
 function boardHtml() {
   const people = app.players().filter((p) => p.buddy && !blocked(p));
-  people.sort((a, b) => Number(opposite(b)) - Number(opposite(a)));
+  people.sort((a, b) => matchOf(b) - matchOf(a));
   const matches = people.filter(opposite).length;
+  // what the two of you will do: you teach your language, they teach theirs
+  const lv = levelOf(myStage());
+  const pool = teachWords(myStage() - 1);
+  const teach = (app.profile.native === 'th' ? pool.th : pool.en).slice(0, 3);
+  const learn = (app.profile.native === 'th' ? pool.en : pool.th).slice(0, 3);
+  // Thai to learn: karaoke first, then the Thai (for English speakers)
+  const phrase = (w: { th: string; en: string; rom: string }, lang: 'th' | 'en') =>
+    lang === 'th' ? (app.profile.native === 'en' && w.rom ? `${esc(w.rom)} <span lang="th">(${esc(w.th)})</span>` : `<span lang="th">${esc(w.th)}</span>`) : esc(w.en);
+  const due = trialNeeded();
+  const plan = due !== null
+    ? `<div class="bd-plan bd-trial"><b>🤝 ${esc(tr({ en: `Your Buddy Trial is waiting: high five a buddy from ${app.profile.native === 'en' ? 'the Thai Gate' : 'the English Gate'} and it starts.`, th: `บททดสอบคู่หูของคุณรออยู่: ไฮไฟว์กับบัดดี้จาก${app.profile.native === 'en' ? 'ประตูไทย' : 'ประตูอังกฤษ'}แล้วจะเริ่มทันที` }))}</b>
+        <small>${esc(tr({ en: 'Three rounds and a finale, about 10 minutes. You pass together, and the next level opens for you both.', th: 'สามรอบกับตอนจบ ประมาณ 10 นาที ผ่านไปด้วยกัน แล้วเลเวลต่อไปจะเปิดให้ทั้งคู่' }))}</small></div>`
+    : teach.length
+    ? `<div class="bd-plan"><b>${esc(tr({ en: `On ${levelName(lv)}, you'll swap phrases from your missions:`, th: `ใน${levelName(lv)} จะได้แลกประโยคจากภารกิจของคุณ:` }))}</b>
+        <div>👩‍🏫 ${esc(tr({ en: 'You teach', th: 'คุณสอน' }))}: ${teach.map((w) => phrase(w, app.profile.native)).join(' · ')}</div>
+        <div>🎒 ${esc(tr({ en: 'You learn', th: 'คุณเรียน' }))}: ${learn.map((w) => phrase(w, app.learning)).join(' · ')}</div>
+        <small>${esc(tr({ en: 'Six turns, taking turns to teach. Every phrase your buddy learns from you is a ⭐ Teach Star.', th: 'ผลัดกันสอนหกตา ทุกประโยคที่บัดดี้เรียนจากคุณ ได้ ⭐ ดาวครู' }))}</small></div>`
+    : `<div class="bd-plan"><small>${esc(tr({ en: 'Finish the opening and your first mission, and the phrases you learn become what you teach a buddy.', th: 'เล่นบทเปิดกับภารกิจแรกให้จบก่อน แล้วประโยคที่เรียนจะกลายเป็นสิ่งที่คุณสอนบัดดี้' }))}</small></div>`;
+  const steps = [
+    { en: 'Light your lantern 🏮. It floats over your head and shows on the 🗺️ map.', th: 'จุดโคม 🏮 โคมจะลอยเหนือหัวคุณ และขึ้นบนแผนที่ 🗺️' },
+    { en: `Pick a ⭐ Best match: someone from ${app.profile.native === 'th' ? 'the English Gate' : 'the Thai Gate'} on your level.`, th: `เลือกคนที่มี ⭐ คู่ที่ใช่ที่สุด: คนจาก${app.profile.native === 'th' ? 'ประตูอังกฤษ' : 'ประตูไทย'}ที่อยู่ด่านเดียวกับคุณ` },
+    { en: 'Wave 👋. They get a message to meet you here at the Buddy Board.', th: 'โบกมือ 👋 เขาจะได้ข้อความให้มาเจอกันที่บอร์ดนี้' },
+    { en: 'Stand next to each other.', th: 'ยืนข้างกัน' },
+    { en: 'Both press 🙌 High five within 3 seconds, and the mission starts.', th: 'กด 🙌 ไฮไฟว์พร้อมกันภายใน 3 วินาที ภารกิจก็เริ่ม' },
+  ];
   const topics = BUDDY_TOPICS.map((b, i) => `<button class="bd-chip${(mine?.topics ?? pendingTopics).includes(i) ? ' on' : ''}" data-topic="${i}">${esc(tr(b))}</button>`).join('');
   const met = buddiesMet();
   return `<div class="buddy-board">
     <h3>🏮 ${esc(tr({ en: 'The Buddy Board', th: 'บอร์ดหาบัดดี้' }))}</h3>
-    <p class="bd-note">${esc(
-      tr({
-        en: `Find someone who speaks ${learnLangName()}. Light your lantern, wave to a buddy, then meet and both press 🙌 High five to start a buddy mission.`,
-        th: `หาเพื่อนที่พูด${learnLangName()} จุดโคมของคุณ โบกมือเรียกบัดดี้ แล้วมาเจอกันและกด 🙌 ไฮไฟว์พร้อมกันเพื่อเริ่มภารกิจบัดดี้`,
-      }),
-    )}</p>
+    <p class="bd-note">${esc(tr({ en: `Your buddy is someone who speaks ${learnLangName()}: you teach them your language, they teach you theirs.`, th: `บัดดี้ของคุณคือคนที่พูด${learnLangName()} คุณสอนภาษาของคุณ เขาสอนภาษาของเขา` }))}</p>
+    <ol class="bd-steps">${steps.map((x) => `<li>${esc(tr(x))}</li>`).join('')}</ol>
+    ${plan}
     <div class="bd-me">
       <button class="${mine ? 'ghost' : 'primary'}" data-lantern>${mine ? `🏮 ${esc(tr({ en: 'Put out my lantern', th: 'ดับโคมของฉัน' }))}` : `🏮 ${esc(tr({ en: 'Light my lantern', th: 'จุดโคมหาบัดดี้' }))}`}</button>
       <div class="bd-topics-pick"><small>${esc(tr({ en: 'Topics I like (up to 3):', th: 'เรื่องที่ชอบ (ไม่เกิน 3):' }))}</small>${topics}</div>
@@ -161,8 +206,15 @@ function boardHtml() {
   </div>`;
 }
 
+/** Under 18: no other players for now, so the board is Khun Thong's. */
+const soloBoardHtml = () => `<div class="buddy-board">
+    <h3>🏮 ${esc(tr({ en: 'The Buddy Board', th: 'บอร์ดหาบัดดี้' }))}</h3>
+    <div class="bd-thong"><p>${esc(tr({ en: 'For now, meeting other players is for adults (18+). Khun Thong is your buddy, and the whole story is yours to play.', th: 'ตอนนี้การเล่นกับผู้เล่นคนอื่นสำหรับผู้ใหญ่ (18 ปีขึ้นไป) ขุนทองเป็นบัดดี้ให้คุณ และเล่นเนื้อเรื่องได้ครบทั้งหมด' }))}</p>
+      <button class="primary" data-thong>🐦 ${esc(tr({ en: 'Practise with Khun Thong', th: 'ฝึกกับขุนทอง' }))}</button></div>
+  </div>`;
+
 function openBoard() {
-  const { body, close } = openModal(boardHtml(), () => (boardBody = null));
+  const { body, close } = openModal(app.profile.adult ? boardHtml() : soloBoardHtml(), () => (boardBody = null));
   boardBody = body;
   body.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
@@ -188,15 +240,16 @@ function openBoard() {
 }
 let pendingTopics: number[] = [];
 const refreshBoard = () => {
-  if (boardBody?.isConnected) boardBody.innerHTML = boardHtml();
+  if (boardBody?.isConnected) boardBody.innerHTML = app.profile.adult ? boardHtml() : soloBoardHtml();
 };
 
 function wave(id: string) {
   const p = app.player(id);
   if (!p) return;
   waved.set(id, Date.now());
-  app.net.send({ t: 'bud', to: id, data: { k: 'wave' } });
+  // light my lantern first, so they know my gate and level when the wave arrives
   if (!mine) setLantern(true, pendingTopics);
+  app.net.send({ t: 'bud', to: id, data: { k: 'wave' } });
   toast(`👋 ${esc(tr({ en: `You waved to ${p.name}. Wait for them at the Buddy Board!`, th: `คุณโบกมือให้ ${p.name} แล้ว รอเขาที่บอร์ดหาบัดดี้นะ!` }))}`, 6000);
 }
 
@@ -232,7 +285,7 @@ const leads = (otherId: string) => app.net.myId < otherId;
 
 function onMyHi5(id: string) {
   const p = app.player(id);
-  if (!p || blocked(p) || mission) return;
+  if (!p || blocked(p) || mission || inTrial()) return;
   sentAt.set(id, Date.now());
   app.net.send({ t: 'bud', to: id, data: { k: 'hi5' } });
   if (Date.now() - (gotAt.get(id) ?? 0) < HI5_MS) return void matched(p);
@@ -241,7 +294,7 @@ function onMyHi5(id: string) {
 
 function onTheirHi5(p: PlayerInfo) {
   gotAt.set(p.id, Date.now());
-  if (mission) return;
+  if (mission || inTrial()) return;
   if (Date.now() - (sentAt.get(p.id) ?? 0) < HI5_MS) return void matched(p);
   toast(`🙌 <b>${esc(p.name)}</b> ${esc(tr({ en: 'wants a high five! Walk up and press 🙌 High five.', th: 'อยากไฮไฟว์กับคุณ! เดินไปหาแล้วกด 🙌 ไฮไฟว์' }))}`, 5000);
 }
@@ -266,7 +319,14 @@ const meaningIn = (w: Word, lang: 'th' | 'en') => (lang === 'th' ? `<span lang="
 
 /** Both high fived in time: the leader starts; the other waits for the leader's words. */
 function matched(p: PlayerInfo) {
-  if (mission) return;
+  // you both high fived: out in the open, voice now opens between you (it stays for next time)
+  const pid = p.pid ?? p.id;
+  if (!(pid in app.safety.pals)) {
+    app.safety.pals[pid] = p.name;
+    saveSafety(app.safety);
+    if (app.voice.enabled) toast(`🎙️ ${esc(tr({ en: `You and ${p.name} can hear each other now.`, th: `ตอนนี้คุณกับ ${p.name} ได้ยินเสียงกันแล้ว` }))}`, 4000);
+  }
+  if (mission || inTrial()) return;
   if (!opposite(p) || leads(p.id)) return void begin(p);
   toast(`🙌 ${esc(tr({ en: 'High five! Starting the buddy mission…', th: 'ไฮไฟว์! กำลังเริ่มภารกิจบัดดี้…' }))}`, 3000);
 }
@@ -276,6 +336,15 @@ function begin(p: PlayerInfo, words?: Word[]) {
   if (!opposite(p)) {
     toast(`🙌 ${esc(tr({ en: `Nice high five! ${p.name} learns the same language as you. Find someone who speaks ${learnLangName()} for a buddy mission.`, th: `ไฮไฟว์สวย! ${p.name} เรียนภาษาเดียวกับคุณ หาคนที่พูด${learnLangName()}เพื่อทำภารกิจบัดดี้นะ` }))}`, 6000);
     return;
+  }
+  // a Buddy Trial waiting for either of you comes first: it's how you open the next level
+  if (!words) {
+    const lv = trialFor(p);
+    if (lv !== null) {
+      const seed = Math.floor(Math.random() * 1e9);
+      app.net.send({ t: 'bud', to: p.id, data: { k: 'plan', w: ['trial', String(lv), String(seed)] } });
+      return startTrial(lv, seed, p);
+    }
   }
   app.sound.fanfare();
   const leader = !words;
@@ -453,17 +522,24 @@ function onBud(from: string, name: string, d: BudData) {
   if (p && blocked(p)) return;
   if (d.k === 'wave') {
     if (!p) return;
-    toast(`👋 <b>${esc(name)}</b> ${esc(tr({ en: 'waved to you! Meet at the Buddy Board in Spirit Tree Plaza.', th: 'โบกมือให้คุณ! มาเจอกันที่บอร์ดหาบัดดี้ ลานต้นไม้ศักดิ์สิทธิ์' }))}`, 12000, [
+    const best = !!p.buddy && matchOf(p) === 2;
+    toast(`👋 <b>${esc(name)}</b> <small>(${gateName(p)}${p.buddy ? ` · ${esc(levelName(levelOf(p.buddy.stage)))}` : ''})</small> ${esc(tr({ en: 'waved to you! Meet at the Buddy Board in Spirit Tree Plaza, stand next to each other, and both press 🙌 High five.', th: 'โบกมือให้คุณ! มาเจอกันที่บอร์ดหาบัดดี้ ลานต้นไม้ศักดิ์สิทธิ์ ยืนข้างกัน แล้วกด 🙌 ไฮไฟว์พร้อมกัน' }))}${best ? ` ⭐ ${esc(tr({ en: 'Best match!', th: 'คู่ที่ใช่ที่สุด!' }))}` : ''}`, 12000, [
       { label: `🏮 ${tr({ en: 'Go to the board', th: 'ไปที่บอร์ด' })}`, onClick: goToBoard },
     ]);
     app.sound.chime();
     return;
   }
   if (d.k === 'hi5') return void (p && onTheirHi5(p));
+  if (d.k === 'tr') return onTrialMsg(from, d);
+  if (d.k === 'bye' && inTrial()) return trialBuddyLeft(from);
   const m = mission;
   if (d.k === 'plan') {
     // the leader started the mission: join it with their words (only right after a high five)
     if (m || !p || Date.now() - Math.max(sentAt.get(from) ?? 0, gotAt.get(from) ?? 0) > 15_000) return;
+    if (d.w[0] === 'trial') {
+      if (!inTrial() && opposite(p)) startTrial(Number(d.w[1]), Number(d.w[2]), p);
+      return;
+    }
     const words = d.w.map((id) => wordById(id) ?? (teachWordById(id) as Word | null)).filter((w): w is Word => !!w);
     if (words.length) begin(p, words);
     return;
@@ -489,9 +565,13 @@ export function initBuddy(a: App, modal: Modal, t: Toast, say: SayIt) {
   toast = t;
   sayIt = say;
   bus.on('buddyBoard', () => openBoard());
+  bus.on('safeExit', () => mine && setLantern(false));
+  // a lit lantern always shows your current level (it moves on as you finish missions)
+  bus.on('chapter', () => mine && setLantern(true));
   bus.on('hi5', (id: string) => onMyHi5(id));
   bus.on('buddyList', () => refreshBoard());
   bus.on('buddyGone', (id: string) => {
+    trialBuddyLeft(id);
     const m = mission;
     if (m?.with?.id === id && m.round < ROUNDS) {
       toast(`👋 ${esc(tr({ en: `${m.with.name} left town. The buddy mission ended.`, th: `${m.with.name} ออกจากเมืองแล้ว ภารกิจบัดดี้จบลง` }))}`, 5000);

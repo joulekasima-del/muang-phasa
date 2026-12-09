@@ -8,8 +8,6 @@ export interface Item {
   th: string;
   rom: string; // Thai karaoke
   price: number;
-  /** Not for sale: a story quest reward (shown locked until you earn it). */
-  story?: boolean;
 }
 
 export const CATALOG: Item[] = [
@@ -24,7 +22,7 @@ export const CATALOG: Item[] = [
   { slot: 'acc', id: 1, en: 'sunglasses', th: 'แว่นกันแดด', rom: 'wâen gan-dàet', price: 60 },
   { slot: 'acc', id: 5, en: 'backpack', th: 'กระเป๋าเป้', rom: 'grà-bpǎo bpêe', price: 60 },
   { slot: 'acc', id: 4, en: 'jasmine garland', th: 'พวงมาลัย', rom: 'puang-maa-lai', price: 70 },
-  { slot: 'acc', id: 6, en: 'paper lantern', th: 'โคมกระดาษ', rom: 'kohm grà-dàat', price: 0, story: true },
+  { slot: 'acc', id: 6, en: 'paper lantern', th: 'โคมกระดาษ', rom: 'kohm grà-dàat', price: 80 },
   { slot: 'pet', id: 3, en: 'duck', th: 'เป็ด', rom: 'bpèt', price: 120 },
   { slot: 'pet', id: 1, en: 'cat', th: 'แมว', rom: 'maew', price: 150 },
   { slot: 'pet', id: 2, en: 'dog', th: 'หมา', rom: 'mǎa', price: 150 },

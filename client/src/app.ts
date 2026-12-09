@@ -48,6 +48,8 @@ export interface App {
   isNight: () => boolean;
   /** Mutes and blocks (by pid). */
   safety: Safety;
+  /** Players the server says to keep apart from me (someone blocked the other, maybe under a new name). */
+  hiddenIds: Set<string>;
 }
 
 // Where the world server lives. In production this is set at build time

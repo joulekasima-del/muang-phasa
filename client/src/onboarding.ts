@@ -48,7 +48,7 @@ const L = {
   rulesTitle: { en: 'How Sanuk Lands works', th: 'สนุกแลนด์เล่นยังไง' },
   rules: [
     { icon: '🚶', en: 'Walk around the town. Mobile: drag anywhere on the screen.', th: 'เดินเที่ยวในเมือง มือถือ: ลากนิ้วบนจอได้เลย' },
-    { icon: '🎙️', en: 'Turn on voice. People close to you can hear you, and you hear them.', th: 'เปิดเสียงคุย คนที่อยู่ใกล้จะได้ยินคุณ และคุณได้ยินเขา' },
+    { icon: '🎙️', en: 'Turn on voice, then high five someone: you two can talk when you stand close.', th: 'เปิดเสียงคุย แล้วไฮไฟว์กับใครสักคน พอยืนใกล้กันก็คุยกันได้' },
     { icon: '🔒', en: 'Sit at a table for a private chat. Passers-by can’t hear.', th: 'นั่งที่โต๊ะเพื่อคุยแบบส่วนตัว คนเดินผ่านไม่ได้ยิน' },
     { icon: '🔇', en: 'Mute yourself any time.', th: 'ปิดไมค์ได้ทุกเมื่อ' },
     { icon: '🐦', en: 'Tap me for your passport, your words and practice.', th: 'แตะฉันเพื่อดูพาสปอร์ต คำศัพท์ของคุณ และฝึกคำ' },
@@ -249,6 +249,43 @@ export function askVoice(native: Lang): Promise<VoiceG> {
         root.hidden = true;
         root.innerHTML = '';
         resolve(b.dataset.id as VoiceG);
+      }),
+    );
+  });
+}
+
+/** Bump when the house rules change: everyone is asked to agree again. */
+export const RULES_V = 1;
+
+const HOUSE: { icon: string; en: string; th: string }[] = [
+  { icon: '🔞', en: 'For now, meeting other players is for adults (18+). Under 18? You can play the whole story with Khun Thong, just not with other players yet.', th: 'ตอนนี้การเล่นกับผู้เล่นคนอื่นสำหรับผู้ใหญ่ (18 ปีขึ้นไป) อายุไม่ถึง 18? เล่นเนื้อเรื่องทั้งหมดกับขุนทองได้ แค่ยังเล่นกับคนอื่นไม่ได้' },
+  { icon: '🤝', en: 'Be kind. Mistakes are how everyone learns here: laugh with people, never at them.', th: 'ใจดีต่อกัน ที่นี่ทุกคนเรียนจากการพูดผิด หัวเราะไปด้วยกัน ไม่ใช่หัวเราะเยาะ' },
+  { icon: '💔', en: 'This is not a dating app. Don’t ask for or share phone numbers, LINE, social media or where you live.', th: 'ที่นี่ไม่ใช่แอปหาคู่ อย่าขอหรือให้เบอร์โทร ไลน์ โซเชียล หรือที่อยู่' },
+  { icon: '🙌', en: 'Out in town, voice only opens with someone after you both high five. Tap anyone’s name to mute, block or report them. 🛟 takes you home in one tap.', th: 'ในเมือง จะได้ยินเสียงกันก็ต่อเมื่อไฮไฟว์กันแล้วเท่านั้น แตะชื่อใครก็ได้เพื่อปิดเสียง บล็อก หรือรายงาน ปุ่ม 🛟 พาคุณกลับบ้านในแตะเดียว' },
+  { icon: '🔒', en: 'Privacy: no real name or email needed, and your progress stays on this device. Voice goes straight between players and is never recorded. To make blocks and reports work, the server keeps a scrambled code of your connection, not your address.', th: 'ความเป็นส่วนตัว: ไม่ต้องใช้ชื่อจริงหรืออีเมล ความคืบหน้าเก็บอยู่ในเครื่องนี้ เสียงคุยส่งตรงระหว่างผู้เล่นและไม่มีการบันทึก เพื่อให้การบล็อกและรายงานใช้ได้ เซิร์ฟเวอร์เก็บรหัสที่เข้ารหัสแล้วของการเชื่อมต่อ ไม่ใช่ที่อยู่ของคุณ' },
+];
+
+/** The house rules and one age question, before you meet other players. True = 18 or older and agreed. */
+export function askHouseRules(native: Lang): Promise<boolean> {
+  return new Promise((resolve) => {
+    const root = document.getElementById('onboarding')!;
+    root.hidden = false;
+    const tr = (o: Bi) => o[native];
+    root.innerHTML = `
+      <div class="ob-card">
+        <div class="ob-bird"><img src="${birdDataUrl(5)}" alt="" /><div class="ob-speech">${tr({ en: 'Before you meet other players, the house rules:', th: 'ก่อนไปเจอผู้เล่นคนอื่น มาดูกฎของบ้านกันก่อน' })}</div></div>
+        <h2>${tr({ en: 'House rules', th: 'กฎของบ้าน' })}</h2>
+        <ul class="ob-rules">${HOUSE.map((r) => `<li><span>${r.icon}</span>${tr(r)}</li>`).join('')}</ul>
+        <div class="ob-choices">
+          <button data-age="adult"><b>✅ ${tr({ en: 'I’m 18 or older, and I agree', th: 'ฉันอายุ 18 ปีขึ้นไป และยอมรับกฎ' })}</b></button>
+          <button data-age="minor">${tr({ en: 'I’m under 18', th: 'ฉันอายุไม่ถึง 18 ปี' })}</button>
+        </div>
+      </div>`;
+    root.querySelectorAll<HTMLButtonElement>('[data-age]').forEach((b) =>
+      b.addEventListener('click', () => {
+        root.hidden = true;
+        root.innerHTML = '';
+        resolve(b.dataset.age === 'adult');
       }),
     );
   });

@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { SERVER_URL, type App } from './app';
 import { WorldScene } from './scene';
 import { loadProfile, saveProfile, loadSettings, saveSettings, loadSafety } from './storage';
-import { askVoice } from './onboarding';
+import { askVoice, askHouseRules, RULES_V } from './onboarding';
 import { runArrival } from './arrival';
 import { setMyVoice } from './speech';
 import { initUI } from './ui';
@@ -56,6 +56,12 @@ async function start() {
     profile.voice = await askVoice(profile.native);
     saveProfile(profile);
   }
+  // the house rules and the age question (again whenever the rules change)
+  if (profile.rulesV !== RULES_V) {
+    profile.adult = await askHouseRules(profile.native);
+    profile.rulesV = RULES_V;
+    saveProfile(profile);
+  }
   setMyVoice(profile.voice);
   setUiLang(settings.uiLang);
 
@@ -75,6 +81,7 @@ async function start() {
     metas: new Map(),
     plays: new Map(),
     safety: loadSafety(),
+    hiddenIds: new Set(),
     player: () => undefined,
     players: () => [],
     mapInfo: () => null,
