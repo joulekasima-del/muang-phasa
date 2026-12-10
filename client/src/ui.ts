@@ -18,7 +18,10 @@ import { setReader, thaiHtml, enKaraHtml } from './thai';
 import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
-import { openTravelMap } from './travelmap';
+import { openJourney } from './journey';
+import { STORY_ONLY } from './map';
+import { isHuntSpot, huntTold, huntFound, showClue, digStop, initHunt, huntTogetherSpot, digTogether } from './hunt';
+import { huntStop } from './huntdata';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, doneMissions, hasMap, missionDone, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './people';
 import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
@@ -408,6 +411,8 @@ function openNpc(id: NpcId) {
   };
   const hi = HI[id];
   if (hi) return void toast(esc(tl(hi)), 4000);
+  // story only: the shop, word games and the Muay Thai game are put away; people just say hello
+  if (STORY_ONLY) return void toast(`👋 ${esc(tl({ en: `${NPC_NAMES[id].en} waves hello.`, th: `${NPC_NAMES[id].th}โบกมือทักทาย` }))}`, 3000);
   if (id === 'fah') {
     progress('shop'); // first, so the coins shown include the quest reward
     const { body } = openModal('');
@@ -1139,9 +1144,10 @@ function gateScene(id: string, pic?: Pic): SceneLine[] {
   });
 }
 const thongLine = (b: { en: string; th: string }): SceneLine => ({ who: nameTag('thong'), html: `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(tl(b))}</span>` });
-const reactLine = (r: { who: string; say: string }): SceneLine => {
+const reactLine = (r: { who: string; say: string; mean?: string }): SceneLine => {
   const th = gateLang() === 'th' ? ' lang="th"' : '';
-  return r.who === 'stage' ? { who: '', html: `<i class="gt-stage"${th}>(${esc(fill(r.say, gateLang()))})</i>` } : { who: nameTag(r.who), face: r.who in LOOKS ? r.who : undefined, html: `<span${th}>${esc(fill(r.say, gateLang()))}</span>` };
+  const mean = r.mean ? `<small class="gt-mean" lang="th">= ${esc(r.mean)}</small>` : '';
+  return r.who === 'stage' ? { who: '', html: `<i class="gt-stage"${th}>(${esc(fill(r.say, gateLang()))})</i>` } : { who: nameTag(r.who), face: r.who in LOOKS ? r.who : undefined, html: `<span${r.mean ? ' lang="en"' : th}>${esc(fill(r.say, gateLang()))}</span>${mean}` };
 };
 
 /** The phrases you say in a mission (for wrong choices and the word card). */
@@ -1229,7 +1235,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
   let mistakes = 0;
   let queue = before;
   for (;;) {
-    const opts = shuffle([{ right: true, learn: l.learn!, rom: l.rom, fx: undefined as string | undefined, react: [] as { who: string; say: string }[] }, ...wrongs.map((w) => ({ right: false, ...w }))]);
+    const opts = shuffle([{ right: true, learn: l.learn!, rom: l.rom, fx: undefined as string | undefined, react: [] as { who: string; say: string; mean?: string }[] }, ...wrongs.map((w) => ({ right: false, ...w }))]);
     const prompt: SceneLine = {
       who: nameTag('you'),
       html: `${l.stage ? `<i class="gt-stage"${th}>(${esc(fill(l.stage, lang))})</i><br/>` : ''}<span${th}>🗣️ ${ask}: <b>${esc(fill(l.mean ?? '', lang))}</b></span>`,
@@ -1308,13 +1314,37 @@ async function playChapterStep() {
     chapterBusy = false;
     return openTrialGate(now.chapter);
   }
-  await playMission(now.chapter, now.index);
-  app.modalOpen = false;
+  const spot = isHuntSpot(now.step.at) ? huntStop(now.step.at) : null;
+  if (spot) {
+    // a treasure-hunt stop: with a buddy, you dig together; alone, the torn map first (if you
+    // haven't seen it), then dig. Found already (with a buddy, on their stop): straight on.
+    let got = huntFound(spot.id);
+    if (!got && huntTogetherSpot() === spot.id) got = await digTogether();
+    else if (!got) {
+      if (!huntTold(spot.id)) await showClue(spot);
+      got = await digStop(spot);
+    }
+    app.modalOpen = false;
+    if (!got) {
+      chapterBusy = false;
+      return void refreshStats();
+    }
+  } else {
+    await playMission(now.chapter, now.index);
+    app.modalOpen = false;
+  }
   if (!now.last) {
     chapterAdvance();
-    chapterBusy = false;
     const next = chapterNow();
-    if (next) toast(`📖 <b>${esc(tl({ en: 'Next', th: 'ต่อไป' }))}</b> ${esc(tl(next.step.go))}`, 7000);
+    // the mission's story is done: the torn map shows where the golden scale is
+    const clue = next && isHuntSpot(next.step.at) ? huntStop(next.step.at) : null;
+    if (clue) {
+      app.modalOpen = true;
+      await showClue(clue);
+      app.modalOpen = false;
+    }
+    chapterBusy = false;
+    if (next) toast(`${clue ? '✕' : '📖'} <b>${esc(tl({ en: 'Next', th: 'ต่อไป' }))}</b> ${esc(tl(next.step.go))}`, 7000);
     return void refreshStats();
   }
   openMissionWords(now.chapter);
@@ -1442,14 +1472,14 @@ function openMissionWords(m: Mission) {
     earn('story', 1, { coins: m.coins, xp: m.coins ? 40 : 10 });
     chapterBusy = false;
     app.sound.fanfare();
-    if (first) toast(`📜 <b>${esc(tl({ en: 'You got the Merge Map!', th: 'คุณได้รับแผนที่สองฝั่ง!' }))}</b> ${esc(tl({ en: 'Open it with the 📜 button.', th: 'เปิดดูได้ที่ปุ่ม 📜' }))}`, 7000);
+    if (first) toast(`🗺️ <b>${esc(tl({ en: 'Your Journey map is ready!', th: 'แผนที่เส้นทางของคุณพร้อมแล้ว!' }))}</b> ${esc(tl({ en: 'Tap 🗺️ to see every mission. Tap ☁️ for your room.', th: 'แตะ 🗺️ ดูทุกภารกิจ แตะ ☁️ ไปห้องของคุณ' }))}`, 8000);
     else toast(`✅ <b>${esc(tl(m.title))}</b>${m.coins ? ` · 🪙 ${m.coins}` : ''}`, 6000);
     refreshStats();
     return newly;
   };
   // after the card: places that joined back together are inked onto the map, then what's next
   const after = (newly: ZoneId[]) => {
-    if (newly.length) openTravelMap(app, openModal, newly);
+    if (newly.length) openJourneyMap(newly);
     setTimeout(announceChapter, newly.length ? 9000 : 3000);
   };
   // progress is saved now, so closing the game on this card loses nothing
@@ -1563,16 +1593,14 @@ function welcomeBack() {
     const [pick] = await storyScene(app.sound, lines);
     app.modalOpen = false;
     chapterBusy = false;
-    if (dest && pick === 0) {
-      dest.go();
-      app.sound.door();
-    }
+    if (dest && pick === 0) goNext();
   };
   setTimeout(tick, 3000);
 }
 
 /** The Story Portal in your room: replay a finished mission, or step through to the next one. */
 function openPortal() {
+  if (STORY_ONLY) return void openJourneyMap();
   const done = chaptersDone();
   const now = chapterNow();
   const dest = storyDestination();
@@ -1596,7 +1624,7 @@ function openPortal() {
     if (!b) return;
     if (b.dataset.map !== undefined) {
       close();
-      return void openTravelMap(app, openModal);
+      return void openJourneyMap();
     }
     if (b.dataset.go !== undefined && dest) {
       close();
@@ -1610,7 +1638,7 @@ function openPortal() {
       chapterBusy = true;
       app.modalOpen = true;
       app.joy.x = app.joy.y = 0;
-      for (let s = 0; s < m.steps.length; s++) await playMission(m, s, true);
+      for (let s = 0; s < m.steps.length; s++) if (!isHuntSpot(m.steps[s].at)) await playMission(m, s, true);
       app.modalOpen = false;
       chapterBusy = false;
       openPortal();
@@ -1805,19 +1833,50 @@ function refreshStats() {
   $('#stCoins').textContent = String(st.coins);
   $('#stLevel').textContent = `Lv ${st.level}`;
   ($('#stXp') as HTMLElement).style.width = `${Math.round((100 * st.into) / st.need)}%`;
-  // The next unfinished quest, as a small reminder under the bar
-  const q = questState();
-  const quests = openQuests();
-  const next = quests.find((x) => (q.prog[x.id] ?? 0) < x.need);
-  const track = $('#questTrack');
-  const story = chapterHint();
-  const done = quests.filter((x) => (q.prog[x.id] ?? 0) >= x.need).length;
-  track.hidden = !next && !story;
-  // Small by default ("🎯 3/13 · 📜"); tap to see what to do next
-  track.classList.toggle('open', questOpen);
-  track.innerHTML = questOpen
-    ? [story ? `<div>📜 ${esc(bi(story))}</div>` : '', next ? `<div>🎯 ${esc(bi(next))} <em>${q.prog[next.id] ?? 0}/${next.need}</em></div>` : '', `<small>${t('allQuests')} ›</small>`].join('')
-    : `🎯 ${done}/${quests.length}${story ? ' · 📜' : ''} <span class="qc-more">▾</span>`;
+  refreshNext();
+}
+
+/** The Next chip under the stats: the next mission, where it is, and Go (one tap takes you there). */
+function refreshNext() {
+  const chip = $('#nextChip');
+  const now = chapterNow();
+  chip.hidden = !now || chapterBusy;
+  if (!now) return;
+  const here = now.step.at === 'thong';
+  chip.innerHTML = `<span class="nx-txt"><b>${esc(tl(now.chapter.title))}</b><small>${esc(tl(now.step.go))}</small></span><span class="nx-go">${here ? '▶' : '🌀'} ${esc(tl(here ? { en: 'Start', th: 'เริ่ม' } : { en: 'Go', th: 'ไป' }))}</span>`;
+}
+
+/** Takes you to the next mission and starts it. */
+function goNext() {
+  const now = chapterNow();
+  if (!now || chapterBusy || app.modalOpen) return;
+  const start = () => setTimeout(() => chapterAt() === now.step.at && void playChapterStep(), 700);
+  if (now.step.at === 'thong') return void playChapterStep();
+  if (now.step.at === 'inn.mirror') {
+    if (app.mapInfo()?.me.room !== 'inn') bus.emit('cloudRoom');
+    return start();
+  }
+  const dest = storyDestination();
+  if (!dest) return;
+  dest.go();
+  app.sound.door();
+  start();
+}
+
+/** Plays a finished mission again (from the Journey). */
+async function replayMission(m: Mission) {
+  if (chapterBusy) return;
+  chapterBusy = true;
+  app.modalOpen = true;
+  app.joy.x = app.joy.y = 0;
+  for (let s = 0; s < m.steps.length; s++) if (!isHuntSpot(m.steps[s].at)) await playMission(m, s, true);
+  app.modalOpen = false;
+  chapterBusy = false;
+  refreshStats();
+}
+
+function openJourneyMap(reveal: ZoneId[] = []) {
+  return openJourney(app, openModal, { go: goNext, replay: (m) => void replayMission(m) }, reveal);
 }
 
 /** "+5 🪙" floating up from the stats bar. */
@@ -1879,13 +1938,15 @@ export function initUI(a: App) {
           <span class="st-coins" title="Coins">🪙<b id="stCoins">0</b></span>
           <span class="st-level"><b id="stLevel">Lv 1</b><i class="xpbar"><i id="stXp"></i></i></span>
         </button>
-        <button id="questTrack" hidden></button>
+        <button id="nextChip" hidden></button>
       </div>
       <div class="grow"></div>
-      <button class="round" id="btnStory" title="The Traveller's Map" hidden>📜</button>
-      <button class="round" id="btnMap" title="Map (Tab)">🗺️</button>
-      <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
-      <button class="round" id="btnSettings" title="Settings">⚙️</button>
+      <div class="top-btns">
+        <button class="round" id="btnRoom" title="Cloud Room (R)">☁️</button>
+        <button class="round" id="btnMap" title="Journey (Tab)">🗺️</button>
+        <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
+        <button class="round" id="btnSettings" title="Settings">⚙️</button>
+      </div>
     </div>
     <div id="tablePanel" class="panel" hidden></div>
     <div id="celebrate" hidden></div>
@@ -1909,9 +1970,16 @@ export function initUI(a: App) {
       return;
     }
     if (app.modalOpen) return;
-    closeMap = openWorldMap(app, openModal) ?? null;
+    closeMap = (STORY_ONLY ? openJourneyMap() : openWorldMap(app, openModal)) ?? null;
   };
   $('#btnMap').addEventListener('click', toggleMap);
+  const cloud = () => {
+    if (app.modalOpen || chapterBusy || !app.mapInfo()) return;
+    bus.emit('cloudRoom');
+  };
+  $('#btnRoom').addEventListener('click', cloud);
+  bus.on('toggleRoom', cloud);
+  $('#nextChip').addEventListener('click', goNext);
   bus.on('toggleMap', toggleMap);
   $('#btnSettings').addEventListener('click', openSettings);
   document.body.appendChild($('#celebrate')); // above every window, including the guide
@@ -1923,21 +1991,15 @@ export function initUI(a: App) {
   $('#statsBar').addEventListener('click', () => openPassport());
   bus.on('questProgress', () => refreshStats());
   bus.on('story', () => refreshStats());
-  const storyBtn = $('#btnStory');
-  storyBtn.hidden = !hasMap();
-  storyBtn.addEventListener('click', () => openTravelMap(app, openModal));
-  bus.on('chapter', () => {
-    storyBtn.hidden = !hasMap();
-    refreshStats();
-  });
+  bus.on('chapter', () => refreshStats());
   startChapterWhenFree();
   welcomeBack();
   bus.on('districtOpen', () => refreshStats());
   bus.on('visitor', (e: { g: VoiceG }) => {
-    if (!app.modalOpen) openVisitor(e.g);
+    if (!app.modalOpen && !STORY_ONLY) openVisitor(e.g);
   });
   bus.on('visitorAppeared', (z: ZoneId | null) => {
-    if (z) toast(`👀 ${t('visitorSeen').replace('{place}', esc(bi(ZONE_NAMES[z])))}`, 7000);
+    if (z && !STORY_ONLY) toast(`👀 ${t('visitorSeen').replace('{place}', esc(bi(ZONE_NAMES[z])))}`, 7000);
   });
   app.net.on('thanks', (m) => {
     toast(`🙏 <b>${t('thanksGot').replace('{name}', esc(m.name))}</b> +10 🪙`, 6000);
@@ -1945,14 +2007,6 @@ export function initUI(a: App) {
     app.sound.chime();
   });
   setInterval(thanksTick, 1000);
-  $('#questTrack').addEventListener('click', (e) => {
-    // first tap opens the chip, a tap on "all quests" (or a second tap) opens the Progress page
-    if (questOpen && (e.target as HTMLElement).closest('small')) return openPassport();
-    questOpen = !questOpen;
-    clearTimeout(questTimer);
-    if (questOpen) questTimer = window.setTimeout(() => ((questOpen = false), refreshStats()), 8000);
-    refreshStats();
-  });
   refreshStats();
   bus.on('spent', () => refreshStats());
   bus.on('reward', (e: RewardEvent) => {
@@ -2086,10 +2140,13 @@ export function initUI(a: App) {
   initArcade(app, openModal);
   initBuddy(app, openModal, (h, ms, b) => toast(h, ms, b), sayIt);
   initTrial(app, openModal, (h, ms, b) => toast(h, ms, b));
+  initHunt({ openModal, tl, say: (p) => sayPhrase(p, 'thong'), chime: () => app.sound.chime(), fanfare: () => app.sound.fanfare(), earn: () => earn('story', 1, { coins: 10, xp: 10 }) });
   bus.on('trialPassed', (lv: number) => void onTrialPassed(lv));
   bus.on('thing', (t: Thing) =>
     chapterAt() === t.id
       ? void playChapterStep()
+      : huntTogetherSpot() === t.id
+        ? void digTogether().then(() => refreshStats()) // helping your buddy with their stop
       : t.act === 'story'
         ? toast(`📖 ${esc(tl({ en: 'Nothing happening here right now.', th: 'ตอนนี้ยังไม่มีอะไรที่นี่' }))}`, 3000)
         : t.act === 'classes'
@@ -2231,6 +2288,7 @@ export function initUI(a: App) {
     if (!z) return;
     if (z === 'tea') progress('visit_tea');
     if (z === 'karaoke' || z === 'lounge' || z === 'arcade' || z === 'cinema') progress('room');
+    if (STORY_ONLY) return; // no word tour: no "words found" messages
     const d = districtOf(z);
     if (!d || !WORDS[d] || !isOpen(d)) return;
     // The first time in a district: Khun Thong introduces it (one short line)
@@ -2257,7 +2315,7 @@ export function initUI(a: App) {
   // Welcome back message (with the word of the day). The plaza greeting waits,
   // so it doesn't cover this one when you first arrive.
   zoneGreeted.set('plaza', Date.now());
-  setTimeout(() => {
+  if (!STORY_ONLY) setTimeout(() => {
     const learnTh = app.learning === 'th';
     toast(
       touring()

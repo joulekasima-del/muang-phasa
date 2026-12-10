@@ -554,15 +554,15 @@ export class World implements DurableObject {
       case 'bud': {
         // a buddy message (wave, high five, mission step) relayed to one player
         const d = m.data as BudData;
-        if (!d || !['wave', 'hi5', 'plan', 'play', 'got', 'bye', 'tr'].includes(d.k)) return;
+        if (!d || !['wave', 'hi5', 'plan', 'play', 'got', 'bye', 'tr', 'hu'].includes(d.k)) return;
         // waves and high fives are rate limited each on their own; mission steps get a looser limit
         const now = Date.now();
         const key = `bud:${d.k === 'wave' || d.k === 'hi5' ? d.k : 'step'}:${a.id}`;
         if (now - (this.lastEmote.get(key) ?? 0) < (d.k === 'wave' ? 2000 : d.k === 'hi5' ? 400 : 100)) return;
         this.lastEmote.set(key, now);
         const data: BudData =
-          d.k === 'tr'
-            ? { k: 'tr', a: int(d.a, 0, 20), i: int(d.i, 0, 60), j: int(d.j, 0, 60) }
+          d.k === 'tr' || d.k === 'hu'
+            ? { k: d.k, a: int(d.a, 0, 20), i: int(d.i, 0, 60), j: int(d.j, 0, 60) }
             : d.k === 'play' || d.k === 'got'
             ? { k: d.k, i: int(d.i, 0, 20) }
             : d.k === 'plan'

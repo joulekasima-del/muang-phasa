@@ -4124,6 +4124,7 @@ body.camera-flash::after {
 .gt-phrase .gt-learn { font-size: 1.12em; }
 .gt-phrase small { opacity: .8; text-transform: none; letter-spacing: 0; font-size: .85em; }
 .gt-stage { opacity: .72; }
+.gt-mean { display: block; margin-top: .25rem; font-size: .85em; opacity: .8; }
 .gt-title { color: #ffe08a; }
 .gt-words .story-word { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-block: .4rem; }
 .gt-words .gt-phrase { color: inherit; background: rgba(232, 184, 74, .14); }
@@ -4329,6 +4330,335 @@ body.camera-flash::after {
 .arr-box .arr-choices .arr-opt-say:active {
   transform: scale(0.94);
 }
+
+/* ---------- The Next chip (under the stats) and the Journey map (journey.ts) ---------- */
+#nextChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 270px;
+  background: var(--brown);
+  color: #fff3d6;
+  border: 0;
+  border-radius: 12px;
+  padding: 4px 6px 4px 10px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+#nextChip[hidden] {
+  display: none;
+}
+#nextChip .nx-txt {
+  flex: 1;
+  min-width: 0;
+}
+#nextChip .nx-txt b {
+  display: block;
+  font-size: 12px;
+}
+#nextChip .nx-txt small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.85;
+}
+#nextChip .nx-go {
+  flex: none;
+  background: #f2c14e;
+  color: #3a2618;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+#nextChip:hover .nx-go {
+  background: #ffd567;
+}
+#ui .top .top-btns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+@media (max-width: 520px) {
+  /* phones: the four buttons in a 2 × 2 square, so the HUD card keeps its room */
+  #ui .top {
+    align-items: flex-start;
+  }
+  #ui .top .top-btns {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    gap: 6px;
+  }
+  /* phones: the mission's name and Go; where it is shows in the 🗺️ Journey */
+  #nextChip .nx-txt small {
+    display: none;
+  }
+  #nextChip {
+    padding: 3px 4px 3px 8px;
+  }
+}
+.jn {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.jn h3 {
+  text-align: center;
+}
+.jn h3 .sub {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.jn-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  margin: 6px auto 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff3d6;
+  border: 2px solid #f2c14e;
+}
+.jn-next > div {
+  flex: 1;
+  min-width: 0;
+}
+.jn-next small,
+.jn-next b,
+.jn-next span {
+  display: block;
+}
+.jn-next small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.jn-next b {
+  font-size: 16px;
+}
+.jn-next span {
+  font-size: 14px;
+}
+.jn-next.done {
+  display: block;
+  text-align: center;
+  border-color: #6aa84f;
+}
+.jn-frame {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  border: 4px solid #6e4a24;
+  outline: 2px solid #2b1d14;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ecdcb4;
+}
+.jn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.jn-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #4a2a12;
+  background: rgba(243, 226, 188, 0.85);
+  border: 1px solid rgba(110, 74, 36, 0.6);
+  border-radius: 8px;
+  padding: 1px 7px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.jn-label b {
+  display: block;
+  font-size: 12px;
+}
+.jn-label small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.jn-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 1px 6px;
+  border-radius: 8px 8px 8px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #c9b48a;
+  color: #4a3a28;
+  border: 1px solid #6e4a24;
+  pointer-events: none;
+}
+.jn-pin.done {
+  background: #8cc276;
+  color: #1f3a14;
+}
+.jn-pin.some {
+  background: #d8e6b8;
+}
+.jn-pin.now {
+  background: #f2c14e;
+  color: #3a2618;
+  z-index: 2;
+  animation: jn-bob 1.2s ease-in-out infinite;
+}
+@keyframes jn-bob {
+  50% {
+    transform: translate(-50%, -115%);
+  }
+}
+.jn-me {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+.jn-badges {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.jn-badge {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #f3e2bc;
+  border: 1px solid rgba(110, 74, 36, 0.4);
+  font-size: 13px;
+}
+.jn-badge.now {
+  border: 2px solid #f2c14e;
+}
+.jn-badge i {
+  font-style: normal;
+  font-weight: 700;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #c9b48a;
+}
+.jn-badge i.done {
+  background: #8cc276;
+}
+.jn-badge i.now {
+  background: #f2c14e;
+}
+.jn-note {
+  margin: 8px auto;
+  max-width: 540px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.jn section {
+  max-width: 560px;
+  margin: 10px auto 0;
+}
+.jn h4 {
+  margin: 0 0 4px;
+  display: flex;
+  justify-content: space-between;
+}
+.jn h4 small {
+  opacity: 0.6;
+}
+.jn-trail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.jn-trail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(110, 74, 36, 0.08);
+}
+.jn-trail li > div {
+  flex: 1;
+  min-width: 0;
+}
+.jn-trail li small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.jn-trail li.done {
+  background: rgba(106, 168, 79, 0.16);
+}
+.jn-trail li.now {
+  background: #fff3d6;
+  border: 2px solid #f2c14e;
+}
+.jn-trail li.locked {
+  opacity: 0.55;
+}
+.jn-ic {
+  width: 22px;
+  text-align: center;
+}
+
+
+/* ---------- Treasure hunts (hunt.ts): the torn map, telling your half, digging ---------- */
+.hunt-head { font-weight: 700; color: #7a4a10; margin-bottom: .4rem; }
+.hunt-head small { opacity: .7; margin-left: .3rem; }
+.hunt-intro { margin: 0 0 .6rem; }
+.hunt-map { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: .4rem 0 .7rem; }
+.hunt-half { position: relative; padding: .6rem .75rem; background: #f3e2bb; color: #3a2618; border: 2px solid #8a5a34; min-height: 5.5rem; }
+.hunt-half p { margin: .2rem 0 0; }
+.hunt-half small { display: block; font-size: .78em; opacity: .75; }
+/* the torn edge between the two halves */
+.hunt-half.mine { border-right: none; border-radius: 8px 0 0 8px; clip-path: polygon(0 0, 100% 0, 96% 12%, 100% 26%, 95% 40%, 100% 55%, 96% 70%, 100% 85%, 97% 100%, 0 100%); }
+.hunt-half.theirs { border-left: none; border-radius: 0 8px 8px 0; clip-path: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 4% 85%, 0 70%, 5% 55%, 0 40%, 4% 26%, 0 12%); }
+.hunt-half.locked { background: #d9c79c; display: flex; flex-direction: column; justify-content: center; }
+.hunt-half.locked p { font-size: 1.6em; text-align: center; opacity: .5; }
+.hunt-trans { font-size: .88em; opacity: .85; margin-top: .3rem !important; }
+.hunt-tell > p { margin: .3rem 0; }
+.hunt-opts { display: flex; flex-direction: column; gap: .4rem; }
+.hunt-opt { display: flex; align-items: center; gap: .4rem; }
+.hunt-opt > button:first-child { flex: 1; text-align: left; }
+.hunt-opt.wrong > button:first-child { opacity: .45; text-decoration: line-through; }
+.hunt-opt.right > button:first-child { border-color: #6aa84f; background: rgba(106, 168, 79, .25); opacity: 1; }
+.hunt-ph { display: inline-flex; flex-direction: column; gap: .1rem; }
+.hunt-ph .kara { color: #9a6a00; }
+.hunt-ph small { opacity: .8; font-size: .85em; }
+.hunt-kth { color: #9a6a00; font-size: .95em; }
+.hunt-react { margin: .5rem 0 0; padding: .4rem .6rem; border-radius: 8px; background: #fbf0d4; border-left: 3px solid #e8b84a; }
+.hunt-x { margin: .6rem 0 0; font-weight: 700; color: #a3461a; }
+.hunt-digbtn { flex: 1; text-align: left; }
+.hunt-digbtn .kara, .hunt-digbtn .hunt-kth { color: #fff3b0; }
+.hunt-digbtn.digging { animation: hunt-dig .18s ease-in-out 4; }
+@keyframes hunt-dig { 50% { transform: translateY(3px) rotate(-2deg); } }
+.hunt-find { text-align: center; margin-top: .7rem; }
+.hunt-scale { font-size: 2.2rem; animation: hunt-pop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.hunt-scale span { display: inline-block; margin: 0 .3rem; filter: drop-shadow(0 0 6px #f6dd7a); }
+@keyframes hunt-pop { from { transform: scale(.2); opacity: 0; } }
+.hunt-opt.asked > button:first-child { border-color: #e8b84a; background: rgba(232, 184, 74, .2); }
+.hunt-ok { margin: .4rem 0; color: #3f7a2a; font-weight: 600; }
+.hunt-wait { margin: .5rem 0 0; opacity: .8; font-style: italic; }
+.hunt-judge { margin-top: .6rem; padding: .5rem .7rem; border-radius: 8px; background: #eef5e4; border: 2px dashed #8fbf6a; }
+.hunt-judge p { margin: .2rem 0; }
+/* on the Journey map */
+.jn-x { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 15px; color: #a3261a; text-shadow: 0 0 2px #fff3d6, 0 0 3px #fff3d6; pointer-events: none; }
+.jn-x.now { animation: jn-xbob 1.2s ease-in-out infinite; color: #d13a1c; font-size: 18px; }
+.jn-x.found { font-size: 14px; filter: drop-shadow(0 0 3px #f6dd7a); }
+@keyframes jn-xbob { 50% { transform: translate(-50%, -75%); } }
+.jn-hunt { margin: .1rem 0 .4rem; font-size: .9em; color: #8a5a00; }
 
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra

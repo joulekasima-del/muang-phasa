@@ -15,7 +15,8 @@
 
 import { bus, type App } from './app';
 import type { Buddy, BudData, PlayerInfo } from '../../shared/protocol';
-import { chaptersDone } from './chapters';
+import { chaptersDone, chapterAt } from './chapters';
+import { huntStopFor, startHuntTogether, onHuntMsg, huntBuddyLeft, inHuntTogether, initHuntNet, setSpeakMine } from './hunt';
 import { DISTRICTS, WORDS, wordById, collectWord, type Word } from './words';
 import { earn } from './rewards';
 import { speak } from './speech';
@@ -326,7 +327,7 @@ function matched(p: PlayerInfo) {
     saveSafety(app.safety);
     if (app.voice.enabled) toast(`🎙️ ${esc(tr({ en: `You and ${p.name} can hear each other now.`, th: `ตอนนี้คุณกับ ${p.name} ได้ยินเสียงกันแล้ว` }))}`, 4000);
   }
-  if (mission || inTrial()) return;
+  if (mission || inTrial() || inHuntTogether()) return;
   if (!opposite(p) || leads(p.id)) return void begin(p);
   toast(`🙌 ${esc(tr({ en: 'High five! Starting the buddy mission…', th: 'ไฮไฟว์! กำลังเริ่มภารกิจบัดดี้…' }))}`, 3000);
 }
@@ -345,6 +346,9 @@ function begin(p: PlayerInfo, words?: Word[]) {
       app.net.send({ t: 'bud', to: p.id, data: { k: 'plan', w: ['trial', String(lv), String(seed)] } });
       return startTrial(lv, seed, p);
     }
+    // a Level 0 treasure-hunt stop for either of you: each holds half of the torn map
+    const stop = huntStopFor(chapterAt(), p.buddy?.stage);
+    if (stop !== null) return void startHuntTogether(stop, { id: p.id, name: p.name }, true);
   }
   app.sound.fanfare();
   const leader = !words;
@@ -531,6 +535,11 @@ function onBud(from: string, name: string, d: BudData) {
   }
   if (d.k === 'hi5') return void (p && onTheirHi5(p));
   if (d.k === 'tr') return onTrialMsg(from, d);
+  if (d.k === 'hu') {
+    // a new hunt starts only right after a high five; later steps only with your hunt buddy
+    if (d.a === 0 && (!p || !opposite(p) || mission || inTrial() || Date.now() - Math.max(sentAt.get(from) ?? 0, gotAt.get(from) ?? 0) > 15_000)) return;
+    return onHuntMsg(from, name, d);
+  }
   if (d.k === 'bye' && inTrial()) return trialBuddyLeft(from);
   const m = mission;
   if (d.k === 'plan') {
@@ -572,6 +581,7 @@ export function initBuddy(a: App, modal: Modal, t: Toast, say: SayIt) {
   bus.on('buddyList', () => refreshBoard());
   bus.on('buddyGone', (id: string) => {
     trialBuddyLeft(id);
+    huntBuddyLeft(id);
     const m = mission;
     if (m?.with?.id === id && m.round < ROUNDS) {
       toast(`👋 ${esc(tr({ en: `${m.with.name} left town. The buddy mission ended.`, th: `${m.with.name} ออกจากเมืองแล้ว ภารกิจบัดดี้จบลง` }))}`, 5000);
@@ -580,4 +590,12 @@ export function initBuddy(a: App, modal: Modal, t: Toast, say: SayIt) {
     }
   });
   app.net.on('bud', (m) => onBud(m.from, m.name, m.data));
+  initHuntNet({
+    send: (to, a, i, j = 0) => app.net.send({ t: 'bud', to, data: { k: 'hu', a, i, j } }),
+    player: (id) => app.player(id),
+    teachStar: () => addTeachStar(),
+    toast: (h, ms) => toast(h, ms),
+    found: (id) => bus.emit('huntFound', id),
+  });
+  setSpeakMine((text) => speak(text, app.profile.native));
 }

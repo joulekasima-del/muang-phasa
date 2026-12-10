@@ -178,7 +178,8 @@ export type BudData =
   | { k: 'play'; i: number } // play word i aloud on the learner's side
   | { k: 'got'; i: number } // the learner got word i (next round)
   | { k: 'bye' } // left the mission
-  | { k: 'tr'; a: number; i: number; j: number }; // a Buddy Trial step (trial.ts): action, item, choice
+  | { k: 'tr'; a: number; i: number; j: number } // a Buddy Trial step (trial.ts): action, item, choice
+  | { k: 'hu'; a: number; i: number; j: number }; // a treasure-hunt step for two (hunt.ts): action, stop, choice
 
 export type ServerMsg =
   | { t: 'welcome'; id: string; pid?: string; players: PlayerInfo[]; chess: Record<string, ChessState>; metas?: Record<string, TableMeta>; plays?: Record<string, PlayState>; kara?: KaraState; cine?: CineState; now?: number }

@@ -1,14 +1,16 @@
 // The town scene: map, players, movement, seats, and who-can-hear-whom.
 
 import Phaser from 'phaser';
+import { cloud } from './pixelkit';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
 import { chapterAt, myTrack } from './chapters';
+import { huntTogetherSpot } from './hunt';
 import * as review from './review';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { isRegion, roomShown, EAST_GATE, type Thing } from './map';
+import { isRegion, roomShown, EAST_GATE, STORY_ONLY, type Thing } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
 import { setCine } from './cinema';
@@ -41,6 +43,48 @@ type Target =
   | { kind: 'thing'; thing: Thing; x: number; y: number }
   | { kind: 'player'; id: string; x: number; y: number };
 
+/** A dig spot: a scuffed ✕ of turned earth with a gold glint. */
+function ensureDigMark(scene: Phaser.Scene) {
+  if (!scene.textures.exists('digmark')) {
+    const cv = document.createElement('canvas');
+    cv.width = 16;
+    cv.height = 12;
+    const c = cv.getContext('2d')!;
+    const px = (x: number, y: number, col: string) => ((c.fillStyle = col), c.fillRect(x, y, 1, 1));
+    for (let i = 0; i < 10; i++) {
+      for (const [x, y] of [[3 + i, 1 + i], [12 - i, 1 + i]]) {
+        px(x, y, '#4a2a17');
+        px(x + 1, y, '#6e4024');
+        px(x, y + 1, '#2b1d14');
+      }
+    }
+    px(8, 5, '#f6dd7a');
+    px(7, 5, '#dcae3a');
+    px(8, 4, '#fff6c0');
+    scene.textures.addCanvas('digmark', cv);
+  }
+  return 'digmark';
+}
+
+/** The soft oval shadow drawn under people's feet. */
+function ensureShadow(scene: Phaser.Scene) {
+  if (!scene.textures.exists('footshadow')) {
+    const cv = document.createElement('canvas');
+    cv.width = 14;
+    cv.height = 5;
+    const c = cv.getContext('2d')!;
+    c.fillStyle = 'rgba(40,25,10,0.28)';
+    for (let y = 0; y < 5; y++)
+      for (let x = 0; x < 14; x++) {
+        const nx = (x + 0.5 - 7) / 7;
+        const ny = (y + 0.5 - 2.5) / 2.5;
+        if (nx * nx + ny * ny <= 1) c.fillRect(x, y, 1, 1);
+      }
+    scene.textures.addCanvas('footshadow', cv);
+  }
+  return 'footshadow';
+}
+
 class Avatar {
   /** Name tag: name · native language · level. */
   static tag(i: PlayerInfo) {
@@ -69,6 +113,8 @@ class Avatar {
   /** The vehicle you ride on the roads outside town (beach, mountain). */
   private rideImg: Phaser.GameObjects.Image | null = null;
   private rideFlip = false;
+  /** A soft shadow on the ground under the feet. */
+  private shadow: Phaser.GameObjects.Image;
   /** Riding right now? (has a vehicle and is somewhere you drive) */
   riding() {
     const r = this.info.look.ride ?? 0;
@@ -82,6 +128,7 @@ class Avatar {
     isMe: boolean,
   ) {
     this.key = ensureChar(scene, info.look);
+    this.shadow = scene.add.image(info.x, info.y, ensureShadow(scene)).setDepth(-3);
     this.sprite = scene.add.sprite(info.x, info.y, this.key, `${info.dir}_0`).setOrigin(0.5, 22 / 24);
     this.label = scene.add
       .text(info.x, info.y, Avatar.tag(info), {
@@ -194,6 +241,7 @@ class Avatar {
     const bounce = this.speaking > 0 ? Math.round(Math.sin(time / 90)) * 0.5 : 0;
     s.setPosition(Math.round(i.x), Math.round(i.y + bounce - (ride ? (ride >= 3 ? 6 : 4) : 0)));
     s.setDepth(i.y + (i.table ? 4 : 0));
+    this.shadow.setPosition(Math.round(i.x), Math.round(i.y + 1)).setVisible(!this.hidden && !ride && !i.table);
     const top = i.y - 20 + (i.table ? 2 : 0);
     s.setVisible(!this.hidden);
     this.icon.setVisible(!this.hidden);
@@ -241,6 +289,7 @@ class Avatar {
   }
 
   destroy() {
+    this.shadow.destroy();
     this.pet?.destroy();
     this.rideImg?.destroy();
     this.bubble?.destroy();
@@ -262,8 +311,10 @@ export class WorldScene extends Phaser.Scene {
   private readonly isNight = false; // day only for now
   /** ❗ over the things a story step happens at (an id with a dot, e.g. the mirror). */
   private storyMarks = new Map<string, Phaser.GameObjects.Text>();
+  private digMarks = new Map<string, Phaser.GameObjects.Image>();
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
+  private cloudBack: { x: number; y: number } | null = null; // where ☁️ took you from
   private storyTimer = 0;
   private lastTargetKey = '';
   private lastSent = 0;
@@ -353,17 +404,25 @@ export class WorldScene extends Phaser.Scene {
     // Shopkeepers
     for (const n of w.npcs) {
       const key = ensureChar(this, n.look);
+      this.add.image(n.x, n.y + 1, ensureShadow(this)).setDepth(-3);
       const sprite = this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
       const bubble = this.add.text(n.x, n.y - 22, '💬', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
       this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.npcSprites.push({ npc: n, sprite, bubble });
     }
     for (const th of this.world.things.filter((x) => x.act === 'story' || x.id === 'inn.mirror')) {
-      const m = this.add.text(th.x, th.y - 26, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
-      this.tweens.add({ targets: m, y: th.y - 29, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const lift = th.id.startsWith('hunt.') ? 8 : 26; // a dig spot is on the ground, not a tall thing
+      const m = this.add.text(th.x, th.y - lift, '❗', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000).setVisible(false);
+      this.tweens.add({ targets: m, y: th.y - lift - 3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.storyMarks.set(th.id, m);
+      // a treasure-hunt spot: a scuffed ✕ on the ground with a glint, while it's the one to dig
+      if (th.id.startsWith('hunt.')) {
+        const x = this.add.image(th.x, th.y + 4, ensureDigMark(this)).setDepth(-3).setVisible(false);
+        this.tweens.add({ targets: x, alpha: { from: 1, to: 0.65 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        this.digMarks.set(th.id, x);
+      }
     }
-    this.setupWords();
+    if (!STORY_ONLY) this.setupWords(); // the old word tour: no words to find in the story town
     this.visitorAt = Date.now() + 90_000; // the first traveller after a minute and a half
     this.app.isNight = () => this.isNight;
     // arriving somewhere by road (the road trip ends here)
@@ -372,6 +431,15 @@ export class WorldScene extends Phaser.Scene {
       if (r) this.teleport(r.inside.x, r.inside.y, 2);
     });
     bus.on('visitorDone', () => this.visitorLeaves());
+    // ☁️ the Cloud Room: your own room, one tap away from anywhere; the way out takes you back
+    bus.on('cloudRoom', () => {
+      const inn = ROOMS.find((r) => r.id === 'inn')!;
+      if (this.area === 'inn') return this.leaveCloudRoom();
+      if (this.me.info.table) this.standUp(true);
+      this.cloudBack = { x: this.me.info.x, y: this.me.info.y };
+      this.teleport(inn.inside.x, inn.inside.y - 8, 2);
+      this.app.sound.door();
+    });
 
     // Me (just checked in? Khun Thong has brought you to your room at the inn)
     const p = this.app.profile;
@@ -409,9 +477,10 @@ export class WorldScene extends Phaser.Scene {
     // Camera
     const cam = this.cameras.main;
     cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
-    cam.startFollow(this.me.sprite, true, 0.15, 0.15);
+    cam.startFollow(this.me.sprite, true, 0.09, 0.09); // a soft glide behind you, never a jerk
     cam.setRoundPixels(true);
     this.fitZoom();
+    if (import.meta.env.DEV) (window as unknown as { __scene: unknown }).__scene = this; // for looking around while testing
     this.scale.on('resize', () => this.fitZoom());
 
     // Keyboard
@@ -423,6 +492,7 @@ export class WorldScene extends Phaser.Scene {
     kb.on('keydown-M', () => !this.app.modalOpen && bus.emit('toggleMute'));
     kb.on('keydown-G', () => !this.app.modalOpen && bus.emit('openGuide'));
     kb.on('keydown-TAB', () => bus.emit('toggleMap'));
+    kb.on('keydown-R', () => !this.app.modalOpen && bus.emit('toggleRoom'));
     kb.on('keydown-V', () => this.app.voice.setPttHeld(true));
     kb.on('keyup-V', () => this.app.voice.setPttHeld(false));
 
@@ -727,6 +797,7 @@ export class WorldScene extends Phaser.Scene {
     else if (t.kind === 'exit') {
       // regions you drive to: back to the east gate (inside town)
       if (t.room.travel === 'drive') this.teleport(EAST_GATE.x - 24, EAST_GATE.y, 1);
+      else if (t.room.id === 'inn') return this.leaveCloudRoom();
       else this.teleport(t.room.door.x, t.room.door.y + 6, 0);
       this.app.sound.door();
     }
@@ -753,10 +824,12 @@ export class WorldScene extends Phaser.Scene {
       const npcs = new Set(this.npcSprites.map((n) => n.npc.id as string));
       const asks = review.roomLeft() ? new Set(review.due(myTrack()).map((l) => review.reviewerOf(l, npcs))) : new Set<string>();
       for (const n of this.npcSprites) n.bubble.setText(n.npc.id === ch ? '❗' : asks.has(n.npc.id) ? '💭' : '💬');
-      for (const [id, m] of this.storyMarks) m.setVisible(ch === id);
+      const tog = huntTogetherSpot(); // helping a buddy dig at their ✕
+      for (const [id, m] of this.storyMarks) m.setVisible(ch === id || tog === id);
+      for (const [id, m] of this.digMarks) m.setVisible(ch === id || tog === id);
     }
     // a lost traveller now and then (outdoors only)
-    if (!this.visitor && now > this.visitorAt && !this.area) this.spawnVisitor();
+    if (!STORY_ONLY && !this.visitor && now > this.visitorAt && !this.area) this.spawnVisitor();
     if (this.visitor && now > this.visitor.until) this.visitorLeaves(true);
   }
 
@@ -794,6 +867,18 @@ export class WorldScene extends Phaser.Scene {
     if (room.private) return 0; // your own room: nobody else is ever in it
     for (const a of this.others.values()) if (roomAt(a.info.x, a.info.y)?.id === room.id) n++;
     return n;
+  }
+
+  /** Out of the Cloud Room: back to where you were when you tapped ☁️ (or the inn's door by the dock). */
+  private leaveCloudRoom() {
+    const back = this.cloudBack;
+    this.cloudBack = null;
+    if (back && roomAt(back.x, back.y)?.id !== 'inn') this.teleport(back.x, back.y, 0);
+    else {
+      const inn = ROOMS.find((r) => r.id === 'inn')!;
+      this.teleport(inn.door.x, inn.door.y + 6, 0);
+    }
+    this.app.sound.door();
   }
 
   private enterRoom(room: Room) {
@@ -838,6 +923,28 @@ export class WorldScene extends Phaser.Scene {
     this.app.net.send({ t: 'move', x: Math.round(x), y: Math.round(y), dir, moving: false });
   }
 
+  private skyDone = false;
+  /** Soft clouds drifting past the Cloud Room (made once, the first time you go in). */
+  private cloudSky(room: Room) {
+    if (this.skyDone) return;
+    this.skyDone = true;
+    for (let i = 1; i <= 3; i++) if (!this.textures.exists(`skycloud${i}`)) this.textures.addCanvas(`skycloud${i}`, cloud(i, i !== 2));
+    const x0 = room.rx * TS, y0 = room.ry * TS, W = room.w * TS, H = room.h * TS;
+    // sky over the empty tiles all round the room (the room itself stays uncovered)
+    const g = this.add.graphics().setDepth(-9);
+    g.fillStyle(0x9fd4f2, 1);
+    const M = 600;
+    g.fillRect(x0 - M, y0 - M, W + 2 * M, M);
+    g.fillRect(x0 - M, y0 + H, W + 2 * M, M);
+    g.fillRect(x0 - M, y0, M, H);
+    g.fillRect(x0 + W, y0, M, H);
+    const spots: [number, number][] = [[-70, 20], [-40, 120], [-90, 190], [W + 40, 40], [W + 80, 140], [W + 30, 210], [60, -40], [W - 40, -50], [90, H + 30], [W - 70, H + 40], [-120, H - 10], [W + 120, H - 20]];
+    spots.forEach(([dx, dy], i) => {
+      const img = this.add.image(x0 + dx, y0 + dy, `skycloud${(i % 3) + 1}`).setDepth(-8).setAlpha(0.95);
+      this.tweens.add({ targets: img, x: img.x + 18 + (i % 4) * 6, duration: 7000 + i * 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    });
+  }
+
   /** Inside a room the camera shows only that room; outside, only the town. */
   private applyArea() {
     const room = roomAt(this.me.info.x, this.me.info.y);
@@ -857,7 +964,8 @@ export class WorldScene extends Phaser.Scene {
       const cx = (room.rx + room.w / 2) * TS,
         cy = (room.ry + room.h / 2) * TS;
       cam.setBounds(cx - w / 2, cy - h / 2, w, h);
-      cam.setBackgroundColor('#2b1d16');
+      cam.setBackgroundColor(room.id === 'inn' ? '#9fd4f2' : '#2b1d16');
+      if (room.id === 'inn') this.cloudSky(room); // ☁️ your room floats above the clouds
     } else {
       cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
       cam.setBackgroundColor('rgba(0,0,0,0)');
@@ -1019,6 +1127,17 @@ export class WorldScene extends Phaser.Scene {
     return this.blockedAt(x - 4, y - 3) || this.blockedAt(x + 3, y - 3) || this.blockedAt(x - 4, y) || this.blockedAt(x + 3, y);
   }
 
+  /** The camera leans a little the way you walk, so you see where you're going. */
+  private lead = { x: 0, y: 0 };
+  private lookAhead() {
+    const i = this.me.info;
+    const DIR: Record<number, [number, number]> = { 0: [0, 1], 1: [-1, 0], 2: [1, 0], 3: [0, -1] };
+    const [dx, dy] = i.moving && !this.area ? (DIR[i.dir] ?? [0, 0]) : [0, 0];
+    this.lead.x += (dx * 18 - this.lead.x) * 0.035;
+    this.lead.y += (dy * 12 - this.lead.y) * 0.035;
+    this.cameras.main.setFollowOffset(-this.lead.x, -this.lead.y);
+  }
+
   update(time: number, dtMs: number) {
     const dt = Math.min(dtMs, 50) / 1000;
     const i = this.me.info;
@@ -1135,6 +1254,7 @@ export class WorldScene extends Phaser.Scene {
     const showNames = this.app.settings.names;
     this.me.speaking = Math.max(0, this.me.speaking - dtMs);
     this.me.refresh(showNames, time);
+    this.lookAhead();
     for (const a of this.others.values()) {
       a.speaking = Math.max(0, a.speaking - dtMs);
       a.refresh(showNames, time);

@@ -19,6 +19,20 @@ copy none of its art, characters or maps.
 | **Dialogue** | A dark framed box at the bottom, a name tab, a big portrait, text that **types itself** with a soft blip | Modal windows | A story dialogue box with typing and sound (the font is chosen separately) |
 | **Arrival** | A title screen with music, sign up, then the story introduces itself | Straight into the town | Title screen → Sky Ferry → check-in story (next step) |
 
+## The cozy town pass (2026-12-10)
+
+Direction: a **cozy farm-sim town**, like the warm top-down pixel games players love. We
+take the genre's feel and **copy no game's art, characters or maps**. Everything is still
+drawn in code, in our own Thai-fantasy style.
+
+| Part | What we do now |
+|---|---|
+| **Ground** | Painted in world space, so nothing repeats every tile (`ground.ts`). Grass has three greens in soft dithered patches, lit tufts, pebbles, clover and small flowers. The plaza has flagstones of mixed sizes with moss in the joints and the odd crack. Paths are round cobbles set in earth. Dirt has pebbles. The dock has long planks with grain, seams and nails. |
+| **Shadows** | A soft oval shadow under every person (player and townsfolk), as well as under trees and props. |
+| **Props** | Busy, lived-in spaces: barrels, crate stacks and rope on the dock; benches and flower boxes on the plaza. |
+| **Camera** | Follows you with a soft glide, and leans a little the way you walk so you see what's ahead. |
+| **Next** | Fuller trees with clustered canopies (and the Spirit Tree), richer house fronts, more props in every zone, and animated water edges. |
+
 ## Font
 
 **Chakra Petch** (Google Fonts, free) for everything: English, karaoke and Thai. It has

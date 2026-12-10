@@ -13,7 +13,7 @@
 
 import Phaser from 'phaser';
 import { TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
-import { noise, R, THAI_GREEN } from './pixelkit';
+import { hash as hashN, noise, R, THAI_GREEN } from './pixelkit';
 
 /** Outdoor ground kinds that blend (0 = a hard tile drawn as it is). */
 const KIND: Partial<Record<number, number>> = {
@@ -42,6 +42,128 @@ const RIM = hex(THAI_GREEN.edge);
 const DEEP = hex(R.water[0]);
 const FOAM = hex(R.water[3]);
 const SHORE = hex('#c9b07a');
+
+
+// ---------- the cozy materials (docs/art-style.md, "Cozy town" pass) ----------
+// Each takes a world pixel and gives its colour. Light comes from the top left.
+
+type RGB = number[];
+const P = (h: string) => hex(h);
+/** A 4x4 ordered dither, so colour bands blend with a pixel pattern instead of a hard line. */
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const dith = (x: number, y: number) => (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 - 0.5;
+const H2 = (x: number, y: number, s: number) => hashN(x, y, s);
+
+const GR = { dark: P('#3d7431'), shade: P('#4c8636'), base: P('#5b983c'), light: P('#6dab45'), tip: P('#8cc556') };
+const BLOOM = [P('#fbf3e0'), P('#f6dd7a'), P('#f6a8c0'), P('#c9b6f0')];
+const PEB = { d: P('#6f6a60'), b: P('#9a948a'), l: P('#c6c0b4') };
+
+/** A small picture dropped into some cells: [dx, dy, colour]. It is kept inside its cell. */
+function decal(X: number, Y: number, cell: number, seed: number, chance: number, w: number, h: number, pat: (v: number) => [number, number, RGB][]): RGB | null {
+  const cx = Math.floor(X / cell);
+  const cy = Math.floor(Y / cell);
+  if (H2(cx, cy, seed) >= chance) return null;
+  const ax = cx * cell + 1 + Math.floor(H2(cx, cy, seed + 1) * (cell - w - 1));
+  const ay = cy * cell + 1 + Math.floor(H2(cx, cy, seed + 2) * (cell - h - 1));
+  for (const [dx, dy, c] of pat(H2(cx, cy, seed + 3))) if (X === ax + dx && Y === ay + dy) return c;
+  return null;
+}
+
+function grassAt(X: number, Y: number): RGB {
+  // little things in the grass: a pebble, a clover, a flower
+  const d =
+    decal(X, Y, 23, 41, 0.12, 3, 2, () => [[0, 0, PEB.l], [1, 0, PEB.b], [0, 1, PEB.b], [1, 1, PEB.d], [2, 1, GR.dark]]) ??
+    decal(X, Y, 19, 43, 0.14, 3, 3, () => [[1, 0, GR.tip], [0, 1, GR.tip], [2, 1, GR.light], [1, 1, GR.light], [1, 2, GR.dark]]) ??
+    decal(X, Y, 29, 47, 0.1, 3, 3, (v) => {
+      const c = BLOOM[Math.floor(v * BLOOM.length)];
+      return [[1, 0, c], [0, 1, c], [2, 1, c], [1, 1, GR.tip], [1, 2, GR.dark]];
+    });
+  if (d) return d;
+  // tufts: a lit tip, then darker below (two per 6x6 cell at most)
+  const tuft = decal(X, Y, 6, 51, 0.55, 3, 3, (v) =>
+    v < 0.5
+      ? [[1, 0, GR.tip], [0, 1, GR.light], [1, 1, GR.light], [2, 1, GR.base], [1, 2, GR.dark]]
+      : [[0, 0, GR.light], [2, 0, GR.light], [0, 1, GR.shade], [1, 1, GR.light], [2, 1, GR.shade]],
+  );
+  if (tuft) return tuft;
+  // big soft patches in three greens, blended with a dither
+  const n = noise(X, Y, 52, 5) * 0.7 + noise(X, Y, 15, 9) * 0.3 + dith(X, Y) * 0.09;
+  return n < 0.36 ? GR.shade : n > 0.63 ? GR.light : GR.base;
+}
+
+const ST = { grout: P('#6e5c48'), moss: P('#5f8a3c'), shade: P('#a8957a'), light: P('#e2d6bb'), tones: [P('#c5b495'), P('#bcaa8b'), P('#cebfa1'), P('#b7a688')] };
+/** Where each plaza row starts: rows of 9 to 13 px, so the stones don't look like a brick wall. */
+const FLAG_ROWS: number[] = [];
+for (let y = 0; y < 4096; ) FLAG_ROWS.push(y), (y += 9 + Math.floor(hashN(FLAG_ROWS.length, 3, 60) * 5));
+/** The plaza: big flagstones of mixed sizes, with moss in some of the joints. */
+function flagAt(X: number, Y: number): RGB {
+  let row = Math.min(FLAG_ROWS.length - 2, Math.floor(Y / 11));
+  while (row > 0 && FLAG_ROWS[row] > Y) row--;
+  while (FLAG_ROWS[row + 1] <= Y) row++;
+  const RH = FLAG_ROWS[row + 1] - FLAG_ROWS[row];
+  const ly = Y - FLAG_ROWS[row];
+  const u = X + Math.floor(H2(row, 0, 61) * 30);
+  const edge = (j: number) => j * 20 + Math.floor(H2(j, row, 62) * 10);
+  let j = Math.floor(u / 20);
+  if (u < edge(j)) j--;
+  const lx = u - edge(j);
+  const w = edge(j + 1) - edge(j);
+  // a few stones have a chipped corner filled with earth
+  const chip = H2(j, row, 67) < 0.18 && lx + ly < 3;
+  if (lx === 0 || ly === 0 || chip) return noise(X, Y, 18, 63) > 0.6 && H2(X, Y, 64) < 0.65 ? ST.moss : ST.grout;
+  if (ly === 1 || lx === 1) return ST.light;
+  if (ly === RH - 1 || lx === w - 1) return ST.shade;
+  if (H2(X, Y, 65) < 0.035) return ST.shade;
+  // a hairline crack across some stones
+  if (H2(j, row, 68) < 0.12 && Math.abs(lx - Math.floor(w / 2) - Math.round((ly - RH / 2) * 0.6)) === 0) return ST.shade;
+  return ST.tones[Math.floor(H2(j, row, 66) * ST.tones.length)];
+}
+
+const CB = { grout: P('#7a5b3e'), shade: P('#857b6e'), light: P('#cfc7b8'), tones: [P('#a69d8f'), P('#9b9284'), P('#b1a999')] };
+/** Paths: small round cobbles set in earth. */
+function cobbleAt(X: number, Y: number): RGB {
+  const RH = 6;
+  const row = Math.floor(Y / RH);
+  const u = X + (row % 2) * 4 + Math.floor(H2(row, 1, 71) * 3);
+  const j = Math.floor(u / 8);
+  const lx = u - j * 8;
+  const ly = Y - row * RH;
+  const corner = (lx === 1 || lx === 7) && (ly === 1 || ly === RH - 1);
+  if (lx === 0 || ly === 0 || corner) return CB.grout;
+  if (ly === 1 || lx === 1) return CB.light;
+  if (ly === RH - 1 || lx === 7) return CB.shade;
+  return CB.tones[Math.floor(H2(j, row, 72) * CB.tones.length)];
+}
+
+const DT = { d: P('#6e4a2e'), b: P('#8c6140'), l: P('#a87a52'), h: P('#c4976a') };
+function dirtAt(X: number, Y: number): RGB {
+  const p = decal(X, Y, 11, 81, 0.25, 2, 2, () => [[0, 0, PEB.l], [1, 0, PEB.b], [0, 1, PEB.d], [1, 1, DT.d]]);
+  if (p) return p;
+  const n = noise(X, Y, 20, 82) + dith(X, Y) * 0.12;
+  if (H2(X, Y, 83) < 0.05) return DT.d;
+  if (H2(X, Y, 84) < 0.03) return DT.h;
+  return n < 0.4 ? DT.b : n > 0.68 ? DT.l : P('#9a6d47');
+}
+
+const PL = { gap: P('#4a2e1b'), nail: P('#3a2416'), shade: P('#86552f'), light: P('#c48a55'), tones: [P('#a76d3f'), P('#9e663a'), P('#ad7445')] };
+/** The dock: long planks with grain, seams and nails. */
+function plankAt(X: number, Y: number): RGB {
+  const RH = 5;
+  const row = Math.floor(Y / RH);
+  const ly = Y - row * RH;
+  const off = Math.floor(H2(row, 2, 91) * 40);
+  const u = X + off;
+  const len = 34;
+  const j = Math.floor(u / len);
+  const lx = u - j * len;
+  if (ly === RH - 1) return PL.gap;
+  if (lx === 0) return PL.gap;
+  if ((lx === 2 || lx === len - 2) && ly === 1) return PL.nail;
+  if (ly === 0) return PL.light;
+  // grain: short darker streaks along the board
+  if (ly > 0 && noise(u * 0.25, row * 7 + ly * 3, 3, 92) > 0.72) return PL.shade;
+  return PL.tones[Math.floor(H2(j, row, 93) * PL.tones.length)];
+}
 
 export const naturalGround = () => new URLSearchParams(location.search).get('ground') !== 'tiles';
 
@@ -141,13 +263,12 @@ export function paintGround(scene: Phaser.Scene, ground: number[][]) {
           } else if (k !== 0 && dn === WATER) col = SHORE;
           else if (k === GRASS && (ROAD.has(up) || ROAD.has(dn) || ROAD.has(lf) || ROAD.has(rt))) col = RIM;
           if (col) [r, g, bl] = col;
-          else if (k === GRASS) {
-            // large soft patches, so the grass doesn't repeat like wallpaper
-            const n = noise(X, Y, 56, 5);
-            const f = n > 0.66 ? 1.035 : n < 0.32 ? 0.965 : 1;
-            r *= f;
-            g *= f;
-            bl *= f;
+          else {
+            // the cozy materials, painted in world space so nothing repeats every tile
+            const t = tiles[b];
+            const keepFlower = t === TILE.FLOWERS && !(g > r && g > bl); // the blossoms on flower tiles
+            const m = k === GRASS ? (keepFlower ? null : grassAt(X, Y)) : k === 5 ? flagAt(X, Y) : k === 2 ? cobbleAt(X, Y) : k === 3 ? dirtAt(X, Y) : k === 0 && t === TILE.WOOD ? plankAt(X, Y) : null;
+            if (m) [r, g, bl] = m;
           }
           const o = (y * cw + x) * 4;
           out[o] = r;

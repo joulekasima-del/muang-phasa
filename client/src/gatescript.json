@@ -845,7 +845,7 @@
   },
   "E-P15": {
    "who": "result",
-   "say": "🗺️ New: the Merge Map (📜). Level 0 · Gate Plaza. First mission: Wave and Say Hi."
+   "say": "🗺️ New: your Journey map (🗺️). Level 0 · First words. First mission: Wave and Say Hi."
   },
   "E-L0": {
    "who": "naga",
@@ -2087,7 +2087,7 @@
   },
   "T-P15": {
    "who": "result",
-   "say": "🗺️ ใหม่: แผนที่สองฝั่ง (📜) ด่าน 0 · ลานประตู ภารกิจแรก: Good Morning!"
+   "say": "🗺️ ใหม่: แผนที่เส้นทางของคุณ (🗺️) ด่าน 0 · คำแรก ภารกิจแรก: Good Morning!"
   },
   "T-L0": {
    "who": "naga",

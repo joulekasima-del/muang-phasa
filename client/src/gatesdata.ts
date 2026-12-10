@@ -12,6 +12,7 @@
 import SCRIPT from './gatescript.json';
 import type { NpcId, ZoneId } from './map';
 import type { VoiceG } from './audiokey';
+import { HUNT0 } from './huntdata';
 
 export type Track = 'en' | 'th';
 export type Bi = { en: string; th: string };
@@ -37,7 +38,7 @@ export const SCRIPT_DATA = SCRIPT as ScriptFile;
 export const gateLine = (id: string): GateLine | undefined => SCRIPT_DATA.lines[id];
 
 /** Where a mission step happens: Khun Thong finds you, a person, or a thing (an id with a dot). */
-export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge' | 'gates.seven';
+export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge' | 'gates.seven' | `hunt.${number}`;
 
 export interface MissionStep {
   at: StoryAt;
@@ -63,18 +64,23 @@ export interface Mission {
 export interface Fail {
   learn: string;
   rom?: string;
-  react: { who: string; say: string }[];
+  react: { who: string; say: string; mean?: string }[];
 }
 
 const step = (at: StoryAt, en: string, th: string): MissionStep => ({ at, go: { en, th } });
+/** A treasure-hunt stop (huntdata.ts): dig for the golden scale the torn map points to. */
+const dig = (n: number): MissionStep => {
+  const st = HUNT0[n];
+  return { at: st.id as StoryAt, go: { en: `Dig for the ${st.piece.en} ${st.place.en}`, th: `ขุดหา${st.piece.th} ${st.place.th}` } };
+};
 
 export const MISSIONS: Record<Track, Mission[]> = {
   en: [
     { id: 'E-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
-    { id: 'E-0.1', title: { en: '0.1 · Wave and Say Hi', th: '0.1 · โบกมือทักทาย' }, intro: 'E-L0', steps: [step('jit', 'Say hello to Pa Jit at her roti stall on Market Street', 'ไปทักทายป้าจิตที่ร้านโรตีบนถนนตลาด')], coins: 30 },
-    { id: 'E-0.2', title: { en: '0.2 · Sound Garden', th: '0.2 · สวนเสียง' }, steps: [step('som', "Visit Uncle Som's flower beds in the temple garden", 'ไปหาลุงส้มที่แปลงดอกไม้ในสวนวัด')], coins: 30 },
-    { id: 'E-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
-    { id: 'E-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
+    { id: 'E-0.1', title: { en: '0.1 · Wave and Say Hi', th: '0.1 · โบกมือทักทาย' }, intro: 'E-L0', steps: [step('jit', 'Say hello to Pa Jit at her roti stall on Market Street', 'ไปทักทายป้าจิตที่ร้านโรตีบนถนนตลาด'), dig(0)], coins: 30 },
+    { id: 'E-0.2', title: { en: '0.2 · Sound Garden', th: '0.2 · สวนเสียง' }, steps: [step('som', "Visit Uncle Som's flower beds in the temple garden", 'ไปหาลุงส้มที่แปลงดอกไม้ในสวนวัด'), dig(1)], coins: 30 },
+    { id: 'E-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า'), dig(2)], coins: 30 },
+    { id: 'E-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Tap ☁️ to go to your Cloud Room, and look in the mirror', 'แตะ ☁️ ไปห้องบนเมฆของคุณ แล้วส่องกระจก'), dig(3)], coins: 30 },
     { id: 'E-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the Thai Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูไทยไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
@@ -92,10 +98,10 @@ export const MISSIONS: Record<Track, Mission[]> = {
   ],
   th: [
     { id: 'T-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
-    { id: 'T-0.1', title: { en: '0.1 · Good Morning!', th: '0.1 · Good Morning!' }, intro: 'T-L0', steps: [step('mo', 'Say good morning to Postie Mo in Spirit Tree Plaza', 'ไปทักทายโมพนักงานไปรษณีย์ที่ลานต้นไม้ศักดิ์สิทธิ์')], coins: 30 },
-    { id: 'T-0.2', title: { en: '0.2 · The Rose Garden of Sounds', th: '0.2 · สวนกุหลาบของเสียง' }, steps: [step('taew', "Visit Auntie Ghost Taew's rose garden, by her tea boat at the Floating Hub", 'ไปหาป้าผีแต๋วที่สวนกุหลาบ ข้างเรือน้ำชาของป้าที่ท่าน้ำกลาง')], coins: 30 },
-    { id: 'T-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า')], coins: 30 },
-    { id: 'T-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Look in the mirror in your room at the Lantern Inn', 'ส่องกระจกในห้องพักของคุณที่โรงแรมโคมไฟ')], coins: 30 },
+    { id: 'T-0.1', title: { en: '0.1 · Good Morning!', th: '0.1 · Good Morning!' }, intro: 'T-L0', steps: [step('mo', 'Say good morning to Postie Mo in Spirit Tree Plaza', 'ไปทักทายโมพนักงานไปรษณีย์ที่ลานต้นไม้ศักดิ์สิทธิ์'), dig(0)], coins: 30 },
+    { id: 'T-0.2', title: { en: '0.2 · The Rose Garden of Sounds', th: '0.2 · สวนกุหลาบของเสียง' }, steps: [step('taew', "Visit Auntie Ghost Taew's rose garden, by her tea boat at the Floating Hub", 'ไปหาป้าผีแต๋วที่สวนกุหลาบ ข้างเรือน้ำชาของป้าที่ท่าน้ำกลาง'), dig(1)], coins: 30 },
+    { id: 'T-0.3', title: { en: '0.3 · Count the Coconuts', th: '0.3 · นับมะพร้าว' }, steps: [step('gates.palms', 'Go to the coconut palms by the Sky Ferry Dock', 'ไปที่ต้นมะพร้าวริมท่าเรือฟ้า'), dig(2)], coins: 30 },
+    { id: 'T-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Tap ☁️ to go to your Cloud Room, and look in the mirror', 'แตะ ☁️ ไปห้องบนเมฆของคุณ แล้วส่องกระจก'), dig(3)], coins: 30 },
     { id: 'T-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the English Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
@@ -146,7 +152,8 @@ export const SPEAKERS: Record<string, Bi> = {
 };
 export const VOICES: Record<string, VoiceG> = { thong: 'm', naga: 'm', partner: 'f', jit: 'f', chai: 'm', som: 'm', jo: 'm', krajok: 'f', mo: 'f', barry: 'm', taew: 'f', jum: 'f', mint: 'f', mint2: 'f', kru: 'm', lek: 'm', khiao: 'm', fah: 'f', bua: 'f', lamai: 'f', pui: 'f', nam: 'f' };
 
-const r = (who: string, say: string) => ({ who, say });
+/** A reaction line. `mean`: what an English line means, in Thai, for Thai Gate beginners. */
+const r = (who: string, say: string, mean?: string) => (mean ? { who, say, mean } : { who, say });
 
 /** The funny wrong answers (from each mission's "If it goes wrong"). Other wrong choices are
  *  the mission's other phrases, with a gentle hint. */
@@ -193,11 +200,11 @@ export const FAILS: Record<string, Fail[]> = {
     { learn: 'I’m fine, thank you, and you?', react: [r('mo', 'I. Am. Fine. Too.'), r('stage', 'ทั้งคู่แข็งค้างเป็นหุ่นยนต์'), r('thong', 'ถูก แต่เหมือนอ่านจากตำรา ลองตอบแบบสบายๆ')] },
     { learn: 'Yes!', react: [r('mo', 'Yes… what?'), r('thong', 'How are you? ถามว่าสบายดีไหม ไม่ได้ถามว่าใช่ไหม')] },
   ],
-  'T-W15': [{ learn: 'Good evening!', react: [r('taew', 'Evening? Splendid! I knew it.'), r('thong', 'ป้าผีหลงเวลาอีกแล้ว ตอนนี้ยังเช้าอยู่นะ')] }],
+  'T-W15': [{ learn: 'Good evening!', react: [r('taew', 'Evening? Splendid! I knew it.', 'ตอนเย็นเหรอ เยี่ยมเลย! ป้ารู้อยู่แล้ว'), r('thong', 'ป้าผีหลงเวลาอีกแล้ว ตอนนี้ยังเช้าอยู่นะ')] }],
   'T-W18': [{ learn: 'Good night!', react: [r('stage', 'โมหาวแล้วเดินกลับบ้านไปนอน'), r('thong', 'ตอนบอกลากลางวัน ใช้ Bye! See you!')] }],
   'T-G04': [{ learn: 'ship', react: [r('stage', 'แกะตัวหนึ่งนั่งเรือลำเล็กแล่นผ่านไป ร้องแบ๊ะ'), r('thong', 'สัตว์ผิด เรือถูก sheep ต้องยาวและยิ้ม')] }],
-  'T-G07': [{ learn: 'buy', react: [r('stage', 'ป้าผีแต๋วยื่นใบไม้ให้หนึ่งใบ'), r('taew', 'Bai? Here’s a bai, darling. A leaf.'), r('thong', 'bike ต้องปิดท้ายด้วยเสียง k')] }],
-  'T-G08': [{ learn: 'rye', react: [r('stage', 'ขนมปังไรย์ก้อนใหญ่ลอยมาวางตรงหน้า'), r('taew', 'Rye? How continental.'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] }],
+  'T-G07': [{ learn: 'buy', react: [r('stage', 'ป้าผีแต๋วยื่นใบไม้ให้หนึ่งใบ'), r('taew', 'Bai? Here’s a bai, darling. A leaf.', 'ใบเหรอ นี่ไงจ๊ะ ใบไม้หนึ่งใบ'), r('thong', 'bike ต้องปิดท้ายด้วยเสียง k')] }],
+  'T-G08': [{ learn: 'rye', react: [r('stage', 'ขนมปังไรย์ก้อนใหญ่ลอยมาวางตรงหน้า'), r('taew', 'Rye? How continental.', 'ขนมปังไรย์เหรอ หรูแบบฝรั่งเลยนะ'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] }],
   'T-C05': [
     { learn: 'tree', react: [r('stage', 'มะพร้าวทั้งต้นหล่นลงมาในตะกร้า เจ้าโจปรบมือ'), r('thong', 'three ต้องเอาลิ้นแตะฟันหน้า')] },
     { learn: 'ten', react: [r('stage', 'เจ้าโจขโมยไปสิบลูก ทั้งหมดเลย แล้วโบกมือบ๊ายบาย'), r('thong', 'นั่นสิบ! พูดเลขน้อยๆ ก่อน')] },
@@ -210,10 +217,10 @@ export const FAILS: Record<string, Fail[]> = {
   'T-M07': [{ learn: 'I’m come from Thailand.', react: [r('naga', 'I’M COME งั้นรึ! จะ I’m from หรือ I come from ก็เลือกมาอย่างเดียว! ไม่ใช่ทั้งสองอย่าง!'), r('stage', 'เสียงตะโกนดังมาจากท่อในห้องน้ำ')] }],
   'T-B04': [{ learn: 'Good night!', react: [r('stage', 'พญานาคาหาว แล้วเกือบหลับไปจริงๆ'), r('thong', 'ตอนนี้พลบค่ำ ใช้ Good evening')] }],
   'T-S06': [
-    { learn: 'I’d like fish fried rye, please. Not spicy.', react: [r('taew', 'Fried… RYE? A whole loaf of rye bread, fried? How continental!'), r('stage', 'ขนมปังไรย์ร้อนๆ ทั้งก้อนลอยมาวางบนโต๊ะ'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] },
+    { learn: 'I’d like fish fried rye, please. Not spicy.', react: [r('taew', 'Fried… RYE? A whole loaf of rye bread, fried? How continental!', 'ทอด… ไรย์เหรอ ขนมปังไรย์ทั้งก้อนเอามาทอดเนี่ยนะ หรูแบบฝรั่งจัง!'), r('stage', 'ขนมปังไรย์ร้อนๆ ทั้งก้อนลอยมาวางบนโต๊ะ'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] },
     { learn: 'I’d like fish fried rice, please. No spicy.', react: [r('naga', 'No spicy คือป้ายติดผนัง! Not spicy, please คือการขอร้อง!')] },
   ],
-  'T-S09': [{ learn: 'I’d like a orange juice, please.', react: [r('stage', 'น้ำส้มมาแบบไม่มีแก้ว ลอยเป็นก้อนกลมๆ กลางอากาศ'), r('taew', 'No “an”, no glass, darling.'), r('thong', 'orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an')] }],
+  'T-S09': [{ learn: 'I’d like a orange juice, please.', react: [r('stage', 'น้ำส้มมาแบบไม่มีแก้ว ลอยเป็นก้อนกลมๆ กลางอากาศ'), r('taew', 'No “an”, no glass, darling.', 'ไม่มี “an” ก็ไม่มีแก้วจ้ะ'), r('thong', 'orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an')] }],
   'T-D08': [{ learn: 'You move!', react: [r('stage', 'ข้าวต้มพลิกตัว แล้วนอนทับเท้าคุณ'), r('thong', 'หมาก็ชอบคำว่า please นะ')] }],
   'T-D11': [{ learn: 'Let’s go outside!', react: [r('stage', 'ข้าวต้มคิดว่าโดนไล่ งอน หันก้นให้'), r('thong', 'Let’s go out! แปลว่าไปเที่ยวกัน ไม่ใช่ไล่ออกไปข้างนอก')] }],
   'T-D16': [{ learn: 'Yes, please.', react: [r('stage', 'มิ้นท์อีกคนใส่โทสต์ชิ้นเดียวลงถุงสามใบ'), r('thong', 'คุณมีถุงแล้ว! No, thank you. I have one.')] }],

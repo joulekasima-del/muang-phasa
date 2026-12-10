@@ -6,7 +6,7 @@
 // so they follow the objects when the town is rebuilt.
 
 import { bus } from './app';
-import type { ZoneId } from './map';
+import { STORY_ONLY, type ZoneId } from './map';
 import { DISTRICTS, DISTRICT_OF, TO_OPEN, WORDS } from './worddata';
 
 export * from './worddata';
@@ -43,6 +43,7 @@ const save = () => {
 
 /** A brand-new player starts the tour: only the Sky Ferry dock and the plaza are open. */
 export function startTour() {
+  if (STORY_ONLY) return; // the story leads the way now: every place it uses is open
   st = { got: st.got, open: ['study', 'gateway', 'plaza'], met: [] }; // the Study Center is open from day one
   save();
 }
@@ -77,6 +78,7 @@ export function unlockLater() {
 export const touring = () => !!st.open && TOUR.some((d) => !st.open!.includes(d));
 export const districtOf = (z: ZoneId | null) => (z ? (DISTRICT_OF[z] ?? z) : null);
 export function isOpen(z: ZoneId | null) {
+  if (STORY_ONLY) return true; // places aren't opened by words any more (map.ts hides the old ones)
   const d = districtOf(z);
   if (d && LATER.includes(d)) return !!st.later;
   return !d || !st.open || !DISTRICTS.includes(d) || st.open.includes(d);

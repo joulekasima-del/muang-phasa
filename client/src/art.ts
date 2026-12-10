@@ -1666,7 +1666,82 @@ const NEW_STYLE: Record<string, [number, number, Painter]> = {
   lantern: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
   boat: [46, 20, (c) => c.drawImage(kitBoat(), 0, 0)],
   skyship: [96, 68, (c) => c.drawImage(skyFerry(0), 0, 4)],
+  // the cozy-town props that fill the dock and the plaza (drawn here, outlined automatically)
+  barrel: [16, 20, (c) => (soft(c, 8, 18, 7), barrel(c, 1, 2))],
+  crates: [32, 26, (c) => (soft(c, 16, 24, 14), crateBox(c, 1, 9, 15), crateBox(c, 16, 11, 13), crateBox(c, 4, 0, 11))],
+  ropecoil: [16, 10, (c) => (soft(c, 8, 8, 7), ropeCoil(c))],
+  planter: [32, 20, (c) => (soft(c, 16, 18, 15), planterBox(c))],
+  bench: [30, 18, (c) => (soft(c, 15, 16, 13), bench(c))],
 };
+
+/** A wooden barrel with two iron hoops, lit from the left. */
+function barrel(c: C, x: number, y: number) {
+  const T = R.teak;
+  oval(c, x + 7, y + 2, 6, 2, T[1]);
+  oval(c, x + 7, y + 2, 5, 1, T[0]);
+  rect(c, x + 1, y + 3, 13, 13, T[2]);
+  rect(c, x, y + 5, 15, 9, T[2]);
+  rect(c, x + 1, y + 3, 3, 13, T[3]);
+  rect(c, x + 11, y + 3, 3, 13, T[1]);
+  for (const sx of [5, 8, 11]) rect(c, x + sx, y + 4, 1, 11, T[1]);
+  for (const hy of [5, 12]) {
+    rect(c, x, y + hy, 15, 2, '#5b5f66');
+    rect(c, x, y + hy, 15, 1, '#a4aab0');
+  }
+  rect(c, x + 2, y + 15, 11, 1, T[0]);
+}
+/** A slatted crate. */
+function crateBox(c: C, x: number, y: number, s: number) {
+  const W2 = R.khaki;
+  rect(c, x, y, s, s, W2[2]);
+  rect(c, x, y, s, 2, W2[3]);
+  rect(c, x, y + s - 2, s, 2, W2[0]);
+  rect(c, x, y, 2, s, W2[1]);
+  rect(c, x + s - 2, y, 2, s, W2[1]);
+  for (let k = 3; k < s - 2; k += 3) rect(c, x + 2, y + k, s - 4, 1, W2[1]);
+  for (let k = 0; k < s - 4; k++) rect(c, x + 2 + k, y + 2 + k, 1, 1, W2[0]);
+}
+function ropeCoil(c: C) {
+  oval(c, 8, 5, 7, 4, '#a27a46');
+  oval(c, 8, 5, 5, 3, '#c49a5e');
+  oval(c, 8, 5, 3, 2, '#a27a46');
+  oval(c, 8, 5, 1, 1, '#5a3a24');
+  for (let x = 2; x < 14; x += 2) rect(c, x, 3 + ((x / 2) % 2), 1, 1, '#e0bf86');
+  rect(c, 13, 7, 3, 1, '#a27a46');
+}
+/** A long teak flower box: marigolds and jasmine on a bed of leaves. */
+function planterBox(c: C) {
+  const T = R.teak;
+  const L = R.leaf;
+  for (let x = 2; x < 30; x++) {
+    const h = 4 + Math.round(hash(x, 1, 5) * 3);
+    rect(c, x, 9 - h, 1, h, L[(x % 3) + 1]);
+  }
+  for (const [x, y, col] of [[4, 3, R.gold[3]], [9, 2, '#fbf3e0'], [14, 4, R.gold[2]], [19, 2, R.pink[3]], [24, 3, R.gold[3]], [27, 5, '#fbf3e0'], [7, 6, R.pink[2]], [17, 6, '#fbf3e0'], [22, 6, R.gold[2]]] as [number, number, string][]) {
+    rect(c, x, y, 2, 2, col);
+    rect(c, x, y + 1, 1, 1, shade(col, -0.2));
+  }
+  rect(c, 1, 9, 30, 9, T[1]);
+  rect(c, 1, 9, 30, 2, T[3]);
+  rect(c, 1, 13, 30, 1, T[0]);
+  rect(c, 1, 17, 30, 1, T[0]);
+  rect(c, 1, 9, 2, 9, T[2]);
+  rect(c, 29, 9, 2, 9, T[0]);
+}
+/** A park bench seen from the front: a slatted back, a seat and two legs. */
+function bench(c: C) {
+  const T = R.teak;
+  rect(c, 2, 1, 26, 3, T[2]);
+  rect(c, 2, 1, 26, 1, T[3]);
+  rect(c, 2, 5, 26, 3, T[2]);
+  rect(c, 2, 5, 26, 1, T[3]);
+  rect(c, 4, 0, 2, 10, T[1]);
+  rect(c, 24, 0, 2, 10, T[1]);
+  rect(c, 1, 9, 28, 3, T[3]);
+  rect(c, 1, 11, 28, 1, T[1]);
+  rect(c, 3, 12, 2, 4, T[0]);
+  rect(c, 25, 12, 2, 4, T[0]);
+}
 
 /** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
  *  new-style pictures that are already outlined. */

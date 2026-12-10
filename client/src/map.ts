@@ -4,6 +4,7 @@
 import { TILE, TS } from './art';
 import type { Look } from '../../shared/protocol';
 import { VENDORS, type VendorId } from './vendors';
+import { HUNT0 } from './huntdata';
 
 export const OUT_W = 72; // the outdoor town
 export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
@@ -21,7 +22,16 @@ export type ZoneId = 'gateway' | 'garden' | 'tea' | 'chess' | 'ramen' | 'plaza' 
 export const SHOW_HANGOUTS = false;
 const HANGOUT_ROOMS = new Set<string>(['karaoke', 'lounge', 'arcade', 'cinema', 'boardgames', 'studylobby', 'classA', 'classB', 'priv1', 'priv2', 'priv3', 'priv4']);
 /** Is this room in the world right now? (The hangout rooms aren't, unless SHOW_HANGOUTS.) */
-export const roomShown = (r: { id: string }) => SHOW_HANGOUTS || !HANGOUT_ROOMS.has(r.id);
+/** Story only: the town holds the Two Gates story and nothing from the older games (the word
+ *  tour, shopkeepers, solo games, the beach, the mountain and the Thai garden). Their code is
+ *  all still here; set this to false to bring them back. */
+export const STORY_ONLY = true;
+/** The people in the story (gatesdata.ts), the ones who stay in town when STORY_ONLY. */
+export const STORY_NPCS = new Set<string>(['jit', 'som', 'mo', 'fah', 'barry', 'khiao', 'lamai', 'jum', 'taew', 'kru', 'bua']);
+/** The things in town the story uses (and your room's mirror and chest). */
+const STORY_THINGS = new Set<Thing['act']>(['story', 'mirror', 'chest', 'buddy']);
+const OLD_REGIONS = new Set<string>(['thaigarden', 'beach', 'mountain']);
+export const roomShown = (r: { id: string }) => (SHOW_HANGOUTS || !HANGOUT_ROOMS.has(r.id)) && !(STORY_ONLY && OLD_REGIONS.has(r.id));
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
 export interface Room {
@@ -605,6 +615,21 @@ export function buildWorld(): World {
   decos.push({ key: 'pot', x: cx(37), y: bottom(30) });
   block(28, 30);
   block(37, 30);
+  // the Naga's Doorbell hunt (huntdata.ts): three coconut palms walking away from the dock,
+  // and a dig spot at each of Level 0's stops
+  for (const [tx, ty] of [[24, 29], [22, 31], [20, 33]] as const) {
+    decos.push({ key: 'palm', x: cx(tx), y: bottom(ty) - 1 });
+    block(tx, ty);
+  }
+  for (const h of HUNT0) things.push({ id: h.id, x: cx(h.tile[0]), y: bottom(h.tile[1]) - 4, act: 'story', word: '' });
+  // dock life: cargo from the ferry, barrels and rope by the mooring posts
+  const prop = (key: string, tx: number, ty: number, dx = 0) => (decos.push({ key, x: cx(tx) + dx, y: bottom(ty) - 1 }), block(tx, ty));
+  prop('crates', 38, 33, -8);
+  block(37, 33);
+  prop('barrel', 27, 33);
+  prop('barrel', 28, 34, -4);
+  prop('ropecoil', 38, 35);
+  prop('ropecoil', 27, 35);
 
   // --- Spirit Tree Plaza (the heart of town)
   fill(26, 12, 14, 12, TILE.STONE);
@@ -617,6 +642,15 @@ export function buildWorld(): World {
     [39, 23],
   ].forEach(([x, y]) => lantern(x, y));
   sign('plaza', 37, 22);
+  // benches to sit and watch the Spirit Tree, and flower boxes along the sides
+  prop('bench', 30, 19, -8);
+  block(29, 19);
+  prop('bench', 36, 19, 8);
+  block(37, 19);
+  prop('planter', 27, 21, 8);
+  block(28, 21);
+  prop('planter', 38, 16, -8);
+  block(37, 16);
   // the Buddy Board: find someone who speaks the language you learn
   decos.push({ key: 'buddyboard', x: 38 * TS, y: bottom(13) });
   block(37, 13, 2, 1);
@@ -1128,6 +1162,8 @@ export function buildWorld(): World {
   }
 
   const lights: World['lights'] = [];
+  const keepNpcs = STORY_ONLY ? npcs.filter((n) => STORY_NPCS.has(n.id)) : npcs;
+  const keepThings = STORY_ONLY ? things.filter((t) => STORY_THINGS.has(t.act) || t.id === 'inn.portal') : things;
 
   return {
     lights,
@@ -1137,9 +1173,9 @@ export function buildWorld(): World {
     tables,
     tableById: new Map(tables.map((t) => [t.id, t])),
     signs,
-    npcs,
+    npcs: keepNpcs,
     boards,
     spawn: { ...DOCK },
-    things,
+    things: keepThings,
   };
 }
