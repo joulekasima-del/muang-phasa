@@ -1,13 +1,15 @@
-// Treasure hunts (docs/treasure-hunts.md), Level 0: The Naga's Doorbell.
+// Treasure hunts (docs/treasure-hunts.md): one per level. Level 0 is The Naga's Doorbell,
+// Level 1 is Auntie Jum's Lost Recipe (the stops and clues are in huntdata.ts).
 //
-// After each Level 0 mission comes a clue stop. You get your gate's half of a torn map, in
+// After each mission of a level with a hunt comes a clue stop. You get your gate's half of a torn map, in
 // your own language, and tell its key word in the language you're learning. The other half
 // is held by Khun Thong, who checks what you said. (Players under 18 and solo players always
 // play with Khun Thong; buddy halves come with the live hunt.) Then the two halves point to a
 // spot in town: walk there, say the dig word, and dig up a golden scale.
 
-import { HUNT0, HUNT_INTRO, HUNT_TITLE, DIG_WORD, type HuntPhrase, type HuntStop } from './huntdata';
+import { ALL_STOPS, HUNTS, huntOf, DIG_WORD, type Hunt, type HuntPhrase, type HuntStop } from './huntdata';
 import { myTrack } from './chapters';
+import { MISSIONS } from './gatesdata';
 import { esc } from './util';
 
 type Bi = { en: string; th: string };
@@ -52,13 +54,13 @@ const save = () => {
 export const isHuntSpot = (at: string | null | undefined) => !!at?.startsWith('hunt.');
 export const huntTold = (id: string) => st.told.includes(id);
 export const huntFound = (id: string) => st.found.includes(id);
-/** Scales found so far, counting the Level 0 missions finished before hunts existed. */
-export function huntCount(done: (missionId: string) => boolean) {
-  const P = myTrack() === 'en' ? 'E-0.' : 'T-0.';
-  return HUNT0.filter((s, i) => huntFound(s.id) || done(`${P}${i + 1}`)).length;
+/** Pieces of a hunt found so far, counting its missions finished before that hunt existed. */
+export function huntCount(hunt: Hunt, done: (missionId: string) => boolean) {
+  const P = myTrack() === 'en' ? 'E-' : 'T-';
+  return hunt.stops.filter((s) => huntFound(s.id) || done(P + s.m)).length;
 }
-export const HUNT_STOPS = HUNT0;
-export { HUNT_TITLE };
+const foundIn = (hunt: Hunt) => hunt.stops.filter((s) => huntFound(s.id)).length;
+export { HUNTS, ALL_STOPS };
 
 // ---------- the clue card ----------
 
@@ -79,18 +81,19 @@ const shuffle = <X>(a: X[]) => a.map((x) => [Math.random(), x] as const).sort((p
 /** The torn map for one stop: your half, telling it, then the other half. Resolves when closed. */
 export function showClue(stop: HuntStop): Promise<void> {
   return new Promise((done) => {
-    const n = HUNT0.indexOf(stop);
+    const hunt = huntOf(stop);
+    const n = hunt.stops.indexOf(stop);
     const me = own();
     const them = other();
     const right = stop.tell[myTrack()][0];
     const opts = shuffle(stop.tell[myTrack()]);
     const learnName = me === 'en' ? { en: 'Thai', th: 'ภาษาไทย' } : { en: 'English', th: 'ภาษาอังกฤษ' };
     const gateName = me === 'en' ? { en: 'the Thai Gate', th: 'ประตูไทย' } : { en: 'the English Gate', th: 'ประตูอังกฤษ' };
-    const head = `<div class="hunt-head">🗺️ ${T(HUNT_TITLE)} <small>${n + 1}/${HUNT0.length}</small></div>`;
+    const head = `<div class="hunt-head">🗺️ ${T(hunt.title)} <small>${n + 1}/${hunt.stops.length}</small></div>`;
     const { body, close } = d.openModal(
       `<div class="npc story hunt">
         ${head}
-        ${n === 0 && !huntTold(stop.id) ? `<p class="hunt-intro">🐦 ${T(HUNT_INTRO)}</p>` : ''}
+        ${n === 0 && !huntTold(stop.id) ? `<p class="hunt-intro">🐦 ${T(hunt.intro)}</p>` : ''}
         <div class="hunt-map">
           <div class="hunt-half mine"><small>${T({ en: 'Your half', th: 'ครึ่งของคุณ' })}</small><p${thAttr(me)}>${esc(stop.half[myTrack()][me])}</p></div>
           <div class="hunt-half theirs locked"><small>${T({ en: `Khun Thong has ${gateName.en}’s half`, th: `ขุนทองถือครึ่งของ${gateName.th}` })}</small><p>❓</p></div>
@@ -152,7 +155,7 @@ export function digStop(stop: HuntStop): Promise<boolean> {
     const { body, close } = d.openModal(
       `<div class="npc story hunt hunt-dig">
         <div class="hunt-head">⛏️ ${T(stop.place)}</div>
-        <p>${T(HUNT0.indexOf(stop) === 3 ? { en: 'Say your name to the tree, then say the dig word:', th: 'บอกชื่อตัวเองกับต้นไม้ก่อน แล้วพูดคำว่าขุด:' } : { en: 'Say the dig word, and dig:', th: 'พูดคำว่าขุด แล้วขุดเลย:' })}</p>
+        <p>${T(stop.before ?? { en: 'Say the dig word, and dig:', th: 'พูดคำว่าขุด แล้วขุดเลย:' })}</p>
         <div class="hunt-opt"><button class="primary hunt-digbtn" data-dig>⛏️ ${phrase(word, true)}</button><button class="icon" data-hear title="Listen">🔊</button></div>
         <div class="hunt-find" hidden></div>
         <div class="ob-nav" hidden><button class="primary" data-go>${T({ en: 'Keep going', th: 'ไปต่อ' })}</button></div>
@@ -170,14 +173,15 @@ export function digStop(stop: HuntStop): Promise<boolean> {
       b.disabled = true;
       b.classList.add('digging');
       if (!st.found.includes(stop.id)) st.found.push(stop.id), save(), d.earn();
-      const count = HUNT0.filter((s) => huntFound(s.id)).length;
+      const hunt = huntOf(stop);
+      const count = foundIn(hunt);
       setTimeout(() => {
         d.fanfare();
         const find = body.querySelector<HTMLElement>('.hunt-find')!;
         find.hidden = false;
         find.innerHTML = `<div class="hunt-scale">✨<span>${stop.icon}</span>✨</div>
-          <p><b>${T({ en: `You found the ${stop.piece.en}!`, th: `เจอ${stop.piece.th}แล้ว!` })}</b> ${count}/${HUNT0.length}</p>
-          ${count >= HUNT0.length ? `<p>🔔 ${T({ en: 'All four scales! Phaya Naga’s doorbell can ring again. Bring a buddy.', th: 'ครบสี่ชิ้นแล้ว! กริ่งของพญานาคาดังได้อีกครั้ง พาบัดดี้มาด้วยนะ' })}</p>` : ''}`;
+          <p><b>${T({ en: `You found the ${stop.piece.en}!`, th: `เจอ${stop.piece.th}แล้ว!` })}</b> ${count}/${hunt.stops.length}</p>
+          ${count >= hunt.stops.length ? `<p>${hunt.icon} ${T(hunt.finale)}</p>` : ''}`;
         body.querySelector<HTMLElement>('.ob-nav')!.hidden = false;
       }, 700);
     });
@@ -236,21 +240,23 @@ let tog: Together | null = null;
 export const inHuntTogether = () => !!tog;
 /** The ✕ the two of you are walking to, once both halves are told. */
 export const huntTogetherSpot = () => (tog && tog.iToldOk && tog.theyToldOk ? tog.stop.id : null);
-const stopNo = (t: Together) => HUNT0.indexOf(t.stop);
+const stopNo = (t: Together) => ALL_STOPS.indexOf(t.stop);
 const otherTrack = () => (myTrack() === 'en' ? 'th' : 'en');
 
 /** Which stop two buddies should play: mine if I'm on one, else theirs (from their story stage). */
 export function huntStopFor(myAt: string | null, theirStage: number | undefined): number | null {
-  const mine = HUNT0.findIndex((s) => s.id === myAt);
-  if (mine >= 0 && !huntFound(HUNT0[mine].id)) return mine;
-  // their stage is 1 + missions done: stage 2..5 means they're on mission 0.1..0.4
-  const s = (theirStage ?? 0) - 2;
-  return s >= 0 && s < HUNT0.length ? s : null;
+  const mine = ALL_STOPS.findIndex((s) => s.id === myAt);
+  if (mine >= 0 && !huntFound(ALL_STOPS[mine].id)) return mine;
+  // their stage is 1 + missions done, so they're on mission number `stage` (E-open is 1)
+  const m = theirStage ? MISSIONS.en[theirStage - 1] : undefined;
+  const at = m?.steps.find((x) => isHuntSpot(x.at))?.at;
+  const s = ALL_STOPS.findIndex((x) => x.id === at);
+  return s >= 0 ? s : null;
 }
 
 /** Starts the stop with a buddy. The leader tells the other one which stop. */
 export function startHuntTogether(i: number, buddy: { id: string; name: string }, leader: boolean) {
-  const stop = HUNT0[i];
+  const stop = ALL_STOPS[i];
   if (!stop || tog) return;
   if (leader) net.send(buddy.id, START, i);
   tog = { stop, buddy, asked: null, wrong: [], order: shuffle(stop.tell[myTrack()].map((_, k) => k)), react: '', iToldOk: false, theyToldOk: false, heard: null, myDig: false, theirDig: false, dug: false, body: null, digBody: null, digClose: null };
@@ -285,7 +291,7 @@ function togetherHtml(t: Together) {
          <p><small>${T({ en: 'Does it fit with your half of the map?', th: 'เข้ากับครึ่งแผนที่ของคุณไหม' })}</small></p>
          <div class="ob-nav"><button class="ghost" data-judge="0">🤔 ${T({ en: 'That doesn’t fit', th: 'ไม่เข้ากันนะ' })}</button><button class="primary" data-judge="1">✅ ${T({ en: 'That fits!', th: 'เข้ากัน!' })}</button></div></div>`
       : `<p class="hunt-wait">⏳ ${T({ en: `Waiting for ${t.buddy.name} to tell you their key word…`, th: `รอ ${t.buddy.name} บอกคำสำคัญของเขา…` })}</p>`;
-  return `<div class="hunt-head">🗺️ ${T(HUNT_TITLE)} <small>${stopNo(t) + 1}/${HUNT0.length} · 🤝 ${name}</small></div>
+  return `<div class="hunt-head">🗺️ ${T(huntOf(t.stop).title)} <small>${huntOf(t.stop).stops.indexOf(t.stop) + 1}/${huntOf(t.stop).stops.length} · 🤝 ${name}</small></div>
     <div class="hunt-map">
       <div class="hunt-half mine"><small>${T({ en: 'Your half', th: 'ครึ่งของคุณ' })}</small><p${thAttr(me)}>${esc(t.stop.half[myTrack()][me])}</p></div>
       ${
@@ -402,15 +408,16 @@ function digHtml(t: Together) {
       : t.theirDig
         ? `<p class="hunt-ok">⛏️ ${T({ en: `${t.buddy.name} is digging! Your turn.`, th: `${t.buddy.name} กำลังขุด! ตาคุณแล้ว` })}</p>`
         : '';
-  const count = HUNT0.filter((s) => huntFound(s.id)).length;
+  const hunt = huntOf(t.stop);
+  const count = foundIn(hunt);
   const found = t.dug
     ? `<div class="hunt-find"><div class="hunt-scale">✨<span>${t.stop.icon}</span>✨</div>
-        <p><b>${T({ en: `You and ${t.buddy.name} found the ${t.stop.piece.en}!`, th: `คุณกับ ${t.buddy.name} เจอ${t.stop.piece.th}แล้ว!` })}</b> ${count}/${HUNT0.length}</p>
-        ${count >= HUNT0.length ? `<p>🔔 ${T({ en: 'All four scales! Phaya Naga’s doorbell can ring again.', th: 'ครบสี่ชิ้นแล้ว! กริ่งของพญานาคาดังได้อีกครั้ง' })}</p>` : ''}</div>
+        <p><b>${T({ en: `You and ${t.buddy.name} found the ${t.stop.piece.en}!`, th: `คุณกับ ${t.buddy.name} เจอ${t.stop.piece.th}แล้ว!` })}</b> ${count}/${hunt.stops.length}</p>
+        ${count >= hunt.stops.length ? `<p>${hunt.icon} ${T(hunt.finale)}</p>` : ''}</div>
        <div class="ob-nav"><button class="primary" data-go>${T({ en: 'Keep going', th: 'ไปต่อ' })}</button></div>`
     : '';
   return `<div class="hunt-head">⛏️ ${T(t.stop.place)} <small>· 🤝 ${esc(t.buddy.name)}</small></div>
-    <p>${T({ en: 'Both of you say the dig word, and dig:', th: 'พูดคำว่าขุดทั้งคู่ แล้วขุดเลย:' })}</p>
+    <p>${T(t.stop.before ?? { en: 'Both of you say the dig word, and dig:', th: 'พูดคำว่าขุดทั้งคู่ แล้วขุดเลย:' })}</p>
     <div class="hunt-opt"><button class="primary hunt-digbtn${t.myDig && !t.dug ? ' digging' : ''}" data-dig${t.myDig ? ' disabled' : ''}>⛏️ ${phrase(word, true)}</button><button class="icon" data-hear title="Listen">🔊</button></div>
     ${status}${t.react ? `<p class="hunt-react">${t.react}</p>` : ''}${found}`;
 }

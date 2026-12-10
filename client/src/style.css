@@ -4642,6 +4642,7 @@ body.camera-flash::after {
 .hunt-x { margin: .6rem 0 0; font-weight: 700; color: #a3461a; }
 .hunt-digbtn { flex: 1; text-align: left; }
 .hunt-digbtn .kara, .hunt-digbtn .hunt-kth { color: #fff3b0; }
+.hunt-digbtn .end-snd { color: #fff; background: rgba(122, 52, 10, .45); border-radius: 3px; padding: 0 .1em; }
 .hunt-digbtn.digging { animation: hunt-dig .18s ease-in-out 4; }
 @keyframes hunt-dig { 50% { transform: translateY(3px) rotate(-2deg); } }
 .hunt-find { text-align: center; margin-top: .7rem; }

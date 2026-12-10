@@ -12,7 +12,7 @@
 import SCRIPT from './gatescript.json';
 import type { NpcId, ZoneId } from './map';
 import type { VoiceG } from './audiokey';
-import { HUNT0 } from './huntdata';
+import { ALL_STOPS } from './huntdata';
 
 export type Track = 'en' | 'th';
 export type Bi = { en: string; th: string };
@@ -68,9 +68,9 @@ export interface Fail {
 }
 
 const step = (at: StoryAt, en: string, th: string): MissionStep => ({ at, go: { en, th } });
-/** A treasure-hunt stop (huntdata.ts): dig for the golden scale the torn map points to. */
+/** A treasure-hunt stop (huntdata.ts): dig for the piece the torn map points to (n counts every level's stops). */
 const dig = (n: number): MissionStep => {
-  const st = HUNT0[n];
+  const st = ALL_STOPS[n];
   return { at: st.id as StoryAt, go: { en: `Dig for the ${st.piece.en} ${st.place.en}`, th: `ขุดหา${st.piece.th} ${st.place.th}` } };
 };
 
@@ -83,17 +83,17 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'E-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Tap ☁️ to go to your Cloud Room, and look in the mirror', 'แตะ ☁️ ไปห้องบนเมฆของคุณ แล้วส่องกระจก'), dig(3)], coins: 30 },
     { id: 'E-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the Thai Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูไทยไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
-    { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
-    { id: 'E-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('fah', "Haggle for elephant pants at Nong Fah's stall in Spirit Tree Plaza", 'ไปต่อราคากางเกงช้างที่ร้านน้องฟ้า ลานต้นไม้ศักดิ์สิทธิ์')], coins: 60 },
-    { id: 'E-1.3', title: { en: '1.3 · Family Tree', th: '1.3 · ครอบครัวของเรา' }, steps: [step('bua', "Visit Yai Bua's grill at the Muay Thai Village", 'ไปหายายบัวที่ร้านปิ้งย่าง หมู่บ้านมวยไทย')], coins: 60 },
-    { id: 'E-1.4', title: { en: '1.4 · The Fruit Boat', th: '1.4 · เรือผลไม้' }, steps: [step('lamai', "Buy fruit from Auntie Lamai's boat on the canal", 'ไปซื้อผลไม้ที่เรือป้าละมัยในคลอง')], coins: 60 },
-    { id: 'E-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
+    { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ'), dig(4)], coins: 60 },
+    { id: 'E-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('fah', "Haggle for elephant pants at Nong Fah's stall in Spirit Tree Plaza", 'ไปต่อราคากางเกงช้างที่ร้านน้องฟ้า ลานต้นไม้ศักดิ์สิทธิ์'), dig(5)], coins: 60 },
+    { id: 'E-1.3', title: { en: '1.3 · Family Tree', th: '1.3 · ครอบครัวของเรา' }, steps: [step('bua', "Visit Yai Bua's grill at the Muay Thai Village", 'ไปหายายบัวที่ร้านปิ้งย่าง หมู่บ้านมวยไทย'), dig(6)], coins: 60 },
+    { id: 'E-1.4', title: { en: '1.4 · The Fruit Boat', th: '1.4 · เรือผลไม้' }, steps: [step('lamai', "Buy fruit from Auntie Lamai's boat on the canal", 'ไปซื้อผลไม้ที่เรือป้าละมัยในคลอง'), dig(7)], coins: 60 },
+    { id: 'E-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด'), dig(8)], coins: 40 },
     { id: 'E-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('jum', 'Bring a buddy from the Thai Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
     // Level 2 · Tuk-Tuk Town
-    { id: 'E-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'E-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
-    { id: 'E-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('kru', "You're late for training! Run to Kru Chat's ring at the Muay Thai Village", 'สายแล้ว! รีบไปเวทีมวยของครูชาติ หมู่บ้านมวยไทย')], coins: 70 },
-    { id: 'E-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('bua', "Have breakfast at Yai Bua's grill", 'ไปกินข้าวเช้าที่ร้านปิ้งย่างยายบัว')], coins: 70 },
-    { id: 'E-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน')], coins: 70 },
+    { id: 'E-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'E-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์'), dig(9)], coins: 70 },
+    { id: 'E-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('kru', "You're late for training! Run to Kru Chat's ring at the Muay Thai Village", 'สายแล้ว! รีบไปเวทีมวยของครูชาติ หมู่บ้านมวยไทย'), dig(10)], coins: 70 },
+    { id: 'E-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('bua', "Have breakfast at Yai Bua's grill", 'ไปกินข้าวเช้าที่ร้านปิ้งย่างยายบัว'), dig(11)], coins: 70 },
+    { id: 'E-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน'), dig(12)], coins: 70 },
     { id: 'E-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the Thai Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
   ],
   th: [
@@ -104,17 +104,17 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'T-0.4', title: { en: '0.4 · Who Am I?', th: '0.4 · ฉันคือใคร' }, steps: [step('inn.mirror', 'Tap ☁️ to go to your Cloud Room, and look in the mirror', 'แตะ ☁️ ไปห้องบนเมฆของคุณ แล้วส่องกระจก'), dig(3)], coins: 30 },
     { id: 'T-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the English Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
-    { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
-    { id: 'T-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('barry', "Haggle at Barry's elephant-pants stall, south of Spirit Tree Plaza", 'ไปต่อราคาที่แผงกางเกงช้างของแบร์รี่ ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 60 },
-    { id: 'T-1.3', title: { en: '1.3 · Family Portrait', th: '1.3 · ภาพครอบครัว' }, steps: [step('taew', "See the family portraits on Auntie Ghost Taew's tea boat, at the Floating Hub", 'ไปดูภาพครอบครัวที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลาง')], coins: 60 },
-    { id: 'T-1.4', title: { en: '1.4 · The Fruit Shop', th: '1.4 · ร้านผลไม้' }, steps: [step('gates.seven', 'Buy fruit at the Seven on Market Street', 'ไปซื้อผลไม้ที่เซเว่นบนถนนตลาด')], coins: 60 },
-    { id: 'T-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
+    { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ'), dig(4)], coins: 60 },
+    { id: 'T-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('barry', "Haggle at Barry's elephant-pants stall, south of Spirit Tree Plaza", 'ไปต่อราคาที่แผงกางเกงช้างของแบร์รี่ ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์'), dig(5)], coins: 60 },
+    { id: 'T-1.3', title: { en: '1.3 · Family Portrait', th: '1.3 · ภาพครอบครัว' }, steps: [step('taew', "See the family portraits on Auntie Ghost Taew's tea boat, at the Floating Hub", 'ไปดูภาพครอบครัวที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลาง'), dig(6)], coins: 60 },
+    { id: 'T-1.4', title: { en: '1.4 · The Fruit Shop', th: '1.4 · ร้านผลไม้' }, steps: [step('gates.seven', 'Buy fruit at the Seven on Market Street', 'ไปซื้อผลไม้ที่เซเว่นบนถนนตลาด'), dig(7)], coins: 60 },
+    { id: 'T-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด'), dig(8)], coins: 40 },
     { id: 'T-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('taew', 'Bring a buddy from the English Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
     // Level 2 · Tuk-Tuk Town
-    { id: 'T-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'T-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
-    { id: 'T-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('mo', "You're late! Postie Mo is waiting in Spirit Tree Plaza", 'สายแล้ว! โมรออยู่ที่ลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
-    { id: 'T-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('barry', 'Barry is writing postcards at his stall, south of Spirit Tree Plaza', 'แบร์รี่กำลังเขียนโปสการ์ดอยู่ที่แผงของเขา ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
-    { id: 'T-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน')], coins: 70 },
+    { id: 'T-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'T-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์'), dig(9)], coins: 70 },
+    { id: 'T-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('mo', "You're late! Postie Mo is waiting in Spirit Tree Plaza", 'สายแล้ว! โมรออยู่ที่ลานต้นไม้ศักดิ์สิทธิ์'), dig(10)], coins: 70 },
+    { id: 'T-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('barry', 'Barry is writing postcards at his stall, south of Spirit Tree Plaza', 'แบร์รี่กำลังเขียนโปสการ์ดอยู่ที่แผงของเขา ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์'), dig(11)], coins: 70 },
+    { id: 'T-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน'), dig(12)], coins: 70 },
     { id: 'T-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the English Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
   ],
 };

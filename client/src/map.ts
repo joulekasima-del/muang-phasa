@@ -4,7 +4,7 @@
 import { TILE, TS } from './art';
 import type { Look } from '../../shared/protocol';
 import { VENDORS, type VendorId } from './vendors';
-import { HUNT0 } from './huntdata';
+import { ALL_STOPS } from './huntdata';
 
 export const OUT_W = 72; // the outdoor town
 export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
@@ -616,12 +616,16 @@ export function buildWorld(): World {
   block(28, 30);
   block(37, 30);
   // the Naga's Doorbell hunt (huntdata.ts): three coconut palms walking away from the dock,
-  // and a dig spot at each of Level 0's stops
+  // and a dig spot at each hunt stop
   for (const [tx, ty] of [[24, 29], [22, 31], [20, 33]] as const) {
     decos.push({ key: 'palm', x: cx(tx), y: bottom(ty) - 1 });
     block(tx, ty);
   }
-  for (const h of HUNT0) things.push({ id: h.id, x: cx(h.tile[0]), y: bottom(h.tile[1]) - 4, act: 'story', word: '' });
+  // (every level's dig spots: Level 1's spoon is out in the Muay Thai Village, in the same world)
+  // Barry's Lost Day: the bench he sat on, across the stream from the temple (Level 2's camera)
+  decos.push({ key: 'bench', x: cx(24), y: bottom(9) - 1 });
+  block(24, 9);
+  for (const h of ALL_STOPS) things.push({ id: h.id, x: cx(h.tile[0]), y: bottom(h.tile[1]) - 4, act: 'story', word: '' });
   // dock life: cargo from the ferry, barrels and rope by the mooring posts
   const prop = (key: string, tx: number, ty: number, dx = 0) => (decos.push({ key, x: cx(tx) + dx, y: bottom(ty) - 1 }), block(tx, ty));
   prop('crates', 38, 33, -8);

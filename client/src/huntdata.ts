@@ -21,6 +21,8 @@ export interface HuntPhrase {
 export interface HuntStop {
   /** The thing in town where you dig (map.ts places it). */
   id: string;
+  /** The mission this stop ends, without the gate letter: '0.1', '1.★'. */
+  m: string;
   tile: [number, number];
   piece: Bi;
   icon: string;
@@ -30,6 +32,21 @@ export interface HuntStop {
   half: { en: Bi; th: Bi };
   /** The key word of your half, said in the language you're learning, by gate. */
   tell: { en: HuntPhrase[]; th: HuntPhrase[] };
+  /** What to do before the dig word, when it's more than just digging. */
+  before?: Bi;
+}
+
+/** One level's hunt: its story, its stops, and what you collect. */
+export interface Hunt {
+  level: number;
+  title: Bi;
+  intro: Bi;
+  /** What the pieces are called, for counts: "golden scales". */
+  pieces: Bi;
+  icon: string;
+  /** Said when the last piece is found. */
+  finale: Bi;
+  stops: HuntStop[];
 }
 
 export const HUNT_INTRO: Bi = {
@@ -42,6 +59,7 @@ export const HUNT_TITLE: Bi = { en: 'The Naga’s Doorbell', th: 'กริ่�
 export const HUNT0: HuntStop[] = [
   {
     id: 'hunt.0',
+    m: '0.1',
     tile: [35, 13],
     piece: { en: 'Greeting Scale', th: 'เกล็ดทักทาย' },
     icon: '👋',
@@ -65,6 +83,7 @@ export const HUNT0: HuntStop[] = [
   },
   {
     id: 'hunt.1',
+    m: '0.2',
     tile: [11, 9],
     piece: { en: 'Sound Scale', th: 'เกล็ดเสียง' },
     icon: '🎵',
@@ -88,6 +107,7 @@ export const HUNT0: HuntStop[] = [
   },
   {
     id: 'hunt.2',
+    m: '0.3',
     tile: [20, 34],
     piece: { en: 'Number Scale', th: 'เกล็ดตัวเลข' },
     icon: '🥥',
@@ -111,10 +131,12 @@ export const HUNT0: HuntStop[] = [
   },
   {
     id: 'hunt.3',
+    m: '0.4',
     tile: [33, 18],
     piece: { en: 'Name Scale', th: 'เกล็ดชื่อ' },
     icon: '📛',
     place: { en: 'under the Spirit Tree', th: 'ใต้ต้นไม้ศักดิ์สิทธิ์' },
+    before: { en: 'Say your name to the tree, then say the dig word:', th: 'บอกชื่อตัวเองกับต้นไม้ก่อน แล้วพูดคำว่าขุด:' },
     half: {
       en: { en: 'The last scale sleeps under the Spirit Tree.', th: 'เกล็ดชิ้นสุดท้ายหลับอยู่ใต้ต้นไม้ศักดิ์สิทธิ์' },
       th: { en: 'Say your own name before you dig, or the tree won’t let you.', th: 'ต้องบอกชื่อตัวเองก่อนขุด ไม่งั้นต้นไม้ไม่ยอม' },
@@ -134,10 +156,276 @@ export const HUNT0: HuntStop[] = [
   },
 ];
 
+/** Level 1's stops (1.1 → 1.4, then ★): the five ingredients of the Reunion Feast. */
+export const HUNT1: HuntStop[] = [
+  {
+    id: 'hunt.4',
+    m: '1.1',
+    tile: [60, 38],
+    piece: { en: 'chilli', th: 'พริก' },
+    icon: '🌶️',
+    place: { en: 'on the jetty by the boat kitchens', th: 'บนท่าน้ำข้างเรือครัว' },
+    half: {
+      en: { en: 'The chilli hides where the food is very spicy.', th: 'พริกซ่อนอยู่ที่ที่อาหารเผ็ดมาก' },
+      th: { en: 'Dig where it’s delicious: the jetty by the boat kitchens.', th: 'ขุดตรงที่อร่อย: ท่าน้ำข้างเรือครัว' },
+    },
+    tell: {
+      en: [
+        { learn: 'เผ็ด', rom: 'phèt', mean: 'spicy' },
+        { learn: 'เป็ด', rom: 'bpèt', mean: 'duck', react: { en: 'เป็ด is a duck. Ploy looks for a spicy duck on the river.', th: 'เป็ด แปลว่า duck พลอยมองหาเป็ดเผ็ดในแม่น้ำ' } },
+        { learn: 'เปิด', rom: 'bpèrt', mean: 'open', react: { en: 'เปิด is “open”. Ploy opens every pot on the jetty.', th: 'เปิด แปลว่า open พลอยเปิดหม้อทุกใบบนท่าน้ำ' } },
+      ],
+      th: [
+        { learn: 'delicious', rom: 'ดีลิเชิ{ส}', mean: 'อร่อย' },
+        { learn: 'dangerous', rom: 'เดนเจอรั{ส}', mean: 'อันตราย', react: { en: 'Dangerous? Sam tiptoes past the boat kitchens.', th: 'อันตรายเหรอ แซมเดินย่องผ่านเรือครัว' } },
+        { learn: 'delivery', rom: 'ดีลิเวอรี่', mean: 'ส่งของ', react: { en: 'Delivery? Sam waits on the jetty for a rider.', th: 'เดลิเวอรี่เหรอ แซมยืนรอไรเดอร์ที่ท่าน้ำ' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.5',
+    m: '1.2',
+    tile: [43, 27],
+    piece: { en: 'pan', th: 'กระทะ' },
+    icon: '🍳',
+    place: { en: 'in front of Barry’s elephant-pants stall', th: 'หน้าแผงกางเกงช้างของแบร์รี่' },
+    half: {
+      en: { en: 'The pan is at a stall where everything is too expensive.', th: 'กระทะอยู่ที่แผงที่ทุกอย่างแพงเกินไป' },
+      th: { en: 'Ask for a discount at the elephant-pants stall, then dig.', th: 'ขอส่วนลดที่แผงกางเกงช้าง แล้วขุด' },
+    },
+    tell: {
+      en: [
+        { learn: 'แพง', rom: 'phaeng', mean: 'expensive' },
+        { learn: 'แพะ', rom: 'phá', mean: 'goat', react: { en: 'แพะ is a goat. Now Ploy is looking for a goat in elephant pants.', th: 'แพะ แปลว่า goat ตอนนี้พลอยหาแพะใส่กางเกงช้าง' } },
+        { learn: 'แมว', rom: 'maew', mean: 'cat', react: { en: 'แมว is a cat. Ploy asks every cat for the price.', th: 'แมว แปลว่า cat พลอยถามราคาแมวทุกตัว' } },
+      ],
+      th: [
+        { learn: 'discount', rom: 'ดิสเคาน{ต์}', mean: 'ส่วนลด' },
+        { learn: 'disco', rom: 'ดิสโก้', mean: 'ดิสโก้', react: { en: 'Disco? Sam starts dancing in front of the stall.', th: 'ดิสโก้เหรอ แซมเต้นหน้าแผงซะแล้ว' } },
+        { learn: 'biscuit', rom: 'บิสกิ{ต}', mean: 'ขนมปังกรอบ', react: { en: 'A biscuit? Sam checks the snack stall instead.', th: 'บิสกิตเหรอ แซมไปค้นร้านขนมแทน' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.6',
+    m: '1.3',
+    tile: [266, 43],
+    piece: { en: 'secret spoon', th: 'ช้อนลับ' },
+    icon: '🥄',
+    place: { en: 'by Yai Bua’s grill in the Muay Thai Village', th: 'ข้างเตาปิ้งย่างของยายบัว หมู่บ้านมวยไทย' },
+    half: {
+      en: { en: 'Grandma keeps the secret spoon.', th: 'ยายเก็บช้อนลับไว้' },
+      th: { en: 'Dig where the family eats together: Yai Bua’s grill.', th: 'ขุดตรงที่ครอบครัวกินข้าวด้วยกัน: เตาปิ้งย่างของยายบัว' },
+    },
+    tell: {
+      en: [
+        { learn: 'ยาย', rom: 'yaai', mean: 'grandma' },
+        { learn: 'ยา', rom: 'yaa', mean: 'medicine', react: { en: 'ยา is “medicine”. Ploy heads off to the pharmacy.', th: 'ยา แปลว่า medicine พลอยเดินไปร้านขายยาซะแล้ว' } },
+        { learn: 'ไก่', rom: 'gài', mean: 'chicken', react: { en: 'ไก่ is “chicken”. Ploy checks the grill. It does smell good.', th: 'ไก่ แปลว่า chicken พลอยไปดูเตาย่าง หอมจริงด้วย' } },
+      ],
+      th: [
+        { learn: 'family', rom: 'แฟมิลี่', mean: 'ครอบครัว' },
+        { learn: 'famous', rom: 'เฟมั{ส}', mean: 'มีชื่อเสียง', react: { en: 'Famous? Sam looks for a movie star at the grill.', th: 'มีชื่อเสียงเหรอ แซมมองหาดาราที่เตาย่าง' } },
+        { learn: 'funny', rom: 'ฟันนี่', mean: 'ตลก', react: { en: 'Funny? Sam tells Yai Bua a joke. She doesn’t laugh.', th: 'ตลกเหรอ แซมเล่ามุกให้ยายบัวฟัง ยายไม่ขำ' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.7',
+    m: '1.4',
+    tile: [46, 36],
+    piece: { en: 'two mangoes', th: 'มะม่วงสองลูก' },
+    icon: '🥭',
+    place: { en: 'on the canal bank by Auntie Lamai’s fruit boat', th: 'ริมคลองข้างเรือผลไม้ของป้าละมัย' },
+    half: {
+      en: { en: 'Two mangoes are waiting by the fruit boat.', th: 'มะม่วงสองลูกรออยู่ข้างเรือผลไม้' },
+      th: { en: 'Dig where the bananas hang, on the canal bank.', th: 'ขุดตรงที่กล้วยแขวนอยู่ ริมคลอง' },
+    },
+    tell: {
+      en: [
+        { learn: 'มะม่วง', rom: 'má-mûang', mean: 'mango' },
+        { learn: 'มะนาว', rom: 'má-naao', mean: 'lime', react: { en: 'มะนาว is a lime. Ploy finds a lime. Not quite a mango.', th: 'มะนาว แปลว่า lime พลอยเจอมะนาว ยังไม่ใช่มะม่วงนะ' } },
+        { learn: 'มะพร้าว', rom: 'má-phráao', mean: 'coconut', react: { en: 'มะพร้าว is a coconut. Coconuts were last level!', th: 'มะพร้าว แปลว่า coconut มะพร้าวน่ะด่านที่แล้ว!' } },
+      ],
+      th: [
+        { learn: 'bananas', rom: 'บานาน่า{ส}', mean: 'กล้วย' },
+        { learn: 'bandanas', rom: 'แบนดาน่า{ส}', mean: 'ผ้าโพกหัว', react: { en: 'Bandanas? Sam goes to ask Barry, who is wearing four.', th: 'ผ้าโพกหัวเหรอ แซมไปถามแบร์รี่ที่โพกอยู่สี่ผืน' } },
+        { learn: 'pyjamas', rom: 'พาจาม่า{ส}', mean: 'ชุดนอน', react: { en: 'Pyjamas? Sam suddenly feels very sleepy.', th: 'ชุดนอนเหรอ แซมง่วงขึ้นมาทันที' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.8',
+    m: '1.★',
+    tile: [47, 19],
+    piece: { en: 'bag of rice', th: 'ถุงข้าว' },
+    icon: '🍚',
+    place: { en: 'beside the Seven’s door on Market Street', th: 'ข้างประตูเซเว่นบนถนนตลาด' },
+    half: {
+      en: { en: 'The rice is under a sleepy dog called Khao Tom.', th: 'ข้าวอยู่ใต้หมาขี้เซาชื่อข้าวต้ม' },
+      th: { en: 'Say “excuse me” to the dog at the Seven’s door, then dig.', th: 'พูด “ขอโทษ” กับหมาที่หน้าประตูเซเว่น แล้วขุด' },
+    },
+    tell: {
+      en: [
+        { learn: 'ข้าวต้ม', rom: 'khâao-dtôm', mean: 'Khao Tom' },
+        { learn: 'ข้าวผัด', rom: 'khâao-phàt', mean: 'fried rice', react: { en: 'ข้าวผัด is fried rice. Ploy thinks you’re just hungry.', th: 'ข้าวผัด แปลว่า fried rice พลอยคิดว่าคุณแค่หิว' } },
+        { learn: 'ไข่ต้ม', rom: 'khài-dtôm', mean: 'boiled egg', react: { en: 'ไข่ต้ม is a boiled egg. Ploy looks for an egg that’s asleep.', th: 'ไข่ต้ม แปลว่า boiled egg พลอยหาไข่ที่นอนหลับอยู่' } },
+      ],
+      th: [
+        { learn: 'Excuse me', rom: 'เอ็กซ์คิ้ว{ส} มี', mean: 'ขอโทษ' },
+        { learn: 'Exercise', rom: 'เอ็กเซอร์ไซ{ส์}', mean: 'ออกกำลังกาย', react: { en: 'Exercise? Khao Tom is on a diet, but he still says no.', th: 'ออกกำลังกายเหรอ ข้าวต้มลดน้ำหนักอยู่ก็จริง แต่ไม่เอาด้วย' } },
+        { learn: 'Ice cream', rom: 'ไอ{ซ์} ครี{ม}', mean: 'ไอศกรีม', react: { en: 'Ice cream? Khao Tom wakes up at once. So does Sam.', th: 'ไอศกรีมเหรอ ข้าวต้มตื่นทันที แซมก็ด้วย' } },
+      ],
+    },
+    before: { en: 'Ask Khao Tom nicely to move, then say the dig word:', th: 'ขอให้ข้าวต้มขยับดีๆ ก่อน แล้วพูดคำว่าขุด:' },
+  },
+];
+
+/** Level 2's stops (2.1 → 2.4): Barry's photos of yesterday, then his camera. */
+export const HUNT2: HuntStop[] = [
+  {
+    id: 'hunt.9',
+    m: '2.1',
+    tile: [22, 18],
+    piece: { en: 'tuk-tuk photo', th: 'รูปตุ๊กตุ๊ก' },
+    icon: '🛺',
+    place: { en: 'at the end of the broken bridge', th: 'ที่ปลายสะพานที่หัก' },
+    half: {
+      en: { en: 'Photo one: Barry’s tuk-tuk turned left at the Seven…', th: 'รูปแรก: ตุ๊กตุ๊กของแบร์รี่เลี้ยวซ้ายที่เซเว่น…' },
+      th: { en: '…and stopped at the broken bridge. Dig there.', th: '…แล้วจอดที่สะพานที่หัก ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'ซ้าย', rom: 'sáai', mean: 'left' },
+        { learn: 'สาย', rom: 'sǎai', mean: 'late', react: { en: 'สาย is “late”. Ploy checks her watch and panics.', th: 'สาย แปลว่า late พลอยดูนาฬิกาแล้วตกใจ' } },
+        { learn: 'ขวา', rom: 'khwǎa', mean: 'right', react: { en: 'ขวา is “right”. Ploy turns right and nearly walks into the river.', th: 'ขวา แปลว่า right พลอยเลี้ยวขวาจนเกือบเดินตกแม่น้ำ' } },
+      ],
+      th: [
+        { learn: 'bridge', rom: 'บริ{ดจ์}', mean: 'สะพาน' },
+        { learn: 'fridge', rom: 'ฟริ{ดจ์}', mean: 'ตู้เย็น', react: { en: 'A fridge? Sam opens every fridge in the Seven.', th: 'ตู้เย็นเหรอ แซมเปิดตู้เย็นในเซเว่นทุกตู้' } },
+        { learn: 'bread', rom: 'เบร{ด}', mean: 'ขนมปัง', react: { en: 'Bread? Sam buys a loaf and waits.', th: 'ขนมปังเหรอ แซมซื้อขนมปังแล้วยืนรอ' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.10',
+    m: '2.2',
+    tile: [41, 20],
+    piece: { en: 'clock photo', th: 'รูปนาฬิกา' },
+    icon: '⏰',
+    place: { en: 'next to Postie Mo in Spirit Tree Plaza', th: 'ข้างโมที่ลานต้นไม้ศักดิ์สิทธิ์' },
+    half: {
+      en: { en: 'Photo two was taken at seven in the morning.', th: 'รูปที่สองถ่ายตอนเจ็ดโมงเช้า' },
+      th: { en: 'Postie Mo is in it, saying Barry is late. Dig next to Mo.', th: 'ในรูปมีโม บอกว่าแบร์รี่มาสาย ขุดข้างโม' },
+    },
+    tell: {
+      en: [
+        { learn: 'เช้า', rom: 'cháao', mean: 'morning' },
+        { learn: 'ช้าง', rom: 'cháang', mean: 'elephant', react: { en: 'ช้าง is an elephant. Ploy looks for an elephant with a watch.', th: 'ช้าง แปลว่า elephant พลอยหาช้างที่ใส่นาฬิกา' } },
+        { learn: 'เช่า', rom: 'châo', mean: 'rent', react: { en: 'เช่า is “rent”. Ploy asks Mo how much a room costs.', th: 'เช่า แปลว่า rent พลอยถามค่าเช่าห้องกับโมซะแล้ว' } },
+      ],
+      th: [
+        { learn: 'late', rom: 'เล{ท}', mean: 'สาย' },
+        { learn: 'plate', rom: 'เพล{ท}', mean: 'จาน', react: { en: 'A plate? Sam looks for a plate next to Mo.', th: 'จานเหรอ แซมหาจานข้างโม' } },
+        { learn: 'lake', rom: 'เล{ค}', mean: 'ทะเลสาบ', react: { en: 'A lake? There’s no lake in the plaza. Just Mo.', th: 'ทะเลสาบเหรอ ในลานไม่มีทะเลสาบ มีแต่โม' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.11',
+    m: '2.3',
+    tile: [54, 24],
+    piece: { en: 'pad thai photo', th: 'รูปผัดไทย' },
+    icon: '🍜',
+    place: { en: 'on Market Street by Pa Jit’s roti stall', th: 'ถนนตลาด ข้างร้านโรตีป้าจิต' },
+    half: {
+      en: { en: 'Photo three: yesterday Barry ate pad thai.', th: 'รูปที่สาม: เมื่อวานแบร์รี่กินผัดไทย' },
+      th: { en: 'He went to the market first. Dig on Market Street, by the roti stall.', th: 'เขาไปตลาดมาก่อน ขุดที่ถนนตลาด ข้างร้านโรตี' },
+    },
+    tell: {
+      en: [
+        { learn: 'กิน', rom: 'gin', mean: 'ate' },
+        { learn: 'ขิง', rom: 'khǐng', mean: 'ginger', react: { en: 'ขิง is ginger. Ploy goes looking for ginger.', th: 'ขิง แปลว่า ginger พลอยไปหาขิงซะแล้ว' } },
+        { learn: 'บิน', rom: 'bin', mean: 'fly', react: { en: 'บิน is “fly”. Ploy looks up for a flying Barry.', th: 'บิน แปลว่า fly พลอยเงยหน้าหาแบร์รี่ที่บินได้' } },
+      ],
+      th: [
+        { learn: 'went', rom: 'เวน{ท์}', mean: 'ไป (เมื่อวาน)' },
+        { learn: 'goed', rom: 'โก{ด}', mean: 'ไม่มีคำนี้', react: { en: 'Goed? Phaya Naga’s glasses fog up. It’s WENT!', th: 'โกดเหรอ แว่นพญานาคาขึ้นฝ้าเลย ต้องเป็น WENT!' } },
+        { learn: 'want', rom: 'วอน{ท์}', mean: 'อยาก', react: { en: 'Want? Barry wants his camera back, that’s what.', th: 'อยากเหรอ แบร์รี่อยากได้กล้องคืนน่ะสิ' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.12',
+    m: '2.4',
+    tile: [24, 10],
+    piece: { en: 'camera', th: 'กล้อง' },
+    icon: '📷',
+    place: { en: 'by the bench across the stream from the temple', th: 'ข้างม้านั่งฝั่งตรงข้ามลำธารจากวัด' },
+    half: {
+      en: { en: 'The last photo: Barry sat down opposite the temple.', th: 'รูปสุดท้าย: แบร์รี่นั่งลงตรงข้ามวัด' },
+      th: { en: 'He said “cheese” on a bench. The camera is under it.', th: 'เขาพูดว่า “ชีส” บนม้านั่ง กล้องอยู่ใต้ม้านั่งนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'วัด', rom: 'wát', mean: 'temple' },
+        { learn: 'หวัด', rom: 'wàt', mean: 'a cold', react: { en: 'หวัด is “a cold”. Ploy offers Barry a tissue.', th: 'หวัด แปลว่า a cold พลอยยื่นทิชชูให้แบร์รี่' } },
+        { learn: 'วัว', rom: 'wuua', mean: 'cow', react: { en: 'วัว is a cow. Ploy looks for a cow with a camera.', th: 'วัว แปลว่า cow พลอยหาวัวที่ถือกล้อง' } },
+      ],
+      th: [
+        { learn: 'cheese', rom: 'ชี{ส}', mean: 'ชีส (ตอนถ่ายรูป)' },
+        { learn: 'cheeks', rom: 'ชี{คส์}', mean: 'แก้ม', react: { en: 'Cheeks? Sam pinches Barry’s cheeks. Barry is confused.', th: 'แก้มเหรอ แซมหยิกแก้มแบร์รี่ แบร์รี่งงเลย' } },
+        { learn: 'chess', rom: 'เช{ส}', mean: 'หมากรุก', react: { en: 'Chess? Sam sets up a chess board on the bench.', th: 'หมากรุกเหรอ แซมตั้งกระดานหมากรุกบนม้านั่งซะแล้ว' } },
+      ],
+    },
+  },
+];
+
+/** Every level's hunt, in order. */
+export const HUNTS: Hunt[] = [
+  {
+    level: 0,
+    title: HUNT_TITLE,
+    intro: HUNT_INTRO,
+    pieces: { en: 'golden scales', th: 'เกล็ดทอง' },
+    icon: '🐉',
+    finale: { en: 'All four scales! Phaya Naga’s doorbell can ring again. Bring a buddy.', th: 'ครบสี่ชิ้นแล้ว! กริ่งของพญานาคาดังได้อีกครั้ง พาบัดดี้มาด้วยนะ' },
+    stops: HUNT0,
+  },
+  {
+    level: 1,
+    title: { en: 'Auntie Jum’s Lost Recipe', th: 'สูตรที่หายไปของป้าผีจุ๋ม' },
+    intro: {
+      en: 'The Reunion Feast recipe was torn in two, and its ingredients got lost around the market. Find all five before the Great Lunch Rush.',
+      th: 'สูตรงานเลี้ยงรวมญาติถูกฉีกเป็นสองท่อน วัตถุดิบหายไปทั่วตลาด หาให้ครบห้าอย่างก่อนศึกมื้อเที่ยง',
+    },
+    pieces: { en: 'ingredients', th: 'วัตถุดิบ' },
+    icon: '🍲',
+    finale: { en: 'All five ingredients! The Reunion Feast can be cooked. Bring a buddy for the Great Lunch Rush.', th: 'ครบห้าอย่างแล้ว! ทำงานเลี้ยงรวมญาติได้แล้ว พาบัดดี้มาศึกมื้อเที่ยงด้วยนะ' },
+    stops: HUNT1,
+  },
+  {
+    level: 2,
+    title: { en: 'Barry’s Lost Day', th: 'วันที่หายไปของแบร์รี่' },
+    intro: {
+      en: 'Barry woke up and can’t find his camera. The photos on his phone show yesterday. Follow his day around town.',
+      th: 'แบร์รี่ตื่นมาแล้วหากล้องไม่เจอ รูปในมือถือบอกว่าเมื่อวานเขาไปไหนมา ตามรอยเขาไปรอบเมือง',
+    },
+    pieces: { en: 'clues', th: 'เบาะแส' },
+    icon: '📸',
+    finale: { en: 'Barry’s camera is back! Now bring a buddy and get him to the ferry in Rush Hour.', th: 'ได้กล้องแบร์รี่คืนแล้ว! พาบัดดี้มาพาเขาไปขึ้นเรือในชั่วโมงเร่งด่วนกัน' },
+    stops: HUNT2,
+  },
+];
+/** Every stop of every hunt, in story order. */
+export const ALL_STOPS: HuntStop[] = HUNTS.flatMap((h) => h.stops);
+/** The hunt a stop belongs to. */
+export const huntOf = (stop: HuntStop) => HUNTS.find((h) => h.stops.includes(stop))!;
+
 /** The word you say to dig, in the language you're learning. */
 export const DIG_WORD: Record<'en' | 'th', HuntPhrase> = {
   en: { learn: 'ขุด', rom: 'khùt', mean: 'dig' },
   th: { learn: 'Dig!', rom: 'ดิ{ก}!', mean: 'ขุด!' },
 };
 
-export const huntStop = (id: string) => HUNT0.find((s) => s.id === id) ?? null;
+export const huntStop = (id: string) => ALL_STOPS.find((s) => s.id === id) ?? null;

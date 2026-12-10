@@ -11,7 +11,7 @@ import { missions, chapterNow, inked, missionDone } from './chapters';
 import type { Mission } from './gatesdata';
 import { bi, getUiLang } from './i18n';
 import { esc } from './util';
-import { HUNT_STOPS, HUNT_TITLE, huntCount, huntFound, huntTold } from './hunt';
+import { HUNTS, ALL_STOPS, huntCount, huntFound, huntTold } from './hunt';
 
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
 type Bi = { en: string; th: string };
@@ -176,13 +176,13 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
     .join('');
   // the treasure hunt: an ✕ for each clue you've read, a sparkle where you've dug
   const atNow = now?.step.at;
-  const huntHtml = HUNT_STOPS.filter((h) => huntTold(h.id) || huntFound(h.id))
+  // ✕ marks for the stops in town (the map shows the town only, not the Muay Thai Village)
+  const huntHtml = ALL_STOPS.filter((h) => h.tile[0] < OUT_W && (huntTold(h.id) || huntFound(h.id)))
     .map((h) => {
       const found = huntFound(h.id);
       return `<div class="jn-x${found ? ' found' : atNow === h.id ? ' now' : ''}" style="${pct(h.tile[0] * TS + 8, h.tile[1] * TS + 8)}" title="${esc(bi(h.piece))}">${found ? h.icon : '✕'}</div>`;
     })
     .join('');
-  const scales = huntCount(missionDone);
   const labels = STORY_PLACES.map(({ id, at }) => {
     const name = ZONE_NAMES[id];
     return `<div class="jn-label" style="${pct(at[0] * TS, at[1] * TS)}"><b>${esc(bi(name))}</b><small lang="${other}">${esc(name[other])}</small></div>`;
@@ -216,7 +216,8 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
         .join('');
       const all = list.filter((m) => missionLevel(m) === lv);
       const n = all.filter((m) => missionDone(m.id)).length;
-      const hunt = lv === 0 ? `<p class="jn-hunt">🗺️ ${esc(bi(HUNT_TITLE))} · 🐉 ${scales}/${HUNT_STOPS.length} ${esc(bi({ en: 'golden scales', th: 'เกล็ดทอง' }))}</p>` : '';
+      const h = HUNTS.find((x) => x.level === lv);
+      const hunt = h ? `<p class="jn-hunt">🗺️ ${esc(bi(h.title))} · ${h.icon} ${huntCount(h, missionDone)}/${h.stops.length} ${esc(bi(h.pieces))}</p>` : '';
       return `<section><h4>${esc(bi(LEVELS[lv] ?? { en: `Level ${lv}`, th: `ด่าน ${lv}` }))} <small>${n}/${all.length}</small></h4>${hunt}<ol class="jn-trail">${rows}</ol></section>`;
     })
     .join('');

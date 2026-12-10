@@ -110,7 +110,14 @@ on his phone show yesterday, out of order. Follow his day around town in a tuk-t
 - Live buddy halves: after a high five, if either buddy is on a Level 0 stop, they play it together
   (`k: 'hu'` buddy messages, relayed by the server). Each says their key word in the language they
   learn; the buddy, who speaks it, judges whether it fits their half. Both must stand at the ✕ and dig.
-- Still to build: Levels 1 and 2.
+- **Level 1 (built 2026-12-10): Auntie Jum's Lost Recipe**, five ingredients. The stops follow
+  1.1–1.4 and ★: 🌶️ chilli on the Floating Hub jetty, 🍳 pan at Barry's stall, 🥄 spoon at
+  Yai Bua's grill (Muay Thai Village), 🥭 mangoes by Lamai's fruit boat, 🍚 rice at the Seven's door.
+  `HUNTS` in `huntdata.ts` holds every level's hunt; a stop's `m` names its mission.
+- **Level 2 (built 2026-12-10): Barry's Lost Day**, three photos and the camera, after 2.1–2.4:
+  🛺 at the end of the broken bridge (ซ้าย / bridge), ⏰ beside Postie Mo (เช้า / late),
+  🍜 on Market Street (กิน / went, with "goed" fogging Phaya Naga's glasses), and 📷 at a new
+  bench across the stream from the temple (วัด / cheese).
 
 
 1. **Hunt state** for a pair, sent through the buddy messages Buddy Trials already use.
