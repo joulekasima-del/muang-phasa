@@ -80,7 +80,7 @@ export const OFFICER = {
     lang: 'en' as Lang,
     hello: { th: 'สวัสดีค่ะ ยินดีต้อนรับสู่สนุกแลนด์', rom: 'เฮล-โล! เวล-คัม ทู สะ-นุก แลนด์ส', en: 'Hello! Welcome to Sanuk Lands.' },
     word: { th: 'สวัสดี', rom: 'เฮล-โล', en: 'Hello' },
-    passport: { th: 'ขอดูพาสปอร์ตหน่อยค่ะ', rom: 'เม ไอ ซี ยัวร์ พาส-ปอร์ต, พลีส', en: 'May I see your passport, please?' },
+    passport: { th: 'ขอดูพาสปอร์ตหน่อยค่ะ', rom: 'เม ไอ ซี ยัวร์ พาส-ปอร์ต, พลี{ส}', en: 'May I see your passport, please?' },
     name_: { th: 'คุณชื่ออะไรคะ', rom: 'วอทส์ ยัวร์ เนม', en: "What's your name?" },
     sex: { th: 'คุณผู้ชายหรือคุณผู้หญิงคะ', rom: 'มิส-เตอร์ ออร์ มิซ', en: 'Mr. or Ms.?' },
     photo: { th: 'ถ่ายรูปค่ะ ยิ้มหน่อย', rom: 'โฟ-โต ไทม์. สไมล์!', en: 'Photo time. Smile!' },

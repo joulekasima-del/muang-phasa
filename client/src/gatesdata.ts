@@ -78,8 +78,17 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'E-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the Thai Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูไทยไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'E-1.1', title: { en: '1.1 · The Spicy Order', th: '1.1 · เผ็ดนิดเดียว' }, steps: [step('jum', "Order dinner at Auntie Ghost Jum's boat kitchen, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือครัวป้าผีจุ๋ม ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
+    { id: 'E-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('fah', "Haggle for elephant pants at Nong Fah's stall in Spirit Tree Plaza", 'ไปต่อราคากางเกงช้างที่ร้านน้องฟ้า ลานต้นไม้ศักดิ์สิทธิ์')], coins: 60 },
+    { id: 'E-1.3', title: { en: '1.3 · Family Tree', th: '1.3 · ครอบครัวของเรา' }, steps: [step('bua', "Visit Yai Bua's grill at the Muay Thai Village", 'ไปหายายบัวที่ร้านปิ้งย่าง หมู่บ้านมวยไทย')], coins: 60 },
+    { id: 'E-1.4', title: { en: '1.4 · The Fruit Boat', th: '1.4 · เรือผลไม้' }, steps: [step('lamai', "Buy fruit from Auntie Lamai's boat on the canal", 'ไปซื้อผลไม้ที่เรือป้าละมัยในคลอง')], coins: 60 },
     { id: 'E-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
     { id: 'E-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('jum', 'Bring a buddy from the Thai Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
+    // Level 2 · Tuk-Tuk Town
+    { id: 'E-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'E-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
+    { id: 'E-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('kru', "You're late for training! Run to Kru Chat's ring at the Muay Thai Village", 'สายแล้ว! รีบไปเวทีมวยของครูชาติ หมู่บ้านมวยไทย')], coins: 70 },
+    { id: 'E-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('bua', "Have breakfast at Yai Bua's grill", 'ไปกินข้าวเช้าที่ร้านปิ้งย่างยายบัว')], coins: 70 },
+    { id: 'E-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน')], coins: 70 },
+    { id: 'E-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the Thai Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
   ],
   th: [
     { id: 'T-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
@@ -90,8 +99,17 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'T-Boss0', title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' }, steps: [step('gates.bridge', 'Bring a buddy from the English Gate to Phaya Naga’s doorbell: high five at the bridge or the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปที่กริ่งของพญานาคา: ไฮไฟว์กันที่สะพานหรือที่บอร์ดหาบัดดี้')], coins: 100, inks: ['plaza', 'gateway'], trial: 0 },
     // Level 1 · The Floating Market
     { id: 'T-1.1', title: { en: '1.1 · Tea for Two', th: '1.1 · น้ำชาสำหรับสอง' }, steps: [step('taew', "Order dinner at Auntie Ghost Taew's tea boat, at the Floating Hub on the river", 'ไปสั่งอาหารที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลางริมแม่น้ำ')], coins: 60 },
+    { id: 'T-1.2', title: { en: '1.2 · The Bargain Duel', th: '1.2 · ดวลต่อราคา' }, steps: [step('barry', "Haggle at Barry's elephant-pants stall, south of Spirit Tree Plaza", 'ไปต่อราคาที่แผงกางเกงช้างของแบร์รี่ ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 60 },
+    { id: 'T-1.3', title: { en: '1.3 · Family Portrait', th: '1.3 · ภาพครอบครัว' }, steps: [step('taew', "See the family portraits on Auntie Ghost Taew's tea boat, at the Floating Hub", 'ไปดูภาพครอบครัวที่เรือน้ำชาป้าผีแต๋ว ท่าน้ำกลาง')], coins: 60 },
+    { id: 'T-1.4', title: { en: '1.4 · The Fruit Shop', th: '1.4 · ร้านผลไม้' }, steps: [step('gates.seven', 'Buy fruit at the Seven on Market Street', 'ไปซื้อผลไม้ที่เซเว่นบนถนนตลาด')], coins: 60 },
     { id: 'T-1.★', title: { en: '★ The Dog at the Door', th: '★ ข้าวต้มนอนขวางประตู' }, steps: [step('gates.seven', 'Kru Chat needs ice from the Seven on Market Street', 'ครูชาติอยากได้น้ำแข็งจากเซเว่นบนถนนตลาด')], coins: 40 },
     { id: 'T-Boss1', title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' }, steps: [step('taew', 'Bring a buddy from the English Gate to the Floating Hub for the Great Lunch Rush: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าน้ำกลางเพื่อศึกมื้อเที่ยง: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 120, inks: ['market', 'boathouse'], trial: 1 },
+    // Level 2 · Tuk-Tuk Town
+    { id: 'T-2.1', title: { en: '2.1 · The Tuk-Tuk Tour', th: '2.1 · ทัวร์ตุ๊กตุ๊ก' }, intro: 'T-L2', steps: [step('khiao', "Meet Uncle Khiao at his tuk-tuk stand, south of Spirit Tree Plaza", 'ไปหาลุงเขียวที่ท่าตุ๊กตุ๊ก ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
+    { id: 'T-2.2', title: { en: '2.2 · Late for Everything', th: '2.2 · สายทุกนัด' }, steps: [step('mo', "You're late! Postie Mo is waiting in Spirit Tree Plaza", 'สายแล้ว! โมรออยู่ที่ลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
+    { id: 'T-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('barry', 'Barry is writing postcards at his stall, south of Spirit Tree Plaza', 'แบร์รี่กำลังเขียนโปสการ์ดอยู่ที่แผงของเขา ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์')], coins: 70 },
+    { id: 'T-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน')], coins: 70 },
+    { id: 'T-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the English Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
   ],
 };
 
@@ -118,8 +136,15 @@ export const SPEAKERS: Record<string, Bi> = {
   kru: { en: 'Kru Chat', th: 'ครูชาติ' },
   lek: { en: 'Lek', th: 'เล็ก' },
   khiao: { en: 'Uncle Khiao', th: 'ลุงเขียว' },
+  fah: { en: 'Nong Fah', th: 'น้องฟ้า' },
+  bua: { en: 'Yai Bua', th: 'ยายบัว' },
+  lamai: { en: 'Auntie Lamai', th: 'ป้าละมัย' },
+  pui: { en: 'Khun Pui', th: 'คุณปุ้ย' },
+  nam: { en: 'Nong Nam', th: 'น้องน้ำ' },
+  card: { en: 'Family card', th: 'การ์ดครอบครัว' },
+  list: { en: 'Shopping list', th: 'รายการซื้อของ' },
 };
-export const VOICES: Record<string, VoiceG> = { thong: 'm', naga: 'm', partner: 'f', jit: 'f', chai: 'm', som: 'm', jo: 'm', krajok: 'f', mo: 'f', barry: 'm', taew: 'f', jum: 'f', mint: 'f', mint2: 'f', kru: 'm', lek: 'm', khiao: 'm' };
+export const VOICES: Record<string, VoiceG> = { thong: 'm', naga: 'm', partner: 'f', jit: 'f', chai: 'm', som: 'm', jo: 'm', krajok: 'f', mo: 'f', barry: 'm', taew: 'f', jum: 'f', mint: 'f', mint2: 'f', kru: 'm', lek: 'm', khiao: 'm', fah: 'f', bua: 'f', lamai: 'f', pui: 'f', nam: 'f' };
 
 const r = (who: string, say: string) => ({ who, say });
 
@@ -194,6 +219,72 @@ export const FAILS: Record<string, Fail[]> = {
   'T-D16': [{ learn: 'Yes, please.', react: [r('stage', 'มิ้นท์อีกคนใส่โทสต์ชิ้นเดียวลงถุงสามใบ'), r('thong', 'คุณมีถุงแล้ว! No, thank you. I have one.')] }],
   'T-D18': [{ learn: 'Yes, please!', react: [r('stage', 'ซาลาเปาสิบสองลูก บัตรสมาชิก เติมเงินมือถือ แล้วก็ปฏิทินหนึ่งเล่มกองอยู่บนเคาน์เตอร์ ข้าวต้มตื่นเต็มตาทันที'), r('thong', 'ปฏิเสธอย่างสุภาพก็เป็นทักษะนะ No, thank you.')] }],
   'T-B11': [{ learn: 'You’re welcome!', react: [r('naga', 'You’re welcome? ข้ายังไม่ได้ขอบคุณเจ้าเลยนะ …กลับหัวกลับหาง'), r('thong', 'เราเป็นคนขอบคุณเขา ใช้ Thank you')] }],
+
+  // ---------- English Gate · Level 1 ----------
+  'E-A08': [{ learn: 'ถูกจังครับ/ค่ะ', rom: 'thùuk jang khráp/khâ', react: [r('fah', 'Cheap? Wonderful! Then it’s four hundred.'), r('thong', 'thùuk means cheap! Expensive is phaeng.')] }],
+  'E-A10': [{ learn: 'ลด!', rom: 'lót!', react: [r('stage', 'Nong Fah folds her arms. The price goes back up to three hundred.'), r('thong', 'Ask, don’t order: lót dâi mǎi?')] }],
+  'E-A13': [{ learn: 'สองพันได้ไหมครับ/คะ', rom: 'sǒong phan dâi mǎi khráp/khá?', react: [r('fah', 'Two THOUSAND? Sold! …I’m joking. Put your money away.'), r('thong', 'phan is a thousand. A hundred is róoi.')] }],
+  'E-A16': [{ learn: 'ไม่เอาครับ/ค่ะ', rom: 'mâi ao khráp/khâ', react: [r('stage', 'Nong Fah folds the pants very slowly, looking very sad.'), r('thong', 'You wanted them! ao an-níi: I’ll take this one.')] }],
+  'E-F11': [{ learn: 'มีพี่หนึ่งตัว น้องหนึ่งตัวครับ/ค่ะ', rom: 'mii phîi nùeng dtua, nóong nùeng dtua khráp/khâ', react: [r('bua', 'One older brother… dtua? Is your brother a dog, dear?'), r('thong', 'People are counted with khon. dtua is for animals.')] }],
+  'E-F13': [{ learn: 'นี่หมาครับ/ค่ะ', rom: 'nîi mǎa khráp/khâ', react: [r('bua', 'Your mother… oh, the dog in the photo. Lovely dog. Where’s Mum?'), r('thong', 'Mum is mâe.')] }],
+  'E-F15': [{ learn: 'นี่พี่ครับ/ค่ะ', rom: 'nîi phîi khráp/khâ', react: [r('bua', 'That’s a very old brother!'), r('thong', 'Dad is phôr.')] }],
+  'E-F17': [{ learn: 'ป้าบัวครับ/ค่ะ', rom: 'bpâa bua khráp/khâ', react: [r('bua', 'Auntie? AUNTIE? Oh, you sweet child. I’m seventy-eight. Say it again.'), r('thong', 'She’s your yaai now.')] }],
+  'E-U05': [{ learn: 'ขอมะม่วงสองหวีครับ/ค่ะ', rom: 'khǒr má-mûang sǒong wǐi khráp/khâ', react: [r('lamai', 'Two HANDS of mangoes? Mangoes don’t hold hands, dear.'), r('thong', 'Mangoes are counted with lûuk.')] }],
+  'E-U07': [{ learn: 'ขอกล้วยหนึ่งลูกครับ/ค่ะ', rom: 'khǒr glûai nùeng lûuk khráp/khâ', react: [r('stage', 'Auntie Lamai hands you one single banana, very carefully, in its own little bag. Mr Jo laughs.'), r('thong', 'A whole hand of bananas is nùeng wǐi.')] }],
+  'E-U09': [{ learn: 'มังคุดเท่าไหร่ครับ/คะ', rom: 'mang-khút thâo-rài khráp/khá?', react: [r('lamai', 'For the whole boat? Two million.'), r('thong', 'Ask by the kilo: gì-loh lá thâo-rài?')] }],
+  'E-U12': [{ learn: 'ขอสิบกิโลครับ/ค่ะ', rom: 'khǒr sìp gì-loh khráp/khâ', react: [r('stage', 'The boat tips. Phlai Toon’s trunk appears over the wall, hopefully.'), r('lamai', 'Ten KILOS? Are you feeding an elephant?')] }],
+
+  // ---------- English Gate · Level 2 ----------
+  'E-K08': [{ learn: 'เลี้ยวสายที่เซเว่นครับ/ค่ะ', rom: 'líao sǎai thîi seh-wên khráp/khâ', react: [r('khiao', 'Turn LATE? OK!'), r('stage', 'He drives past the turn on purpose, waits, then turns. The clock jumps another hour.'), r('thong', 'sǎai, rising, is late. Left is sáai, high.')] }],
+  'E-K11': [{ learn: 'เลี้ยวซ้ายที่สะพานครับ/ค่ะ', rom: 'líao sáai thîi sà-phaan khráp/khâ', react: [r('stage', 'The tuk-tuk stops at the Muay Thai ring.'), r('kru', 'New fighters! Training starts now!'), r('thong', 'sáai is left. khwǎa is right.')] }],
+  'E-K13': [{ learn: 'ใกล้ไหมครับ/คะ', rom: 'glâi mǎi khráp/khá?', react: [r('khiao', 'Near? Very near!'), r('stage', 'It takes an hour.'), r('thong', 'glai, flat, is far. glâi, falling, is near.')] }],
+  'E-T02': [{ learn: 'กี่หมูแล้วครับ/คะ', rom: 'gìi mǔu láew khráp/khá?', react: [r('kru', 'Pigs? …Two. Nong Nam, put the pigs back.'), r('thong', 'moong is the hour. mǔu is a pig.')] }],
+  'E-T06': [{ learn: 'ขอบคุณที่มาสายครับ/ค่ะ', rom: 'khòop-khun thîi maa sǎai khráp/khâ', react: [r('kru', 'You’re THANKING me? Twenty push-ups.'), r('thong', 'Sorry is khǒr-thôot.')] }],
+  'E-T10': [{ learn: 'เจ็ดทุ่มครับ/ค่ะ', rom: 'jèt thûm khráp/khâ', react: [r('kru', 'Seven thûm? Thûm stops at six! After that, only the ghosts are up.'), r('jum', 'Excuse me.'), r('thong', 'Morning hours are … moong cháao.')] }],
+  'E-T12': [{ learn: 'สองทุ่มครับ/ค่ะ', rom: 'sǒong thûm khráp/khâ', react: [r('kru', 'Eight? You’ll miss the first round. And the second. And the snacks.'), r('thong', 'Seven in the evening is one thûm: nùeng thûm.')] }],
+  'E-T15': [{ learn: 'อีกห้าชั่วโมงครับ/ค่ะ', rom: 'èek hâa chûa-moong khráp/khâ', react: [r('kru', 'Five HOURS? …With Uncle Khiao, that’s more honest.'), r('thong', 'naa-thii are minutes. chûa-moong are hours.')] }],
+  'E-Y03': [{ learn: 'พรุ่งนี้ไปตลาดมาครับ/ค่ะ', rom: 'phrûng-níi bpai dtà-làat maa khráp/khâ', react: [r('bua', 'Tomorrow? You’ve BEEN to tomorrow? What’s it like? Is it raining?'), r('thong', 'phrûng-níi is tomorrow. Yesterday is mûea-waan.')] }],
+  'E-Y08': [{ learn: 'กินเป็ดครับ/ค่ะ', rom: 'gin bpèt khráp/khâ', react: [r('bua', 'A whole duck? You poor hungry child. Sit. Eat.'), r('thong', 'bpèt is a duck. You had phàt-thai.')] }],
+  'E-Y10': [{ learn: 'ยังครับ/ค่ะ', rom: 'yang khráp/khâ', react: [r('stage', 'Yai Bua puts five skewers in front of you at once.'), r('bua', 'Not yet? EAT.')] }],
+  'E-Y15': [{ learn: 'ยายซวยมากครับ/ค่ะ', rom: 'yaai suai mâak khráp/khâ', react: [r('stage', 'Thunder. The ground shakes. Phaya Naga’s newspaper catches fire.'), r('thong', 'NOT AGAIN! sǔai: dip, then up!')] }],
+  'E-H04': [{ learn: 'อยู่ข้างหลังเซเว่นครับ/ค่ะ', rom: 'yùu khâang-lǎng seh-wên khráp/khâ', react: [r('pui', 'Behind? There’s only Khao Tom’s secret snack pile back there.'), r('thong', 'Next to is khâang-khâang.')] }],
+  'E-H06': [{ learn: 'อยู่ตรงข้ามหวัดครับ/ค่ะ', rom: 'yùu dtrong-khâam wàt khráp/khâ', react: [r('pui', 'Opposite a… cold? Do I need a mask?'), r('thong', 'wát, high and short, is a temple. wàt, low, is a cold.')] }],
+  'E-H08': [{ learn: 'ไม่ได้ ไกลมากครับ/ค่ะ', rom: 'mâi dâi, glai mâak khráp/khâ', react: [r('stage', 'She calls Uncle Khiao.'), r('khiao', 'Five minutes!'), r('stage', 'She arrives tomorrow.')] }],
+  'E-H11': [{ learn: 'ไม่ได้ครับ/ค่ะ', rom: 'mâi dâi khráp/khâ', react: [r('stage', 'Khun Pui takes forty selfies on her own, very slowly.'), r('thong', 'Say yes! dâi loei: sure!')] }],
+
+  // ---------- Thai Gate · Level 1 ----------
+  'T-A05': [{ learn: 'How much is these?', react: [r('barry', 'Is these? ARE these! ไวยากรณ์คิดเงินเพิ่มนะ เจ็ดร้อย'), r('thong', 'pants มีสองขา เลยใช้ are')] }],
+  'T-A08': [{ learn: 'That’s too cheap!', react: [r('barry', 'ถูกไปเหรอ ได้เลย แปดร้อย!'), r('thong', 'cheap แปลว่าถูก แพงไปคือ too expensive')] }],
+  'T-A13': [{ learn: 'How about three thousand?', react: [r('barry', 'สามพัน! ขายแล้ว! …ล้อเล่น เก็บกระเป๋าตังค์ไปเถอะ'), r('thong', 'thousand คือพัน สามร้อยคือ three hundred')] }],
+  'T-A16': [{ learn: 'I’ll take it.', react: [r('stage', 'แบร์รี่ตัดขากางเกงให้ข้างเดียว'), r('barry', 'It? มันมาเป็นคู่นะเพื่อน')] }],
+  'T-F04': [{ learn: 'Who are you?', react: [r('stage', 'ชายในภาพหันมามอง: “I am a PAINTING, young person. Who are YOU?”'), r('thong', 'ถามถึงคนในภาพ ใช้ Who’s this?')] }],
+  'T-F10': [{ learn: 'I have one brother and two sister.', react: [r('stage', 'ภาพน้องสาวขนาดยักษ์หนึ่งคนโผล่ขึ้นมาบนผนัง'), r('taew', 'น้องสาวคนเดียว ตัวใหญ่สองเท่าเหรอจ๊ะ'), r('thong', 'มากกว่าหนึ่งเติม s: two sisters')] }],
+  'T-F13': [{ learn: 'This is my father.', react: [r('taew', 'พ่อเธอผมยาวสวยจังเลย'), r('thong', 'แม่คือ mother')] }],
+  'T-F16': [{ learn: 'Is she your grandfather?', react: [r('stage', 'คิ้วคุณยายในภาพพุ่งขึ้น มงกุฎกุหลาบหล่นลงพื้น'), r('thong', 'ผู้หญิงใช้ grandmother')] }],
+  'T-U05': [{ learn: 'I’d like a apple, please.', react: [r('stage', 'แอปเปิ้ลงอน กลิ้งหนีไปตามทางเดิน'), r('mint2', 'No an, no apple.')] }],
+  'T-U07': [{ learn: 'And two mango.', react: [r('stage', 'มิ้นท์อีกคนยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้'), r('thong', 'mango หลายลูกเติม es: mangoes')] }],
+  'T-U09': [{ learn: 'How much is the bananas?', react: [r('naga', 'IS the bananas? ARE! กล้วยมีหลายลูก!')] }],
+  'T-U12': [{ learn: 'Three banana, please.', react: [r('stage', 'ได้กล้วยหนึ่งลูก กับรูปกล้วยอีกสองลูกที่วาดด้วยปากกาเมจิก'), r('thong', 'สามลูกต้องเติม s: three bananas')] }],
+
+  // ---------- Thai Gate · Level 2 ----------
+  'T-K05': [{ learn: 'Go street to the market.', react: [r('stage', 'ลุงเขียวขับวนไปวนมาบนถนนเส้นเดียวอย่างมีความสุข'), r('naga', 'STRAIGHT คือทิศทาง STREET คือสถานที่ เลือกชะตากรรมของเจ้า!')] }],
+  'T-K08': [{ learn: 'Turn lef at the Seven.', react: [r('stage', 'ลุงเขียวได้ยินเป็น “Turn leaf?” แล้วขับเข้าสวนลุงส้ม ใบตองปลิวว่อน'), r('som', '…ใบไม้ ตลกมาก'), r('thong', 'left ต้องมีเสียง t ท้าย')] }],
+  'T-K13': [{ learn: 'Turn left at the bridge.', react: [r('stage', 'ตุ๊กตุ๊กไปจอดที่เวทีมวย'), r('kru', 'นักมวยใหม่! ซ้อมเดี๋ยวนี้!'), r('thong', 'left คือซ้าย right คือขวา')] }],
+  'T-T02': [{ learn: 'Sorry for late.', react: [r('mo', 'Sorry for… late? Late อะไร อาหารเช้าสายเหรอ'), r('thong', 'ขอโทษที่มาสาย: I’m sorry I’m late.')] }],
+  'T-T04': [{ learn: 'How time is it?', react: [r('stage', 'โมมองนาฬิกา แล้วมองหน้าคุณ'), r('mo', 'เวลา… สบายดีมั้ง'), r('thong', 'ถามเวลาใช้ What time is it?')] }],
+  'T-T08': [{ learn: 'At four clock?', react: [r('stage', 'นาฬิกานกกุ๊กกูโผล่ออกมาจากกระเป๋าโม ร้องกุ๊กกูสี่ครั้งอย่างงอนๆ'), r('thong', 'เต็มชั่วโมงใช้ o’clock')] }],
+  'T-T11': [{ learn: 'I’ll walk. It’s more quick!', react: [r('naga', 'MORE QUICK! คำสั้นๆ เติม -er! QUICKER!')] }],
+  'T-T14': [{ learn: 'It’s four to ten.', react: [r('taew', 'สิบโมงขาดสี่นาทีเหรอ ดึกขนาดนี้แล้ว ได้เวลานอนแล้วสิ'), r('thong', 'ten to four: บอกนาทีก่อน แล้วค่อยบอกชั่วโมง')] }],
+  'T-T16': [{ learn: 'In the night!', react: [r('stage', 'ป้าผีแต๋วปิดม่านทุกบาน แล้วเข้านอนตอนบ่ายสี่โมง'), r('thong', 'บ่ายสี่โมงคือ in the afternoon')] }],
+  'T-Y04': [{ learn: 'Yesterday I go to the market.', react: [r('stage', 'ฟ้าร้องครืน พื้นสั่น โปสการ์ดของแบร์รี่ปลิวลงลำธาร'), r('naga', 'GO? YESTERDAY? อีกแล้วเหรอ!'), r('thong', 'WENT!')] }],
+  'T-Y09': [{ learn: 'I eated pad thai.', react: [r('naga', 'EATED! นั่นไม่ใช่คำ นั่นเสียงสะอึก! ATE!')] }],
+  'T-Y11': [{ learn: 'I seed him at the Seven. He was asleep.', react: [r('stage', 'ถุงเมล็ดพันธุ์ตกลงบนโต๊ะ ลุงส้มโบกมือจากสวน'), r('thong', 'see เมื่อวานคือ saw')] }],
+  'T-Y14': [{ learn: 'Yesterday you visit the floating market.', react: [r('barry', 'Same same… but wrong นะเพื่อน'), r('thong', 'เรื่องเมื่อวาน visit เติม -ed: visited')] }],
+  'T-H02': [{ learn: 'Excuse me, can you help me?', react: [r('barry', 'ช่วยคุณเหรอ ผมก็หลงเหมือนกันนะเพื่อน'), r('stage', 'ทั้งสองคนหมุนตัวเป็นวงกลม')] }],
+  'T-H05': [{ learn: 'He’s in the temple.', react: [r('stage', 'แบร์รี่ย่องเข้าไปในวัด พระเงยหน้ามองอย่างใจเย็น ไม่มีช้างในนั้น'), r('thong', 'ตรงข้ามคือ opposite')] }],
+  'T-H07': [{ learn: 'The big one, next to the liver.', react: [r('barry', 'LIVER? ตับ? …ผมงดข้าวเที่ยงดีกว่า'), r('thong', 'river ต้องเป็นเสียง r')] }],
+  'T-H09': [{ learn: 'Yes, it’s not far. Go pass the Seven.', react: [r('stage', 'แบร์รี่ส่งบอลให้ข้าวต้ม ข้าวต้มโหม่งกลับ'), r('thong', 'pass คือส่งบอล past คือเดินผ่าน')] }],
+  'T-H12': [{ learn: 'Sure! Say chess!', react: [r('stage', 'แบร์รี่หยิบกระดานหมากรุกออกมาจากกระเป๋า'), r('thong', 'cheese ลากเสียงอียาวๆ แล้วยิ้ม')] }],
 };
 
 /** Words for the gentle hint when a wrong choice is another phrase. */
@@ -321,17 +412,32 @@ export const MISSION_PIC: Record<string, string> = {
   'E-1.1': 'boats', 'T-1.1': 'boats',
   'E-1.★': 'seven', 'T-1.★': 'seven',
   'E-Boss1': 'boats', 'T-Boss1': 'boats',
+  'E-1.2': 'stall', 'T-1.2': 'stall',
+  'E-1.3': 'grill', 'T-1.3': 'portraits',
+  'E-1.4': 'fruit', 'T-1.4': 'seven',
+  'E-2.1': 'tuktuk', 'T-2.1': 'tuktuk',
+  'E-2.2': 'ring', 'T-2.2': 'postbox',
+  'E-2.3': 'grill', 'T-2.3': 'stall',
+  'E-2.4': 'temple', 'T-2.4': 'temple',
+  'E-Boss2': 'tuktuk', 'T-Boss2': 'tuktuk',
 };
 const both = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).flatMap(([k, v]) => [[`E-${k}`, v], [`T-${k}`, v]]));
 export const LINE_PIC: Record<string, string> = both({
   P02: 'worlds', P03: 'worlds', P04: 'market', P05: 'market', P06: 'market', P07: 'naga', P08: 'split',
   P09: 'split', P10: 'worlds', P11: 'worlds', P12: 'worlds', P13: 'window', P14: 'window', P15: 'worlds',
-  L0: 'naga', D01: 'ring',
+  L0: 'naga', D01: 'ring', L2: 'naga', Z08: 'bridge',
 });
+Object.assign(LINE_PIC, { 'E-T16': 'tuktuk', 'T-T09': 'tuktuk' });
 /** Moments that start with a line. */
 export const LINE_FX: Record<string, string> = both({
   W11: 'skewer', W18: 'wai', G05: 'bloom', C06: 'steal', M06: 'hat',
   B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', S19: 'naga', S15: 'naga', D12: 'dogup',
+  A14: 'duel', Z01: 'rush', Z08: 'span',
+});
+// moments whose line numbers differ between the gates
+Object.assign(LINE_FX, {
+  'E-T16': 'clock', 'T-T09': 'clock', 'E-K03': 'clock2', 'E-K14': 'clock3', 'E-K16': 'clock4', 'T-K16': 'clock2', 'E-Y16': 'clap', 'E-U17': 'extra',
+  'E-H12': 'photo', 'T-H13': 'photo', 'T-F06': 'hat', 'T-F18': 'paint',
 });
 /** The moment each funny wrong answer plays (in the order of FAILS). */
 export const FAIL_FX: Record<string, string[]> = {
@@ -339,4 +445,6 @@ export const FAIL_FX: Record<string, string[]> = {
   'E-S08': ['duck'], 'E-D08': ['', 'offended'], 'E-D16': ['bags'], 'E-D18': ['buns'],
   'T-W05': ['sleep'], 'T-W08': ['robot'], 'T-W18': ['sleep'], 'T-G04': ['sheep'], 'T-G07': ['leaf'], 'T-G08': ['rye'],
   'T-C05': ['tree', 'steal'], 'T-C09': ['', 'steal'], 'T-S06': ['rye'], 'T-D11': ['offended'], 'T-D16': ['bags'], 'T-D18': ['buns'],
+  'E-U12': ['mangoes'], 'E-K08': ['clock'], 'E-K13': ['clock'], 'E-Y10': ['skewers'], 'E-Y15': ['thunder'],
+  'T-A16': ['leg'], 'T-F10': ['big'], 'T-F16': ['roses'], 'T-K08': ['leaf'], 'T-Y04': ['thunder'],
 };

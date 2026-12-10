@@ -1,7 +1,41 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "server", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "server"], "port": 8787 },
-    { "name": "client", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "client"], "port": 5173 }
+    {
+      "name": "server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "server"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "client"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "voice-judge",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "voice-lab/judge"
+      ],
+      "port": 8791
+    }
   ]
 }

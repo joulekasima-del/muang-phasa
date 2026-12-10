@@ -277,7 +277,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **E-P05 · Khun Thong**
 > And at the market, a visitor wanted to tell old Yai Bua she looked very beautiful. But they got the tone wrong… and told her she was very *unlucky*.
 
-**E-P06 · Stage** *(a picture in the story box: Yai Bua drops her grilling tongs. The whole market goes silent. A dog stops chewing. Under the river, two huge eyes open behind tiny round glasses.)*
+**E-P06 · Stage** *(Yai Bua drops her grilling tongs. The whole market goes silent. A dog stops chewing. Under the river, two huge eyes open behind tiny round glasses.)*
 
 **E-P07 · Phaya Naga** *(rising out of the river, green and gold, dripping)*
 > UNFORGIVABLE! "Yesterday I GO"?! Telling a GRANDMOTHER she is UNLUCKY?! If you can't speak each other's languages properly, then you can each KEEP your own! English over THERE! Thai over THERE!
@@ -309,7 +309,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ## B1 · Level 0 · Gate Plaza (Pre-A1)
 
-**E-L0 · Phaya Naga** *(his voice booms from the river as Level 0 begins)*
+**E-L0 · Phaya Naga** *(his voice booms from the river)*
 > Zero Thai? PERFECT. I love a blank page.
 
 ---
@@ -800,6 +800,318 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ---
 
+### E-1.2 · The Bargain Duel
+
+**1. Level, place, time:** Level 1 · Nong Fah's stall on Market Street, Thai side · 20 minutes · opens after 1.1.
+**2. Goal:** ask the price of a thing, say it's expensive, ask for a lower price with a smile, and buy it.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| an-níi | อันนี้ | this one |
+| phaeng · thùuk | แพง · ถูก | expensive · cheap |
+| jang | จัง | so (very) |
+| lót dâi mǎi? | ลดได้ไหม | can you lower the price? |
+| sǒong róoi · sǎam róoi | สองร้อย · สามร้อย | 200 · 300 |
+| ao | เอา | I'll take (it) |
+
+**4. Scene:** Nong Fah's stall. Rails of elephant pants in every colour flap in the breeze. A hand-written sign says **ราคาเป็นกันเอง** ("friendly prices"). Across the stream, on the English side, Barry the backpacker waves. He's wearing four pairs at once.
+
+**5. Dialogue**
+
+**E-A01 · Khun Thong**
+> Nong Fah sells elephant pants. Nobody leaves Thailand with fewer than three pairs.
+
+**E-A02 · Khun Thong**
+> 💡 At a market stall you can bargain, with a smile. Not for food, and never at the Seven.
+
+**E-A03 · Nong Fah** *(holding up a green pair with tiny elephants on it)*
+> *sǔai mǎi khá?*
+> สวยไหมคะ
+> = Pretty, aren't they?
+
+**E-A04 · Khun Thong**
+> Point at the pair you like and ask the price. an-níi means "this one".
+
+**E-A05 · You** *(pointing at the green pair)*
+> *an-níi thâo-rài khráp/khá?*
+> อันนี้เท่าไหร่ครับ/คะ
+> = How much is this one?
+
+**E-A06 · Nong Fah**
+> *sǎam róoi khâ*
+> สามร้อยค่ะ
+> = Three hundred.
+
+**E-A07 · Khun Thong** *(whispering)*
+> Three hundred, for pants with no pockets? Tell her it's expensive. Nicely.
+
+**E-A08 · You** *(smiling)*
+> *phaeng jang khráp/khâ*
+> แพงจังครับ/ค่ะ
+> = That's so expensive!
+
+**E-A09 · Nong Fah** *(a hand on her heart)*
+> Expensive? Hand-painted, by my grandmother! …Well. By her neighbour.
+
+**E-A10 · You**
+> *lót dâi mǎi khráp/khá?*
+> ลดได้ไหมครับ/คะ
+> = Can you lower the price?
+
+**E-A11 · Nong Fah**
+> *sǒong róoi hâa-sìp khâ*
+> สองร้อยห้าสิบค่ะ
+> = Two hundred and fifty.
+
+**E-A12 · Khun Thong**
+> Offer two hundred. Keep smiling: bargaining is a game, not a fight.
+
+**E-A13 · You** *(with your best smile)*
+> *sǒong róoi dâi mǎi khráp/khá?*
+> สองร้อยได้ไหมครับ/คะ
+> = Can you do two hundred?
+
+**E-A14 · Stage** *(you and Nong Fah stare at each other. Somewhere, a duel bell rings. Khao Tom lifts one ear.)*
+
+**E-A15 · Nong Fah** *(laughing)*
+> *dâi khâ!*
+> ได้ค่ะ!
+> = OK!
+
+**E-A16 · You**
+> *ao an-níi khráp/khâ*
+> เอาอันนี้ครับ/ค่ะ
+> = I'll take this one.
+
+**E-A17 · Khun Thong**
+> 💡 thùuk means cheap, and it also means right. So in Thailand, a cheap price is always the right price.
+
+**E-A18 · Stage** *(over the stream, Barry shouts that he paid six hundred for his. Nong Fah waves back, very sweetly.)*
+
+**6. With your partner:** your partner from the Thai Gate is bargaining in English at Barry's stall.
+- **They teach you:** to keep smiling, and to walk away slowly. The price often follows you.
+- **You teach them:** *That's too expensive!*, with a big sigh on *expensive*.
+
+**7. If it goes wrong**
+- **thùuk (cheap) instead of phaeng:** "Cheap? Wonderful! Then it's four hundred." ✅ *phaeng jang*.
+- **Just "lót!" (lower it!):** she folds her arms, and the price goes back to three hundred. ✅ ask: *lót dâi mǎi*.
+- **sǒong phan (two thousand):** "Two THOUSAND? Sold! …I'm joking. Put your money away." ✅ *sǒong róoi*.
+- **mâi ao (I don't want it):** she folds the pants very slowly, looking sad. ✅ *ao an-níi*.
+
+**8. Reward:** 🪙 60 · ⭐ Teach Stars · 🐘 **Green Elephant Pants** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> an-níi thâo-rài: how much is this one. phaeng: expensive. lót dâi mǎi: a little lower? And ao an-níi: I'll take it. thùuk means cheap, and right. Barry paid six hundred. Barry is wrong.
+
+---
+
+### E-1.3 · Family Tree
+
+**1. Level, place, time:** Level 1 · Yai Bua's grill, Thai side · 20 minutes · opens after 1.2.
+**2. Goal:** ask who someone is; say how many brothers and sisters you have; name your family.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| nîi khrai? | นี่ใคร | who's this? |
+| mâe · phôr | แม่ · พ่อ | mother · father |
+| phîi · nóong | พี่ · น้อง | older brother or sister · younger brother or sister |
+| yaai | ยาย | grandma (your mother's mother) |
+| … khon | …คน | (counting word for people) |
+| lûuk | ลูก | child; what aunties call you |
+
+**4. Scene:** Yai Bua's grill, at lunchtime. Smoke, skewers and family photos pinned all over the stall. Yai Bua is seventy-eight and runs the grill like a general. She's the grandmother somebody once called "very unlucky".
+
+**5. Dialogue**
+
+**E-F01 · Khun Thong**
+> That's Yai Bua. yaai means grandma, your mother's mother.
+
+**E-F02 · Khun Thong** *(whispering)*
+> She's the one somebody called "unlucky", the day the town split. Be extra nice.
+
+**E-F03 · Yai Bua** *(fanning the grill and smiling at you)*
+> *maa maa lûuk, gin mǔu-bpîng gòn*
+> มาๆ ลูก กินหมูปิ้งก่อน
+> = Come, come, dear. Have some grilled pork first.
+
+**E-F04 · Khun Thong**
+> 💡 lûuk means "my child". Thai aunties and grannies call everyone lûuk. You're family now. There's no escape.
+
+**E-F05 · Yai Bua** *(pointing at the photos)*
+> That's my family. Pa Jit is my daughter. Nong Fah is her daughter. Uncle Chai… just likes the grill.
+
+**E-F06 · You** *(pointing at a photo of a lady laughing)*
+> *nîi khrai khráp/khá?*
+> นี่ใครครับ/คะ
+> = Who's this?
+
+**E-F07 · Yai Bua**
+> Me, at twenty. I was trouble.
+
+**E-F08 · Yai Bua**
+> *mii phîi-nóong gìi khon lûuk?*
+> มีพี่น้องกี่คนลูก
+> = How many brothers and sisters do you have, dear?
+
+**E-F09 · Khun Thong**
+> phîi is older, nóong is younger. Thai doesn't mind if it's a boy or a girl. It minds who's older.
+
+**E-F10 · Family card**
+> 👩 mum · 🧔 dad · 🧑 one older brother · 👧 one younger sister
+
+**E-F11 · You**
+> *mii phîi nùeng khon, nóong nùeng khon khráp/khâ*
+> มีพี่หนึ่งคน น้องหนึ่งคนครับ/ค่ะ
+> = I have one older and one younger sibling.
+
+**E-F12 · Yai Bua**
+> Lovely. And your mother? Show me.
+
+**E-F13 · You** *(showing a photo on your phone)*
+> *nîi mâe khráp/khâ*
+> นี่แม่ครับ/ค่ะ
+> = This is my mum.
+
+**E-F14 · Yai Bua** *(holding the phone very far away, then very close)*
+> She has your nose! Or you have hers.
+
+**E-F15 · You** *(scrolling)*
+> *nîi phôr khráp/khâ*
+> นี่พ่อครับ/ค่ะ
+> = This is my dad.
+
+**E-F16 · Yai Bua** *(wrapping three skewers in a banana leaf)*
+> He looks hungry. These are for him. And who am I, dear?
+
+**E-F17 · You**
+> *yaai bua khráp/khâ*
+> ยายบัวครับ/ค่ะ
+> = Grandma Bua.
+
+**E-F18 · Stage** *(Yai Bua writes your name on a new photo, and pins it on her stall between Pa Jit and Uncle Chai.)*
+
+**E-F19 · Phaya Naga** *(from under the canal, quietly)*
+> …Nobody pins up MY photo.
+
+**6. With your partner:**
+- **They teach you:** *yaai* and *yâa*: your mother's mother and your father's mother. Thai has a word for each.
+- **You teach them:** *brother* and *sister*. English minds boy or girl, not who's older.
+
+**7. If it goes wrong**
+- **dtua instead of khon:** "One older brother… dtua? Is your brother a dog, dear?" ✅ people count with *khon*; *dtua* is for animals.
+- **nîi mǎa (this is a dog), at your mum's photo:** "Your mother… oh, the dog in the photo. Lovely dog. Where's Mum?" ✅ *nîi mâe*.
+- **nîi phîi (this is my older brother), at your dad's photo:** "That's a very old brother!" ✅ *nîi phôr*.
+- **bpâa bua (Auntie Bua):** "Auntie? AUNTIE? Oh, you sweet child. I'm seventy-eight. Say it again." ✅ she's your *yaai* now.
+
+**8. Reward:** 🪙 60 · ⭐ Teach Stars · 🖼️ **Your photo on Yai Bua's stall** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> nîi khrai: who's this. phîi is older, nóong is younger. People count with khon; dtua is for dogs. mâe, phôr, and yaai, your mother's mother. Thai has a word for everyone. I'm still waiting for mine.
+
+---
+
+### E-1.4 · The Fruit Boat
+
+**1. Level, place, time:** Level 1 · Auntie Lamai's fruit boat on the canal · 20 minutes · opens after 1.3.
+**2. Goal:** buy fruit with the right counting words, and ask a price by the kilo.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| má-mûang · glûai · mang-khút · thú-rian | มะม่วง · กล้วย · มังคุด · ทุเรียน | mango · banana · mangosteen · durian |
+| lûuk | ลูก | (counting word for round fruit) |
+| wǐi | หวี | a hand (of bananas) |
+| gì-loh lá… | กิโลละ… | … a kilo |
+| thǎem | แถม | (a little extra) for free |
+
+**4. Scene:** the canal beside the Floating Market. Auntie Lamai's boat is piled with fruit: mangoes, bananas, purple mangosteens, and one huge spiky durian with its own sign: **ห้ามนำทุเรียนขึ้นเรือเหาะ** ("No durians on the Sky Ferry"). In the reeds, something small and brown is counting the bananas.
+
+**5. Dialogue**
+
+**E-U01 · Khun Thong**
+> Auntie Lamai's fruit boat. Everything was picked this morning. Except the durian. The durian picked her.
+
+**E-U02 · Auntie Lamai**
+> *ao à-rai dii já?*
+> เอาอะไรดีจ๊ะ
+> = What would you like?
+
+**E-U03 · Shopping list**
+> 🥭 2 mangoes · 🍌 1 hand of bananas · 🟣 1 kilo of mangosteens
+
+**E-U04 · Khun Thong**
+> Remember counting words? Round fruit counts with lûuk. Bananas come in a hand: wǐi.
+
+**E-U05 · You**
+> *khǒr má-mûang sǒong lûuk khráp/khâ*
+> ขอมะม่วงสองลูกครับ/ค่ะ
+> = Two mangoes, please.
+
+**E-U06 · Auntie Lamai** *(she taps two mangoes; they sound like little drums)*
+> The sweet ones, just for you.
+
+**E-U07 · You**
+> *khǒr glûai nùeng wǐi khráp/khâ*
+> ขอกล้วยหนึ่งหวีครับ/ค่ะ
+> = A hand of bananas, please.
+
+**E-U08 · Stage** *(a small brown hand reaches out of the reeds. Mr Jo is counting the bananas too.)*
+
+**E-U09 · You**
+> *mang-khút gì-loh lá thâo-rài khráp/khá?*
+> มังคุดกิโลละเท่าไหร่ครับ/คะ
+> = How much is a kilo of mangosteens?
+
+**E-U10 · Auntie Lamai**
+> *gì-loh lá hòk-sìp jâ*
+> กิโลละหกสิบจ้ะ
+> = Sixty baht a kilo.
+
+**E-U11 · Khun Thong**
+> 💡 Fruit here is sold by the kilo, so you'll hear gì-loh lá… everywhere.
+
+**E-U12 · You**
+> *khǒr nùeng gì-loh khráp/khâ*
+> ขอหนึ่งกิโลครับ/ค่ะ
+> = One kilo, please.
+
+**E-U13 · Auntie Lamai** *(holding up the durian like a trophy)*
+> And a durian? The king of fruits!
+
+**E-U14 · Khun Thong**
+> Choose carefully. You're sleeping at the Lantern Inn tonight, and the walls are thin.
+
+**E-U15 · You** *(choose)*
+> *mâi bpen rai khráp/khâ*
+> ไม่เป็นไรครับ/ค่ะ
+> = No, thank you.
+
+**E-U16 · Stage** *(Mr Jo swings out of the reeds and takes one banana. Exactly one. He waves.)*
+
+**E-U17 · Auntie Lamai** *(she laughs, and puts another banana in your bag)*
+> *thǎem hâi jâ*
+> แถมให้จ้ะ
+> = One extra, for free!
+
+**6. With your partner:** your partner is buying fruit in English at the Seven.
+- **They teach you:** that English says *an apple* and *two mangoes*, and never needs a counting word.
+- **You teach them:** *lûuk* and *wǐi*, and why bananas have hands.
+
+**7. If it goes wrong**
+- **sǒong wǐi (two hands) of mangoes:** "Two HANDS of mangoes? Mangoes don't hold hands, dear." ✅ *má-mûang sǒong lûuk*.
+- **glûai nùeng lûuk (one banana):** she hands you one single banana, very carefully, in its own little bag. Mr Jo laughs. ✅ *nùeng wǐi*, a whole hand.
+- **mang-khút thâo-rài, with no gì-loh lá:** "For the whole boat? Two million." ✅ *gì-loh lá thâo-rài*.
+- **sìp gì-loh (ten kilos):** the boat tips. "Ten KILOS? Are you feeding an elephant?" Phlai Toon's trunk appears over the wall, hopefully. ✅ *nùeng gì-loh*.
+
+**8. Reward:** 🪙 60 · ⭐ Teach Stars · 🥭 **Fruit Basket** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> lûuk for round fruit. wǐi for a hand of bananas. gì-loh lá: a price by the kilo. Mangoes don't hold hands. And if an auntie says thǎem, you got one free: say khòop-khun.
+
+---
+
 ### E-1.★ · The Dog at the Door
 
 **1. Level, place, time:** Level 1 side mission · the Seven on Market Street · 20 minutes · opens after Boss 0. **It comes back every day** with a new wake-up phrase.
@@ -924,6 +1236,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ## B3 · Level 2 · Tuk-Tuk Town (A2)
 
+**E-L2 · Phaya Naga** *(his voice booms from the river)*
+> Tuk-tuks. Clocks. Yesterday. This is where people get LOST. Wonderful.
+
+---
+
 ### E-2.1 · The Tuk-Tuk Tour
 
 **1. Level, place, time:** Level 2 · around the Thai side of town in Uncle Khiao's green tuk-tuk · 30 minutes · opens after Boss 1.
@@ -949,10 +1266,10 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = Where to?
 
 **E-K02 · Khun Thong**
-> That's Uncle Khiao, Uncle Daeng's little brother. Their mother named her children after colours. Daeng is red, Khiao is green, and their sister Lueang, yellow, drives a yellow songthaew.
+> That's Uncle Khiao. Khiao means green. His brother Daeng is red, and his sister Lueang drives a yellow songthaew.
 
-**E-K03 · Uncle Khiao**
-> Anywhere! Five minutes! *(the clock jumps from 2:00 to 3:00)*
+**E-K03 · Uncle Khiao** *(as he says it, the dashboard clock jumps from 2:00 to 3:00)*
+> Anywhere! Five minutes!
 
 **E-K04 · Khun Thong**
 > Your partner has the map. They'll tell you the way in English, and you tell Uncle Khiao in Thai.
@@ -969,7 +1286,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Turn left at the Seven.
 
 **E-K08 · You**
-> *líao sáai thîi sêh-wên khráp/khâ*
+> *líao sáai thîi seh-wên khráp/khâ*
 > เลี้ยวซ้ายที่เซเว่นครับ/ค่ะ
 > = Turn left at the Seven, please.
 
@@ -992,21 +1309,21 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > ไกลไหมครับ/คะ
 > = Is it far?
 
-**E-K14 · Uncle Khiao**
+**E-K14 · Uncle Khiao** *(the clock jumps to 4:00)*
 > *mâi glai! glâi glâi!*
 > ไม่ไกล! ใกล้ๆ!
-> = Not far! Very near! *(the clock jumps to 4:00)*
+> = Not far! Very near!
 
 **E-K15 · You**
 > *jòt dtrong-níi khráp/khâ*
 > จอดตรงนี้ครับ/ค่ะ
 > = Stop here, please.
 
-**E-K16 · Uncle Khiao** *(he brakes, and everyone slides forward)*
-> Coconut Beach! Five minutes, just like I promised. *(The clock says 5:00. You left at 2:00.)*
+**E-K16 · Uncle Khiao** *(he brakes, and everyone slides forward. The clock says 5:00. You left at 2:00.)*
+> Coconut Beach! Five minutes, just like I promised.
 
 **E-K17 · Khun Thong**
-> 💡 Thai people really do give directions by the Seven. "Turn left at the Seven" can mean any of four. Ask: *the one with the dog?* They all have a dog.
+> 💡 Thai people really do give directions by the Seven. Ask: *the one with the dog?* They all have a dog.
 
 **6. With your partner:** your partner reads the map in English; you speak Thai to Uncle Khiao.
 - **They teach you:** *glâi* (near) falls like a sigh; *glai* (far) stays flat and goes far away.
@@ -1021,6 +1338,334 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **9. Phaya Naga's recap**
 > dtrong bpai: straight. sáai: left, high, not late. khwǎa: right. glâi: near, glai: far. And "five minutes" means one hour.
+
+---
+
+### E-2.2 · Late for Everything
+
+**1. Level, place, time:** Level 2 · Kru Chat's ring at the Muay Thai Village · 25 minutes · opens after 2.1.
+**2. Goal:** ask the time; understand the Thai way of telling it (morning, afternoon, and thûm at night); say sorry for being late.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| gìi moong láew? | กี่โมงแล้ว | what time is it? |
+| … moong cháao | …โมงเช้า | … in the morning (7–11 a.m.) |
+| bàai … moong | บ่าย…โมง | … in the afternoon (1–4 p.m.) |
+| … thûm | …ทุ่ม | … in the evening (one thûm = 7 p.m.) |
+| khǒr-thôot thîi maa sǎai | ขอโทษที่มาสาย | sorry I'm late |
+| èek … naa-thii | อีก…นาที | in … minutes |
+
+**4. Scene:** the Muay Thai Village. Uncle Khiao's tuk-tuk brakes at the gate. The clock on the ring post says four o'clock. Training started at three. Kru Chat stands in the middle of the ring with his arms folded and a whistle in his mouth.
+
+**5. Dialogue**
+
+**E-T01 · Kru Chat**
+> Training is at three. Ask me what time it is now. Go on.
+
+**E-T02 · You**
+> *gìi moong láew khráp/khá?*
+> กี่โมงแล้วครับ/คะ
+> = What time is it?
+
+**E-T03 · Kru Chat**
+> *bàai sìi moong!*
+> บ่ายสี่โมง!
+> = Four in the afternoon!
+
+**E-T04 · Khun Thong**
+> 💡 Thai cuts the day into pieces. Morning: … moong cháao. Afternoon: bàai … moong. Evening: … thûm.
+
+**E-T05 · Khun Thong**
+> Say sorry for being late. Kru Chat likes good manners more than good punches.
+
+**E-T06 · You** *(with a wai)*
+> *khǒr-thôot thîi maa sǎai khráp/khâ*
+> ขอโทษที่มาสายครับ/ค่ะ
+> = Sorry I'm late.
+
+**E-T07 · Kru Chat**
+> One push-up for every minute you're late. …That's sixty. Fine. Ten.
+
+**E-T08 · Stage** *(Nong Nam counts your push-ups in Thai. She skips seven. Nobody says anything.)*
+
+**E-T09 · Kru Chat**
+> Tomorrow, training is at seven in the morning. Say it back to me.
+
+**E-T10 · You**
+> *jèt moong cháao khráp/khâ*
+> เจ็ดโมงเช้าครับ/ค่ะ
+> = Seven in the morning.
+
+**E-T11 · Kru Chat**
+> And the night fight is at seven in the evening. In Thai, please.
+
+**E-T12 · You**
+> *nùeng thûm khráp/khâ*
+> หนึ่งทุ่มครับ/ค่ะ
+> = Seven in the evening.
+
+**E-T13 · Khun Thong**
+> 💡 Yes, seven in the evening is "one thûm". The night hours start counting again from one.
+
+**E-T14 · Kru Chat**
+> And when does your tuk-tuk come back?
+
+**E-T15 · You**
+> *èek hâa naa-thii khráp/khâ*
+> อีกห้านาทีครับ/ค่ะ
+> = In five minutes.
+
+**E-T16 · Stage** *(everybody turns to look at Uncle Khiao. The clock jumps an hour. Kru Chat sighs, and hands you a skipping rope.)*
+
+**E-T17 · Phaya Naga** *(from the water trough)*
+> …Five minutes. Ha.
+
+**6. With your partner:** your partner is late for Postie Mo on the English side.
+- **They teach you:** *thûm*, which comes from the drum that was beaten at night to tell the hour.
+- **You teach them:** *half past three*, and that English time goes round the clock face.
+
+**7. If it goes wrong**
+- **gìi mǔu láew (how many pigs?):** "Pigs? …Two. Nong Nam, put the pigs back." ✅ *gìi moong*.
+- **khòop-khun thîi maa sǎai (thank you for being late):** "You're THANKING me? Twenty push-ups." ✅ *khǒr-thôot thîi maa sǎai*.
+- **jèt thûm (seven thûm):** "Seven thûm? Thûm stops at six! After that, only the ghosts are up." Auntie Ghost Jum, from the canal: "Excuse me." ✅ *jèt moong cháao*.
+- **sǒong thûm (8 p.m.):** "Eight? You'll miss the first round. And the second. And the snacks." ✅ *nùeng thûm*.
+- **èek hâa chûa-moong (in five hours):** "Five HOURS? …With Uncle Khiao, that's more honest." ✅ *èek hâa naa-thii*.
+
+**8. Reward:** 🪙 70 · ⭐ Teach Stars · ⏰ **Kru Chat's Whistle** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> gìi moong láew: what time is it. Morning, … moong cháao. Afternoon, bàai … moong. Evening, … thûm, and seven in the evening is one thûm. khǒr-thôot thîi maa sǎai. And èek hâa naa-thii, which in this town is a feeling, not a time.
+
+---
+
+### E-2.3 · What Did You Do Yesterday?
+
+**1. Level, place, time:** Level 2 · Yai Bua's grill, in the morning · 25 minutes · opens after 2.2.
+**2. Goal:** talk about yesterday (Thai verbs don't change; add mûea-waan, maa or láew); compliment someone, with the right tone.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| mûea-waan | เมื่อวาน | yesterday |
+| bpai … maa | ไป…มา | went to … (and came back) |
+| tham à-rai? | ทำอะไร | do what? |
+| … láew | …แล้ว | … already |
+| sǔai | สวย | beautiful (rising tone) |
+
+**4. Scene:** Yai Bua's grill, early. She's wearing her best jade earrings today, for no reason she will admit to. Behind a newspaper at the next table sits someone very long and green, in tiny reading glasses.
+
+**5. Dialogue**
+
+**E-Y01 · Yai Bua**
+> *mûea-waan tham à-rai lûuk?*
+> เมื่อวานทำอะไรลูก
+> = What did you do yesterday, dear?
+
+**E-Y02 · Khun Thong**
+> 💡 Thai verbs never change for the past. Say mûea-waan, yesterday, and the rest stays the same.
+
+**E-Y03 · You**
+> *mûea-waan bpai dtà-làat maa khráp/khâ*
+> เมื่อวานไปตลาดมาครับ/ค่ะ
+> = Yesterday I went to the market.
+
+**E-Y04 · Phaya Naga** *(lowering the newspaper)*
+> Wait. In Thai, "yesterday I go market" is… RIGHT?
+
+**E-Y05 · Khun Thong**
+> With maa at the end, yes. maa means you went, and came back.
+
+**E-Y06 · Phaya Naga** *(raising the newspaper again, slowly)*
+> …The English Gate must never know.
+
+**E-Y07 · Yai Bua**
+> *mûea-waan gin à-rai?*
+> เมื่อวานกินอะไร
+> = What did you eat yesterday?
+
+**E-Y08 · You**
+> *gin phàt-thai khráp/khâ*
+> กินผัดไทยครับ/ค่ะ
+> = I had pad thai.
+
+**E-Y09 · Yai Bua**
+> *wan-níi gin khâao láew rǔe yang?*
+> วันนี้กินข้าวแล้วหรือยัง
+> = And today, have you eaten yet?
+
+**E-Y10 · You**
+> *gin láew khráp/khâ*
+> กินแล้วครับ/ค่ะ
+> = I've already eaten.
+
+**E-Y11 · Khun Thong**
+> láew means "already". Put it after almost anything, and it's done.
+
+**E-Y12 · Stage** *(Yai Bua touches her jade earrings. She pats her hair. She looks at you, hopefully.)*
+
+**E-Y13 · Khun Thong** *(very quietly)*
+> Remember the day the town split? Somebody told her she was suai, said flat. That means unlucky.
+
+**E-Y14 · Khun Thong**
+> Today you fix it. sǔai dips, then rises, like a question that already knows the answer.
+
+**E-Y15 · You**
+> *yaai sǔai mâak khráp/khâ*
+> ยายสวยมากครับ/ค่ะ
+> = Grandma, you look beautiful.
+
+**E-Y16 · Stage** *(the whole market goes quiet. Yai Bua drops her tongs. Then she laughs so hard the grill smokes, and everyone claps.)*
+
+**E-Y17 · Yai Bua** *(wiping her eyes)*
+> Forty years of tourists, and finally somebody says it right!
+
+**E-Y18 · Phaya Naga** *(behind the newspaper, sniffing)*
+> …It was very correct. I'm not crying. It's the smoke.
+
+**6. With your partner:** your partner is telling Barry about yesterday in English.
+- **They teach you:** *mûea-waan* and *maa*, and that Thai is happy without a past tense.
+- **You teach them:** *went*, *ate* and *saw*, and that English is not happy without one.
+
+**7. If it goes wrong**
+- **phrûng-níi (tomorrow) bpai dtà-làat maa:** "Tomorrow? You've BEEN to tomorrow? What's it like? Is it raining?" ✅ *mûea-waan*.
+- **gin bpèt (I ate duck):** "A whole duck? You poor hungry child. Sit. Eat." ✅ *gin phàt-thai*.
+- **yang (not yet):** Yai Bua puts five skewers in front of you at once. "Not yet? EAT." ✅ *gin láew*, if you have.
+- **yaai suai mâak, said flat (very unlucky):** thunder. The ground shakes. Phaya Naga's newspaper catches fire. Khun Thong: "NOT AGAIN! sǔai: dip, then up!" ✅ *sǔai*, rising.
+
+**8. Reward:** 🪙 70 · ⭐ Teach Stars · 💚 **Yai Bua's Jade Hairpin** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> mûea-waan: yesterday. Thai verbs don't change; add maa when you went and came back, láew when it's done. And sǔai dips, then rises. Forty years of tourists! …I'm going to go and sit in the river for a while.
+
+---
+
+### E-2.4 · The Lost Tourist
+
+**1. Level, place, time:** Level 2 · Market Street and the temple · 25 minutes · opens after 2.3. Khun Thong comes to find you.
+**2. Goal:** help a lost visitor: say where a place is (next to, opposite), say it's near, and help with a photo.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| … yùu thîi nǎi? | …อยู่ที่ไหน | where is …? |
+| yùu khâang-khâang … | อยู่ข้างๆ… | it's next to … |
+| yùu dtrong-khâam … | อยู่ตรงข้าม… | it's opposite … |
+| wát | วัด | temple |
+| dern bpai dâi | เดินไปได้ | you can walk there |
+| chûai … dâi mǎi? | ช่วย…ได้ไหม | could you help …? |
+| yím nòi | ยิ้มหน่อย | smile! |
+
+**4. Scene:** Market Street. **Khun Pui**, a visitor from Bangkok, turns in circles with a selfie stick. Her map is upside down. Khao Tom follows her everywhere, in case she drops a snack.
+
+**5. Dialogue**
+
+**E-H01 · Khun Thong** *(landing on your head)*
+> Emergency! A visitor from Bangkok is lost. She's walked past the same Seven four times.
+
+**E-H02 · Khun Pui** *(lowering her selfie stick)*
+> *khǒr-thôot khâ, ráan yaai bua yùu thîi nǎi khá?*
+> ขอโทษค่ะ ร้านยายบัวอยู่ที่ไหนคะ
+> = Excuse me, where is Yai Bua's shop?
+
+**E-H03 · Khun Thong**
+> Everyone wants to meet the grandma from the story now. Tell her where the grill is.
+
+**E-H04 · You**
+> *yùu khâang-khâang seh-wên khráp/khâ*
+> อยู่ข้างๆ เซเว่นครับ/ค่ะ
+> = It's next to the Seven.
+
+**E-H05 · Khun Pui**
+> Which Seven? I've seen four!
+
+**E-H06 · You**
+> *yùu dtrong-khâam wát khráp/khâ*
+> อยู่ตรงข้ามวัดครับ/ค่ะ
+> = It's opposite the temple.
+
+**E-H07 · Khun Pui**
+> *glai mǎi khá? dern bpai dâi mǎi khá?*
+> ไกลไหมคะ เดินไปได้ไหมคะ
+> = Is it far? Can I walk there?
+
+**E-H08 · You**
+> *dern bpai dâi, mâi glai khráp/khâ*
+> เดินไปได้ ไม่ไกลครับ/ค่ะ
+> = You can walk. It's not far.
+
+**E-H09 · Khun Pui** *(holding out her selfie stick)*
+> *chûai thàai rûup hâi nòi dâi mǎi khá?*
+> ช่วยถ่ายรูปให้หน่อยได้ไหมคะ
+> = Could you take a photo for me?
+
+**E-H10 · Khun Thong**
+> 💡 chûai… dâi mǎi is how you ask for help politely. Word for word: "help… can?"
+
+**E-H11 · You**
+> *dâi loei, yím nòi khráp/khâ!*
+> ได้เลย ยิ้มหน่อยครับ/ค่ะ
+> = Sure! Smile!
+
+**E-H12 · Stage** *(click. In the photo: Khun Pui, you, Khun Thong, Khao Tom's nose, and Phaya Naga in the canal behind, making a peace sign.)*
+
+**E-H13 · Khun Pui**
+> Thank you! Your Thai is better than my phone's map!
+
+**E-H14 · Phaya Naga**
+> …Send me that photo.
+
+**6. With your partner:** your partner is helping Barry find Phlai Toon, in English.
+- **They teach you:** *wát* (temple, high and short) and *wàt* (a cold, low).
+- **You teach them:** *next to* and *opposite*, and *river* with a real r.
+
+**7. If it goes wrong**
+- **yùu khâang-lǎng (it's behind) the Seven:** "Behind? There's only Khao Tom's secret snack pile back there." ✅ *khâang-khâang*, next to.
+- **dtrong-khâam wàt (opposite a cold):** "Opposite a… cold? Do I need a mask?" ✅ *wát*, high and short.
+- **mâi dâi, glai mâak (no, it's very far):** she calls Uncle Khiao. "Five minutes!" She arrives tomorrow. ✅ *dern bpai dâi, mâi glai*.
+- **mâi dâi (no, I can't):** Khun Pui takes forty selfies on her own, very slowly. ✅ *dâi khráp/khâ*.
+
+**8. Reward:** 🪙 70 · ⭐ Teach Stars · 📸 **The Photobomb Photo** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> … yùu thîi nǎi: where is it. khâang-khâang: next to. dtrong-khâam: opposite. chûai… dâi mǎi when you need help. wát, high, is a temple; wàt, low, is a cold. Never send a tourist to a cold.
+
+---
+
+### E-Boss 2 · Rush Hour
+
+**1. Level, place, time:** Level 2 Buddy Trial · the tuk-tuk stand at rush hour · 15 minutes.
+**2. Goal:** use all of Level 2 with your buddy: directions, times and yesterday.
+**3. Words:** all of Level 2, nothing new.
+**4. Scene:** evening rush at the tuk-tuk stand. Every tuk-tuk is honking. Passengers wave tickets. Uncle Khiao has a whistle, a clipboard, and no idea.
+
+**5. Dialogue**
+
+**E-Z01 · Stage** *(rush hour. Twenty tuk-tuks honk at once. Uncle Khiao blows his whistle at all of them.)*
+
+**E-Z02 · Phaya Naga** *(rising from the stream in a tiny traffic police hat)*
+> Directions. Times. Yesterday. Get these passengers home TOGETHER, or the bridge stays broken.
+
+**E-Z03 · Khun Thong**
+> Your buddy reads the tickets in English. You tell Uncle Khiao in Thai. Then you swap.
+
+**E-Z04 · You**
+> *líao sáai thîi wát, láew jòt dtrong-níi khráp/khâ*
+> เลี้ยวซ้ายที่วัด แล้วจอดตรงนี้ครับ/ค่ะ
+> = Turn left at the temple, then stop here.
+
+**E-Z05 · Phaya Naga**
+> …The last passenger is me. Take me home.
+
+**E-Z06 · Uncle Khiao**
+> Five minutes!
+
+**E-Z07 · Stage** *(the clock does not jump. For the first time ever, it really is five minutes. Uncle Khiao cries a little.)*
+
+**E-Z08 · Stage** *(the third span rises out of the stream and clicks into place. Tuk-Tuk Town's signs settle into both languages.)*
+
+**9. Phaya Naga's recap**
+> Left, right, straight. Seven in the morning; one thûm at night. Yesterday you WENT, and the grandma is BEAUTIFUL. The next span is in the Haunted Temple. …I'm not scared. You're scared.
 
 ---
 
@@ -1048,7 +1693,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-P05 · ขุนทอง**
 > ส่วนที่ตลาด นักท่องเที่ยวคนหนึ่งอยากชมยายบัวว่า "สวยมาก" แต่ออกเสียงผิด กลายเป็น "ซวยมาก"
 
-**T-P06 · ฉาก** *(ภาพในกล่องเรื่อง: ยายบัวทำที่คีบหล่น ทั้งตลาดเงียบกริบ หมาหยุดเคี้ยว ใต้แม่น้ำ ดวงตาใหญ่สองดวงลืมขึ้นหลังแว่นกลมจิ๋ว)*
+**T-P06 · ฉาก** *(ยายบัวทำที่คีบหล่น ทั้งตลาดเงียบกริบ หมาหยุดเคี้ยว ใต้แม่น้ำ ดวงตาใหญ่สองดวงลืมขึ้นหลังแว่นกลมจิ๋ว)*
 
 **T-P07 · พญานาคา** *(ผุดขึ้นจากแม่น้ำ ตัวเขียวทอง น้ำหยดติ๋งๆ)*
 > อภัยให้ไม่ได้! "Yesterday I GO" งั้นรึ! บอกยายว่า "ซวยมาก" งั้นรึ! ถ้าพูดภาษาของกันและกันให้ถูกไม่ได้ ก็เก็บภาษาตัวเองไว้! ภาษาไทยอยู่ฝั่งนี้! ภาษาอังกฤษอยู่ฝั่งโน้น!
@@ -1056,13 +1701,16 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-P08 · ฉาก** *(หางฟาดลงพื้น ฟ้าร้อง รอยแยกวิ่งผ่านกลางเมือง ลำธารไหลลงไปในรอยแยก ประตูโผล่ขึ้นที่ริมฝั่งทั้งสองข้าง สะพานระหว่างนั้นหักกลาง)*
 
 **T-P09 · ขุนทอง**
-> นั่นคือพญานาคา ผู้พิทักษ์แม่น้ำ รักภาษาที่ถูกต้องมากกว่าข้าวเช้า แล้วเขาก็แบ่งสนุกแลนด์ออกเป็นสองโลก ประตูไทย ที่คุณอยู่ตอนนี้ กับประตูอังกฤษ ที่อยู่อีกฝั่งสะพาน
+> นั่นคือพญานาคา ผู้พิทักษ์แม่น้ำ รักภาษาที่ถูกต้องมากกว่าข้าวเช้า
+> แล้วเขาก็แบ่งสนุกแลนด์ออกเป็นสองโลก ประตูไทย ที่คุณอยู่ตอนนี้ กับประตูอังกฤษ ที่อยู่อีกฝั่งสะพาน
 
 **T-P10 · ขุนทอง**
-> ฉันเหรอ ฉันเป็นนกขุนทอง นั่งฟังอยู่บนสะพานนั้นมาหลายปี เลยเป็นตัวเดียวที่ยังพูดได้ทั้งสองภาษาจริงๆ คุณมาลีที่เคาน์เตอร์รู้แค่ประโยคตรวจพาสปอร์ต สำคัญมาก แล้วก็เหนื่อยมาก
+> ฉันเหรอ ฉันเป็นนกขุนทอง นั่งฟังอยู่บนสะพานนั้นมาหลายปี เลยเป็นตัวเดียวที่ยังพูดได้ทั้งสองภาษาจริงๆ
+> คุณมาลีที่เคาน์เตอร์รู้แค่ประโยคตรวจพาสปอร์ต สำคัญมาก แล้วก็เหนื่อยมาก
 
 **T-P11 · ขุนทอง**
-> แต่มีความลับนะ สองโลกจะกลับมาต่อกัน เมื่อคนสองคน คนละฝั่ง ช่วยกัน คุณสอนภาษาไทยให้เพื่อนจากประตูอังกฤษ เพื่อนสอนภาษาอังกฤษให้คุณ ทุกที่ที่ช่วยกันซ่อม จะกลับมาเชื่อมกัน
+> แต่มีความลับนะ สองโลกจะกลับมาต่อกัน เมื่อคนสองคน คนละฝั่ง ช่วยกัน
+> คุณสอนภาษาไทยให้เพื่อนจากประตูอังกฤษ เพื่อนสอนภาษาอังกฤษให้คุณ ทุกที่ที่ช่วยกันซ่อม จะกลับมาเชื่อมกัน
 
 **T-P12 · ขุนทอง**
 > แล้วถ้าพูดผิดล่ะ ที่นี่ผิดได้ ผิดแล้วขำ พญานาคาจะตะโกน ก็ปล่อยให้ตะโกนไป
@@ -1080,7 +1728,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ## C1 · ด่าน 0 · ลานประตู (Pre-A1)
 
-**T-L0 · พญานาคา** *(เสียงก้องมาจากแม่น้ำ ตอนเริ่มด่าน 0)*
+**T-L0 · พญานาคา** *(เสียงก้องมาจากแม่น้ำ)*
 > ภาษาอังกฤษศูนย์? เยี่ยม! ข้าชอบกระดาษเปล่า
 
 ---
@@ -1193,7 +1841,8 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** ทุกคนในลานโบกมือตอบ ป้ายในลานเริ่มกะพริบเป็นสองภาษา 🪙 30 · ⭐ ดาวครู · 👋 สติกเกอร์ **Good Morning**
 
 **9. สรุปจากพญานาคา**
-> Hello กับ Hi ใช้ได้ทั้งวัน Good morning ตอนเช้า ไม่ใช่ Good night How are you? ตอบว่า Good, thanks! ไม่ต้องเป็นหุ่นยนต์ แล้วอย่าลืม Bye! See you! …ข้าไม่ได้ซึ้งนะ
+> Hello กับ Hi ใช้ได้ทั้งวัน Good morning ตอนเช้า ไม่ใช่ Good night
+> How are you? ตอบว่า Good, thanks! ไม่ต้องเป็นหุ่นยนต์ แล้วอย่าลืม Bye! See you! …ข้าไม่ได้ซึ้งนะ
 
 ---
 
@@ -1470,7 +2119,8 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** ลานประตูรวมเป็นหนึ่ง สะพานได้ช่วงแรกคืนมา ด่าน 1 เปิด 🪙 100 · **ผ้าขาวม้ากับหมวกมือใหม่** · 🔔 เหรียญ **Doorbell**
 
 **9. สรุปจากพญานาคา**
-> Hello, Good morning, How are you, Thank you, You're welcome หนึ่งถึงสิบ ชื่อของเจ้า แล้วยังพูดกับคนจากอีกฝั่งด้วย …ข้าเกลียดที่มันน่ารัก ไป ไปกินข้าว ระวังอย่าสั่งข้าวไรย์ล่ะ
+> Hello, Good morning, How are you, Thank you, You're welcome
+> หนึ่งถึงสิบ ชื่อของเจ้า แล้วยังพูดกับคนจากอีกฝั่งด้วย …ข้าเกลียดที่มันน่ารัก ไป ไปกินข้าว ระวังอย่าสั่งข้าวไรย์ล่ะ
 
 ---
 
@@ -1497,7 +2147,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **5. บทพูด**
 
 **T-S01 · ขุนทอง**
-> นั่นเรือป้าผีแต๋ว ป้าไปหลอกหลอนอยู่ที่ออกซฟอร์ดตั้งแปดสิบปี กลับมาเลยรับออเดอร์เป็นภาษาอังกฤษอย่างเดียว
+> นั่นเรือป้าผีแต๋ว ป้าไปหลอกหลอนอยู่ที่ออกซ์ฟอร์ดตั้งแปดสิบปี กลับมาเลยรับออเดอร์เป็นภาษาอังกฤษอย่างเดียว
 
 **T-S02 · ป้าผีจุ๋ม** *(จากเรือข้างๆ กลอกตา)*
 > ไปเมืองนอกมาครั้งเดียวแหละ ทำเป็นไฮโซ
@@ -1515,7 +2165,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S06 · คุณ**
 > I'd like fish fried rice, please. Not spicy.
-> *อาย{ด} ไล{ค} ฟิช ฟราย{ด} ไร{ซ} พลีส น็อท สไปซี่*
+> *อาย{ด} ไล{ค} ฟิช ฟราย{ด} ไร{ซ} พลี{ส} น็อท สไปซี่*
 > = ขอข้าวผัดปลาหน่อย ไม่เผ็ดนะ
 
 **T-S07 · ป้าผีแต๋ว**
@@ -1528,7 +2178,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S09 · คุณ**
 > I'd like an orange juice, please.
-> *อาย{ด} ไล{ค} แอน ออเรน{จ} จูซ พลีส*
+> *อาย{ด} ไล{ค} แอน ออเรน{จ} จูซ พลี{ส}*
 > = ขอน้ำส้มหนึ่งแก้ว
 
 **T-S10 · ป้าผีแต๋ว** *(ซับน้ำตาที่เป็นหมอก)*
@@ -1568,7 +2218,318 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** ทั้งท่าน้ำกินข้าวด้วยกัน ข้าวต้มได้เส้นก๋วยเตี๋ยวเปล่าหนึ่งเส้น 🪙 60 · ⭐ ดาวครู · ☕ สติกเกอร์ **Tea for Two** · **ผ้ากันเปื้อนลูกไม้** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> I'd like… please คือขอแบบสุภาพ Not spicy ไม่ใช่ No spicy an orange เพราะ orange ขึ้นต้นด้วยสระ แล้ว rice ต้องมี ซซซ ตอนท้าย เหมือนข้า ภูมิใจมาก
+> I'd like… please คือขอแบบสุภาพ Not spicy ไม่ใช่ No spicy
+> an orange เพราะ orange ขึ้นต้นด้วยสระ แล้ว rice ต้องมี ซซซ ตอนท้าย เหมือนข้า ภูมิใจมาก
+
+---
+
+### T-1.2 · The Bargain Duel · ดวลต่อราคา
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 1 · แผงของแบร์รี่ ฝั่งอังกฤษ · 20 นาที · เปิดหลัง 1.1
+**2. เป้าหมาย:** ถามราคา บอกว่าแพงไป ขอลดราคาอย่างสุภาพ แล้วซื้อ (this กับ these)
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| How much are these? | อันนี้เท่าไหร่ (ของที่เป็นคู่หรือหลายชิ้น) |
+| That's too expensive! | แพงไป |
+| Can I have a discount, please? | ลดได้ไหม |
+| How about three hundred? | สามร้อยได้ไหม |
+| I'll take them. | เอาอันนี้ |
+| cheap · expensive | ถูก · แพง |
+
+**4. ฉาก:** แบร์รี่ซื้อกางเกงช้างมาเยอะเกินไป เลยเปิดแผงขายต่อริมลำธาร ป้ายเขียนว่า **Same Same Pants · Best Price!** แบร์รี่ใส่กางเกงช้างซ้อนกันอยู่สี่ตัว ฝั่งไทย น้องฟ้ายืนดูอยู่ ยิ้มหวานมาก
+
+**5. บทพูด**
+
+**T-A01 · ขุนทอง**
+> แบร์รี่ซื้อกางเกงช้างมาเยอะเกินไป เลยเปิดร้านขายต่อ
+
+**T-A02 · ขุนทอง**
+> 💡 ฝั่งอังกฤษ ร้านส่วนใหญ่ไม่ต่อราคา แต่แผงตลาดนัดแบบนี้ต่อได้ ยิ้มไว้
+
+**T-A03 · แบร์รี่** *(ชูกางเกงช้างสีเขียว)*
+> Elephant pants! Same same, but different!
+> *เอเลเฟินท์ แพนท์{ส} เซม เซม บัท ดิฟเฟอเรินท์*
+> = กางเกงช้าง! เหมือนกัน แต่ไม่เหมือน!
+
+**T-A04 · ขุนทอง**
+> pants มี s เสมอ เพราะมีขาสองข้าง เลยถามว่า How much ARE these?
+
+**T-A05 · คุณ** *(ชี้กางเกงสีเขียว)*
+> How much are these?
+> *ฮาว มัช อาร์ ดี{ส}*
+> = อันนี้เท่าไหร่
+
+**T-A06 · แบร์รี่**
+> Six hundred baht, mate.
+> *ซิก{ซ} ฮันเดร็ด บาท เมท*
+> = หกร้อยบาทจ้ะ เพื่อน
+
+**T-A07 · ขุนทอง** *(กระซิบ)*
+> หกร้อย! ฝั่งไทยตัวละสามร้อยเอง บอกเขาว่าแพงไป สุภาพๆ
+
+**T-A08 · คุณ** *(ยิ้ม)*
+> That's too expensive!
+> *แดท{ส} ทู เอ็ก{ซ}สเปนซิฟ*
+> = แพงไป!
+
+**T-A09 · แบร์รี่** *(กุมหัวใจ)*
+> แพงเหรอ! นี่วาดด้วยมือนะ! โดยลุงคนหนึ่งที่เชียงใหม่ …มั้ง
+
+**T-A10 · คุณ**
+> Can I have a discount, please?
+> *แคน อาย แฮฟ อะ ดิสเคาน{ท} พลี{ส}*
+> = ลดได้ไหม
+
+**T-A11 · แบร์รี่**
+> Five hundred?
+> *ไฟ{ฟ} ฮันเดร็ด*
+> = ห้าร้อยไหม
+
+**T-A12 · ขุนทอง**
+> เสนอสามร้อย ยิ้มไว้ ต่อราคาเป็นเกม ไม่ใช่การทะเลาะ
+
+**T-A13 · คุณ** *(ยิ้มสุดชีวิต)*
+> How about three hundred?
+> *ฮาว อะเบา{ท} ธรี ฮันเดร็ด*
+> = สามร้อยได้ไหม
+
+**T-A14 · ฉาก** *(คุณกับแบร์รี่จ้องตากัน ที่ไหนสักแห่งมีเสียงระฆังดวล ข้าวต้มกระดิกหูข้างเดียว)*
+
+**T-A15 · แบร์รี่** *(หัวเราะ)*
+> Deal!
+> *ดีล*
+> = ตกลง!
+
+**T-A16 · คุณ**
+> I'll take them.
+> *อาย{ล} เทค เดม*
+> = เอาอันนี้
+
+**T-A17 · ขุนทอง**
+> 💡 cheap แปลว่าถูก แต่ถ้าบอกคนขายว่าของ cheap อาจฟังเหมือนของไม่ดี ชมว่า That's a good price! ดีกว่า
+
+**T-A18 · ฉาก** *(ฝั่งไทย น้องฟ้าตะโกนมาว่าเธอขายตัวนี้ให้แบร์รี่ไปหกร้อย แบร์รี่ทำหน้าเหมือนเพิ่งเข้าใจอะไรบางอย่าง)*
+
+**6. กับเพื่อน:** เพื่อนกำลังต่อราคาเป็นภาษาไทยที่แผงน้องฟ้า
+- **คุณสอนเพื่อน:** แพงจัง กับ ลดได้ไหม ยิ้มไว้ด้วย
+- **เพื่อนสอนคุณ:** That's too expensive! เน้นเสียงที่ pen ใน expensive
+
+**7. ถ้าพูดผิด**
+- **พูด "How much is these?":** แบร์รี่: "Is these? ARE these! ไวยากรณ์คิดเงินเพิ่มนะ เจ็ดร้อย" ✅ How much are these?
+- **พูด "That's too cheap!":** แบร์รี่: "ถูกไปเหรอ ได้เลย แปดร้อย!" ✅ too expensive
+- **พูด "How about three thousand?":** "สามพัน! ขายแล้ว! …ล้อเล่น เก็บกระเป๋าตังค์ไปเถอะ" ✅ three hundred
+- **พูด "I'll take it.":** แบร์รี่ตัดขากางเกงให้ข้างเดียว "It? มันมาเป็นคู่นะเพื่อน" ✅ I'll take them.
+
+**8. รางวัล:** 🪙 60 · ⭐ ดาวครู · 🐘 **กางเกงช้างสีเขียว** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> How much are these? ใช้กับของที่เป็นคู่ อย่าง pants
+> That's too expensive คือแพงไป Can I have a discount? คือขอลด แล้วก็ I'll take them …แบร์รี่ซื้อมาหกร้อย ข้ารู้
+
+---
+
+### T-1.3 · Family Portrait · ภาพครอบครัว
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 1 · เรือน้ำชาของป้าผีแต๋วที่ท่าน้ำกลาง ฝั่งอังกฤษ · 20 นาที · เปิดหลัง 1.2
+**2. เป้าหมาย:** ถามว่าคนในภาพคือใคร แนะนำครอบครัว บอกว่ามีพี่น้องกี่คน (เติม s เมื่อมีมากกว่าหนึ่ง)
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| Who's this? | นี่ใคร |
+| This is my mother / father. | นี่แม่ / พ่อของฉัน |
+| brother · sister | พี่ชายหรือน้องชาย · พี่สาวหรือน้องสาว |
+| I have one brother and two sisters. | มีพี่ชายหรือน้องชายหนึ่งคน พี่สาวหรือน้องสาวสองคน |
+| grandmother | ยาย หรือ ย่า |
+
+**4. ฉาก:** ในเรือน้ำชาของป้าผีแต๋ว ภาพวาดครอบครัวสีน้ำมันแขวนเต็มผนัง กรอบทองทุกกรอบ คนในภาพยังขยับได้ บางคนกำลังจิบชา
+
+**5. บทพูด**
+
+**T-F01 · ขุนทอง**
+> ภาพบนผนังเป็นครอบครัวป้าผีแต๋ว ระวังนะ คนในภาพยังขยับได้
+
+**T-F02 · ป้าผีแต๋ว** *(ปัดฝุ่นกรอบรูปด้วยขนนก)*
+> มาเลยที่รัก มารู้จักครอบครัวฉัน ตายหมดแล้ว แต่ยังช่างคุยกันมาก
+
+**T-F03 · ขุนทอง**
+> อยากรู้ว่าในภาพคือใคร ถามว่า Who's this?
+
+**T-F04 · คุณ** *(ชี้ภาพผู้ชายหนวดงาม)*
+> Who's this?
+> *ฮู{ซ} ดิ{ส}*
+> = นี่ใคร
+
+**T-F05 · ป้าผีแต๋ว**
+> This is my father.
+> *ดิ{ส} อิ{ซ} มาย ฟาเธอร์*
+> = นี่พ่อของฉัน
+
+**T-F06 · ฉาก** *(ชายในภาพยกหมวกทักทาย หนวดกระดิก)*
+
+**T-F07 · ขุนทอง**
+> 💡 ภาษาไทยสนใจว่าใครแก่กว่า เลยมีพี่กับน้อง ภาษาอังกฤษสนใจว่าเป็นชายหรือหญิง เลยมี brother กับ sister
+
+**T-F08 · ป้าผีแต๋ว**
+> Do you have any brothers or sisters?
+> *ดู ยู แฮฟ เอนี่ บราเธอร์{ซ} ออร์ ซิสเตอร์{ซ}*
+> = มีพี่น้องไหมจ๊ะ
+
+**T-F09 · การ์ดครอบครัว**
+> 👩 แม่ · 🧔 พ่อ · 🧑 พี่ชายหนึ่งคน · 👧 น้องสาวสองคน
+
+**T-F10 · คุณ**
+> I have one brother and two sisters.
+> *อาย แฮฟ วัน บราเธอร์ แอน{ด} ทู ซิสเตอร์{ซ}*
+> = มีพี่ชายหนึ่งคน กับน้องสาวสองคน
+
+**T-F11 · ขุนทอง**
+> two sisters มี s เพราะมีมากกว่าหนึ่ง ภาษาไทยไม่ต้องเติมอะไร แต่ภาษาอังกฤษต้องเติม
+
+**T-F12 · ป้าผีแต๋ว**
+> สามคน! น่ารักจัง มีรูปไหม ขอดูหน่อย
+
+**T-F13 · คุณ** *(โชว์รูปในมือถือ)*
+> This is my mother.
+> *ดิ{ส} อิ{ซ} มาย มาเธอร์*
+> = นี่แม่ของฉัน
+
+**T-F14 · ป้าผีแต๋ว** *(ถือมือถือห่างๆ แล้วใกล้ๆ)*
+> ตาเหมือนเธอเลย! …หรือเธอตาเหมือนแม่
+
+**T-F15 · ป้าผีแต๋ว** *(ชี้ภาพหญิงชราสวมมงกุฎดอกกุหลาบ)*
+> แล้วคนนี้ล่ะ ทายสิว่าใคร
+
+**T-F16 · คุณ**
+> Is she your grandmother?
+> *อิ{ซ} ชี ยัวร์ แกรน{ด}มาเธอร์*
+> = นี่ยายของคุณใช่ไหม
+
+**T-F17 · ป้าผีแต๋ว**
+> ใช่แล้ว! ท่านต้องดีใจมาก ท่านคิดว่าตัวเองเป็นพี่สาวฉันมาตลอด
+
+**T-F18 · ฉาก** *(ป้าผีแต๋ววาดรูปคุณเพิ่มลงในภาพครอบครัว ข้างๆ คุณยายมงกุฎกุหลาบ)*
+
+**T-F19 · พญานาคา** *(โผล่จากลำธารเบาๆ)*
+> …ไม่มีใครวาดรูปข้าเลย
+
+**6. กับเพื่อน:**
+- **คุณสอนเพื่อน:** ยาย กับ ย่า แม่ของแม่ กับแม่ของพ่อ ภาษาไทยมีคำให้ทุกคน
+- **เพื่อนสอนคุณ:** brother กับ sister แล้วก็ older brother ถ้าอยากบอกว่าแก่กว่า
+
+**7. ถ้าพูดผิด**
+- **ถามภาพว่า "Who are you?":** ชายในภาพ: "I am a PAINTING, young person. Who are YOU?" ✅ Who's this?
+- **พูด "two sister" ไม่มี s:** ภาพน้องสาวขนาดยักษ์หนึ่งคนโผล่ขึ้นมาบนผนัง "น้องสาวคนเดียว ตัวใหญ่สองเท่าเหรอ" ✅ two sisters
+- **พูด "This is my father." กับรูปแม่:** ป้าผีแต๋ว: "พ่อเธอผมยาวสวยจังเลย" ✅ mother
+- **พูด "Is she your grandfather?":** คิ้วคุณยายในภาพพุ่งขึ้น มงกุฎกุหลาบหล่นลงพื้น ✅ grandmother
+
+**8. รางวัล:** 🪙 60 · ⭐ ดาวครู · 🖼️ **รูปของคุณในภาพครอบครัว** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> Who's this? คือนี่ใคร This is my mother คือนี่แม่ของฉัน
+> brother sister บอกเพศ ไม่บอกอายุ มีมากกว่าหนึ่งเติม s two sisters แล้วอย่าเรียกคุณยายว่า grandfather เด็ดขาด
+
+---
+
+### T-1.4 · The Fruit Shop · ร้านผลไม้
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 1 · ชั้นผลไม้ที่เคาน์เตอร์ฝั่งอังกฤษของเซเว่น · 20 นาที · เปิดหลัง 1.3
+**2. เป้าหมาย:** ซื้อผลไม้เป็นภาษาอังกฤษ ใช้ a กับ an และเติม s เมื่อมีหลายชิ้น
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| an apple · a banana | แอปเปิ้ลหนึ่งลูก · กล้วยหนึ่งลูก |
+| two mangoes · three bananas | มะม่วงสองลูก · กล้วยสามลูก |
+| How much are the bananas? | กล้วยเท่าไหร่ |
+| ten baht each | ลูกละสิบบาท |
+| One for free. | แถมให้หนึ่งลูก |
+
+**4. ฉาก:** มิ้นท์อีกคนเปิดชั้นผลไม้ใหม่ที่เคาน์เตอร์ฝั่งอังกฤษของเซเว่น ป้ายราคาเขียนเป็นภาษาอังกฤษล้วน ข้าวต้มนอนอยู่หน้าประตูเหมือนเดิม ติ๊งต่อง
+
+**5. บทพูด**
+
+**T-U01 · ขุนทอง**
+> มิ้นท์อีกคนเปิดชั้นผลไม้ใหม่ ป้ายราคาเป็นภาษาอังกฤษล้วนเลย
+
+**T-U02 · มิ้นท์อีกคน**
+> Fresh fruit today! What would you like?
+> *เฟร{ช} ฟรู{ท} ทูเดย์ วอท วูด ยู ไล{ค}*
+> = วันนี้มีผลไม้สด รับอะไรดี
+
+**T-U03 · รายการซื้อของ**
+> 🍎 แอปเปิ้ล 1 · 🥭 มะม่วง 2 · 🍌 กล้วย 3
+
+**T-U04 · ขุนทอง**
+> 💡 ของชิ้นเดียวใช้ a แต่ถ้าคำขึ้นต้นด้วยเสียงสระใช้ an ถ้ามีหลายชิ้นเติม s ส่วน mango เติม es
+
+**T-U05 · คุณ**
+> I'd like an apple, please.
+> *อาย{ด} ไล{ค} แอน แอปเปิ้ล พลี{ส}*
+> = ขอแอปเปิ้ลหนึ่งลูก
+
+**T-U06 · มิ้นท์อีกคน** *(เช็ดแอปเปิ้ลกับผ้ากันเปื้อนจนเงา)*
+> ได้เลย ลูกที่แดงที่สุด
+
+**T-U07 · คุณ**
+> And two mangoes.
+> *แอน{ด} ทู แมงโก{ซ}*
+> = แล้วก็มะม่วงสองลูก
+
+**T-U08 · ฉาก** *(มือสีน้ำตาลเล็กๆ ยื่นออกมาจากหลังชั้นขนม เจ้าโจกำลังนับกล้วยอยู่เหมือนกัน)*
+
+**T-U09 · คุณ**
+> How much are the bananas?
+> *ฮาว มัช อาร์ เดอะ บะนานา{ซ}*
+> = กล้วยเท่าไหร่
+
+**T-U10 · มิ้นท์อีกคน**
+> They're ten baht each.
+> *แดร์ เท็น บาท อี{ช}*
+> = ลูกละสิบบาท
+
+**T-U11 · ขุนทอง**
+> each แปลว่าแต่ละอัน เหมือน "ลูกละ" ในภาษาไทย
+
+**T-U12 · คุณ**
+> Three bananas, please.
+> *ธรี บะนานา{ซ} พลี{ส}*
+> = ขอกล้วยสามลูก
+
+**T-U13 · มิ้นท์อีกคน**
+> Do you need a bag?
+> *ดู ยู นีด อะ แบ็ก*
+> = รับถุงไหม
+
+**T-U14 · คุณ**
+> No, thank you. I have one.
+> *โน แธง{ค} ยู อาย แฮฟ วัน*
+> = ไม่รับ ขอบคุณ มีถุงแล้ว
+
+**T-U15 · ฉาก** *(เจ้าโจหยิบกล้วยไปหนึ่งลูก ลูกเดียวเท่านั้น แล้วโบกมือ มิ้นท์อีกคนถอนหายใจ)*
+
+**T-U16 · มิ้นท์อีกคน** *(ใส่กล้วยเพิ่มให้หนึ่งลูก)*
+> One for free.
+> *วัน ฟอร์ ฟรี*
+> = แถมให้หนึ่งลูก
+
+**6. กับเพื่อน:** เพื่อนกำลังซื้อผลไม้เป็นภาษาไทยที่เรือป้าละมัย
+- **คุณสอนเพื่อน:** ลูก กับ หวี แล้วทำไมกล้วยถึงมีหวี
+- **เพื่อนสอนคุณ:** an apple กับ two mangoes ภาษาอังกฤษไม่มีลักษณนาม แต่ต้องดูว่ามีกี่ชิ้น
+
+**7. ถ้าพูดผิด**
+- **พูด "a apple":** แอปเปิ้ลงอน กลิ้งหนีไปตามทางเดิน มิ้นท์อีกคน: "No an, no apple." ✅ an apple
+- **พูด "two mango":** มิ้นท์อีกคนยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้ ✅ two mangoes
+- **พูด "How much is the bananas?":** พญานาคาตะโกนจากตู้แช่: "IS the bananas? ARE! กล้วยมีหลายลูก!" ✅ are
+- **พูด "Three banana, please.":** ได้กล้วยหนึ่งลูก มีรูปกล้วยอีกสองลูกวาดด้วยปากกาเมจิก ✅ three bananas
+
+**8. รางวัล:** 🪙 60 · ⭐ ดาวครู · 🍎 **ตะกร้าผลไม้** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> an apple เพราะขึ้นต้นด้วยเสียงสระ two mangoes เติม es three bananas เติม s
+> How much ARE the bananas เพราะมีหลายลูก …แล้วเจ้าโจ เอากล้วยข้าคืนมา
 
 ---
 
@@ -1609,7 +2570,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D05 · คุณ** *(อ่านป้าย)*
 > Please do not feed Khao Tom. He is on a diet.
-> *พลีส ดู น็อท ฟีด ข้าวต้ม ฮี อิส ออน อะ ไดเอ็ท*
+> *พลี{ส} ดู น็อท ฟีด ข้าวต้ม ฮี อิส ออน อะ ไดเอ็ท*
 > = กรุณาอย่าให้อาหารข้าวต้ม เขากำลังลดน้ำหนัก
 
 **T-D06 · ขุนทอง**
@@ -1620,7 +2581,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D08 · คุณ**
 > Excuse me, could you move, please?
-> *เอ็ก{ซ}คิว{ส} มี คุด ยู มูฟ พลีส*
+> *เอ็ก{ซ}คิว{ส} มี คุด ยู มูฟ พลี{ส}*
 > = ขอโทษนะ ช่วยขยับหน่อยได้ไหม
 
 **T-D09 · ฉาก** *(ข้าวต้มลืมตาข้างเดียว กระดิกหางตุบหนึ่งที แล้วไม่ขยับ)*
@@ -1642,7 +2603,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D14 · คุณ**
 > Yes, please.
-> *เยส พลีส*
+> *เยส พลี{ส}*
 > = อุ่นด้วย
 
 **T-D15 · มิ้นท์อีกคน**
@@ -1692,11 +2653,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **ทุกวันหลังจากนั้น** มีคำปลุกสองภาษาคำใหม่: Dinner time! / กินข้าว (ตอนสิบโมงเช้า) · There's a cat! / มีแมว (ส้มโอจ้องกลับ ข้าวต้มนอนต่อ) · It's raining! / ฝนตก (มันเดินเข้าไปนอนในร้าน) · Bath time! / อาบน้ำ (มันวิ่งหนีไปทั้งวัน ไม่มีใครใช้คำนี้ซ้ำ)
 
 **9. สรุปจากพญานาคา**
-> Could you… please คือขอร้องแบบสุภาพ แม้แต่กับหมา No, thank you คือการปฏิเสธที่ครบถ้วนแล้ว ไม่ต้องรับซาลาเปาทุกครั้ง แล้วห้ามพูดคำว่า bath เด็ดขาด
+> Could you… please คือขอร้องแบบสุภาพ แม้แต่กับหมา
+> No, thank you คือการปฏิเสธที่ครบถ้วนแล้ว ไม่ต้องรับซาลาเปาทุกครั้ง แล้วห้ามพูดคำว่า bath เด็ดขาด
 
 ---
 
 ## C3 · ด่าน 2 · เมืองตุ๊กตุ๊ก (A2)
+
+**T-L2 · พญานาคา** *(เสียงก้องมาจากแม่น้ำ)*
+> ตุ๊กตุ๊ก นาฬิกา เมื่อวาน ด่านนี้แหละที่คนหลงทางกันเยอะที่สุด วิเศษ
+
+---
 
 ### T-2.1 · The Tuk-Tuk Tour · ทัวร์ตุ๊กตุ๊ก
 
@@ -1721,7 +2688,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K02 · แบร์รี่**
 > I want to go to the beach. Is it far?
-> *อาย วอน{ท} ทู โก ทู เดอะ บีช อิส อิท ฟาร์*
+> *อาย วอน{ท} ทู โก ทู เดอะ บีช อิ{ซ} อิท ฟาร์*
 > = ผมอยากไปชายหาด ไกลไหม
 
 **T-K03 · ขุนทอง**
@@ -1771,7 +2738,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K14 · แบร์รี่**
 > How long does it take?
-> *ฮาว ลอง ดัส อิท เทค*
+> *ฮาว ลอง ดั{ซ} อิท เทค*
 > = ใช้เวลานานไหม
 
 **T-K15 · คุณ** *(ถามลุงเขียวแทนแบร์รี่ แล้วตอบแบร์รี่)*
@@ -1783,17 +2750,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K17 · คุณ**
 > Stop here, please.
-> *สต็อป เฮียร์ พลีส*
+> *สต็อป เฮียร์ พลี{ส}*
 > = จอดตรงนี้
 
 **T-K18 · ลุงเขียว** *(เบรก ทุกคนไถลไปข้างหน้า)*
 > Beach! Five minutes! My English is very good! My grandson will be shock!
 
-**T-K19 · พญานาคา** *(โผล่จากคลองเบาๆ)*
-> Shock**ED** มี d …แต่เก่งมากๆ เลยลุง *(ฟ้าร้องเบาๆ อย่างสุภาพ)*
+**T-K19 · พญานาคา** *(โผล่จากคลองเบาๆ ฟ้าร้องเบาๆ อย่างสุภาพ)*
+> ShockED มี d …แต่เก่งมากๆ เลยลุง
 
 **T-K20 · ขุนทอง**
-> 💡 ภาษาอังกฤษบอกทางด้วยชื่อถนนหรือร้าน แต่คนไทยบอกทางด้วยเซเว่น ซึ่งบางทีมีสี่ร้านในซอยเดียว เวลาบอกฝรั่ง เติม next to หรือ opposite ช่วยได้มาก
+> 💡 คนไทยบอกทางด้วยเซเว่น แต่บางซอยมีสี่ร้าน เวลาบอกทางเป็นภาษาอังกฤษ เติม next to หรือ opposite ช่วยได้มาก
 
 **6. กับเพื่อน:** เพื่อนอ่านแผนที่เป็นภาษาไทย คุณบอกทางลุงเขียวเป็นภาษาอังกฤษ
 - **คุณสอนเพื่อน:** ใกล้ (เสียงโท ตกลงเหมือนถอนหายใจ) กับ ไกล (เสียงสามัญ ราบยาวไปไกล)
@@ -1808,6 +2775,338 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **9. สรุปจากพญานาคา**
 > Go straight ตรงไป Turn left มี t ตอนท้าย Turn right Stop here, please แล้ว straight ไม่ใช่ street ส่วน shocked มี d …ลุงเขียว ข้าภูมิใจมาก
+
+---
+
+### T-2.2 · Late for Everything · สายทุกนัด
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 2 · ที่ทำการไปรษณีย์ของโม ฝั่งอังกฤษ · 25 นาที · เปิดหลัง 2.1
+**2. เป้าหมาย:** ถามเวลา บอกเวลาแบบภาษาอังกฤษ (half past, ten to, o'clock) ขอโทษที่มาสาย
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| I'm sorry I'm late. | ขอโทษที่มาสาย |
+| What time is it? | กี่โมงแล้ว |
+| It's half past three. | สามโมงครึ่ง |
+| four o'clock | สี่โมงตรง |
+| ten to four | อีกสิบนาทีสี่โมง |
+| in the afternoon | ตอนบ่าย |
+| quicker | เร็วกว่า |
+
+**4. ฉาก:** ที่ทำการไปรษณีย์ฝั่งอังกฤษ ตู้ไปรษณีย์สีแดงอยู่หน้าประตู ตุ๊กตุ๊กของลุงเขียวเพิ่งเบรกหน้าประตู โมยืนรออยู่ จดหมายกองท่วมหัว
+
+**5. บทพูด**
+
+**T-T01 · โม** *(ชูซองจดหมายท่วมหัว)*
+> You're late!
+> *ยัวร์ เลท*
+> = มาสายนะ!
+
+**T-T02 · คุณ**
+> I'm sorry I'm late.
+> *อาย{ม} ซอร์รี่ อาย{ม} เลท*
+> = ขอโทษที่มาสาย
+
+**T-T03 · ขุนทอง**
+> ถามเวลาด้วย What time is it?
+
+**T-T04 · คุณ**
+> What time is it?
+> *วอท ไท{ม} อิ{ซ} อิท*
+> = กี่โมงแล้ว
+
+**T-T05 · โม**
+> It's half past three.
+> *อิท{ส} ฮาฟ พาส{ท} ธรี*
+> = สามโมงครึ่ง
+
+**T-T06 · ขุนทอง**
+> 💡 ภาษาอังกฤษบอกเวลาตามหน้าปัดนาฬิกา half past three คือสามโมงครึ่ง ten to four คืออีกสิบนาทีสี่โมง
+
+**T-T07 · โม**
+> รถไปรษณีย์รอบสุดท้ายออกสี่โมงตรง ช่วยเอาจดหมายพวกนี้ไปส่งป้าผีแต๋วหน่อยได้ไหม
+
+**T-T08 · คุณ**
+> At four o'clock?
+> *แอท โฟร์ โอคล็อก*
+> = สี่โมงตรงใช่ไหม
+
+**T-T09 · ฉาก** *(ลุงเขียวโบกมือจากตุ๊กตุ๊ก "ห้านาที!" นาฬิกาบนกำแพงกระโดดไปหนึ่งชั่วโมง)*
+
+**T-T10 · โม**
+> ลุงเขียวบอกว่าห้านาที จะนั่งตุ๊กตุ๊กไหม
+
+**T-T11 · คุณ**
+> I'll walk. It's quicker!
+> *อาย{ล} วอ{ค} อิท{ส} ควิกเกอร์*
+> = เดินไปดีกว่า เร็วกว่า!
+
+**T-T12 · ฉาก** *(คุณวิ่งไปเรือน้ำชา ส่งจดหมายทันพอดี ป้าผีแต๋วเปิดซองดู เป็นจดหมายที่ป้าเขียนถึงตัวเองเมื่อแปดสิบปีก่อน)*
+
+**T-T13 · ป้าผีแต๋ว**
+> ที่รัก ตอนนี้กี่โมงแล้วจ๊ะ
+
+**T-T14 · คุณ** *(ดูนาฬิกา)*
+> It's ten to four.
+> *อิท{ส} เท็น ทู โฟร์*
+> = อีกสิบนาทีสี่โมง
+
+**T-T15 · ป้าผีแต๋ว**
+> สี่โมงเช้าหรือบ่ายสี่โมงจ๊ะ ฉันแยกไม่ออกเลย
+
+**T-T16 · คุณ**
+> In the afternoon!
+> *อิน ดิ อาฟเตอร์นูน*
+> = ตอนบ่าย!
+
+**T-T17 · ขุนทอง**
+> 💡 คนไทยมีโมงเช้า บ่าย ทุ่ม ภาษาอังกฤษเติม in the morning, in the afternoon หรือ in the evening ไว้ท้ายเวลา
+
+**T-T18 · พญานาคา** *(โผล่จากกาน้ำชา)*
+> …ข้าก็แยกไม่ออก
+
+**6. กับเพื่อน:** เพื่อนกำลังมาสายที่ค่ายมวยของครูชาติ ฝั่งไทย
+- **คุณสอนเพื่อน:** โมงเช้า บ่ายโมง แล้วก็ทุ่ม ที่เริ่มนับหนึ่งใหม่ตอนหนึ่งทุ่ม
+- **เพื่อนสอนคุณ:** half past กับ quarter to และ I'm sorry I'm late ไม่ใช่ Sorry for late
+
+**7. ถ้าพูดผิด**
+- **พูด "Sorry for late.":** โม: "Sorry for… late? Late อะไร อาหารเช้าสายเหรอ" ✅ I'm sorry I'm late.
+- **พูด "How time is it?":** โมมองนาฬิกา แล้วมองหน้าคุณ "เวลา… สบายดีมั้ง" ✅ What time is it?
+- **พูด "At four clock?":** นาฬิกานกกุ๊กกูโผล่ออกมาจากกระเป๋าโม ร้องกุ๊กกูสี่ครั้งอย่างงอนๆ ✅ four o'clock
+- **พูด "It's more quick!":** พญานาคา: "MORE QUICK! คำสั้นๆ เติม -er! QUICKER!" ✅ It's quicker!
+- **พูด "It's four to ten.":** ป้าผีแต๋ว: "สิบโมงขาดสี่นาทีเหรอ ดึกขนาดนี้แล้ว ได้เวลานอนแล้วสิ" ✅ ten to four
+- **พูด "In the night!":** ป้าผีแต๋วปิดม่านทุกบาน แล้วเข้านอนตอนบ่ายสี่โมง ✅ In the afternoon!
+
+**8. รางวัล:** 🪙 70 · ⭐ ดาวครู · ⏰ **นาฬิกาพกของโม** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> What time is it? It's half past three. o'clock คือเต็มชั่วโมง ten to four คืออีกสิบนาทีสี่โมง
+> I'm sorry I'm late ไม่ใช่ Sorry for late แล้วคำสั้นๆ เติม -er อย่าง quicker …ป้าแต๋วก็ยังไม่รู้ว่ากี่โมงอยู่ดี
+
+---
+
+### T-2.3 · What Did You Do Yesterday? · เมื่อวานทำอะไร
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 2 · แผงของแบร์รี่ริมลำธาร ฝั่งอังกฤษ · ตอนเช้า · 25 นาที · เปิดหลัง 2.2
+**2. เป้าหมาย:** เล่าเรื่องเมื่อวาน ใช้ past simple: went, ate, saw และคำกริยาที่เติม -ed
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| What did you do yesterday? | เมื่อวานทำอะไร |
+| I went to… | ไป…มา |
+| I ate… | กิน… |
+| I saw… | เห็น… |
+| visit → visited | ไปเที่ยว (เติม -ed) |
+| yesterday | เมื่อวาน |
+
+**4. ฉาก:** เช้าตรู่ที่แผงของแบร์รี่ เขากำลังเขียนโปสการ์ดถึงแม่ที่บริสตอล ที่โต๊ะข้างๆ มีใครบางคนตัวยาว สีเขียว ใส่แว่นอ่านหนังสือจิ๋ว ถือหนังสือพิมพ์บังหน้าอยู่
+
+**5. บทพูด**
+
+**T-Y01 · แบร์รี่** *(เงยหน้าจากโปสการ์ด)*
+> What did you do yesterday?
+> *วอท ดิด ยู ดู เยสเตอร์เดย์*
+> = เมื่อวานทำอะไร
+
+**T-Y02 · ขุนทอง**
+> 💡 เรื่องที่จบไปแล้ว ภาษาอังกฤษต้องเปลี่ยนคำกริยา go เป็น went, eat เป็น ate ภาษาไทยแค่บอกว่าเมื่อวาน
+
+**T-Y03 · ขุนทอง** *(กระซิบ)*
+> นี่แหละประโยคที่ทำให้เมืองแตก พูดให้ถูกนะ
+
+**T-Y04 · คุณ**
+> Yesterday I went to the market.
+> *เยสเตอร์เดย์ อาย เวน{ท} ทู เดอะ มาร์เก็ต*
+> = เมื่อวานฉันไปตลาดมา
+
+**T-Y05 · ฉาก** *(ทั้งตลาดเงียบกริบ หนังสือพิมพ์ที่โต๊ะข้างๆ ค่อยๆ ลดลง แว่นจิ๋วเลื่อนลงมาที่ปลายจมูก)*
+
+**T-Y06 · พญานาคา**
+> …WENT เจ้าพูดว่า WENT
+
+**T-Y07 · พญานาคา** *(ซับน้ำตาด้วยปลายหาง)*
+> สี่สิบปี ข้ารอคำนี้มาสี่สิบปี
+
+**T-Y08 · แบร์รี่**
+> What did you eat?
+> *วอท ดิด ยู อีท*
+> = แล้วกินอะไร
+
+**T-Y09 · คุณ**
+> I ate pad thai.
+> *อาย เอท แพด ไท*
+> = กินผัดไทย
+
+**T-Y10 · แบร์รี่**
+> แล้วเจอข้าวต้มไหม หมาตัวกลมๆ หน้าเซเว่นน่ะ
+
+**T-Y11 · คุณ**
+> I saw him at the Seven. He was asleep.
+> *อาย ซอ ฮิม แอท เดอะ เซเวิน ฮี วอ{ซ} อะสลีพ*
+> = เห็นที่เซเว่น นอนหลับอยู่
+
+**T-Y12 · แบร์รี่** *(ยื่นโปสการ์ดให้ดู)*
+> ผมเขียนว่า "Yesterday I visit the floating market." ถูกไหม
+
+**T-Y13 · ขุนทอง**
+> คำกริยาส่วนใหญ่แค่เติม -ed ตอนท้าย visit เป็น visited
+
+**T-Y14 · คุณ**
+> Yesterday you visited the floating market.
+> *เยสเตอร์เดย์ ยู วิซิทิด เดอะ โฟลทิง มาร์เก็ต*
+> = เมื่อวานคุณไปเที่ยวตลาดน้ำมา
+
+**T-Y15 · แบร์รี่** *(แก้โปสการ์ด แล้วหัวเราะ)*
+> ฮ่า! แบร์รี่ก็ได้เรียนด้วย
+
+**6. กับเพื่อน:** เพื่อนกำลังเล่าเรื่องเมื่อวานเป็นภาษาไทยให้ยายบัวฟัง
+- **คุณสอนเพื่อน:** เมื่อวาน กับ ไป…มา ภาษาไทยไม่ต้องเปลี่ยนคำกริยาเลย
+- **เพื่อนสอนคุณ:** went, ate, saw ภาษาอังกฤษต้องเปลี่ยนทุกครั้ง
+
+**7. ถ้าพูดผิด**
+- **พูด "Yesterday I go to the market.":** ฟ้าร้องครืน พื้นสั่น โปสการ์ดของแบร์รี่ปลิวลงลำธาร พญานาคา: "GO? YESTERDAY? อีกแล้วเหรอ!" ขุนทอง: "WENT!" ✅ went
+- **พูด "I eated pad thai.":** พญานาคา: "EATED! นั่นไม่ใช่คำ นั่นเสียงสะอึก! ATE!" ✅ ate
+- **พูด "I seed him at the Seven.":** ถุงเมล็ดพันธุ์ตกลงบนโต๊ะ ลุงส้มโบกมือจากสวน ✅ saw
+- **พูด "Yesterday you visit the floating market.":** แบร์รี่: "Same same… but wrong นะเพื่อน" ✅ visited
+
+**8. รางวัล:** 🪙 70 · ⭐ ดาวครู · 💌 **โปสการ์ดของแบร์รี่** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> What did you do yesterday? went ไม่ใช่ go ate ไม่ใช่ eated saw ไม่ใช่ seed
+> คำกริยาส่วนใหญ่เติม -ed อย่าง visited แล้วข้าก็ได้ยิน "Yesterday I went to the market" สักที …ข้าขอไปนั่งในแม่น้ำสักพักนะ
+
+---
+
+### T-2.4 · The Lost Tourist · นักท่องเที่ยวหลงทาง
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 2 · ถนนตลาดกับวัด · 25 นาที · เปิดหลัง 2.3 ขุนทองบินมาตามคุณเอง
+**2. เป้าหมาย:** ช่วยนักท่องเที่ยวที่หลงทาง เสนอความช่วยเหลือ บอกว่าที่ไหนอยู่ตรงไหน (next to, opposite, go past)
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| Can I help you? | ให้ช่วยไหม |
+| He's opposite the temple. | อยู่ตรงข้ามวัด |
+| next to the river | ข้างแม่น้ำ |
+| Go past the Seven. | เดินผ่านเซเว่นไป |
+| It's not far. | ไม่ไกล |
+| Say cheese! | ยิ้มหน่อย! |
+
+**4. ฉาก:** ถนนตลาด แบร์รี่ถือแผนที่กลับหัว หมุนตัวเป็นวงกลม เขาอยากไปเจอพลายตูน ช้างที่ไหว้ได้ ข้าวต้มเดินตามเผื่อแบร์รี่จะทำขนมหล่น
+
+**5. บทพูด**
+
+**T-H01 · ขุนทอง** *(ร่อนลงบนหัวคุณ)*
+> ฉุกเฉิน! แบร์รี่หลงทางอีกแล้ว เดินผ่านเซเว่นร้านเดิมมาสี่รอบ
+
+**T-H02 · คุณ**
+> Excuse me, can I help you?
+> *เอ็ก{ซ}คิว{ส} มี แคน อาย เฮลพ์ ยู*
+> = ขอโทษนะ ให้ช่วยไหม
+
+**T-H03 · แบร์รี่**
+> ครับ! ผมหาพลายตูน ช้างที่ไหว้ได้น่ะ
+
+**T-H04 · ขุนทอง**
+> บอกเขาว่าช้างอยู่ตรงข้ามวัด
+
+**T-H05 · คุณ**
+> He's opposite the temple.
+> *ฮี{ซ} ออพเพอะซิท เดอะ เทมเปิ้ล*
+> = อยู่ตรงข้ามวัด
+
+**T-H06 · แบร์รี่**
+> วัดไหน มีตั้งสามวัด
+
+**T-H07 · คุณ**
+> The big one, next to the river.
+> *เดอะ บิก วัน เน็ก{ซ} ทู เดอะ ริฟเวอร์*
+> = วัดใหญ่ ข้างแม่น้ำ
+
+**T-H08 · แบร์รี่**
+> เดินไปได้ไหม
+
+**T-H09 · คุณ**
+> Yes, it's not far. Go past the Seven.
+> *เยส อิท{ส} น็อท ฟาร์ โก พาส{ท} เดอะ เซเวิน*
+> = ได้ ไม่ไกล เดินผ่านเซเว่นไป
+
+**T-H10 · ขุนทอง**
+> 💡 next to ข้างๆ opposite ตรงข้าม go past เดินผ่าน สามคำนี้บอกทางได้เกือบทั้งเมือง
+
+**T-H11 · แบร์รี่** *(ชูไม้เซลฟี่)*
+> Could you take a photo of us?
+> *คุด ยู เทค อะ โฟโต้ ออฟ อัส*
+> = ช่วยถ่ายรูปให้หน่อยได้ไหม
+
+**T-H12 · คุณ**
+> Sure! Say cheese!
+> *ชัวร์ เซ ชี{ส}*
+> = ได้เลย ยิ้มหน่อย!
+
+**T-H13 · ฉาก** *(แชะ ในรูปมีแบร์รี่ พลายตูนกำลังไหว้ จมูกข้าวต้ม และพญานาคาชูสองนิ้วอยู่ในคลองข้างหลัง)*
+
+**T-H14 · แบร์รี่**
+> สุดยอด! ภาษาอังกฤษดีกว่าลูกพี่ลูกน้องผมที่บริสตอลอีก
+
+**T-H15 · พญานาคา**
+> …ส่งรูปนั้นมาให้ข้าด้วย
+
+**6. กับเพื่อน:** เพื่อนกำลังช่วยคุณปุ้ยนักท่องเที่ยวจากกรุงเทพฯ เป็นภาษาไทย
+- **คุณสอนเพื่อน:** วัด (เสียงตรี สั้น) กับ หวัด (เสียงเอก) และข้างๆ กับตรงข้าม
+- **เพื่อนสอนคุณ:** river ต้องเป็นเสียง r ไม่ใช่ liver และ go past ไม่ใช่ go pass
+
+**7. ถ้าพูดผิด**
+- **พูด "Can you help me?":** แบร์รี่: "ช่วยคุณเหรอ ผมก็หลงเหมือนกันนะเพื่อน" ทั้งสองคนหมุนตัวเป็นวงกลม ✅ Can I help you?
+- **พูด "He's in the temple.":** แบร์รี่ย่องเข้าไปในวัด พระเงยหน้ามองอย่างใจเย็น ไม่มีช้างในนั้น ✅ opposite the temple
+- **พูด "next to the liver":** แบร์รี่: "LIVER? ตับ? …ผมงดข้าวเที่ยงดีกว่า" ✅ river ออกเสียง r
+- **พูด "Go pass the Seven.":** แบร์รี่ส่งบอลให้ข้าวต้ม ข้าวต้มโหม่งกลับ ✅ go past
+- **พูด "Say chess!":** แบร์รี่หยิบกระดานหมากรุกออกมาจากกระเป๋า ✅ Say cheese!
+
+**8. รางวัล:** 🪙 70 · ⭐ ดาวครู · 📸 **รูปที่โดนพญานาคาแอบโผล่** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> Can I help you? คือเสนอความช่วยเหลือ opposite ตรงข้าม next to ข้างๆ go past เดินผ่าน
+> river ต้องเป็นเสียง r ไม่งั้นแบร์รี่จะอดข้าวเที่ยง แล้วถ้าใครหลงทาง …อย่าให้ลุงเขียวไปส่ง
+
+---
+
+### T-Boss 2 · Rush Hour · ชั่วโมงเร่งด่วน
+
+**1. ด่าน สถานที่ เวลา:** บททดสอบคู่หูด่าน 2 · ท่าตุ๊กตุ๊กตอนชั่วโมงเร่งด่วน · 15 นาที
+**2. เป้าหมาย:** ใช้ทุกอย่างในด่าน 2 กับบัดดี้: บอกทาง บอกเวลา และเล่าเรื่องเมื่อวาน
+**3. คำศัพท์:** ทั้งหมดในด่าน 2 ไม่มีคำใหม่
+**4. ฉาก:** ชั่วโมงเร่งด่วนตอนเย็นที่ท่าตุ๊กตุ๊ก ตุ๊กตุ๊กทุกคันบีบแตร ผู้โดยสารโบกตั๋ว ลุงเขียวมีนกหวีด มีคลิปบอร์ด แต่ไม่รู้จะทำอะไรก่อน
+
+**5. บทพูด**
+
+**T-Z01 · ฉาก** *(ชั่วโมงเร่งด่วน ตุ๊กตุ๊กยี่สิบคันบีบแตรพร้อมกัน ลุงเขียวเป่านกหวีดใส่ทุกคัน)*
+
+**T-Z02 · พญานาคา** *(โผล่จากลำธาร สวมหมวกตำรวจจราจรใบจิ๋ว)*
+> บอกทาง บอกเวลา เล่าเรื่องเมื่อวาน พาผู้โดยสารพวกนี้กลับบ้านด้วยกัน ไม่งั้นสะพานก็ยังหักอยู่อย่างนั้น
+
+**T-Z03 · ขุนทอง**
+> บัดดี้อ่านตั๋วผู้โดยสารเป็นภาษาไทย คุณบอกลุงเขียวเป็นภาษาอังกฤษ แล้วสลับกัน
+
+**T-Z04 · คุณ**
+> Turn left at the temple, then stop here, please.
+> *เทิร์น เลฟ{ท} แอท เดอะ เทมเปิ้ล เดน สต็อป เฮียร์ พลี{ส}*
+> = เลี้ยวซ้ายที่วัด แล้วจอดตรงนี้
+
+**T-Z05 · พญานาคา**
+> …ผู้โดยสารคนสุดท้ายคือข้า พาข้ากลับบ้านที
+
+**T-Z06 · ลุงเขียว**
+> ห้านาที!
+
+**T-Z07 · ฉาก** *(นาฬิกาไม่กระโดด เป็นครั้งแรกในชีวิตที่ห้านาทีคือห้านาทีจริงๆ ลุงเขียวน้ำตาซึม)*
+
+**T-Z08 · ฉาก** *(สะพานช่วงที่สามยกขึ้นจากลำธาร แล้วล็อกเข้าที่ ป้ายทุกป้ายในเมืองตุ๊กตุ๊กกลายเป็นสองภาษา)*
+
+**9. สรุปจากพญานาคา**
+> ซ้าย ขวา ตรงไป half past three, ten to four เมื่อวานเจ้า WENT ไม่ใช่ GO สะพานช่วงต่อไปอยู่ที่วัดผีสิง …ข้าไม่กลัวหรอก เจ้านั่นแหละกลัว
 
 ---
 

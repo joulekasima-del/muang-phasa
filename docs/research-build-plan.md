@@ -60,7 +60,17 @@ Known limits: the hashed connection code means people sharing one connection (a 
 
 Later in this phase, or when teens come in: same-band matching, a personal-space bubble, and a TURN relay so voice doesn't share IP addresses (check whether the Cloudflare free allowance covers it first).
 
-## Phase 3 · Spaced review: the biggest free win (L)
+## Phase 3 · Spaced review: the biggest free win (L) · ✅ built 2026-12-09, not live yet
+
+What was built (`client/src/review.ts`, wired in `ui.ts` and `scene.ts`):
+- **Schedule**: every phrase you say in a finished mission gets a card; reviews on days 1, 3, 8, 19, 40, then every ~2 months (due 4 h early so a different time of day still counts). A miss goes back to "tomorrow" and keeps its best level. Phrases missed in the story come first. Players who finished missions before this get cards due now. `checkSchedule()` returns `[1, 3, 8, 19, 40]`.
+- **In town**: the person from that mission shows 💭 instead of 💬 and asks when you talk to them (up to 3 at a time). Phrases from places (palms, mirror, the Seven) come back in **market chatter**: Khun Thong offers it once a day in "Welcome back" when 2+ are due (up to 8, "Later" skips it). At most 10 reviews a session; the story is never blocked.
+- **Ask first, then the model**: you answer, then hear it. The mission's own words card stays model-first; replays already ask first.
+- **Ladder** per phrase: pick (easy wrong choices) → pick from the story's funny look-alikes → listen and pick the meaning → say it (🎤, or say it aloud and check yourself; "✅ I said it right" because the machine is weak on tones). Right first try climbs one rung, a miss steps down one.
+- **Mai Pen Rai Badge** is now earned only when a missed phrase is right on a later day (≥ 20 h). After a mission with misses, a toast says they will come back.
+- Recall by review number and mode is counted on the device (`reviewStats()`, e.g. `r3:say`), ready for Phase 4 to send.
+
+Not built: the 5th rung ("use it in a new scene", needs new script lines); saving cards on the server (there is no server save yet; cards live on the device like the rest of the progress).
 
 | # | Change | Files | Done when |
 |---|---|---|---|

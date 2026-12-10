@@ -4,7 +4,8 @@ import Phaser from 'phaser';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
-import { chapterAt } from './chapters';
+import { chapterAt, myTrack } from './chapters';
+import * as review from './review';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
 import { isRegion, roomShown, EAST_GATE, type Thing } from './map';
@@ -748,7 +749,10 @@ export class WorldScene extends Phaser.Scene {
     if (this.storyTimer <= 0) {
       this.storyTimer = 30;
       const ch = chapterAt();
-      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === ch ? '❗' : '💬');
+      // 💭: someone from an old mission wants to hear a phrase again (review.ts)
+      const npcs = new Set(this.npcSprites.map((n) => n.npc.id as string));
+      const asks = review.roomLeft() ? new Set(review.due(myTrack()).map((l) => review.reviewerOf(l, npcs))) : new Set<string>();
+      for (const n of this.npcSprites) n.bubble.setText(n.npc.id === ch ? '❗' : asks.has(n.npc.id) ? '💭' : '💬');
       for (const [id, m] of this.storyMarks) m.setVisible(ch === id);
     }
     // a lost traveller now and then (outdoors only)
@@ -830,6 +834,7 @@ export class WorldScene extends Phaser.Scene {
     this.me.sprite.setPosition(x, y);
     this.applyArea();
     this.cameras.main.centerOn(x, y);
+    this.cameras.main.fadeIn(280, 24, 16, 8); // a quick fade through a door, as in most RPGs
     this.app.net.send({ t: 'move', x: Math.round(x), y: Math.round(y), dir, moving: false });
   }
 

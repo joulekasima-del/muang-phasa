@@ -1,22 +1,29 @@
 // Daylight. Sanuk Lands is always sunny for now (no night): a soft warm sun over the
 // whole town, and a few cloud shadows drifting slowly across the ground, which makes
 // the light feel natural instead of flat. Lantern glows stay off in daylight.
+//
+// The RPG finish (docs/style-study.md): slanting sun shafts, warm dust motes and a few
+// frangipani petals drifting through the view, glints twinkling on the water, and a soft
+// vignette at the screen edges. All of it is generated here; there are no image files.
 
 import Phaser from 'phaser';
 import type { World } from './map';
+import { TILE, TS } from './art';
 
 const SUN = 0xfff4e4; // the scene is multiplied by this: a gentle warm afternoon
 const CLOUD = 0x7d8fb0; // cloud shadows: cool and faint
 
 export class Atmosphere {
   private clouds: { img: Phaser.GameObjects.Image; speed: number }[] = [];
+  private rays: { img: Phaser.GameObjects.Image; at: number }[] = [];
+  private drift: Phaser.GameObjects.Particles.ParticleEmitter[] = [];
   /** Kept for the sound and UI (always day now). */
   night = 0;
   icon = '☀️';
 
   constructor(
     private scene: Phaser.Scene,
-    _world: World,
+    world: World,
     private mapW: number,
     private mapH: number,
   ) {
@@ -31,6 +38,50 @@ export class Atmosphere {
         .setDepth(90001);
       this.clouds.push({ img, speed: 4 + Math.random() * 4 }); // px per second
     }
+    makeTextures(scene);
+    // sun shafts: tall soft beams slanting from the top of the view, breathing slowly
+    for (const [i, at] of [0.18, 0.47, 0.8].entries()) {
+      const img = scene.add.image(0, 0, 'ray').setOrigin(0.5, 0).setRotation(-0.42).setBlendMode(Phaser.BlendModes.ADD).setDepth(95500).setAlpha(0);
+      scene.tweens.add({ targets: img, alpha: { from: 0.14, to: 0.3 }, duration: 5200 + i * 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: i * 900 });
+      this.rays.push({ img, at });
+    }
+    // dust motes floating up in the sunlight, and now and then a petal falling
+    const motes = scene.add.particles(0, 0, 'mote', {
+      x: { min: 0, max: 1 },
+      y: { min: 0, max: 1 },
+      lifespan: 7000,
+      speedX: { min: -5, max: 5 },
+      speedY: { min: -12, max: -4 },
+      alpha: { start: 0.75, end: 0, ease: 'Sine.in' },
+      scale: { min: 0.5, max: 1 },
+      tint: 0xfff0b8,
+      blendMode: 'ADD',
+      frequency: 260,
+    });
+    const petals = scene.add.particles(0, 0, 'petal', {
+      x: { min: 0, max: 1 },
+      y: 0,
+      lifespan: 16000,
+      speedX: { min: 6, max: 16 },
+      speedY: { min: 10, max: 18 },
+      rotate: { start: 0, end: 540 },
+      alpha: { start: 1, end: 0.6 },
+      frequency: 2600,
+    });
+    for (const e of [motes, petals]) this.drift.push(e.setDepth(95400));
+    // glints on the water: small stars twinkling at random over the river and ponds
+    const water: [number, number][] = [];
+    world.ground.forEach((row, y) => row.forEach((t, x) => t === TILE.WATER && water.push([x, y])));
+    Phaser.Utils.Array.Shuffle(water);
+    for (const [x, y] of water.slice(0, Math.min(180, Math.ceil(water.length / 8)))) {
+      const g = scene.add
+        .image(x * TS + 2 + Math.random() * (TS - 4), y * TS + 2 + Math.random() * (TS - 4), 'glint')
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(-4)
+        .setAlpha(0);
+      scene.tweens.add({ targets: g, alpha: 0.9, duration: 380, yoyo: true, repeat: -1, repeatDelay: 2500 + Math.random() * 5000, delay: Math.random() * 6000 });
+    }
+    // (the soft vignette at the screen edges is CSS: #game::after in style.css)
   }
 
   /** A warm light spot. In daylight only markers (base ≥ 1) show, softly. */
@@ -44,6 +95,20 @@ export class Atmosphere {
   }
 
   update(_time: number, indoors: boolean, dtMs = 16) {
+    // the shafts and drifting things fill whatever the camera shows
+    const v = this.scene.cameras.main.worldView;
+    for (const r of this.rays) {
+      r.img.setVisible(!indoors);
+      r.img.setPosition(v.x + v.width * r.at, v.y - v.height * 0.1);
+      r.img.setDisplaySize(Math.max(48, v.width * 0.22), v.height * 1.5);
+    }
+    for (const e of this.drift) {
+      e.setVisible(!indoors);
+      e.emitting = !indoors;
+      e.setPosition(v.x, v.y);
+      (e.ops.x as unknown as { end: number }).end = v.width;
+      if (e.texture.key === 'mote') (e.ops.y as unknown as { end: number }).end = v.height;
+    }
     for (const c of this.clouds) {
       c.img.setVisible(!indoors);
       c.img.x += (c.speed * dtMs) / 1000;
@@ -56,4 +121,44 @@ export class Atmosphere {
       if (c.img.y - c.img.displayHeight / 2 > this.mapH) c.img.y = -c.img.displayHeight / 2;
     }
   }
+}
+
+/** The small textures the effects use, drawn once. */
+function makeTextures(scene: Phaser.Scene) {
+  const tex = scene.textures;
+  if (!tex.exists('ray')) {
+    const c = tex.createCanvas('ray', 32, 256)!;
+    const x = c.getContext();
+    const across = x.createLinearGradient(0, 0, 32, 0);
+    across.addColorStop(0, 'rgba(255,240,200,0)');
+    across.addColorStop(0.5, 'rgba(255,240,200,1)');
+    across.addColorStop(1, 'rgba(255,240,200,0)');
+    x.fillStyle = across;
+    x.fillRect(0, 0, 32, 256);
+    x.globalCompositeOperation = 'destination-in';
+    const down = x.createLinearGradient(0, 0, 0, 256);
+    down.addColorStop(0, 'rgba(0,0,0,1)');
+    down.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = down;
+    x.fillRect(0, 0, 32, 256);
+    c.refresh();
+  }
+  const pixels = (key: string, rows: string[], colors: Record<string, string>) => {
+    if (tex.exists(key)) return;
+    const c = tex.createCanvas(key, rows[0].length, rows.length)!;
+    const x = c.getContext();
+    rows.forEach((row, j) =>
+      [...row].forEach((ch, i) => {
+        if (colors[ch]) {
+          x.fillStyle = colors[ch];
+          x.fillRect(i, j, 1, 1);
+        }
+      }),
+    );
+    c.refresh();
+  };
+  pixels('mote', ['ww', 'ww'], { w: '#ffffff' });
+  pixels('glint', ['.w.', 'www', '.w.'], { w: '#ffffff' });
+  // a frangipani petal: cream with a yellow heart
+  pixels('petal', ['.cc.', 'cyyc', '.cc.'], { c: '#fff8ea', y: '#f6d66a' });
 }

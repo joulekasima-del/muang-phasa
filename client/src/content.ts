@@ -106,6 +106,8 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   bua: { en: 'Yai Bua at the grill', th: 'ยายบัว ร้านปิ้งย่าง' },
   mo: { en: 'Postie Mo', th: 'โม พนักงานไปรษณีย์' },
   taew: { en: 'Auntie Ghost Taew', th: 'ป้าผีแต๋ว' },
+  khiao: { en: 'Uncle Khiao, the tuk-tuk driver', th: 'ลุงเขียว คนขับตุ๊กตุ๊ก' },
+  barry: { en: 'Barry, the traveller', th: 'แบร์รี่ นักเดินทาง' },
   jum: { en: 'Auntie Ghost Jum', th: 'ป้าผีจุ๋ม' },
   ...(Object.fromEntries(Object.values(VENDORS).map((v) => [v.id, v.name])) as Record<VendorId, Bi>),
 };

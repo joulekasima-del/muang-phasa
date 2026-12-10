@@ -9,17 +9,17 @@ import { bus } from './app';
 const BASE = `${import.meta.env.BASE_URL}audio/`;
 /**
  * Recording key → file. The best voice wins: your own recording (.me.m4a), then a clone
- * of your voice you kept (.clone.m4a), both made in voice-lab/; then Gemini (.m4a);
- * then Microsoft (.mp3).
+ * of your voice you kept (.clone.m4a), both made in voice-lab/; then the take the voice
+ * judge picked (.best.m4a, voice-lab/revoice.py); then Gemini (.m4a); then Microsoft (.mp3).
  */
-const RANK: Record<string, number> = { '.me.m4a': 4, '.clone.m4a': 3, '.m4a': 2, '.mp3': 1 };
+const RANK: Record<string, number> = { '.me.m4a': 5, '.clone.m4a': 4, '.best.m4a': 3, '.m4a': 2, '.mp3': 1 };
 const recorded = new Map<string, string>();
 const rankOf = new Map<string, number>();
 const ready = fetch(`${BASE}manifest.json`)
   .then((r) => (r.ok ? r.json() : []))
   .then((files: string[]) => {
     for (const f of files) {
-      const m = f.match(/^(.+?)(\.me\.m4a|\.clone\.m4a|\.m4a|\.mp3)$/);
+      const m = f.match(/^(.+?)(\.me\.m4a|\.clone\.m4a|\.best\.m4a|\.m4a|\.mp3)$/);
       const [key, file, rank] = m ? [m[1], f, RANK[m[2]]] : [f, `${f}.mp3`, 1];
       if (rank > (rankOf.get(key) ?? 0)) {
         recorded.set(key, file);

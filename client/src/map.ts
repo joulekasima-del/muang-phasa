@@ -188,7 +188,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | 'jum' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | 'jum' | 'khiao' | 'barry' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -627,6 +627,13 @@ export function buildWorld(): World {
   npcs.push({ id: 'fah', x: 29 * TS, y: bottom(14) - 22, ix: 29 * TS, iy: bottom(14) + 10, dir: 0, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 } });
   // Two Gates, Level 0 on the Thai Gate: Postie Mo by the plaza
   npcs.push({ id: 'mo', x: cx(40), y: bottom(18) - 2, ix: cx(40), iy: bottom(19) + 4, dir: 0, look: { skin: 5, hair: 3, hairColor: 3, outfit: 6, hat: 1 } });
+  // Two Gates, Level 2: Uncle Khiao's tuk-tuk stand and Barry's elephant-pants stall, south of the plaza
+  decos.push({ key: 'tuktuk_green', x: cx(37), y: bottom(26) });
+  block(36, 25, 3, 2);
+  npcs.push({ id: 'khiao', x: cx(39) + 4, y: bottom(26) - 2, ix: cx(39) + 4, iy: bottom(27) + 4, dir: 0, look: { skin: 3, hair: 0, hairColor: 7, outfit: 1, style: 0, brows: 1 } });
+  decos.push({ key: 'shopstall', x: 44 * TS, y: bottom(26) });
+  block(42, 25, 4, 2);
+  npcs.push({ id: 'barry', x: 44 * TS, y: bottom(26) - 22, ix: 44 * TS, iy: bottom(26) + 10, dir: 0, look: { skin: 5, hair: 1, hairColor: 4, outfit: 2, style: 0 } });
 
   // --- Market Street (east): shops on the north side, carts along Market Lane
   shop('shop_chayen', 42, 'pim');

@@ -15,9 +15,10 @@ export function gendered(text: string, g?: VoiceG) {
     .replace(/khráp\s*\/\s*(khâ|khá)/g, (_, f: string) => (g === 'm' ? 'khráp' : f));
 }
 
-/** "A / B" style alternatives are spoken as the first option only. */
+/** "A / B" style alternatives are spoken as the first option only, and notes in brackets
+ *  ("farmer's hat (ngob)") are left unsaid. */
 export function speakable(text: string) {
-  return text.split(' / ')[0].trim();
+  return text.split(' / ')[0].replace(/\s*\([^)]*\)/g, '').trim();
 }
 
 /** What a voice actually says for a sentence. */

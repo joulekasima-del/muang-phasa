@@ -4173,6 +4173,163 @@ body.camera-flash::after {
 .tr-done { text-align: center; }
 .tr-gate .bd-steps li { margin: .3rem 0; }
 
+/* ---------- RPG finish (docs/style-study.md): framed dialogue, a choice cursor, praise pops ---------- */
+/* a soft vignette over the town, like a lens: darker warm edges pull the eye to the middle */
+#game::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(40, 22, 6, 0) 58%, rgba(40, 22, 6, 0.26) 100%);
+}
+/* the story box: a lit top edge, gold corner studs and a soft drop shadow, like a framed panel */
+.arr-box {
+  background: linear-gradient(180deg, rgba(48, 35, 22, 0.97), rgba(22, 15, 9, 0.97));
+  box-shadow: inset 0 0 0 2px #3a2a1a, inset 0 3px 0 2px rgba(246, 221, 122, 0.1), 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.arr-box::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  --stud: linear-gradient(135deg, #fff1b0 0 40%, #e0a93a 40% 100%);
+  background: var(--stud) top left / 7px 7px no-repeat, var(--stud) top right / 7px 7px no-repeat, var(--stud) bottom left / 7px 7px no-repeat,
+    var(--stud) bottom right / 7px 7px no-repeat;
+}
+.arr-box .arr-who {
+  border-color: #c99a3e;
+  box-shadow: inset 0 2px 0 rgba(255, 241, 176, 0.18), 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+/* a gold ▶ points at the choice under the finger or the keyboard, like an RPG menu cursor */
+.arr-box .arr-choices button {
+  position: relative;
+  transition: transform 0.12s ease-out, border-color 0.12s;
+}
+.arr-box .arr-choices button:hover,
+.arr-box .arr-choices button:focus-visible {
+  transform: translateX(6px);
+}
+.arr-box .arr-choices button:hover::before,
+.arr-box .arr-choices button:focus-visible::before {
+  content: '▶';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f6dd7a;
+  font-size: 13px;
+  text-shadow: 0 0 6px rgba(246, 221, 122, 0.7);
+  animation: arrCursor 0.7s ease-in-out infinite;
+}
+@keyframes arrCursor {
+  50% {
+    margin-left: -3px;
+  }
+}
+/* the praise pop when a phrase is right: the word in the language you learn, its meaning small */
+.cheer {
+  position: fixed;
+  left: 50%;
+  top: 28%;
+  z-index: 80;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+  animation: cheerPop 1.3s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+.cheer b {
+  display: block;
+  font-size: clamp(30px, 8vw, 46px);
+  font-weight: 800;
+  color: #fff1b0;
+  -webkit-text-stroke: 1px #6e4a24;
+  text-shadow: 0 3px 0 #6e4a24, 0 0 18px rgba(246, 200, 90, 0.85);
+  line-height: 1.8;
+}
+.cheer small {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+.cheer i {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 6px;
+  height: 6px;
+  background: #fff1b0;
+  box-shadow: 0 0 8px #f6c85a;
+  transform: rotate(45deg);
+  animation: cheerSpark 0.9s ease-out forwards;
+}
+@keyframes cheerPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -62%) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes cheerSpark {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(0.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cheer,
+  .cheer i,
+  .arr-box .arr-choices button:hover::before {
+    animation-duration: 0.01s;
+  }
+}
+
+/* an answer with its own 🔊: hear it before choosing (the speaker never picks the answer) */
+.arr-choices .arr-opt {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.arr-choices .arr-opt > button[data-i] {
+  flex: 1;
+  min-width: 0;
+}
+.arr-box .arr-choices .arr-opt-say {
+  flex: none;
+  width: 52px;
+  padding: 0;
+  text-align: center;
+  font-size: 22px;
+  background: #2b1f15;
+  border: 2px solid #6e4a24;
+  border-radius: 6px;
+  transform: none;
+}
+.arr-box .arr-choices .arr-opt-say:hover,
+.arr-box .arr-choices .arr-opt-say:focus-visible {
+  transform: none;
+  background: #3a2a1a;
+  border-color: #f6dd7a;
+}
+.arr-box .arr-choices .arr-opt-say::before {
+  content: none !important;
+}
+.arr-box .arr-choices .arr-opt-say:active {
+  transform: scale(0.94);
+}
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

@@ -130,6 +130,30 @@ const CROPS: Record<string, Painter> = {
 
 // ---------- trees and garden things ----------
 
+/** A tuk-tuk, in a body colour (blue for hire, green for Uncle Khiao's). */
+const tuktuk = (B: Ramp) => kit(36, 28, (s) => {
+    for (const x of [6, 28]) wheel(s, x, 24, 4);
+    // the canopy: gold with a red fringe
+    s.r(0, 2, 34, 4, R.gold[2]);
+    s.r(0, 2, 34, 1, R.gold[3]);
+    s.r(0, 5, 34, 1, R.gold[1]);
+    for (let x = 1; x < 34; x += 3) s.r(x, 6, 2, 2, R.roof[2]);
+    for (const px of [2, 30]) {
+      s.r(px, 6, 2, 8, STONE[2]);
+      s.p(px, 6, STONE[3]);
+    }
+    // the body, a bench seat and the driver's nose
+    s.r(2, 13, 30, 9, B[2]);
+    s.r(2, 13, 30, 2, B[3]);
+    s.r(2, 20, 30, 2, B[1]);
+    s.r(6, 11, 16, 3, R.roof[1]);
+    s.r(6, 11, 16, 1, R.roof[3]);
+    s.r(32, 14, 4, 5, B[2]);
+    s.r(32, 14, 4, 1, B[3]);
+    s.r(34, 15, 2, 2, '#fff1b0');
+    s.r(4, 16, 26, 1, R.gold[2]); // a gold trim line
+  });
+
 export const REGION_SPRITES: Record<string, [number, number, Painter]> = {
   ...Object.fromEntries(Object.entries(CROPS).map(([k, p]) => [k, [16, 16, p]])),
   // (tree_mango and tree_banana come from the pixel kit: see NEW_STYLE in art.ts)
@@ -730,29 +754,8 @@ export const REGION_SPRITES: Record<string, [number, number, Painter]> = {
     s.r(4, 5, 9, 1, '#4a4a4a');
     s.r(22, 5, 2, 2, '#fff1b0'); // headlight
   })],
-  ride_tuktuk: [36, 28, kit(36, 28, (s) => {
-    for (const x of [6, 28]) wheel(s, x, 24, 4);
-    const B = R.blue;
-    // the canopy: gold with a red fringe
-    s.r(0, 2, 34, 4, R.gold[2]);
-    s.r(0, 2, 34, 1, R.gold[3]);
-    s.r(0, 5, 34, 1, R.gold[1]);
-    for (let x = 1; x < 34; x += 3) s.r(x, 6, 2, 2, R.roof[2]);
-    for (const px of [2, 30]) {
-      s.r(px, 6, 2, 8, STONE[2]);
-      s.p(px, 6, STONE[3]);
-    }
-    // the body, a bench seat and the driver's nose
-    s.r(2, 13, 30, 9, B[2]);
-    s.r(2, 13, 30, 2, B[3]);
-    s.r(2, 20, 30, 2, B[1]);
-    s.r(6, 11, 16, 3, R.roof[1]);
-    s.r(6, 11, 16, 1, R.roof[3]);
-    s.r(32, 14, 4, 5, B[2]);
-    s.r(32, 14, 4, 1, B[3]);
-    s.r(34, 15, 2, 2, '#fff1b0');
-    s.r(4, 16, 26, 1, R.gold[2]); // a gold trim line
-  })],
+  ride_tuktuk: [36, 28, tuktuk(R.blue)],
+  tuktuk_green: [36, 28, tuktuk(R.grass)],
   ride_songthaew: [44, 30, kit(44, 30, (s) => {
     for (const x of [8, 36]) wheel(s, x, 26, 4);
     const P = R.roof;

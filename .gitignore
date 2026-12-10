@@ -11,3 +11,5 @@ client/public/voice-samples/
 voice-lab/samples/
 voice-lab/out/
 voice-lab/drafts/
+voice-lab/judge/
+voice-lab/.venv/

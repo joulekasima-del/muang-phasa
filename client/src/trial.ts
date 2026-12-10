@@ -18,56 +18,30 @@
 import { bus, type App } from './app';
 import type { PlayerInfo } from '../../shared/protocol';
 import { teachWords, addTeachStar, COUNTRY_TH, MISSIONS, type TeachWord } from './gatesdata';
-import { chapterNow, chaptersDone } from './chapters';
+import { chapterNow, missionDone, missions } from './chapters';
 import { GateStage } from './gatescenes';
 import { speak } from './speech';
 import { gendered, type VoiceG } from './audiokey';
 import { earn } from './rewards';
 import { esc } from './util';
 import { enKaraHtml } from './thai';
+import { FINALES, NUMBERS, ORDERS_EN, ORDERS_TH, RUSH_EN, RUSH_TH, type Word } from './trialwords';
 
 type Bi = { en: string; th: string };
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
 type Toast = (html: string, ms?: number, buttons?: { label: string; onClick: () => void }[]) => void;
 type Lang = 'th' | 'en';
-interface Word {
-  th: string;
-  rom: string; // how to say it: the Thai in Latin letters, or (for English phrases) the English in Thai letters
-  en: string;
-  cue?: string;
-  kar?: string; // the English in Thai letters, when rom is the Thai's
+/** The missions of a level, as places in the list: its first mission up to the one before its trial. */
+function levelSpan(lv: number): [number, number] {
+  const ids = MISSIONS.en.map((m) => m.id);
+  const first = ids.findIndex((id) => id.startsWith(`E-${lv}.`));
+  const boss = ids.findIndex((id) => id === `E-Boss${lv}`);
+  return [first, boss - 1];
 }
-
-// ---------- what each level's trial is made of ----------
-
-const NUMBERS: Word[] = [
-  ['หนึ่ง', 'nùeng', 'one', 'วัน'],
-  ['สอง', 'sǒong', 'two', 'ทู'],
-  ['สาม', 'sǎam', 'three', 'ทรี'],
-  ['สี่', 'sìi', 'four', 'โฟร์'],
-  ['ห้า', 'hâa', 'five', 'ไฟ{ฟ}'],
-  ['หก', 'hòk', 'six', 'ซิก{ซ}'],
-  ['เจ็ด', 'jèt', 'seven', 'เซเวิน'],
-  ['แปด', 'bpàet', 'eight', 'เอท'],
-  ['เก้า', 'gâo', 'nine', 'ไน{น}'],
-  ['สิบ', 'sìp', 'ten', 'เท็น'],
-].map(([th, rom, en, kar], i) => ({ th, rom, en, kar, cue: `${i + 1} ⚡` }));
-
-/** Level 1's relay: the lunch orders. Each is said in the language the speaker learns. */
-const ORDERS_TH: Word[] = [
-  { th: 'ขอผัดไทยหนึ่งจาน ไม่เผ็ดครับ / ค่ะ', rom: 'khǒr phàt-thai nùeng jaan, mâi phèt khráp / khâ', en: 'One pad thai, not spicy', cue: '🍜🚫🌶️' },
-  { th: 'ขอส้มตำหนึ่งจาน เผ็ดนิดหน่อยครับ / ค่ะ', rom: 'khǒr sôm-dtam nùeng jaan, phèt nít-nòi khráp / khâ', en: 'One som tam, a little spicy', cue: '🥗🌶️' },
-  { th: 'ขอข้าวเหนียวสองห่อครับ / ค่ะ', rom: 'khǒr khâao-nǐao sǒong hòr khráp / khâ', en: 'Two sticky rice', cue: '🍚🍚' },
-];
-const ORDERS_EN: Word[] = [
-  { en: "I'd like fish fried rice, please.", rom: 'อาย{ด} ไล{ค} ฟิช ฟราย{ด} ไร{ซ} พลีส', th: 'ขอข้าวผัดปลาหน่อย', cue: '🐟🍚' },
-  { en: "I'd like an orange juice, please.", rom: 'อาย{ด} ไล{ค} แอน ออเรน{จ} จูซ พลีส', th: 'ขอน้ำส้มหนึ่งแก้ว', cue: '🍊🥤' },
-  { en: 'How much is it?', rom: 'ฮาว มัช อิส อิท', th: 'เท่าไหร่', cue: '💰❓' },
-];
 
 interface Level {
   title: Bi;
-  pic: 'bridge' | 'boats';
+  pic: 'bridge' | 'boats' | 'tuktuk';
   /** Missions whose phrases the scrolls use (by index in MISSIONS). */
   from: [number, number];
   relay: (actor: Lang) => Word[];
@@ -88,7 +62,7 @@ const LEVELS: Record<number, Level> = {
   0: {
     title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' },
     pic: 'bridge',
-    from: [1, 5],
+    from: levelSpan(0),
     relay: () => NUMBERS,
     halves: (me) => {
       const c = COUNTRY_TH[me.country];
@@ -108,16 +82,13 @@ const LEVELS: Record<number, Level> = {
             tiles: [{ t: 'My' }, { t: 'name' }, { t: 'is' }, { t: `${me.name}.` }, { t: "I'm" }, { t: 'from' }, { t: `${me.country && me.country !== 'Other' ? me.country : 'Thailand'}.` }],
           };
     },
-    finale: {
-      en: { th: 'ขอบคุณครับ / ค่ะ', rom: 'khòop-khun khráp / khâ', en: 'Thank you!' },
-      th: { en: 'Thank you!', rom: 'แธง{ค} ยู', th: 'ขอบคุณ' },
-    },
+    finale: FINALES[0],
     open: { en: 'ONE of you rang. TWO of you came. …Fine. Let’s see if you can actually HELP each other.', th: 'คนเดียวสั่นกริ่ง สองคนมาถึง …ก็ได้ ลองดูซิว่าช่วยกันได้จริงไหม' },
   },
   1: {
     title: { en: 'Buddy Trial · The Great Lunch Rush', th: 'บททดสอบคู่หู · ศึกมื้อเที่ยง' },
     pic: 'boats',
-    from: [6, 7],
+    from: levelSpan(1),
     relay: (actor) => (actor === 'en' ? ORDERS_TH : ORDERS_EN),
     halves: (me) =>
       me.native === 'en'
@@ -137,11 +108,26 @@ const LEVELS: Record<number, Level> = {
             ask: { en: 'Auntie Ghost Taew: “An orange juice, darling. Order it in ENGLISH.”', th: 'ป้าผีแต๋ว: “น้ำส้มหนึ่งแก้วจ้ะ สั่งเป็นภาษาอังกฤษนะ”' },
             tiles: [{ t: "I'd" }, { t: 'like' }, { t: 'an' }, { t: 'orange' }, { t: 'juice,' }, { t: 'please.' }],
           },
-    finale: {
-      en: { th: 'ไปเที่ยวกัน!', rom: 'bpai thîao gan!', en: "Let's go out!" },
-      th: { en: "Let's go out!", rom: 'เล็ท{ส} โก เอา{ท}', th: 'ไปเที่ยวกัน' },
-    },
+    finale: FINALES[1],
     open: { en: 'Twenty ghosts, all hungry, all at once. One of you orders, one of you cooks. GO.', th: 'ผียี่สิบตน หิวพร้อมกัน คนหนึ่งสั่ง อีกคนทำ ลุย!' },
+  },
+  2: {
+    title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' },
+    pic: 'tuktuk',
+    from: levelSpan(2),
+    relay: (actor) => (actor === 'en' ? RUSH_TH : RUSH_EN),
+    halves: (me) =>
+      me.native === 'en'
+        ? {
+            ask: { en: 'Phaya Naga: “What did you do yesterday? In THAI.”', th: 'พญานาคา: “เมื่อวานเจ้าทำอะไร บอกเป็นภาษาไทย”' },
+            tiles: [{ t: 'เมื่อวาน', rom: 'mûea-waan' }, { t: 'ไป', rom: 'bpai' }, { t: 'ตลาด', rom: 'dtà-làat' }, { t: 'มา', rom: 'maa' }, polite(me.g)],
+          }
+        : {
+            ask: { en: 'Phaya Naga: “What did you do yesterday? In ENGLISH. Carefully.”', th: 'พญานาคา: “เมื่อวานเจ้าทำอะไร บอกเป็นภาษาอังกฤษ ระวังให้ดี”' },
+            tiles: [{ t: 'Yesterday' }, { t: 'I' }, { t: 'went' }, { t: 'to' }, { t: 'the' }, { t: 'market.' }],
+          },
+    finale: FINALES[2],
+    open: { en: 'Rush hour. Twenty tuk-tuks, one Uncle Khiao. One of you reads the tickets, one of you gives the directions. GO.', th: 'ชั่วโมงเร่งด่วน ตุ๊กตุ๊กยี่สิบคัน ลุงเขียวคนเดียว คนหนึ่งอ่านตั๋ว อีกคนบอกทาง ลุย!' },
   },
 };
 export const hasTrial = (lv: number) => lv in LEVELS;
@@ -155,7 +141,8 @@ const trialAtStage = (stage: number) => MISSIONS.en[stage - 1]?.trial ?? null;
 
 /** Has a player at this story stage passed this trial already? */
 const passedAt = (stage: number, lv: number) => stage - 1 > MISSIONS.en.findIndex((m) => m.trial === lv);
-const myStage = () => 1 + chaptersDone();
+/** Have I passed this trial (by the missions I've finished)? */
+const iPassed = (lv: number) => missions().some((m) => m.trial === lv && missionDone(m.id));
 
 /**
  * Which trial two buddies play: the one they are both at (the lower if they differ), or the one
@@ -167,7 +154,7 @@ export function trialFor(p: PlayerInfo): number | null {
   const theirs = p.buddy ? trialAtStage(p.buddy.stage) : null;
   if (ok(mine) && ok(theirs)) return Math.min(mine, theirs);
   if (ok(mine)) return !p.buddy || passedAt(p.buddy.stage, mine) ? mine : null;
-  if (ok(theirs)) return passedAt(myStage(), theirs) ? theirs : null;
+  if (ok(theirs)) return iPassed(theirs) ? theirs : null;
   return null;
 }
 
@@ -540,6 +527,7 @@ function render() {
     t.stage = new GateStage(t.body.querySelector<HTMLElement>('.tr-pic')!);
     t.stage.show(t.L.pic);
     if (t.L.pic === 'boats') t.stage.play('naga');
+    if (t.L.pic === 'tuktuk') t.stage.play('rush');
   }
   const panel = t.body.querySelector<HTMLElement>('.tr-panel')!;
   panel.innerHTML = `<div class="tr-round"><b>${esc(roundName)}</b><span class="tr-planks" title="${planks}/${total}"><i style="width:${Math.round((100 * planks) / total)}%"></i></span></div>${main}`;

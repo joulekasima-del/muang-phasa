@@ -11,21 +11,34 @@ import type { ZoneId } from './map';
 const KEY = 'mp.gates';
 interface State {
   track: Track;
-  ch: number; // the mission you are on (index in the track's list)
-  step: number; // the next step in it
+  done: string[]; // ids of the missions finished
+  step: number; // the next step in the mission you are on
   inked: ZoneId[]; // places joined back together
 }
 let track: Track = 'en';
-let st: State = { track, ch: 0, step: 0, inked: [] };
+let st: State = { track, done: [], step: 0, inked: [] };
+
+/** The missions as they were before Level 1 grew (saves then kept only a count). */
+const OLD_ORDER = ['open', '0.1', '0.2', '0.3', '0.4', 'Boss0', '1.1', '1.★', 'Boss1'];
 
 function load(t: Track): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (s && s.track === t && typeof s.ch === 'number' && typeof s.step === 'number' && Array.isArray(s.inked)) return s;
+    if (s && s.track === t && typeof s.step === 'number' && Array.isArray(s.inked)) {
+      if (Array.isArray(s.done)) return { track: t, done: s.done.filter((x: unknown) => typeof x === 'string'), step: s.step, inked: s.inked };
+      if (typeof s.ch === 'number') {
+        // an older save: the first `ch` missions of the old list are done
+        const P = t === 'en' ? 'E-' : 'T-';
+        const done = OLD_ORDER.slice(0, s.ch).map((x) => P + x);
+        const next = MISSIONS[t].find((m) => !done.includes(m.id));
+        const step = next && next.id === P + OLD_ORDER[s.ch] ? s.step : 0;
+        return { track: t, done, step, inked: s.inked };
+      }
+    }
   } catch {
     /* blocked storage */
   }
-  return { track: t, ch: 0, step: 0, inked: [] };
+  return { track: t, done: [], step: 0, inked: [] };
 }
 const save = () => {
   try {
@@ -33,6 +46,11 @@ const save = () => {
   } catch {
     /* blocked storage */
   }
+};
+/** Where you are in the list: the first mission not finished yet. */
+const at = () => {
+  const i = MISSIONS[track].findIndex((m) => !st.done.includes(m.id));
+  return i < 0 ? MISSIONS[track].length : i;
 };
 
 /** Which gate this player came through: learning Thai → the English Gate. */
@@ -45,9 +63,14 @@ export const myTrack = () => track;
 export const missions = (): Mission[] => MISSIONS[track];
 
 /** You have the Merge Map once the opening has played. */
-export const hasMap = () => st.ch > 0 || st.step > 0;
+export const hasMap = () => st.done.length > 0 || st.step > 0;
 export const inked = () => st.inked.slice();
-export const chaptersDone = () => st.ch;
+/** How far along the story you are: the place of the mission you're on (the missions before it are done, or new). */
+export const chaptersDone = () => at();
+/** Have you finished this mission? */
+export const missionDone = (id: string) => st.done.includes(id);
+/** The missions you've finished, in story order. */
+export const doneMissions = (): Mission[] => MISSIONS[track].filter((m) => st.done.includes(m.id));
 
 export interface Now {
   chapter: Mission;
@@ -58,7 +81,7 @@ export interface Now {
 }
 /** The step you can do now, or null when every written mission is done. */
 export function chapterNow(): Now | null {
-  const chapter = missions()[st.ch];
+  const chapter = missions()[at()];
   if (!chapter) return null;
   const step = chapter.steps[st.step];
   return { chapter, step, index: st.step, last: st.step === chapter.steps.length - 1, ready: true };
@@ -85,10 +108,10 @@ export function chapterAdvance(): ZoneId[] {
   if (st.step >= now.chapter.steps.length) {
     newly = (now.chapter.inks ?? []).filter((z) => !st.inked.includes(z));
     st.inked.push(...newly);
-    st.ch += 1;
+    st.done.push(now.chapter.id);
     st.step = 0;
   }
   save();
-  bus.emit('chapter', { ch: st.ch, step: st.step });
+  bus.emit('chapter', { ch: at(), step: st.step });
   return newly;
 }

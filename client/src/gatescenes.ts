@@ -8,7 +8,8 @@
 
 import type { Look } from '../../shared/protocol';
 import { drawChar, birdDataUrl, petCanvas } from './art';
-import { boat, lantern, stallCounter, house, cloud, R } from './pixelkit';
+import { boat, lantern, stallCounter, house, cloud, temple, R } from './pixelkit';
+import { REGION_SPRITES } from './regionart';
 import { TOWN_SPRITES } from './townart';
 import { LOOKS } from './people';
 
@@ -27,7 +28,13 @@ export type Pic =
   | 'roses'
   | 'boats'
   | 'seven'
-  | 'ring';
+  | 'ring'
+  | 'stall'
+  | 'grill'
+  | 'portraits'
+  | 'fruit'
+  | 'tuktuk'
+  | 'temple';
 
 const W = 320;
 const H = 180;
@@ -90,8 +97,19 @@ function townSprite(key: string) {
     return cv;
   });
 }
+function regionSprite(key: string) {
+  return once(`region:${key}`, () => {
+    const [w, h, paint] = REGION_SPRITES[key];
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    paint(cv.getContext('2d')!);
+    return cv;
+  });
+}
 const art = {
   boat: () => once('boat', boat),
+  temple: () => once('temple', temple),
   lamp: () => once('lamp', lantern),
   counter: () => once('counter', stallCounter),
   house: () => once('house', house),
@@ -887,6 +905,201 @@ const SCENES: Record<Pic, Scene> = {
     person(c, { skin: 2, hair: 3, hairColor: 0, outfit: 4, style: 4 }, 220, 66, 1, Math.floor(t / 500) % 2);
     // a little "ow" star over Nong Nam's shin
     if (Math.floor(t / 400) % 2) rect(c, 246, 104, 3, 3, '#f2c14e');
+  },
+
+  /** A market stall of elephant pants, Same Same: Nong Fah on one side, Barry (in four pairs) on the other. */
+  stall(c, t, since, fx, fs, st) {
+    sky(c, '#a9d6f2', '#fdebc0', 70);
+    rect(c, 0, 70, W, 30, '#cdbb97');
+    cobbles(c, 100, 80);
+    // the awning, striped, and the rail of pants (the middle of the picture shows on every screen)
+    for (let i = 0; i < 10; i++) rect(c, 76 + i * 17, 30, 17, 10, i % 2 ? '#e8d6a8' : '#c9483b');
+    rect(c, 76, 40, 170, 2, '#5a3a22');
+    for (const x of [78, 242]) rect(c, x, 40, 4, 74, '#6e4024');
+    const pants = ['#4a8a3f', '#4f84c4', '#b8466e', '#dcae3a', '#7f4592', '#e05a3a'];
+    for (let i = 0; i < 6; i++) {
+      const x = 88 + i * 25;
+      const sway = Math.round(Math.sin(t / 500 + i) * 1);
+      rect(c, x + sway, 44, 16, 6, pants[i]);
+      rect(c, x + sway, 50, 7, 22, pants[i]);
+      rect(c, x + 9 + sway, 50, 7, 22, pants[i]);
+      for (let k = 0; k < 3; k++) rect(c, x + 2 + k * 5 + sway, 56 + k * 5, 3, 3, 'rgba(255,255,255,0.45)'); // little elephants
+    }
+    board(c, st.signs, 118, 12, 84, 14, 'กางเกงช้าง · Same Same');
+    person(c, LOOKS.fah, 100, 84);
+    person(c, LOOKS.barry, 192, 86, 1, Math.floor(t / 400) % 2);
+    // Barry's four pairs, one over the other
+    for (let i = 0; i < 4; i++) rect(c, 198, 120 + i * 2, 20, 2, pants[i]);
+    c.drawImage(art.counter(), 0, 0, 50, 16, 125, 104, 70, 22);
+    if (fx === 'duel') {
+      if (Math.floor(fs / 120) % 2 === 0 && fs < 600) rect(c, 0, 0, W, H, 'rgba(255,250,220,0.35)');
+      rect(c, 156, 70, 8, 8, '#dcae3a');
+      rect(c, 158, 78, 4, 4, '#7a5313');
+    }
+    if (fx === 'leg') rect(c, 150 + ease(fs / 500) * 20, 136, 8, 24, '#4a8a3f');
+    if (fx === 'thunder') lightning(c, fs, 0);
+    void since;
+  },
+
+  /** Yai Bua's grill: smoke, skewers, and her family photos pinned along the awning. */
+  grill(c, t, since, fx, fs) {
+    sky(c, '#9fd3ef', '#fdebc0', 70);
+    grass(c, 70, 30);
+    cobbles(c, 100, 80);
+    // the awning, and the photos pinned under it
+    rect(c, 96, 14, 128, 8, '#c9483b');
+    rect(c, 96, 22, 128, 2, '#7a2a22');
+    for (const x of [98, 220]) rect(c, x, 22, 3, 86, '#6e4024');
+    for (let i = 0; i < 4; i++) {
+      const x = 112 + i * 26;
+      rect(c, x - 1, 26, 20, 22, '#dcae3a');
+      rect(c, x + 1, 28, 16, 18, ['#e6d8bc', '#c9e0f0', '#f6d2b0', '#e6d8bc'][i]);
+      disc(c, x + 9, 35, 3, R.skin[2]);
+      rect(c, x + 5, 40, 8, 6, ['#c9483b', '#4f84c4', '#4a8a3f', '#7f4592'][i]);
+    }
+    person(c, LOOKS.grandma, 146, 62);
+    // her jade earrings
+    rect(c, 152, 80, 2, 2, '#3fbf7f');
+    rect(c, 164, 80, 2, 2, '#3fbf7f');
+    // the grill: coals, skewers, smoke
+    rect(c, 106, 106, 108, 14, '#3a3a3a');
+    rect(c, 106, 104, 108, 3, '#5a5a5a');
+    for (let i = 0; i < 14; i++) rect(c, 110 + i * 7, 108, 4, 3, Math.floor(t / 200 + i) % 3 ? '#e05a3a' : '#f2a03a');
+    const skew = fx === 'skewers' ? 5 : 3;
+    for (let i = 0; i < skew; i++) {
+      rect(c, 118 + i * 18, 98, 2, 10, '#a2714a');
+      rect(c, 116 + i * 18, 98, 6, 4, '#8a4a2a');
+    }
+    const puff = fx === 'smoke' ? 3 : 1;
+    for (let i = 0; i < 5 * puff; i++) disc(c, 120 + ((i * 29) % 80), 94 - ((t / 25 + i * 11) % 50), 3 + (i % 3), 'rgba(230,230,230,0.45)');
+    rect(c, 110, 120, 5, 40, '#5a5a5a');
+    rect(c, 205, 120, 5, 40, '#5a5a5a');
+    if (fx === 'thunder') lightning(c, fs, 0);
+    if (fx === 'clap') for (let i = 0; i < 8; i++) if (Math.floor(fs / 150 + i) % 2) rect(c, 96 + i * 18, 150 + (i % 2) * 8, 4, 4, '#ffffff');
+    void since;
+  },
+
+  /** Auntie Ghost Taew's tea boat: oil portraits in gold frames, and the people in them still move. */
+  portraits(c, t, since, fx, fs) {
+    rect(c, 0, 0, W, H, R.teak[2]);
+    for (let y = 6; y < H; y += 9) rect(c, 0, y, W, 1, R.teak[1]);
+    rect(c, 0, 140, W, 40, R.teak[0]);
+    // four portraits across the middle of the wall: a cousin, the father, the grandmother, an aunt
+    const frames: [number, number, number, number, string][] = [
+      [96, 18, 26, 38, '#d8e8c8'],
+      [128, 10, 30, 44, '#c9e0f0'],
+      [164, 10, 30, 44, '#f4d6e0'],
+      [200, 18, 26, 38, '#e6d8bc'],
+    ];
+    frames.forEach(([x, y, w, h, bg], i) => {
+      rect(c, x - 3, y - 3, w + 6, h + 6, R.gold[2]);
+      rect(c, x - 3, y - 3, w + 6, 2, R.gold[3]);
+      rect(c, x, y, w, h, bg);
+      const bob = Math.round(Math.sin(t / 700 + i * 2) * 1);
+      disc(c, x + w / 2, y + h * 0.4 + bob, w * 0.22, R.skin[2]);
+      rect(c, x + w * 0.22, y + h * 0.62 + bob, w * 0.56, h * 0.38 - bob, ['#4a8a3f', '#3a3a5a', '#b8466e', '#7f4592'][i]);
+    });
+    // the father's moustache (and his hat, which he lifts), and the grandmother's crown of roses
+    const lift = fx === 'hat' ? Math.sin(Math.min(1, fs / 900) * Math.PI) * 6 : 0;
+    rect(c, 134, 13 - lift, 18, 4, '#2a2a2a');
+    rect(c, 137, 32, 12, 2, '#3a2620');
+    const drop = fx === 'roses' ? ease(fs / 700) * 100 : 0;
+    for (let k = 0; k < 4; k++) disc(c, 171 + k * 5, 21 + drop, 2, k % 2 ? '#e05a3a' : '#f4a6c0');
+    if (fx === 'big') {
+      rect(c, 116, 60, 88, 76, R.gold[2]);
+      rect(c, 120, 64, 80, 68, '#f6e8f0');
+      disc(c, 160, 90, 14, R.skin[2]);
+      rect(c, 146, 106, 28, 26, '#b8466e');
+    }
+    person(c, LOOKS.taew, 146, 84, 0, 0, 0.7);
+    if (fx === 'paint') {
+      const k = ease(fs / 900);
+      rect(c, 182, 92, 24, 30, `rgba(220,174,58,${k})`);
+      rect(c, 185, 95, 18, 24, `rgba(251,243,224,${k})`);
+      disc(c, 194, 104, 4, `rgba(232,180,138,${k})`);
+    }
+    void since;
+  },
+
+  /** Auntie Lamai's fruit boat on the canal: mangoes, bananas and mangosteens. */
+  fruit(c, t, since, fx, fs) {
+    sky(c, '#a9d6f2', '#fdf0c8', 60);
+    rect(c, 0, 60, W, 18, R.leaf[1]);
+    water(c, 78, t);
+    const bob = Math.sin(t / 600) * 2;
+    // Auntie Lamai in the stern, under her straw hat, then the fruit along the deck
+    person(c, { skin: 2, hair: 2, hairColor: 0, outfit: 5, extra: 'farmer' }, 112, 80 + bob);
+    rect(c, 106, 78 + bob, 34, 4, '#e6cf8a');
+    bigBoat(c, 96, 104 + bob);
+    const y = 122 + bob;
+    for (let i = 0; i < 6; i++) disc(c, 140 + (i % 3) * 7, y - Math.floor(i / 3) * 5, 3, '#f2c14e'); // mangoes
+    for (let i = 0; i < 4; i++) oval(c, 163 + i * 4, y - 2, 2, 6, '#f6dd7a'); // a hand of bananas
+    rect(c, 161, y + 3, 18, 2, '#7a5313');
+    for (let i = 0; i < 6; i++) disc(c, 184 + (i % 3) * 7, y - Math.floor(i / 3) * 5, 3, '#5a2a4a'); // mangosteens
+    if (fx === 'mangoes') for (let i = 0; i < 12; i++) disc(c, 40 + i * 20, 150 + Math.sin(i + fs / 200) * 4, 4, '#f2c14e');
+    if (fx === 'extra') oval(c, 180 + ease(fs / 700) * 30, y - 20 + ease(fs / 700) * 14, 2, 6, '#f6dd7a');
+    void since;
+  },
+
+  /** Uncle Khiao's green tuk-tuk: a garland on the mirror, and a clock that jumps an hour for every "five minutes". */
+  tuktuk(c, t, since, fx, fs, st) {
+    sky(c, fx === 'rush' ? '#f2a96a' : '#9fd3ef', '#fdebc0', 70);
+    rect(c, 0, 70, W, 20, '#cdbb97');
+    cobbles(c, 90, 90);
+    // the stand's sign, hung between two posts
+    for (const x of [126, 214]) rect(c, x, 24, 3, 66, '#6e4024');
+    board(c, st.signs, 132, 20, 80, 13, 'ท่าตุ๊กตุ๊ก · Tuk-tuks');
+    // the rush: tuk-tuks streaming past behind
+    if (fx === 'rush') for (let i = 0; i < 6; i++) c.drawImage(regionSprite(i % 2 ? 'ride_tuktuk' : 'tuktuk_green'), Math.round(wrap(i * 70 + t / 8, W + 80) - 60), 56 + (i % 2) * 6);
+    // Uncle Khiao in the driver's seat, then his tuk-tuk around him
+    person(c, { skin: 3, hair: 0, hairColor: 7, outfit: 1, style: 0, brows: 1 }, 166, 92);
+    c.drawImage(regionSprite('tuktuk_green'), 0, 0, 36, 28, 106, 80, 108, 84);
+    // the garland on the mirror and the fairy lights
+    for (let i = 0; i < 5; i++) disc(c, 202 + i * 2, 96 + i * 3, 2, i % 2 ? '#ffffff' : '#f2c14e');
+    for (let i = 0; i < 12; i++) if ((i + Math.floor(t / 300)) % 3) rect(c, 110 + i * 8, 86, 2, 2, ['#e05a3a', '#4f84c4', '#f2c14e'][i % 3]);
+    // the dashboard clock: it jumps an hour on "five minutes"
+    // 'clock2' jumps from 2 to 3 o'clock (the story's first "five minutes"), plain 'clock' from 4 to 5
+    const tick = /^clock(\d)?$/.exec(fx ?? '');
+    const jump = tick ? Math.min(1, fs / 700) : 0;
+    const hour = tick?.[1] ? Number(tick[1]) : 4;
+    const [kx, ky] = [108, 44];
+    disc(c, kx, ky, 15, '#fbf3e0');
+    disc(c, kx, ky, 13, '#ffffff');
+    const ang = -Math.PI / 2 + (hour + jump) * (Math.PI / 6);
+    c.strokeStyle = '#2a2a2a';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(kx, ky);
+    c.lineTo(kx + Math.cos(ang) * 7, ky + Math.sin(ang) * 7);
+    c.moveTo(kx, ky);
+    c.lineTo(kx + Math.cos(-Math.PI / 2 + jump * 2 * Math.PI) * 11, ky + Math.sin(-Math.PI / 2 + jump * 2 * Math.PI) * 11);
+    c.stroke();
+    if (fx === 'leaf') for (let i = 0; i < 10; i++) oval(c, wrap(i * 33 + fs / 6, W), 40 + ((i * 17 + fs / 20) % 60), 4, 2, R.leaf[2]);
+    void since;
+  },
+
+  /** Market Street and the big temple by the river: a lost visitor with a selfie stick. */
+  temple(c, t, since, fx, fs) {
+    sky(c, '#9fd3ef', '#fdebc0', 80);
+    water(c, 80, t, false, 14);
+    c.drawImage(art.temple(), 0, 0, 72, 58, 176, 6, 108, 87);
+    cobbles(c, 94, 86);
+    c.drawImage(townSprite('shop_seven'), 0, 0, 64, 64, 30, 14, 84, 84);
+    // the visitor turning in circles, and her selfie stick
+    const turn = Math.floor(t / 600) % 2;
+    person(c, { skin: 1, hair: 1, hairColor: 1, outfit: 3, acc: 3 }, 130, 92, turn, Math.floor(t / 300) % 2);
+    rect(c, turn ? 124 : 158, 70, 2, 30, '#3a3a3a');
+    rect(c, turn ? 120 : 156, 66, 8, 6, '#1c1c1c');
+    // Khao Tom, following in case she drops a snack
+    const d = art.dog(Math.floor(t / 300) % 2);
+    if (d) c.drawImage(d, 0, 0, 14, 12, 170, 140, 28, 24);
+    if (fx === 'photo' && fs < 400) rect(c, 0, 0, W, H, `rgba(255,255,255,${1 - fs / 400})`);
+    if (fx === 'photo' && fs >= 400) {
+      // the peace sign from the canal
+      rect(c, 212, 84, 2, 8, '#3a8a5a');
+      rect(c, 217, 84, 2, 8, '#3a8a5a');
+    }
+    void since;
   },
 
   /** The Seven: sliding glass doors, ding-dong, and Khao Tom across the doormat. */

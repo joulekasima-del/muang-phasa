@@ -28,12 +28,14 @@ WHO = {
     "Pa Jit": "jit", "Uncle Chai": "chai", "Uncle Som": "som", "Mr Jo": "jo",
     "Khun Krajok": "krajok", "Auntie Ghost Jum": "jum", "Order ticket": "ticket",
     "Kru Chat": "kru", "Nong Mint": "mint", "Lek": "lek", "Uncle Khiao": "khiao",
+    "Nong Fah": "fah", "Yai Bua": "bua", "Auntie Lamai": "lamai", "Khun Pui": "pui",
+    "Family card": "card", "Shopping list": "list",
     # Thai Gate
     "ขุนทอง": "thong", "พญานาคา": "naga", "ฉาก": "stage", "ผลลัพธ์": "result",
     "คุณ": "you", "เพื่อน": "partner", "คุณ + เพื่อน": "you", "โม": "mo",
     "แบร์รี่": "barry", "ป้าผีแต๋ว": "taew", "ป้าผีจุ๋ม": "jum", "เจ้าโจ": "jo",
     "คุณกระจก": "krajok", "ใบสั่ง": "ticket", "ครูชาติ": "kru", "มิ้นท์อีกคน": "mint2",
-    "เล็ก": "lek", "ลุงเขียว": "khiao",
+    "เล็ก": "lek", "ลุงเขียว": "khiao", "การ์ดครอบครัว": "card", "รายการซื้อของ": "list",
 }
 
 THAI = re.compile(r"[฀-๿]")
@@ -129,7 +131,7 @@ def main() -> None:
                     entry["learn"] = unmark(rest_q[0]) if rest_q else ""
                     problems.append(f"{lid}: a phrase with no English")
         elif quotes:
-            entry["say"] = unmark(" ".join(quotes))
+            entry["say"] = unmark("\n".join(quotes))  # each "> " row may become its own box in the game
         elif not st:
             problems.append(f"{lid}: nothing said and no stage direction")
         lines[lid] = entry

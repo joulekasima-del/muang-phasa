@@ -465,10 +465,20 @@ async function say(ui: Ui, who: string, html: string, sub = '', listen?: () => v
   });
 }
 
-/** A line with answer buttons. Resolves with the chosen index. */
-async function ask(ui: Ui, who: string, html: string, sub: string, options: string[], listen?: () => void): Promise<number> {
+/** A line with answer buttons (each with its own 🔊 when `hear` gives one). Resolves with the chosen index. */
+async function ask(ui: Ui, who: string, html: string, sub: string, options: string[], listen?: () => void, hear?: ((() => void) | undefined)[]): Promise<number> {
   await show(ui, who, html, sub, listen);
-  ui.box.insertAdjacentHTML('beforeend', `<div class="arr-choices">${options.map((o, i) => `<button data-i="${i}">${o}</button>`).join('')}</div>`);
+  const pick = (o: string, i: number) => `<button data-i="${i}">${o}</button>`;
+  ui.box.insertAdjacentHTML(
+    'beforeend',
+    `<div class="arr-choices">${options.map((o, i) => (hear?.[i] ? `<div class="arr-opt">${pick(o, i)}<button class="arr-opt-say" data-say="${i}" title="Listen" aria-label="Listen">🔊</button></div>` : pick(o, i))).join('')}</div>`,
+  );
+  ui.box.querySelectorAll<HTMLButtonElement>('[data-say]').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hear?.[Number(b.dataset.say)]?.();
+    }),
+  );
   return new Promise((res) => ui.box.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => b.addEventListener('click', () => res(Number(b.dataset.i)))));
 }
 
@@ -512,6 +522,8 @@ export interface SceneLine {
   listen?: () => void;
   /** Buttons to choose from; the answer is returned by storyScene. */
   options?: string[];
+  /** A 🔊 for each option, to hear it before choosing. */
+  hear?: ((() => void) | undefined)[];
   /** The main story's picture behind this line (gatescenes.ts), and a moment to play in it. */
   pic?: Pic;
   fx?: string;
@@ -544,7 +556,7 @@ export async function storyScene(sound: Sound, lines: SceneLine[], scene?: Scene
     if (gate && l.fx) gate.play(l.fx);
     const face = l.face ? faces.get(l.face) : undefined;
     if (face) faces.set(l.who, face);
-    if (l.options) answers.push(await ask(ui, l.who, l.html, l.sub ?? '', l.options, l.listen));
+    if (l.options) answers.push(await ask(ui, l.who, l.html, l.sub ?? '', l.options, l.listen, l.hear));
     else await say(ui, l.who, l.html, l.sub ?? '', l.listen);
   }
   stage?.stop();

@@ -42,7 +42,7 @@ function onKey(e: KeyboardEvent) {
   const boxes = [...document.querySelectorAll('.arr-box')].filter(visible);
   const box = boxes[boxes.length - 1];
   if (box) {
-    const choices = [...box.querySelectorAll<HTMLButtonElement>('.arr-choices button')].filter(usable);
+    const choices = [...box.querySelectorAll<HTMLButtonElement>('.arr-choices button[data-i]')].filter(usable);
     if (choices.length) {
       if (k in ARROWS) {
         handled();

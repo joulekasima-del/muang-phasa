@@ -22,7 +22,7 @@ const TILE_COLORS: Record<number, string> = {
   [TILE.DIRT]: '#b08a62',
 };
 const ROOF = ['#c9483b', '#2f8f83', '#8e6cc0', '#e8834a'];
-const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭', fah: '🛍️', chai: '🍢', jit: '🥞', pim: '🧋', daeng: '🍛', wan: '🧵', dao: '💮', boon: '🥗', yai: '🍉', lek: '🛵', nok: '🛶', kru: '🥊', nam: '🥋', bua: '🍢' };
+const NPC_ICON: Record<string, string> = { noi: '🍵', ken: '🍜', som: '🌱', lamai: '🥭', fah: '🛍️', chai: '🍢', jit: '🥞', pim: '🧋', daeng: '🍛', wan: '🧵', dao: '💮', boon: '🥗', yai: '🍉', lek: '🛵', nok: '🛶', kru: '🥊', nam: '🥋', bua: '🍢', khiao: '🛺', barry: '🐘' };
 const PLACE_ICON: Partial<Record<ZoneId, string>> = {
   gateway: '🎈',
   plaza: '🌳',

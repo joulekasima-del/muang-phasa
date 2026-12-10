@@ -19,13 +19,14 @@ import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openTravelMap } from './travelmap';
-import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, hasMap, missions, myTrack, setTrack } from './chapters';
+import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, doneMissions, hasMap, missionDone, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './people';
 import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
 import type { Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import { REPORT_REASONS, type PlayState } from '../../shared/protocol';
+import * as review from './review';
 
 /** Reported by several players today: voice and buddies wait until then (ms). */
 let pausedUntil = 0;
@@ -397,10 +398,16 @@ function openSign(id: SignId) {
 
 function openNpc(id: NpcId) {
   if (chapterAt() === id) return void playChapterStep();
-  if (id === 'mo' || id === 'taew') {
-    const hi = id === 'mo' ? { en: 'Postie Mo waves: “Post for you! …Oh, not today.”', th: 'โมโบกมือ: “Post for you! …อ้าว วันนี้ไม่มี”' } : { en: 'Auntie Ghost Taew twirls her parasol: “Lovely evening, darling.” (It’s the afternoon.)', th: 'ป้าผีแต๋วหมุนร่ม: “Lovely evening, darling.” (นี่มันตอนบ่าย)' };
-    return void toast(esc(tl(hi)), 4000);
-  }
+  const asks = reviewsFor(id);
+  if (asks.length) return void openReview(asks.slice(0, 3), id);
+  const HI: Partial<Record<NpcId, { en: string; th: string }>> = {
+    mo: { en: 'Postie Mo waves: “Post for you! …Oh, not today.”', th: 'โมโบกมือ: “Post for you! …อ้าว วันนี้ไม่มี”' },
+    taew: { en: 'Auntie Ghost Taew twirls her parasol: “Lovely evening, darling.” (It’s the afternoon.)', th: 'ป้าผีแต๋วหมุนร่ม: “Lovely evening, darling.” (นี่มันตอนบ่าย)' },
+    khiao: { en: 'Uncle Khiao polishes his green tuk-tuk: “Where to? Five minutes!” (It is never five minutes.)', th: 'ลุงเขียวเช็ดตุ๊กตุ๊กสีเขียว: “ไปไหนจ๊ะ ห้านาที!” (ไม่เคยห้านาทีจริง)' },
+    barry: { en: 'Barry, in four pairs of elephant pants: “Same same, but different, mate!”', th: 'แบร์รี่ใส่กางเกงช้างสี่ตัว: “Same same, but different, mate!”' },
+  };
+  const hi = HI[id];
+  if (hi) return void toast(esc(tl(hi)), 4000);
   if (id === 'fah') {
     progress('shop'); // first, so the coins shown include the quest reward
     const { body } = openModal('');
@@ -1067,30 +1074,69 @@ function phraseHtml(l: { learn?: string; rom?: string; mean?: string }) {
 }
 const sayPhrase = (l: { learn?: string }, who: string) => speak(fill(l.learn ?? '', learnLang() === 'th' ? 'th' : 'en'), learnLang(), voiceOf(who));
 
+/** How long a stretch of text reads: English words, plus Thai letters at about five to a word. */
+const wordsIn = (t: string) => (t.match(/[A-Za-z0-9'’]+/g)?.length ?? 0) + (t.match(/[\u0E00-\u0E7F]/g)?.length ?? 0) / 5;
+
+/**
+ * Phaya Naga's recap, cut into boxes of at most about 25 words so no box is a wall of text.
+ * Cut after a sentence or before a "…" punchline; long Thai recaps (no full stops) are already
+ * written as two paragraphs in docs/two-gates-scripts.md.
+ */
+export function splitRecap(text: string, limit = 25): string[] {
+  const pieces = text.split(/\n|(?<=[.!?])\s+|\s+(?=…)/).filter(Boolean);
+  const boxes: string[] = [];
+  let cur = '';
+  for (const p of pieces) {
+    if (cur && wordsIn(cur) + wordsIn(p) > limit) {
+      boxes.push(cur);
+      cur = p;
+    } else cur = cur ? `${cur} ${p}` : p;
+  }
+  if (cur) boxes.push(cur);
+  // never leave a tiny last box: give it back to the one before
+  if (boxes.length > 1 && wordsIn(boxes[boxes.length - 1]) < 6) {
+    const last = boxes.pop()!;
+    boxes.push(`${boxes.pop()!} ${last}`);
+  }
+  return boxes;
+}
+
+const recapLines = (recap: string[], m: Mission): SceneLine[] =>
+  recap.flatMap((r) => splitRecap(fill(r, gateLang()))).map((t) => ({ who: nameTag('naga'), html: `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(t)}</span>`, pic: MISSION_PIC[m.id] as Pic }));
+
 /** The picture a line shows: its own, or its mission's. */
 const picOf = (id: string, m: Mission) => (LINE_PIC[id] ?? MISSION_PIC[m.id]) as Pic | undefined;
 /** Plays story lines over the picture box (with your own look, for the mirror). */
 const tell = (lines: SceneLine[]) => storyScene(app.sound, lines, undefined, app.profile.look);
 
 /** One script line for the story box. */
-function gateScene(id: string, pic?: Pic): SceneLine | null {
+/** A story line as one or more boxes: a long speech is cut at sentence ends (about 25 words a box). */
+function gateScene(id: string, pic?: Pic): SceneLine[] {
   const l = gateLine(id);
-  if (!l) return null;
+  if (!l) return [];
   const lang = gateLang();
   const th = lang === 'th' ? ' lang="th"' : '';
-  const parts = [
-    l.stage ? `<i class="gt-stage"${th}>(${esc(fill(l.stage, lang))})</i>` : '',
-    l.say ? `<span${th}>${esc(fill(l.say, lang))}</span>` : '',
-    l.learn ? phraseHtml(l) : '',
-  ].filter(Boolean);
-  return {
-    who: nameTag(l.who),
-    face: l.who in LOOKS ? l.who : undefined,
-    html: parts.join('<br/>'),
-    listen: l.learn ? () => sayPhrase(l, l.who) : undefined,
-    pic,
-    fx: LINE_FX[id],
-  };
+  // a long stage direction gets boxes of its own; its last piece shares a box with the first words said
+  const stages = l.stage ? splitRecap(fill(l.stage, lang)) : [];
+  const said = l.say ? splitRecap(fill(l.say, lang)) : [''];
+  const boxes = [...stages.slice(0, -1).map((stage) => ({ stage, say: '' })), ...said.map((say, i) => ({ stage: i === 0 ? stages.at(-1) : undefined, say }))];
+  return boxes.map(({ stage, say: chunk }, i) => {
+    const first = i === 0;
+    const last = i === boxes.length - 1;
+    const parts = [
+      stage ? `<i class="gt-stage"${th}>(${esc(stage)})</i>` : '',
+      chunk ? `<span${th}>${esc(chunk)}</span>` : '',
+      last && l.learn ? phraseHtml(l) : '',
+    ].filter(Boolean);
+    return {
+      who: nameTag(l.who),
+      face: l.who in LOOKS ? l.who : undefined,
+      html: parts.join('<br/>'),
+      listen: last && l.learn ? () => sayPhrase(l, l.who) : undefined,
+      pic,
+      fx: first ? LINE_FX[id] : undefined,
+    };
+  });
 }
 const thongLine = (b: { en: string; th: string }): SceneLine => ({ who: nameTag('thong'), html: `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(tl(b))}</span>` });
 const reactLine = (r: { who: string; say: string }): SceneLine => {
@@ -1119,10 +1165,48 @@ function noteMissed(id: string) {
   const m = missedPhrases();
   m[id] = Date.now();
   localStorage.setItem(MISSED_KEY, JSON.stringify(m));
+  review.missed(id);
 }
+
+// no end punctuation on the choices, so "!" never gives the answer away
+const bare = (x: string) => x.replace(/[!?.]+$/, '').replace(/[’‘]/g, "'");
+/** A phrase as a button to pick: karaoke and Thai (English Gate), or the English (Thai Gate). */
+const choiceHtml = (o: { learn: string; rom?: string }) =>
+  myTrack() === 'en' ? `<b class="kara">${esc(bare(fill(o.rom ?? o.learn, 'rom')))}</b><small lang="th">${esc(bare(fill(o.learn, 'th')))}</small>` : `<b lang="en">${esc(bare(fill(o.learn, 'en')))}</b>`;
+/** Two phrases that would both be right (e.g. "hello" inside "hello, Phlai Toon"). */
+const phraseCore = (x: string) => fill(x, 'en').replace(/[!?.,·]/g, ' ').replace(/\s+/g, ' ').trim();
+const overlap = (a: string, b: string) => !!a && !!b && (phraseCore(a).includes(phraseCore(b)) || phraseCore(b).includes(phraseCore(a)));
 
 /** You say a phrase: pick it from three. A wrong pick plays its funny reaction, shows the
  *  right way, and asks again. Returns how many tries went wrong. */
+/** Praise words for a right answer: shown in the language you learn (karaoke first for Thai), the meaning small. */
+const CHEERS = [
+  { th: 'เก่งมาก!', rom: 'gèng mâak!', en: 'Great job!' },
+  { th: 'ถูกต้อง!', rom: 'thùuk-dtông!', en: 'Correct!' },
+  { th: 'เยี่ยมเลย!', rom: 'yîam loei!', en: 'Excellent!' },
+];
+/** A short praise pop with a burst of sparkles over the story scene. */
+function cheer() {
+  const c = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+  const el = document.createElement('div');
+  el.className = 'cheer';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML =
+    myTrack() === 'en'
+      ? `<b>${esc(c.rom)}</b><small><span lang="th">${esc(c.th)}</span> · ${esc(c.en)}</small>`
+      : `<b>${esc(c.en)}</b><small lang="th">${esc(c.th)}</small>`;
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    const r = 70 + Math.random() * 50;
+    const s = document.createElement('i');
+    s.style.setProperty('--dx', `${Math.cos(a) * r}px`);
+    s.style.setProperty('--dy', `${Math.sin(a) * r * 0.7}px`);
+    el.appendChild(s);
+  }
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
 async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<number> {
   const l = gateLine(id)!;
   const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
@@ -1140,10 +1224,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
   let wrongs = [...fails, ...others].slice(0, 2);
   const lang = gateLang();
   const th = lang === 'th' ? ' lang="th"' : '';
-  // no end punctuation on the choices, so "!" never gives the answer away
-  const bare = (x: string) => x.replace(/[!?.]+$/, '').replace(/[’‘]/g, "'");
-  const optHtml = (o: { learn: string; rom?: string }) =>
-    myTrack() === 'en' ? `<b class="kara">${esc(bare(fill(o.rom ?? o.learn, 'rom')))}</b><small lang="th">${esc(bare(fill(o.learn, 'th')))}</small>` : `<b lang="en">${esc(bare(fill(o.learn, 'en')))}</b>`;
+  const optHtml = choiceHtml;
   const ask = tl({ en: 'Say', th: 'พูดว่า' });
   let mistakes = 0;
   let queue = before;
@@ -1153,6 +1234,8 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
       who: nameTag('you'),
       html: `${l.stage ? `<i class="gt-stage"${th}>(${esc(fill(l.stage, lang))})</i><br/>` : ''}<span${th}>🗣️ ${ask}: <b>${esc(fill(l.mean ?? '', lang))}</b></span>`,
       options: opts.map(optHtml),
+      // hear each answer in your own voice before you choose
+      hear: opts.map((o) => () => speak(fill(o.learn, learnLang()), learnLang(), me().g)),
       pic,
     };
     const [pick] = await tell([...queue, prompt]);
@@ -1160,6 +1243,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
     if (chosen.right) {
       sayPhrase(l, 'you');
       app.sound.chime();
+      cheer();
       return mistakes;
     }
     mistakes += 1;
@@ -1181,8 +1265,7 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
   const first = ids[0] ? picOf(ids[0], m) : (MISSION_PIC[m.id] as Pic);
   if (stepIndex === 0) {
     queue.push({ who: '', html: `<b class="gt-title">📖 ${esc(tl(m.title))}</b>`, pic: m.intro ? picOf(m.intro, m) : first });
-    const intro = m.intro && gateScene(m.intro, picOf(m.intro, m));
-    if (intro) queue.push(intro);
+    if (m.intro) queue.push(...gateScene(m.intro, picOf(m.intro, m)));
   }
   let mistakes = 0;
   for (const id of ids) {
@@ -1194,25 +1277,16 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
       queue = [];
       continue;
     }
-    const s = gateScene(id, picOf(id, m));
-    if (s) queue.push(s);
+    queue.push(...gateScene(id, picOf(id, m)));
   }
   // the recap from Phaya Naga, after the last step
   if (stepIndex === m.steps.length - 1) {
     const recap = SCRIPT_DATA.missions[m.id]?.recap ?? [];
-    if (recap.length) queue.push({ who: nameTag('naga'), html: recap.map((r) => `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(fill(r, gateLang()))}</span>`).join('<br/>'), pic: MISSION_PIC[m.id] as Pic });
+    queue.push(...recapLines(recap, m));
   }
   if (queue.length) await tell(queue);
-  if (mistakes && !replay) {
-    let n = 0;
-    try {
-      n = Number(localStorage.getItem('mp.maipenrai') ?? '0') + 1;
-      localStorage.setItem('mp.maipenrai', String(n));
-    } catch {
-      /* blocked storage */
-    }
-    toast(`🙏 <b>${esc(tl({ en: 'Mai Pen Rai Badge', th: 'เหรียญไม่เป็นไร' }))}</b> +1<br/><small>${esc(tl({ en: 'You got it right after a mistake. That’s how learning works.', th: 'พูดผิดแล้วลองใหม่จนถูก นี่แหละคือการเรียนรู้' }))}</small>`, 6000);
-  }
+  if (mistakes && !replay)
+    toast(`🙏 <b>${esc(tl({ en: 'Mai pen rai!', th: 'ไม่เป็นไร!' }))}</b><br/><small>${esc(tl({ en: 'The ones you missed will come back on another day. Get them right then for the Mai Pen Rai Badge.', th: 'ประโยคที่พลาดจะกลับมาถามอีกในวันอื่น ตอบถูกตอนนั้นจะได้เหรียญไม่เป็นไร' }))}</small>`, 6000);
   return mistakes;
 }
 
@@ -1280,12 +1354,11 @@ async function playTrialScene(m: Mission, part: 'before' | 'after') {
   const queue: SceneLine[] = [];
   if (part === 'before') queue.push({ who: '', html: `<b class="gt-title">🤝 ${esc(tl(m.title))}</b>`, pic: MISSION_PIC[m.id] as Pic });
   for (const id of pick) {
-    const sc = gateScene(id, picOf(id, m));
-    if (sc) queue.push(sc);
+    queue.push(...gateScene(id, picOf(id, m)));
   }
   if (part === 'after') {
     const recap = SCRIPT_DATA.missions[m.id]?.recap ?? [];
-    if (recap.length) queue.push({ who: nameTag('naga'), html: recap.map((r) => `<span${gateLang() === 'th' ? ' lang="th"' : ''}>${esc(fill(r, gateLang()))}</span>`).join('<br/>'), pic: MISSION_PIC[m.id] as Pic });
+    queue.push(...recapLines(recap, m));
   }
   if (queue.length) await tell(queue);
 }
@@ -1365,6 +1438,7 @@ function openMissionWords(m: Mission) {
   const finish = () => {
     const first = !hasMap();
     const newly = chapterAdvance();
+    review.learn(m, missedPhrases());
     earn('story', 1, { coins: m.coins, xp: m.coins ? 40 : 10 });
     chapterBusy = false;
     app.sound.fanfare();
@@ -1461,7 +1535,27 @@ function welcomeBack() {
     app.modalOpen = true;
     app.joy.x = app.joy.y = 0;
     const name = app.profile.name;
-    const lines = [thongLine({ en: `Welcome back, ${name}!`, th: `ยินดีต้อนรับกลับมา ${name}!` })];
+    const hello = thongLine({ en: `Welcome back, ${name}!`, th: `ยินดีต้อนรับกลับมา ${name}!` });
+    // once a day, when enough is due: a short "market chatter" review first (never in the story's way)
+    const chat = review.chatterToday(myTrack());
+    if (chat.length) {
+      review.chatterOffered();
+      const [c] = await storyScene(app.sound, [
+        hello,
+        {
+          ...thongLine({ en: `💭 Market chatter! ${chat.length} things you said on your travels are on the tip of my tongue. Two minutes?`, th: `💭 คุยเล่นกลางตลาด! มี ${chat.length} ประโยคที่คุณเคยพูดระหว่างทาง มาทวนกันสักสองนาทีไหม` }),
+          options: [esc(tl({ en: '💬 Let’s chat', th: '💬 คุยกันเลย' })), esc(tl({ en: 'Later', th: 'ไว้ทีหลัง' }))],
+        },
+      ]);
+      if (c === 0) {
+        app.modalOpen = false;
+        chapterBusy = false;
+        await openReview(chat, 'thong');
+        if (now) toast(`📖 <b>${esc(tl(now.chapter.title))}</b><br/>${esc(tl(now.step.go))}`, 8000);
+        return;
+      }
+    }
+    const lines = chat.length ? [] : [hello];
     if (now) lines.push(thongLine({ en: `We’re on “${now.chapter.title.en}”. ${now.step.go.en}.`, th: `ตอนนี้เราอยู่ที่ “${now.chapter.title.th}” ${now.step.go.th}` }));
     else lines.push(thongLine({ en: 'You’ve finished every mission so far! More is on its way.', th: 'คุณเล่นจบทุกภารกิจที่มีแล้ว! เรื่องต่อไปกำลังมานะ' }));
     const dest = storyDestination();
@@ -1485,7 +1579,7 @@ function openPortal() {
   const list = missions();
   const rows = list
     .map((m, i) => {
-      if (i < done) return `<li class="done"><span class="pt-ic">✅</span><div><b>${esc(tl(m.title))}</b></div><button class="ghost small" data-replay="${i}">▶ ${esc(tl({ en: 'Replay', th: 'เล่นอีกครั้ง' }))}</button></li>`;
+      if (missionDone(m.id)) return `<li class="done"><span class="pt-ic">✅</span><div><b>${esc(tl(m.title))}</b></div><button class="ghost small" data-replay="${i}">▶ ${esc(tl({ en: 'Replay', th: 'เล่นอีกครั้ง' }))}</button></li>`;
       if (i === done && now)
         return `<li class="now"><span class="pt-ic">📍</span><div><b>${esc(tl(m.title))}</b><small>${esc(tl(now.step.go))}</small></div>${dest ? `<button class="primary small" data-go>🌀 ${esc(tl({ en: 'Go', th: 'ไปเลย' }))}</button>` : ''}</li>`;
       return `<li class="locked"><span class="pt-ic">🔒</span><div><b>${esc(tl(m.title))}</b></div></li>`;
@@ -1522,6 +1616,133 @@ function openPortal() {
       openPortal();
     }
   });
+}
+
+// ---------- Spaced review (review.ts) ----------
+//
+// Phrases from finished missions come back on later days. The person from that mission asks
+// (💭 over their head), or Khun Thong in the daily market chatter. You answer first, by
+// picking, listening or saying it (by how well you know it), and then hear the model.
+
+/** Phrases due now that this person asks (the ones from their mission). */
+function reviewsFor(id: NpcId): string[] {
+  if (!review.roomLeft()) return [];
+  const npcs = new Set((app.mapInfo()?.world.npcs ?? []).map((n) => n.id as string));
+  return review.due(myTrack()).filter((l) => review.reviewerOf(l, npcs) === id);
+}
+
+/** Every phrase you've learned on this track (the wrong choices come from these). */
+const learnedLines = () =>
+  doneMissions()
+    .flatMap((m) => review.sayLines(m))
+    .map((id) => ({ id, l: gateLine(id)! }))
+    .filter((x) => x.l?.learn && !x.l.learn.includes(' · '));
+
+async function openReview(ids: string[], who: NpcId | 'thong') {
+  if (chapterBusy || app.modalOpen) return;
+  ids = ids.slice(0, review.roomLeft());
+  if (!ids.length) return;
+  chapterBusy = true;
+  app.modalOpen = true;
+  app.joy.x = app.joy.y = 0;
+  const lang = gateLang();
+  const th = lang === 'th' ? ' lang="th"' : '';
+  const span = (b: { en: string; th: string }) => `<span${th}>${esc(tl(b))}</span>`;
+  const asker = (html: string, pic?: Pic, listen?: () => void): SceneLine => ({ who: nameTag(who), face: who in LOOKS ? who : undefined, html, pic, listen });
+  const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
+  const pool = learnedLines();
+  let queue: SceneLine[] = [
+    asker(span(who === 'thong' ? { en: 'Quick, a stall owner is coming over! What would you say?', th: 'เร็วเข้า แม่ค้าเดินมาแล้ว! จะพูดว่าอะไรดี' } : { en: 'Oh, it’s you again! Do you remember what you said to me?', th: 'อ้าว มาอีกแล้ว! จำได้ไหมว่าเคยพูดกับฉันว่าอะไร' })),
+  ];
+  let asked = 0;
+  let right = 0;
+  let badges = 0;
+  for (const id of ids) {
+    const l = gateLine(id);
+    if (!l?.learn) continue;
+    const m = review.missionOf(id);
+    const pic = m ? picOf(id, m) : undefined;
+    const mode = review.modeOf(id);
+    const stage = l.stage ? `<i class="gt-stage"${th}>(${esc(fill(l.stage, lang))})</i><br/>` : '';
+    const sayMean = `${stage}<span${th}>🗣️ ${esc(tl({ en: 'Say', th: 'พูดว่า' }))}: <b>${esc(fill(l.mean ?? '', lang))}</b></span>`;
+    const others = shuffle(pool.filter((o) => o.id !== id && !overlap(o.l.learn!, l.learn!) && !overlap(o.l.mean ?? '', l.mean ?? ''))).map((o) => ({ learn: o.l.learn!, rom: o.l.rom, mean: o.l.mean ?? '' }));
+    const lookalikes = (FAILS[id] ?? []).map((f) => ({ learn: f.learn, rom: f.rom, mean: '' }));
+    const model = () => sayPhrase(l, 'you');
+    let ok = false;
+    let yours = '';
+    asked += 1;
+    if (mode === 'say') {
+      const [p] = await tell([
+        ...queue,
+        { who: nameTag('you'), html: sayMean, pic, options: [esc(canListen() ? tl({ en: '🎤 Say it', th: '🎤 พูดเลย' }) : tl({ en: '🗣️ I said it out loud', th: '🗣️ พูดออกเสียงแล้ว' })), esc(tl({ en: '🙈 I forgot', th: '🙈 ลืมแล้ว' }))] },
+      ]);
+      queue = [];
+      if (p === 0) {
+        let heard = '';
+        if (canListen()) {
+          const r = await hear(fill(l.learn, learnLang() === 'th' ? 'th' : 'en'), app.learning);
+          ok = r.stars >= 2;
+          heard = r.error ? `🎤 ${t('sayNothing')}` : `<b>${'⭐'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</b> <small>${t('heard')}: “${esc(r.heard)}”</small>`;
+        }
+        if (!ok) {
+          // the machine is weak on tones, and some players have no mic: check it against the model yourself
+          model();
+          const [c] = await tell([
+            { who: nameTag('you'), html: `${heard ? `<span>${heard}</span><br/>` : ''}${phraseHtml(l)}`, listen: model, pic, options: [esc(tl({ en: '✅ I said it right', th: '✅ ฉันพูดถูกแล้ว' })), esc(tl({ en: '🔁 Not yet', th: '🔁 ยังไม่ได้' }))] },
+          ]);
+          ok = c === 0;
+        } else model();
+      }
+    } else if (mode === 'listen') {
+      // audio only: someone says it, you pick what it means
+      if (queue.length) await tell(queue);
+      queue = [];
+      const opts = shuffle([{ right: true, mean: l.mean ?? '' }, ...others.slice(0, 2).map((o) => ({ right: false, mean: o.mean }))]);
+      const hearIt = () => sayPhrase(l, who);
+      hearIt();
+      const [p] = await tell([{ ...asker(span({ en: '🎧 Listen. What does it mean?', th: '🎧 ฟังแล้วเลือก หมายความว่าอะไร' }), pic, hearIt), options: opts.map((o) => `<span${th}>${esc(bare(fill(o.mean, lang)))}</span>`) }]);
+      ok = !!opts[p ?? 0]?.right;
+      if (!ok) yours = `<span class="gt-yours"><span${th}>❌ ${esc(bare(fill(opts[p ?? 0].mean, lang)))}</span></span>`;
+      model();
+    } else {
+      // pick it from three: easy ones first, then the funny look-alikes from the story
+      const wrong = (mode === 'lookalike' ? [...lookalikes, ...others] : [...others, ...lookalikes]).slice(0, 2);
+      const opts = shuffle([{ right: true, learn: l.learn, rom: l.rom }, ...wrong.map((w) => ({ right: false, learn: w.learn, rom: w.rom }))]);
+      const [p] = await tell([...queue, { who: nameTag('you'), html: sayMean, pic, options: opts.map(choiceHtml) }]);
+      queue = [];
+      ok = !!opts[p ?? 0]?.right;
+      if (!ok) yours = `<span class="gt-yours"><span${th}>❌ ${esc(tl({ en: 'You said:', th: 'คุณพูดว่า:' }))}</span> ${choiceHtml(opts[p ?? 0])}</span>`;
+      model();
+    }
+    const g = review.grade(id, ok, mode);
+    if (ok) {
+      right += 1;
+      earn('review');
+      app.sound.chime();
+    }
+    if (g.maiPenRai) badges += 1;
+    queue = [
+      ok
+        ? asker(`${span({ en: '✅ That’s it!', th: '✅ ใช่เลย!' })}<br/>${phraseHtml(l)}`, pic, model)
+        : asker(`${yours}${span({ en: 'Mai pen rai! Here’s how it goes. I’ll ask you again tomorrow.', th: 'ไม่เป็นไร! ต้องพูดแบบนี้ พรุ่งนี้จะถามอีกนะ' })}<br/>${phraseHtml(l)}`, pic, model),
+    ];
+  }
+  queue.push(asker(span({ en: `${right} of ${asked} right first time. See you again in a few days!`, th: `ถูกตั้งแต่ครั้งแรก ${right} จาก ${asked} แล้วเจอกันใหม่อีกไม่กี่วันนะ` })));
+  await tell(queue);
+  app.modalOpen = false;
+  chapterBusy = false;
+  if (badges) {
+    let n = 0;
+    try {
+      n = Number(localStorage.getItem('mp.maipenrai') ?? '0') + badges;
+      localStorage.setItem('mp.maipenrai', String(n));
+    } catch {
+      /* blocked storage */
+    }
+    app.sound.fanfare();
+    toast(`🙏 <b>${esc(tl({ en: 'Mai Pen Rai Badge', th: 'เหรียญไม่เป็นไร' }))}</b> +${badges}<br/><small>${esc(tl({ en: 'You missed it once, and on another day you remembered it. That’s how learning works.', th: 'เคยพลาดไปครั้งหนึ่ง แล้ววันอื่นก็จำได้ นี่แหละคือการเรียนรู้' }))}</small>`, 7000);
+  }
+  refreshStats();
 }
 
 // ---------- Lost travellers (visitors.ts) ----------
@@ -1645,6 +1866,7 @@ function syncReader() {
 export function initUI(a: App) {
   app = a;
   setTrack(a.learning === 'th' ? 'en' : 'th'); // learning Thai → the English Gate
+  review.catchUp(doneMissions(), missedPhrases()); // missions finished before reviews existed
   syncReader();
   bird = birdDataUrl(4);
   const ui = $('#ui');

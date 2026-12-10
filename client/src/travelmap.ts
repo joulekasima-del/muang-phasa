@@ -6,7 +6,7 @@ import { OUT_W, MAP_H, ZONES, type ZoneId } from './map';
 import { TS } from './art';
 import { ZONE_NAMES } from './content';
 import { drawStatic } from './worldmap';
-import { missions, chaptersDone, chapterNow, inked } from './chapters';
+import { missions, chaptersDone, chapterNow, inked, missionDone } from './chapters';
 import { bi, getUiLang } from './i18n';
 import { esc } from './util';
 
@@ -92,8 +92,9 @@ export function openTravelMap(app: App, openModal: Modal, reveal: ZoneId[] = [])
   const done = chaptersDone();
   const now = chapterNow();
   const chapters = missions().map((ch, i) => {
-    const state = i < done ? '✅' : now && i === done ? '📍' : '🔒';
-    return `<li class="${i < done ? 'done' : ''}">${state} ${esc(bi(ch.title))}</li>`;
+    const ok = missionDone(ch.id);
+    const state = ok ? '✅' : now && i === done ? '📍' : '🔒';
+    return `<li class="${ok ? 'done' : ''}">${state} ${esc(bi(ch.title))}</li>`;
   }).join('');
 
   const { body } = openModal(`<div class="tm">

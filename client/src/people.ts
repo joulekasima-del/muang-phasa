@@ -3,7 +3,7 @@
 import type { Look } from '../../shared/protocol';
 import { VENDORS } from './vendors';
 
-export type Person = 'fah' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'jit' | 'chai' | 'mo' | 'taew' | 'barry' | 'kru' | 'lek' | 'jum';
+export type Person = 'fah' | 'daeng' | 'pim' | 'boon' | 'yai' | 'grandma' | 'som' | 'mon' | 'jaeng' | 'pong' | 'jit' | 'chai' | 'mo' | 'taew' | 'barry' | 'kru' | 'lek' | 'jum' | 'khiao';
 
 export const LOOKS: Partial<Record<Person, Look>> = {
   fah: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 },
@@ -24,4 +24,5 @@ export const LOOKS: Partial<Record<Person, Look>> = {
   kru: { skin: 3, hair: 0, hairColor: 0, outfit: 7, style: 0, brows: 2, beard: 1 },
   lek: VENDORS.lek.look,
   jum: { skin: 0, hair: 2, hairColor: 0, outfit: 5, extra: 'apron', style: 2 },
+  khiao: { skin: 3, hair: 0, hairColor: 7, outfit: 1, style: 0, brows: 1 },
 };

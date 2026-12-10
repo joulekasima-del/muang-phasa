@@ -174,8 +174,8 @@ lines: list[dict] = []
 def load_lines():
     """Every Thai line the game says in this voice (scripts/audio-list.ts)."""
     out = subprocess.run(
-        ['node', '--experimental-strip-types', '--no-warnings', 'scripts/audio-list.ts'],
-        cwd=ROOT, capture_output=True, text=True, check=True,
+        ['npx', 'tsx', '../scripts/audio-list.ts'],  # tsx: the game's files import each other without .ts
+        cwd=os.path.join(ROOT, 'client'), capture_output=True, text=True, check=True,
     ).stdout
     items = [i for i in json.loads(out) if i['lang'] == 'th' and i['g'] == VOICE]
     with lock:
@@ -195,7 +195,7 @@ def status(key: str) -> str:
 
 
 def current_file(key: str):
-    for ext in ('.me.m4a', '.clone.m4a', '.m4a', '.mp3'):
+    for ext in ('.me.m4a', '.clone.m4a', '.best.m4a', '.m4a', '.mp3'):
         if os.path.exists(os.path.join(AUDIO, key + ext)):
             return key + ext
     return None
