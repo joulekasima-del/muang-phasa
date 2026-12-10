@@ -15,12 +15,12 @@ import { watchThaiSpacing } from './thai';
 import { installKeys } from './keys';
 
 /**
- * A fresh start for everyone (Two Gates replaced the old story): the first time a browser
- * opens this version, its save is cleared, so every player begins again at the Sky Ferry.
- * Settings (music, language), the block list and the browser's key are kept. Change
- * RESET_ID to do it again.
+ * A fresh start for everyone: the first time a browser opens this version, its save is
+ * cleared, so every player begins again at the Sky Ferry. Settings (music, language), the
+ * block list and the browser's key are kept. Change RESET_ID to do it again.
+ * 2026-12-09: Two Gates replaced the old story. 2026-12-10: the new voices and look.
  */
-const RESET_ID = '2026-12-09-new-arrival';
+const RESET_ID = '2026-12-10-from-the-start';
 function freshStart() {
   try {
     if (localStorage.getItem('mp.reset') === RESET_ID) return;
