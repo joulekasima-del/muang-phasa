@@ -2,7 +2,7 @@
 // that have joined back together are inked in, with their two names; the rest is faded. A newly finished place is inked in with a short animation.
 
 import type { App } from './app';
-import { OUT_W, MAP_H, ZONES, type ZoneId } from './map';
+import { OUT_W, TOWN_H as MAP_H, ZONES, type ZoneId } from './map';
 import { TS } from './art';
 import { ZONE_NAMES } from './content';
 import { drawStatic } from './worldmap';

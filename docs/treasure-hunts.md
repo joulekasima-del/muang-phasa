@@ -41,7 +41,7 @@ players under 18 or anyone who plays alone.
 
 ---
 
-## 2. The three hunts (Levels 0–2)
+## 2. The four hunts (Levels 0–3)
 
 ### Level 0 · Gate Plaza · *The Naga's Doorbell* · กริ่งประตูพญานาคา
 
@@ -85,6 +85,20 @@ on his phone show yesterday, out of order. Follow his day around town in a tuk-t
 | 4 | 2.4 The Lost Tourist Rescue | the last photo shows where he sat down… | 📷 the camera |
 | 🔒 | Boss 2 · Rush Hour | get Barry and his camera to the ferry on time | Tuk-Tuk Town inks in, span 3 |
 
+### Level 3 · The Old Temple in the Jungle · *Phaya Naga's Lost Glasses* · แว่นที่หายไปของพญานาคา
+
+**Story.** Phaya Naga ran from a moth and lost his reading glasses in the jungle. Find both
+lenses, the frame and the case. At the end he puts them on, looks at you, and takes them off
+again: "I don't think I need them to listen."
+
+| Stop | Mission | English Gate tells (Thai) | Thai Gate tells (English) | Piece and place |
+|---|---|---|---|---|
+| 1 | 3.1 The Scaredy Naga | กลัว *glua* (not เกลือ salt, กล้วย banana) | scary (not scared, scarf) | 🔍 left lens, on the stream bank at the jungle's bottom edge |
+| 2 | 3.2 The Great Durian Debate | คิด *khít* (not คิ้ว eyebrow, ติด stuck) | agrees (not angry, a tree) | 🔍 right lens, under the durian tree |
+| 3 | 3.3 Ghost Story Night | อยู่ดีๆ *yùu dee-dee* (not หมูดีๆ good pork, ดูดีๆ look carefully) | in the end (not in the sand, in the hand) | 🕯️ frame, in the middle of the ring of candles |
+| 4 | 3.4 If I Were a Ghost | ถ้า *thâa* (not ทา spread on, ท้า dare) | Of course (not Of curse, Off course) | 👓 case, under Nang Tani's ribbon banana tree |
+| 🔒 | Boss 3 · The Midnight Bell | | | span 4 |
+
 ---
 
 ## 3. Rules that keep it fair and safe
@@ -118,6 +132,9 @@ on his phone show yesterday, out of order. Follow his day around town in a tuk-t
   🛺 at the end of the broken bridge (ซ้าย / bridge), ⏰ beside Postie Mo (เช้า / late),
   🍜 on Market Street (กิน / went, with "goed" fogging Phaya Naga's glasses), and 📷 at a new
   bench across the stream from the temple (วัด / cheese).
+- **Level 3 (built 2026-12-11): Phaya Naga's Lost Glasses**, two lenses, the frame and the case,
+  after 3.1–3.4 (no stop after 3.★). The dig spots are in the jungle region; the jungle's random
+  trees keep clear of them (`map.ts`). The case's dig has its own line: Nang Tani nods first.
 
 
 1. **Hunt state** for a pair, sent through the buddy messages Buddy Trials already use.

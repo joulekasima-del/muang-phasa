@@ -116,7 +116,7 @@ Each level has twin missions: one on each gate, teaching the same kind of thing 
 | **0 · Pre-A1** · Gate Plaza | 0.1 Wave and Say Hi ✍️ · 0.2 Sound Garden ✍️ · 0.3 Count the Coconuts ✍️ · 0.4 Who Am I? ✍️ · Boss 0 Phaya Naga's Doorbell ✍️ | 0.1 Good Morning! ✍️ · 0.2 The Rose Garden of Sounds ✍️ · 0.3 Count the Coconuts ✍️ · 0.4 Who Am I? ✍️ · Boss 0 Phaya Naga's Doorbell ✍️ |
 | **1 · A1** · Floating Market | 1.1 The Spicy Order ✍️ · 1.2 The Bargain Duel · 1.3 Family Tree Boat · 1.4 The Fruit Wagon (counting words) · ★ The Dog at the Door ✍️ · Boss 1 The Great Lunch Rush | 1.1 Tea for Two ✍️ · 1.2 The Bargain Duel · 1.3 Family Tree Boat · 1.4 The Fruit Shop (a/an, plural -s) · ★ The Dog at the Door ✍️ · Boss 1 The Great Lunch Rush |
 | **2 · A2** · Tuk-Tuk Town | 2.1 The Tuk-Tuk Tour ✍️ · 2.2 Late for Everything · 2.3 What Did You Do Yesterday? (แล้ว) · 2.4 The Lost Tourist Rescue · Boss 2 Rush Hour Madness | 2.1 The Tuk-Tuk Tour ✍️ · 2.2 Late for Everything · 2.3 What Did You Do Yesterday? (went, ate) · 2.4 The Lost Tourist Rescue · Boss 2 Rush Hour Madness |
-| **3 · B1–B2** · Haunted Temple and Jungle | 3.1–3.4 and Boss 3, as in the brief | the same, mirrored |
+| **3 · B1–B2** · The Old Temple in the Jungle | 3.1 The Scaredy Naga ✍️ · 3.2 The Great Durian Debate ✍️ · 3.3 Ghost Story Night ✍️ · 3.4 If I Were a Ghost (Nang Tani) ✍️ · ★ The Temple Giants ✍️ · Boss 3 The Midnight Bell ✍️ | 3.1 The Scaredy Naga ✍️ · 3.2 The Great Durian Debate ✍️ · 3.3 Ghost Story Night ✍️ · 3.4 If I Were a Ghost (Lord Percy) ✍️ · ★ The Temple Giants ✍️ · Boss 3 The Midnight Bell ✍️ |
 | **4 · C1–C2** · Island of Idioms | 4.1–4.4 and the Grammar Opera, as in the brief | the same, mirrored |
 
 ✍️ = written in full below. **Placement:** anyone can try **Phaya Naga's Doorbell** first; passing it skips Level 0.
@@ -1669,6 +1669,600 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ---
 
+## B4 · Level 3 · The Old Temple in the Jungle (B1–B2)
+
+**E-L3 · Phaya Naga** *(from somewhere behind you, very close)*
+> The jungle. Ghosts. The dark. None of it bothers me. You walk in front.
+
+---
+
+### E-3.1 · The Scaredy Naga
+
+**1. Level, place, time:** Level 3 · the vine gate and the jungle path, at dusk · 30 minutes · opens after Boss 2.
+**2. Goal:** say how you feel and ask how someone feels; comfort someone with *ná*; say your Thai is "a bit wrong, a bit right".
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| rúu-sùek yang-ngai bâang? | รู้สึกยังไงบ้าง | how do you feel? |
+| glua | กลัว | scared |
+| dtùen-dtên | ตื่นเต้น | excited |
+| ngǎo | เหงา | lonely |
+| nít-nòi | นิดหน่อย | a little |
+| mâi dtông glua ná | ไม่ต้องกลัวนะ | don't be scared |
+| yùu dûai gan | อยู่ด้วยกัน | (we're) here together |
+| …ná | …นะ | softens what you say, like a hand on the shoulder |
+| phìt-phìt thùuk-thùuk | ผิดๆ ถูกๆ | a bit wrong, a bit right |
+
+**4. Scene:** the vine gate at the top of town, where the stream comes out of the forest. Dusk. Fireflies drift out of the jungle. Phaya Naga is hiding behind the gate post, which is much thinner than he is. His reading glasses have steamed up.
+
+**5. Dialogue**
+
+**E-N01 · Stage** *(the vine gate creaks. Fireflies drift out of the jungle. Behind the gate post, Phaya Naga is trying to look thin.)*
+
+**E-N02 · Phaya Naga**
+> I am inspecting this post. For grammar. Go ahead. I'll catch up.
+
+**E-N03 · Khun Thong**
+> He's scared. Ask him how he feels. Gently: he's a very big naga with a very small courage.
+
+**E-N04 · You**
+> *phá-yaa naa-khaa rúu-sùek yang-ngai bâang khráp/khá?*
+> พญานาคารู้สึกยังไงบ้างครับ/คะ
+> = Phaya Naga, how do you feel?
+
+**E-N05 · Phaya Naga** *(the tip of his tail is shaking)*
+> *mâi glua!*
+> ไม่กลัว!
+> = I'm not scared!
+
+**E-N06 · Stage** *(a moth lands on his nose. He screams, and hides behind you.)*
+
+**E-N07 · Khun Thong**
+> 💡 Thai has a little word for this moment: *ná*. Put it at the end, and your words land softly, like a hand on the shoulder.
+
+**E-N08 · You**
+> *mâi dtông glua ná khráp/khá*
+> ไม่ต้องกลัวนะครับ/คะ
+> = Don't be scared.
+
+**E-N09 · Phaya Naga** *(quietly)*
+> …It was a very big moth.
+
+**E-N10 · You**
+> *rao yùu dûai gan ná khráp/khá*
+> เราอยู่ด้วยกันนะครับ/คะ
+> = We're here together.
+
+**E-N11 · Stage** *(his tail stops shaking. A little. He cleans his glasses on a leaf.)*
+
+**E-N12 · Khun Thong**
+> Now tell him how YOU feel. Honestly. Nobody has walked into this jungle at night for two hundred years.
+
+**E-N13 · You**
+> *glua nít-nòi, tàe gôr dtùen-dtên khráp/khâ*
+> กลัวนิดหน่อย แต่ก็ตื่นเต้นครับ/ค่ะ
+> = A little scared, but excited too.
+
+**E-N14 · Phaya Naga** *(very quietly)*
+> *mâi dâi glua. ngǎo.*
+> ไม่ได้กลัว เหงา
+> = I'm not scared. I'm lonely.
+
+**E-N15 · Phaya Naga**
+> In there, nobody has said a word to me for two hundred years.
+
+**E-N16 · Stage** *(from the dark trees, a small voice: "…Who's there?" Then nothing.)*
+
+**E-N17 · Khun Thong**
+> 💡 Worried your Thai is wrong? Say so first: *phìt-phìt thùuk-thùuk*, "a bit wrong, a bit right". Thai people always smile at it.
+
+**E-N18 · You** *(to the dark trees)*
+> *phǒm/chǎn phûut thai phìt-phìt thùuk-thùuk ná khráp/khá*
+> ผม/ฉันพูดไทยผิดๆ ถูกๆ นะครับ/คะ
+> = My Thai is a bit wrong, a bit right.
+
+**E-N19 · Stage** *(a giggle from the trees. A lantern lights by itself, then another, all the way up the path.)*
+
+**E-N20 · Phaya Naga**
+> …They laughed. Not AT you. WITH you. I had forgotten there was a difference.
+
+**6. With your partner:** your partner is at the other gate, calming Phaya Naga down in English.
+- **They teach you:** *ngǎo* (lonely) and *nǎao* (cold) both rise. Listen for the **ng** at the start.
+- **You teach them:** *scared* and *scary*. You are scared; the jungle is scary.
+
+**7. If it goes wrong**
+- **gluea (salt) instead of glua (scared):** "SALT? Am I… salty?" He licks the tip of his tail to check. ✅ *glua*, with no ue.
+- **dtùen (wake up) instead of dtùen-dtên (excited):** "Wake up? I AM awake. I may never sleep again." ✅ *dtùen-dtên*.
+- **mâi dtông glua with no ná:** he salutes. "Yes, sir. Not scared, sir." It's right, but it's an order. ✅ add *ná*, and it's a hug.
+- **yùu khon diao (alone) instead of yùu dûai gan (together):** "ALONE? We're ALONE? In the JUNGLE? At NIGHT?" He wraps himself round the gate post twice. ✅ *yùu dûai gan*.
+
+**8. Reward:** 🪙 80 · ⭐ Teach Stars · 🫙 **A Jar of Fireflies** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> glua: scared. Not salt. dtùen-dtên: excited. ngǎo: lonely, with ng. Put ná at the end, and it's a hand on the shoulder. …I was not scared. I was ngǎo.
+
+---
+
+### E-3.2 · The Great Durian Debate
+
+**1. Level, place, time:** Level 3 · under the durian tree in the jungle · 25 minutes · opens after 3.1.
+**2. Goal:** give an opinion; agree and disagree politely; ask "and you?".
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| phǒm/chǎn khít wâa… | ผม/ฉันคิดว่า… | I think (that)… |
+| hěn dûai | เห็นด้วย | I agree |
+| mâi hěn dûai | ไม่เห็นด้วย | I disagree |
+| gôr jing ná, tàe… | ก็จริงนะ แต่… | that's true, but… |
+| hǎawm | หอม | smells nice |
+| měn | เหม็น | smells bad |
+| láew … lâ? | แล้ว…ล่ะ | and what about …? |
+| chôp à-rai? | ชอบอะไร | what do you like? |
+| tàe-lá khon gôr chôp mâi mǔean gan | แต่ละคนก็ชอบไม่เหมือนกัน | everyone likes different things |
+
+**4. Scene:** the durian tree on the east side of the jungle. Under it, on two stone seats, sit two old ghosts, back to back: **Grandpa Ghost Mak · ตาผีหมาก** and **Granny Ghost Phlu · ยายผีพลู**, named after the betel nut and the betel leaf, which always go together. One durian hangs between them, very low, like a bomb.
+
+**5. Dialogue**
+
+**E-R01 · Stage** *(two old ghosts sit back to back under the durian tree. Neither of them is speaking. Both of them are speaking very loudly by not speaking.)*
+
+**E-R02 · Khun Thong**
+> Grandpa Ghost Mak and Granny Ghost Phlu. Married for two hundred years. Arguing about durian for a hundred and ninety-nine.
+
+**E-R03 · Grandpa Ghost Mak**
+> *thú-rian hǎawm mâak!*
+> ทุเรียนหอมมาก!
+> = Durian smells wonderful!
+
+**E-R04 · Granny Ghost Phlu**
+> *měn!*
+> เหม็น!
+> = It stinks!
+
+**E-R05 · Grandpa Ghost Mak** *(to you)*
+> You decide. With your words. Not your nose.
+
+**E-R06 · Khun Thong**
+> 💡 Start an opinion with *khít wâa*, "I think that". It tells everyone it's only your opinion, so nobody has to fight about it.
+
+**E-R07 · You**
+> *phǒm/chǎn khít wâa thú-rian à-ròi khráp/khâ*
+> ผม/ฉันคิดว่าทุเรียนอร่อยครับ/ค่ะ
+> = I think durian is delicious.
+
+**E-R08 · Grandpa Ghost Mak** *(floating up off his seat with joy)*
+> *hěn dûai!*
+> เห็นด้วย!
+> = I agree!
+
+**E-R09 · Granny Ghost Phlu** *(turning round, very slowly)*
+> *mâi hěn dûai.*
+> ไม่เห็นด้วย
+> = I disagree.
+
+**E-R10 · Stage** *(the air goes cold. The durian swings, gently.)*
+
+**E-R11 · Khun Thong**
+> 💡 To disagree kindly, start with what's true: *gôr jing ná, tàe…* Thai people disagree like this all day, and nobody loses face.
+
+**E-R12 · You** *(to Granny Ghost Phlu)*
+> *gôr jing ná khráp/khá, měn nít-nòi. tàe à-ròi.*
+> ก็จริงนะครับ/คะ เหม็นนิดหน่อย แต่อร่อย
+> = That's true, it smells a little. But it's tasty.
+
+**E-R13 · Granny Ghost Phlu** *(sniffing)*
+> A LITTLE? …Fine. A little.
+
+**E-R14 · You**
+> *láew khun yaai lâ khráp/khá? chôp à-rai?*
+> แล้วคุณยายล่ะครับ/คะ ชอบอะไร
+> = And you, Granny? What do you like?
+
+**E-R15 · Granny Ghost Phlu**
+> Mangosteen. Small, polite, and it never walks into a room before you do.
+
+**E-R16 · Stage** *(Mr Jo drops from the branch, takes the durian, and is gone. Both ghosts stare at the empty branch.)*
+
+**E-R17 · You**
+> *tàe-lá khon gôr chôp mâi mǔean gan khráp/khâ*
+> แต่ละคนก็ชอบไม่เหมือนกันครับ/ค่ะ
+> = Everyone likes different things.
+
+**E-R18 · Stage** *(Grandpa Mak and Granny Phlu, together, for the first time in a hundred years: "…That's true." They turn round, and sit side by side.)*
+
+**E-R19 · Phaya Naga** *(from behind the tree)*
+> I also think durian is… no. I have no opinion. An opinion can be WRONG.
+
+**E-R20 · Khun Thong**
+> An opinion can't be wrong. That's the lovely thing about it.
+
+**6. With your partner:** your partner settles the same argument in English, on the other side of the tree.
+- **They teach you:** *hěn dûai* means "see with": you see it the same way.
+- **You teach them:** *I agree*, with no *am*. Not "I am agree".
+
+**7. If it goes wrong**
+- **khít thǔeng (miss) instead of khít wâa (think that):** "You MISS durian? It's right there! It's hanging over my head!" ✅ *khít wâa*.
+- **à-rai (what) instead of à-ròi (tasty):** "Durian… what? Durian WHAT? Finish the sentence!" ✅ *à-ròi*.
+- **mâi châi! (no, wrong!) instead of gôr jing ná, tàe…:** Granny Phlu's hair floats straight up and every candle in the jungle goes out. ✅ *gôr jing ná, tàe…*
+- **chôp mǔean gan (like the same) instead of chôp mâi mǔean gan:** both ghosts, together: "The SAME? We have NEVER liked the same thing!" ✅ *mâi mǔean gan*, different.
+
+**8. Reward:** 🪙 80 · ⭐ Teach Stars · 🟣 **Granny Phlu's Mangosteen** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> khít wâa: I think. hěn dûai: I agree. To disagree, start with what's true: gôr jing ná, tàe… An opinion can't be wrong. …Who decided that? Fine. FINE.
+
+---
+
+### E-3.3 · Ghost Story Night
+
+**1. Level, place, time:** Level 3 · the candle ring in the jungle, at night · 25 minutes · opens after 3.2.
+**2. Goal:** tell a short story in order; say what you were doing when something happened.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| lào rûeang | เล่าเรื่อง | tell a story |
+| mûea-khuen-níi | เมื่อคืนนี้ | last night |
+| dtorn-râek | ตอนแรก | at first |
+| gam-lang … yùu | กำลัง…อยู่ | was in the middle of …ing |
+| láew gôr | แล้วก็ | and then |
+| hěn | เห็น | saw |
+| yùu dee-dee | อยู่ดีๆ | suddenly (literally "while all was well") |
+| dtà-gohn | ตะโกน | shout |
+| nai thîi-sùt | ในที่สุด | in the end |
+
+**4. Scene:** a ring of candles in a clearing, with two logs to sit on. Auntie Ghost Jum and Auntie Ghost Taew share one blanket on the front log. Behind them, a row of ghosts holds up scorecards. The ghosts are bored of being scary. Tonight they want a story that scares THEM.
+
+**5. Dialogue**
+
+**E-V01 · Stage** *(the candle ring. Two ghost aunties share a blanket and a bag of peanuts. Behind them, ghosts with scorecards.)*
+
+**E-V02 · Auntie Ghost Taew**
+> Darling! Ghost Story Night. We've heard every ghost story ever told. We ARE the ghost stories.
+
+**E-V03 · Auntie Ghost Jum**
+> *lào rûeang nòi!*
+> เล่าเรื่องหน่อย!
+> = Tell us a story!
+
+**E-V04 · Auntie Ghost Taew**
+> Something that scares US, darling. Nobody has managed it in eighty years.
+
+**E-V05 · Khun Thong**
+> 💡 A Thai story crosses four stepping stones: *dtorn-râek*, *láew gôr*, *yùu dee-dee*, *nai thîi-sùt*. At first, then, suddenly, in the end.
+
+**E-V06 · You**
+> *mûea-khuen-níi dtorn-râek, phǒm/chǎn gam-lang dern yùu nai bpàa*
+> เมื่อคืนนี้ ตอนแรกผม/ฉันกำลังเดินอยู่ในป่า
+> = Last night, at first, I was walking in the jungle.
+
+**E-V07 · Auntie Ghost Jum** *(nodding, eating peanuts)*
+> Mm. A jungle. Classic.
+
+**E-V08 · You**
+> *láew gôr phǒm/chǎn hěn sǎeng fai*
+> แล้วก็ผม/ฉันเห็นแสงไฟ
+> = And then I saw a light.
+
+**E-V09 · Stage** *(the ghosts lean in. One of them drops his scorecard.)*
+
+**E-V10 · You**
+> *yùu dee-dee gôr mii sǐang dtà-gohn wâa "phûut phìt!"*
+> อยู่ดีๆ ก็มีเสียงตะโกนว่า "พูดผิด!"
+> = Suddenly, a voice shouted: "WRONG!"
+
+**E-V11 · Stage** *(every ghost screams and dives behind the logs. Auntie Ghost Taew's tea flies into the air. Behind a tree, Phaya Naga goes very still.)*
+
+**E-V12 · Auntie Ghost Taew** *(from behind the log)*
+> Darling. That was TERRIFYING. Finish it, quickly, I can't bear it.
+
+**E-V13 · You**
+> *nai thîi-sùt phǒm/chǎn gôr phûut dtòr*
+> ในที่สุดผม/ฉันก็พูดต่อ
+> = In the end, I kept on talking.
+
+**E-V14 · Stage** *(silence. Then the ghosts cheer and hold up their scorecards: 10, 10, 10, and a 9 from Granny Phlu.)*
+
+**E-V15 · Auntie Ghost Jum** *(wiping her eyes)*
+> Two hundred years ago, someone shouted that at all of us. We stopped talking. You didn't.
+
+**E-V16 · Khun Thong**
+> 💡 *yùu dee-dee* really means "while all was well". That's why Thai stories use it just before everything goes wrong.
+
+**E-V17 · Phaya Naga** *(behind the tree, to himself)*
+> …Someone shouted at ghosts. Who would do that. A terrible person.
+
+**6. With your partner:** your partner tells their story in English to the same audience.
+- **They teach you:** *dtòk-jai*, "got a fright", which is literally "heart falls".
+- **You teach them:** *was walking*: the past with **-ing** for the middle of a story, when something else happens.
+
+**7. If it goes wrong**
+- **dtorn râet (rhino time) instead of dtorn-râek (at first):** "Rhino time? Is there a rhino in your story? …Keep it. I like it." ✅ *dtorn-râek*, with a k at the end.
+- **nai thîi-sùt first:** "In the END? Darling, we haven't had the beginning!" ✅ *dtorn-râek* first.
+- **bpen (be) instead of hěn (saw):** "And then you BECAME a light? You turned INTO it? Spooky!" The ghosts applaud anyway. ✅ *hěn*, saw.
+
+**8. Reward:** 🪙 80 · ⭐ Teach Stars · 🏆 **The Scorecard** (10 from every ghost, 9 from Granny Phlu) · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt: four stones across a story. gam-lang … yùu: in the middle of it. …The person who shouted. I'm sure they had their reasons.
+
+---
+
+### E-3.4 · If I Were a Ghost
+
+**1. Level, place, time:** Level 3 · Nang Tani's banana grove · 25 minutes · opens after 3.3.
+**2. Goal:** talk about what would happen *if*; give advice with "if I were you".
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| thâa … gôr … | ถ้า…ก็… | if …, then … |
+| thâa … jà … | ถ้า…จะ… | if …, (I) would … |
+| thâa bpen phǒm/chǎn | ถ้าเป็นผม/ฉัน | if I were you (literally "if it were me") |
+| aai | อาย | shy |
+| fang | ฟัง | listen |
+| jàek | แจก | give out |
+| bpai dûai gan | ไปด้วยกัน | go together |
+| … dâi mǎi? | …ได้ไหม | can (we) …? |
+| dâi sì | ได้สิ | of course! |
+
+**4. Scene:** the banana grove on the west side of the jungle. One banana tree is tied with three-coloured cloth, the way Thai people tie very old trees. Behind it, a young woman in green peeks out and hides again: **Nang Tani · นางตานี**, the spirit of the banana tree. When she's embarrassed, every leaf in the grove rustles.
+
+**5. Dialogue**
+
+**E-I01 · Stage** *(the banana grove. Behind the tree with the three-coloured cloth, someone in green peeks out, then hides. The leaves rustle.)*
+
+**E-I02 · Khun Thong**
+> That's Nang Tani, the spirit of the banana tree. Very shy. She has a wish she has never told anyone.
+
+**E-I03 · Nang Tani** *(very softly)*
+> *thâa phûut gàp khon dâi gôr dii*
+> ถ้าพูดกับคนได้ก็ดี
+> = If I could talk to people, that would be nice.
+
+**E-I04 · Khun Thong**
+> 💡 *thâa … gôr …* is the Thai "if". The wish goes after *thâa*; the happy part goes after *gôr*.
+
+**E-I05 · You**
+> *thâa khun phûut gàp phǒm/chǎn, phǒm/chǎn gôr jà fang khráp/khâ*
+> ถ้าคุณพูดกับผม/ฉัน ผม/ฉันก็จะฟังครับ/ค่ะ
+> = If you talk to me, I'll listen.
+
+**E-I06 · Stage** *(the leaves go still. Nang Tani steps out from behind the tree. One step.)*
+
+**E-I07 · Nang Tani**
+> Long ago, someone told me my Thai was old-fashioned. So I stopped using it.
+
+**E-I08 · Khun Thong**
+> Ask her what she would do if she weren't shy.
+
+**E-I09 · You**
+> *thâa mâi aai, khun jà tham à-rai khráp/khá?*
+> ถ้าไม่อาย คุณจะทำอะไรครับ/คะ
+> = If you weren't shy, what would you do?
+
+**E-I10 · Nang Tani**
+> *jà bpai dtà-làat, láew jàek glûay hâi thúk khon*
+> จะไปตลาด แล้วแจกกล้วยให้ทุกคน
+> = I'd go to the market and give everyone bananas.
+
+**E-I11 · Stage** *(she turns pink. Every banana in the grove goes ripe at once.)*
+
+**E-I12 · Your partner** *(over the voice chat)*
+> If I were her, I'd sell them.
+
+**E-I13 · You** *(to Nang Tani)*
+> *thâa bpen phǒm/chǎn, jà bpai phrûng-níi cháao loei*
+> ถ้าเป็นผม/ฉัน จะไปพรุ่งนี้เช้าเลย
+> = If I were you, I'd go tomorrow morning.
+
+**E-I14 · Nang Tani**
+> *bpai dûai gan dâi mǎi?*
+> ไปด้วยกันได้ไหม
+> = Can we go together?
+
+**E-I15 · You**
+> *dâi sì khráp/khá!*
+> ได้สิครับ/คะ!
+> = Of course!
+
+**E-I16 · Khun Thong**
+> 💡 *sì* makes a yes warm and sure, like "of course!". Without it, *dâi* is just "OK".
+
+**E-I17 · Stage** *(Nang Tani laughs, and the whole grove laughs with her, leaves clapping.)*
+
+**E-I18 · Phaya Naga** *(from the path, stiffly)*
+> Her Thai is old-fashioned. …It is also very beautiful. I never said the second part.
+
+**6. With your partner:** your partner meets Lord Percy, an English ghost with an unfinished wish of his own.
+- **They teach you:** *aai*, shy. Thai people often laugh it off with *aai jang!*, "so embarrassing!"
+- **You teach them:** *If I were you, I'd…*, with **were**, even after *I*.
+
+**7. If it goes wrong**
+- **thaa (paint) instead of thâa (if):** "Paint… me? With… banana yellow?" Nang Tani looks at you, then at her bananas, worried. ✅ *thâa*, falling.
+- **mûea-waan (yesterday) instead of phrûng-níi (tomorrow):** "Yesterday? I'm a ghost, and even I can't do that." ✅ *phrûng-níi cháao*, tomorrow morning.
+- **àap (bathe) instead of aai (shy):** "If I didn't… BATHE?" Nang Tani vanishes into the tree completely. ✅ *aai*, flat.
+
+**8. Reward:** 🪙 80 · ⭐ Teach Stars · 🍌 **A Bunch of Nang Tani's Bananas** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> thâa … gôr …: if, then. thâa bpen phǒm: if I were you. dâi sì: of course, said warmly. …I should have said the second part.
+
+---
+
+### E-3.★ · The Temple Giants
+
+**1. Level, place, time:** Level 3 · the front gate of the old temple · 25 minutes · opens after 3.4.
+**2. Goal:** speak formally or as a friend, on purpose; ask "what's wrong?" and understand *mâi bpen rai*.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| khǒr à-nú-yâat | ขออนุญาต | may I (very polite, asking permission) |
+| thâan | ท่าน | you (to someone you respect very much) |
+| … gan thòe | …กันเถอะ | let's … (friendly) |
+| naai | นาย | you (casual, to a guy your age) |
+| bpen à-rai rǔe-bplào? | เป็นอะไรหรือเปล่า | are you all right? (is something wrong?) |
+| mâi bpen rai | ไม่เป็นไร | it's nothing, never mind |
+| mâi châi … rɔ̀ɔk | ไม่ใช่…หรอก | it's not … really (a gentle no) |
+| khwaam-phìt | ความผิด | fault |
+| khâo bpai | เข้าไป | go in |
+
+**4. Scene:** the front gate of the old temple. Two painted stone giants hold their clubs across the way: **Big Yak · ยักษ์ใหญ่**, green and very formal, and **Little Yak · ยักษ์เล็ก**, red and very casual. They only open the gate together.
+
+**5. Dialogue**
+
+**E-O01 · Stage** *(two giants hold their clubs across the gate. Their painted eyes open, slowly.)*
+
+**E-O02 · Big Yak** *(deep and slow)*
+> Who speaks to the guardians of the gate?
+
+**E-O03 · Little Yak** *(yawning)*
+> Yeah. Who's that?
+
+**E-O04 · Khun Thong**
+> 💡 Big Yak only hears formal Thai. Little Yak only hears friendly Thai. Thai changes its clothes for the person you're talking to.
+
+**E-O05 · You** *(to Big Yak, with a wai)*
+> *khǒr à-nú-yâat khâo bpai khâang-nai khráp/khâ*
+> ขออนุญาตเข้าไปข้างในครับ/ค่ะ
+> = May I go inside, please?
+
+**E-O06 · Big Yak** *(raising his club)*
+> Permission granted. Most correctly asked.
+
+**E-O07 · Little Yak** *(his club doesn't move)*
+> Boooring.
+
+**E-O08 · You** *(to Little Yak)*
+> *khâo bpai dûai gan thòe ná*
+> เข้าไปด้วยกันเถอะนะ
+> = Come on, let's go in together.
+
+**E-O09 · Little Yak** *(grinning)*
+> Now we're talking!
+
+**E-O10 · Stage** *(Little Yak lifts his club so fast that he drops it. It lands on Big Yak's foot.)*
+
+**E-O11 · You** *(to Big Yak)*
+> *thâan bpen à-rai rǔe-bplào khráp/khá?*
+> ท่านเป็นอะไรหรือเปล่าครับ/คะ
+> = Are you all right, sir?
+
+**E-O12 · Big Yak** *(bravely, as one stone tear rolls down)*
+> *mâi bpen rai*
+> ไม่เป็นไร
+> = It's nothing.
+
+**E-O13 · Khun Thong**
+> 💡 *bpen à-rai* asks "what's wrong?". *mâi bpen rai* answers "nothing", even when it's something. Thai people say it to keep everyone calm.
+
+**E-O14 · Little Yak** *(very small now)*
+> It was my fault. It's always my fault. Three hundred years of my fault.
+
+**E-O15 · You** *(to Little Yak)*
+> *mâi châi khwaam-phìt khǎwng naai rɔ̀ɔk*
+> ไม่ใช่ความผิดของนายหรอก
+> = It's not your fault, really.
+
+**E-O16 · Little Yak** *(sniffing)*
+> You're all right, you.
+
+**E-O17 · Stage** *(the giants step aside together. The temple gate creaks open for the first time in two hundred years.)*
+
+**E-O18 · Phaya Naga** *(to Big Yak, very formally)*
+> Thank you, honoured guardian.
+
+**E-O19 · Phaya Naga** *(to Little Yak, very casually)*
+> Cheers, mate.
+
+**6. With your partner:** your partner gets through the same gate in English, where Big Yak wants "Would you mind…" and Little Yak wants "Shall we?".
+- **They teach you:** *naai* is for a guy your age; for a girl your age, Thai friends often just use her name.
+- **You teach them:** *Could I possibly…?* for Big Yak, and *Let's…* for Little Yak.
+
+**7. If it goes wrong**
+- **khǒr à-nú-yâat to Little Yak:** he falls asleep standing up, and snores small stones. ✅ friendly: *… gan thòe ná*.
+- **… gan thòe to Big Yak:** Big Yak faints from shock. The ground shakes, and three coconuts fall in the next village. ✅ formal: *khǒr à-nú-yâat … khráp/khâ*.
+- **khráp/khâ on the end for Little Yak:** "Half boring." His club goes up halfway. ✅ drop *khráp/khâ* with a friend.
+- **thâan to Little Yak:** he stands very tall. "SIR? Me? …Say it again." Lovely, but he's your mate. ✅ *naai*.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · 🏏 **Little Yak's Spare Club** (a very small one) · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> khǒr à-nú-yâat for Big Yak. … gan thòe ná for Little Yak. bpen à-rai: what's wrong. mâi bpen rai: nothing, even when it's something. Thai changes its clothes. …So, it seems, do I.
+
+---
+
+### E-Boss 3 · The Midnight Bell
+
+**1. Level, place, time:** Level 3 Buddy Trial · the bell tower at midnight · 15 minutes.
+**2. Goal:** use all of Level 3 with your buddy: tell the temple's story in order, and say how the ghosts felt and what you think.
+**3. Words:** all of Level 3, nothing new.
+**4. Scene:** midnight in the temple grounds. Every ghost in the jungle has come to the bell tower with a candle. The temple's old picture scroll was torn in two long ago: you hold one half, your buddy holds the other.
+
+**5. Dialogue**
+
+**E-X01 · Stage** *(midnight. The ghosts gather round the bell tower holding candles. The old bell hangs still.)*
+
+**E-X02 · Phaya Naga** *(quietly, for once)*
+> The bell only rings for the true story of this temple. The scroll was torn in half. …I tore it.
+
+**E-X03 · Khun Thong**
+> You each hold half of the story. Tell it together, in order, each in the language you're learning.
+
+**E-X04 · You**
+> *dtorn-râek, phǐi thúk dton phûut gan sà-nùk*
+> ตอนแรก ผีทุกตนพูดกันสนุก
+> = At first, all the ghosts talked and had fun.
+
+**E-X05 · Your partner**
+> Then a naga came, and heard their mistakes.
+
+**E-X06 · You**
+> *yùu dee-dee, phá-yaa naa-khaa gôr dtà-gohn wâa "phûut phìt!"*
+> อยู่ดีๆ พญานาคาก็ตะโกนว่า "พูดผิด!"
+> = Suddenly, Phaya Naga shouted: "WRONG!"
+
+**E-X07 · Your partner**
+> In the end, the ghosts stopped talking. For two hundred years.
+
+**E-X08 · Khun Thong**
+> Now, each of you: how did the ghosts feel? There's no wrong answer. Your buddy picks what they understood.
+
+**E-X09 · You**
+> *phǒm/chǎn khít wâa phǐi rúu-sùek ngǎo láew gôr glua*
+> ผม/ฉันคิดว่าผีรู้สึกเหงาแล้วก็กลัว
+> = I think the ghosts felt lonely, and scared.
+
+**E-X10 · Stage** *(the ghosts nod. Granny Phlu dabs her eyes with a betel leaf.)*
+
+**E-X11 · Phaya Naga** *(taking off his glasses)*
+> I wanted everyone to speak correctly. So everyone stopped speaking.
+
+**E-X12 · Phaya Naga**
+> *khǒr-thôot*
+> ขอโทษ
+> = I'm sorry.
+
+**E-X13 · Khun Thong**
+> Five hundred years, and he has never said that. Answer him together, each in the language you're learning.
+
+**E-X14 · You + your partner** *(at the same time)*
+> *mâi bpen rai khráp/khâ* + "It's OK."
+> ไม่เป็นไรครับ/ค่ะ
+> = It's OK.
+
+**E-X15 · Stage** *(the bell rings by itself, once, deep and warm. Every ghost starts talking at once: about durian, about bananas, about the weather in 1826.)*
+
+**E-X16 · Stage** *(the fourth span rises out of the temple pond, dripping lotus leaves, and clicks into place. The Old Temple's signs settle into both languages.)*
+
+**9. Phaya Naga's recap**
+> dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt. A story has an order. So does a sorry: first you say it, then you mean it. The last span is on the Island of Idioms, where nobody means what they say. …I'll bring a dictionary.
+
+---
+
 # Part C · The Thai Gate — สำหรับคนไทยที่เรียนภาษาอังกฤษ
 
 ทุกอย่างในส่วนนี้คือสิ่งที่ผู้เล่นคนไทยเห็น ขุนทองพูดภาษาไทย ภาษาอังกฤษจะปรากฏเฉพาะคำที่กำลังเรียน
@@ -3110,6 +3704,602 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 ---
 
+## C4 · ด่าน 3 · วัดเก่ากลางป่า (B1–B2)
+
+**T-L3 · พญานาคา** *(เสียงดังมาจากข้างหลังคุณ ใกล้มาก)*
+> ป่า ผี ความมืด ข้าไม่สะทกสะท้านสักนิด เจ้าเดินนำไปก่อนเลย
+
+---
+
+### T-3.1 · The Scaredy Naga · นาคขี้กลัว
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 3 · ประตูเถาวัลย์กับทางเดินในป่า ตอนพลบค่ำ · 30 นาที · เปิดหลังบอส 2
+**2. เป้าหมาย:** บอกว่ารู้สึกยังไง ถามความรู้สึกคนอื่น ปลอบคนอื่นเป็นภาษาอังกฤษ และบอกว่าภาษาอังกฤษยังไม่เก่ง
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| How do you feel? | รู้สึกยังไงบ้าง |
+| scared · scary | กลัว · น่ากลัว |
+| excited | ตื่นเต้น |
+| lonely | เหงา |
+| a bit | นิดหน่อย |
+| Don't worry. | ไม่ต้องห่วงนะ |
+| I'm here. | มีเราอยู่ตรงนี้ |
+| together | ด้วยกัน |
+| My English isn't perfect. | ภาษาอังกฤษยังไม่ค่อยเก่ง |
+
+**4. ฉาก:** ประตูเถาวัลย์ทางเหนือของเมือง ตรงที่ลำธารไหลออกมาจากป่า ตอนพลบค่ำ หิ่งห้อยลอยออกมาจากป่า พญานาคาแอบอยู่หลังเสาประตู ซึ่งผอมกว่าตัวเขามาก แว่นอ่านหนังสือของเขาขึ้นฝ้าไปหมด
+
+**5. บทพูด**
+
+**T-N01 · ฉาก** *(ประตูเถาวัลย์ดังเอี๊ยด หิ่งห้อยลอยออกมาจากป่า พญานาคาแอบอยู่หลังเสาประตู พยายามทำตัวให้ผอม)*
+
+**T-N02 · พญานาคา**
+> ข้ากำลังตรวจเสาต้นนี้ ตรวจไวยากรณ์ เจ้าไปก่อนเลย เดี๋ยวข้าตามไป
+
+**T-N03 · ขุนทอง**
+> เขากลัวน่ะ ถามเขาสิว่ารู้สึกยังไง เบาๆ นะ พญานาคตัวใหญ่มาก แต่ความกล้านิดเดียว
+
+**T-N04 · คุณ**
+> How do you feel, Phaya Naga?
+> *ฮาว ดู ยู ฟีล พะยา นาคา*
+> = พญานาคารู้สึกยังไงบ้าง
+
+**T-N05 · พญานาคา** *(ปลายหางสั่นระริก)*
+> I'm not scared!
+> *แอม น็อท สแกร์{ด}*
+> = ข้าไม่กลัว!
+
+**T-N06 · ฉาก** *(ผีเสื้อกลางคืนตัวหนึ่งเกาะจมูกเขา เขากรีดร้อง แล้วหลบไปอยู่ข้างหลังคุณ)*
+
+**T-N07 · ขุนทอง**
+> 💡 ภาษาอังกฤษไม่มีคำว่า "นะ" ไว้ทำให้เสียงนุ่ม เลยเลือกประโยคแทน Don't worry. ฟังอบอุ่นกว่า Don't be scared. ที่ฟังเหมือนคำสั่ง
+
+**T-N08 · คุณ**
+> Don't worry. I'm here.
+> *ด้อน{ท} วอร์รี่ แอม เฮียร์*
+> = ไม่ต้องห่วงนะ มีเราอยู่ตรงนี้
+
+**T-N09 · พญานาคา** *(เสียงเบา)*
+> …ผีเสื้อตัวนั้นใหญ่มากเลยนะ
+
+**T-N10 · คุณ**
+> We're here together.
+> *เวียร์ เฮียร์ ทูเกเธอร์*
+> = เราอยู่ด้วยกันนะ
+
+**T-N11 · ฉาก** *(หางของเขาหยุดสั่น นิดหนึ่ง เขาเอาใบไม้เช็ดแว่น)*
+
+**T-N12 · ขุนทอง**
+> ทีนี้บอกเขาบ้างว่าคุณรู้สึกยังไง พูดตรงๆ เลย ไม่มีใครเดินเข้าป่านี้ตอนกลางคืนมาสองร้อยปีแล้ว
+
+**T-N13 · คุณ**
+> I'm a bit scared, but I'm excited too.
+> *แอม อะ บิท สแกร์{ด} บัท แอม อิคไซทิด ทู*
+> = กลัวนิดหน่อย แต่ก็ตื่นเต้นด้วย
+
+**T-N14 · พญานาคา** *(เบามาก)*
+> I'm not scared. I'm lonely.
+> *แอม น็อท สแกร์{ด} แอม โลนลี่*
+> = ข้าไม่ได้กลัว ข้าเหงา
+
+**T-N15 · พญานาคา**
+> ในป่านั่น ไม่มีใครพูดกับข้าสักคำมาสองร้อยปีแล้ว
+
+**T-N16 · ฉาก** *(เสียงเล็กๆ ดังมาจากต้นไม้ในความมืด "…ใครน่ะ" แล้วก็เงียบไป)*
+
+**T-N17 · ขุนทอง**
+> 💡 กลัวพูดผิดใช่ไหม บอกเขาไปก่อนเลยว่าภาษาอังกฤษยังไม่ค่อยเก่ง คนฟังจะใจเย็นลงทันที
+
+**T-N18 · คุณ** *(พูดกับต้นไม้ในความมืด)*
+> Sorry, my English isn't perfect.
+> *ซอร์รี่ มาย อิงลิช อิสเซิน{ท} เพอร์เฟก{ท}*
+> = ขอโทษนะ ภาษาอังกฤษยังไม่ค่อยเก่ง
+
+**T-N19 · ฉาก** *(เสียงหัวเราะคิกคักดังมาจากต้นไม้ ตะเกียงดวงหนึ่งสว่างขึ้นเอง แล้วอีกดวง เรียงไปตลอดทาง)*
+
+**T-N20 · พญานาคา**
+> …เขาหัวเราะ ไม่ได้หัวเราะเยาะเจ้า แต่หัวเราะไปด้วยกัน ข้าลืมไปแล้วว่ามันต่างกัน
+
+**6. กับเพื่อน:** เพื่อนอยู่อีกประตู กำลังปลอบพญานาคาเป็นภาษาไทย
+- **คุณสอนเพื่อน:** เหงา กับ หนาว เสียงจัตวาเหมือนกัน ต้องฟังเสียง ง ตอนต้นให้ดี
+- **เพื่อนสอนคุณ:** scared คือคนที่รู้สึกกลัว scary คือสิ่งที่น่ากลัว คุณ scared แต่ป่า scary
+
+**7. ถ้าพูดผิด**
+- **พูด "I'm scary" แทน "I'm scared":** พญานาคายืดตัวขึ้นอย่างภูมิใจ "ใช่! ข้าน่ากลัวมาก!" ผีเสื้อกลางคืนบินหนีไปหนึ่งตัว ✅ I'm scared คือรู้สึกกลัว
+- **พูด "We're here alone" แทน "We're here together":** "ALONE? เราอยู่กันตามลำพังเหรอ ในป่า ตอนกลางคืนเนี่ยนะ" เขาเอาตัวพันเสาประตูไว้สองรอบ ✅ together
+- **พูด "I'm exciting" แทน "I'm excited":** "เจ้าน่าตื่นเต้นเหรอ เจ้าเป็นดอกไม้ไฟหรือไง" ✅ I'm excited
+- **พูด "Don't scared":** พญานาคา: "Don't BE scared ขาด be ไปตัวหนึ่ง" แล้วเขาก็นึกขึ้นได้ว่าตัวเองกำลังกลัวอยู่ ✅ Don't worry.
+
+**8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🫙 **โหลหิ่งห้อย** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> scared คือรู้สึกกลัว scary คือน่ากลัว excited ไม่ใช่ exciting lonely มีเสียง n …ข้าไม่ได้ scared ข้า lonely
+
+---
+
+### T-3.2 · The Great Durian Debate · ศึกทุเรียน
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 3 · ใต้ต้นทุเรียนในป่า · 25 นาที · เปิดหลัง 3.1
+**2. เป้าหมาย:** แสดงความเห็น เห็นด้วยและแย้งอย่างสุภาพ ถามกลับว่า "แล้วคุณล่ะ"
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| I think… | คิดว่า… |
+| I agree. · I disagree. | เห็นด้วย · ไม่เห็นด้วย |
+| That's true, but… | ก็จริงนะ แต่… |
+| It smells wonderful. · It stinks. | หอมมาก · เหม็น |
+| delicious | อร่อย |
+| a bit | นิดหน่อย |
+| What about you? | แล้วคุณล่ะ |
+| What do you like? | ชอบอะไร |
+| Everyone likes different things. | แต่ละคนชอบไม่เหมือนกัน |
+
+**4. ฉาก:** ต้นทุเรียนทางฝั่งตะวันออกของป่า บนม้านั่งหินสองตัวใต้ต้น ผีแก่สองตนนั่งหันหลังชนกัน **ตาผีหมาก** กับ **ยายผีพลู** ชื่อมาจากหมากกับพลู ที่ต้องกินคู่กันเสมอ ทุเรียนลูกหนึ่งห้อยต่ำอยู่ระหว่างสองคน เหมือนระเบิด
+
+**5. บทพูด**
+
+**T-R01 · ฉาก** *(ผีแก่สองตนนั่งหันหลังชนกันใต้ต้นทุเรียน ไม่มีใครพูดสักคำ แต่ทั้งคู่เงียบได้เสียงดังมาก)*
+
+**T-R02 · ขุนทอง**
+> ตาผีหมากกับยายผีพลู แต่งงานกันมาสองร้อยปี เถียงเรื่องทุเรียนกันมาร้อยเก้าสิบเก้าปี
+
+**T-R03 · ตาผีหมาก**
+> Durian smells wonderful!
+> *ดูเรียน สเมล{ส} วันเดอร์ฟุล*
+> = ทุเรียนหอมมาก!
+
+**T-R04 · ยายผีพลู**
+> It stinks!
+> *อิท สติง{คส}*
+> = เหม็น!
+
+**T-R05 · ตาผีหมาก** *(หันมาหาคุณ)*
+> เจ้าตัดสินเลย ใช้ปากนะ ไม่ใช่ใช้จมูก
+
+**T-R06 · ขุนทอง**
+> 💡 เริ่มความเห็นด้วย I think คนฟังจะรู้ว่าเป็นแค่ความคิดของคุณ ไม่ต้องทะเลาะกัน
+
+**T-R07 · คุณ**
+> I think durian is delicious.
+> *ไอ ธิง{ค} ดูเรียน อิ{ซ} ดิลิเชิ{ส}*
+> = คิดว่าทุเรียนอร่อยนะ
+
+**T-R08 · ตาผีหมาก** *(ลอยขึ้นจากม้านั่งด้วยความดีใจ)*
+> I agree!
+> *ไอ อะกรี*
+> = เห็นด้วย!
+
+**T-R09 · ยายผีพลู** *(ค่อยๆ หันกลับมาช้าๆ)*
+> I disagree.
+> *ไอ ดิสอะกรี*
+> = ไม่เห็นด้วย
+
+**T-R10 · ฉาก** *(อากาศเย็นวาบ ทุเรียนแกว่งไปมาเบาๆ)*
+
+**T-R11 · ขุนทอง**
+> 💡 จะแย้งให้นุ่มนวล พูดส่วนที่จริงก่อน That's true, but… คนอังกฤษก็ไม่อยากให้ใครเสียหน้าเหมือนกัน
+
+**T-R12 · คุณ** *(พูดกับยายผีพลู)*
+> That's true, it smells a bit. But it's delicious.
+> *แด็ท{ส} ทรู อิท สเมล{ส} อะ บิท บัท อิท{ส} ดิลิเชิ{ส}*
+> = ก็จริงนะ กลิ่นแรงนิดหน่อย แต่อร่อย
+
+**T-R13 · ยายผีพลู** *(สูดจมูก)*
+> นิดหน่อยเหรอ …ก็ได้ นิดหน่อยก็นิดหน่อย
+
+**T-R14 · คุณ**
+> What about you, Granny? What do you like?
+> *วอท อะเบา{ท} ยู แกรนนี่ วอท ดู ยู ไล{ค}*
+> = แล้วคุณยายล่ะ ชอบอะไร
+
+**T-R15 · ยายผีพลู**
+> มังคุด ลูกเล็ก สุภาพ แล้วก็ไม่เคยเดินเข้าห้องมาก่อนเจ้าของ
+
+**T-R16 · ฉาก** *(เจ้าโจโหนลงมาจากกิ่ง คว้าทุเรียนไป แล้วหายวับ ผีทั้งสองจ้องกิ่งที่ว่างเปล่า)*
+
+**T-R17 · คุณ**
+> Everyone likes different things.
+> *เอฟวรีวัน ไล{คส} ดิฟเฟอเรน{ท} ธิง{ส}*
+> = แต่ละคนชอบไม่เหมือนกัน
+
+**T-R18 · ฉาก** *(ตาผีหมากกับยายผีพลูพูดพร้อมกันเป็นครั้งแรกในรอบร้อยปี "…ก็จริง" แล้วทั้งคู่ก็หันมานั่งเคียงกัน)*
+
+**T-R19 · พญานาคา** *(จากหลังต้นไม้)*
+> ข้าก็คิดว่าทุเรียน… ไม่ละ ข้าไม่มีความเห็น ความเห็นอาจจะผิดได้
+
+**T-R20 · ขุนทอง**
+> ความเห็นผิดไม่ได้หรอก นั่นแหละข้อดีของมัน
+
+**6. กับเพื่อน:** เพื่อนช่วยห้ามทัพเรื่องเดียวกันเป็นภาษาไทย อยู่อีกฝั่งของต้นไม้
+- **คุณสอนเพื่อน:** เห็นด้วย แปลตรงตัวว่า "เห็นไปด้วยกัน"
+- **เพื่อนสอนคุณ:** I agree ไม่มี am ห้ามพูดว่า "I am agree"
+
+**7. ถ้าพูดผิด**
+- **พูด "I am think…":** พญานาคาโผล่หัวออกมาจากหลังต้นไม้ทันที อ้าปากจะแก้ แล้วฝืนใจหดหัวกลับไปเงียบๆ ✅ I think ไม่มี am
+- **พูด "dangerous" แทน "delicious":** "อันตรายเหรอ ก็มันห้อยอยู่เหนือหัวข้าเนี่ย!" ✅ delicious
+- **พูด "No! You're wrong!" แทน "That's true, but…":** ผมของยายผีพลูชี้ตั้งขึ้น เทียนทุกเล่มในป่าดับพรึ่บ ✅ That's true, but…
+
+**8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🟣 **มังคุดของยายผีพลู** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> I think ก่อนความเห็น I agree ไม่มี am จะแย้งก็ That's true, but… ความเห็นผิดไม่ได้ …ใครเป็นคนตั้งกฎนี้ ก็ได้ ก็ได้!
+
+---
+
+### T-3.3 · Ghost Story Night · คืนเล่าเรื่องผี
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 3 · วงเทียนในป่า ตอนกลางคืน · 25 นาที · เปิดหลัง 3.2
+**2. เป้าหมาย:** เล่าเรื่องสั้นๆ ตามลำดับ บอกว่ากำลังทำอะไรอยู่ตอนที่มีเรื่องเกิดขึ้น
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| Tell us a story! | เล่าเรื่องให้ฟังหน่อย |
+| last night | เมื่อคืนนี้ |
+| At first, … | ตอนแรก… |
+| I was walking… | กำลังเดินอยู่… |
+| Then… | แล้วก็… |
+| I saw… | เห็น… |
+| Suddenly, … | อยู่ดีๆ ก็… |
+| shouted | ตะโกน |
+| In the end, … | ในที่สุด… |
+
+**4. ฉาก:** วงเทียนกลางลานโล่งในป่า มีขอนไม้สองท่อนไว้นั่ง ป้าผีแต๋วกับป้าผีจุ๋มห่มผ้าผืนเดียวกันอยู่บนขอนแถวหน้า ข้างหลังมีผีถือป้ายให้คะแนนเรียงแถว ผีพวกนี้เบื่อการเป็นฝ่ายหลอกแล้ว คืนนี้อยากฟังเรื่องที่ทำให้ตัวเองกลัวบ้าง
+
+**5. บทพูด**
+
+**T-V01 · ฉาก** *(วงเทียน ป้าผีสองคนห่มผ้าผืนเดียวกัน แบ่งถั่วถุงเดียวกัน ข้างหลังมีผีถือป้ายคะแนน)*
+
+**T-V02 · ป้าผีแต๋ว**
+> Tell us a story, darling!
+> *เทล อัส อะ สตอรี่ ดาร์ลิ่ง*
+> = เล่าเรื่องให้ฟังหน่อยสิจ๊ะ ที่รัก
+
+**T-V03 · ป้าผีจุ๋ม**
+> เรื่องผีทุกเรื่องในโลก พวกป้าฟังมาหมดแล้ว ก็พวกป้านี่แหละคือเรื่องผี
+
+**T-V04 · ป้าผีแต๋ว**
+> เอาเรื่องที่ทำให้พวกเรากลัวนะจ๊ะ แปดสิบปีแล้วยังไม่มีใครทำได้เลย
+
+**T-V05 · ขุนทอง**
+> 💡 เรื่องเล่าภาษาอังกฤษมีหินสี่ก้อนให้เหยียบข้าม At first, Then, Suddenly, In the end
+
+**T-V06 · คุณ**
+> Last night, at first, I was walking in the jungle.
+> *ลาส{ท} ไน{ท} แอท เฟิร์ส{ท} ไอ วอ{ซ} วอคกิ้ง อิน เดอะ จังเกิ้ล*
+> = เมื่อคืนนี้ ตอนแรกกำลังเดินอยู่ในป่า
+
+**T-V07 · ป้าผีจุ๋ม** *(พยักหน้า แกะถั่วกิน)*
+> อืม ป่า คลาสสิก
+
+**T-V08 · คุณ**
+> Then I saw a light.
+> *เดน ไอ ซอ อะ ไล{ท}*
+> = แล้วก็เห็นแสงไฟ
+
+**T-V09 · ฉาก** *(ผีทุกตนชะโงกเข้ามา ผีตนหนึ่งทำป้ายคะแนนหล่น)*
+
+**T-V10 · คุณ**
+> Suddenly, someone shouted: "Wrong!"
+> *ซัดเดินลี่ ซัมวัน เชาทิด รอง*
+> = อยู่ดีๆ ก็มีคนตะโกนว่า "ผิด!"
+
+**T-V11 · ฉาก** *(ผีทุกตนกรีดร้องแล้วมุดหลบหลังขอนไม้ ชาของป้าผีแต๋วกระเด็นขึ้นฟ้า หลังต้นไม้ต้นหนึ่ง พญานาคานิ่งไปทั้งตัว)*
+
+**T-V12 · ป้าผีแต๋ว** *(จากหลังขอนไม้)*
+> ที่รัก น่ากลัวที่สุดเลย เล่าให้จบเร็วๆ ป้าทนไม่ไหวแล้ว
+
+**T-V13 · คุณ**
+> In the end, I kept talking.
+> *อิน ดิ เอน{ด} ไอ เคป{ท} ทอคกิ้ง*
+> = ในที่สุดก็พูดต่อไป
+
+**T-V14 · ฉาก** *(เงียบกริบ แล้วผีทุกตนก็โห่ร้อง ชูป้ายคะแนน 10, 10, 10 และ 9 จากยายผีพลู)*
+
+**T-V15 · ป้าผีจุ๋ม** *(ปาดน้ำตา)*
+> สองร้อยปีก่อน มีคนตะโกนแบบนั้นใส่พวกเราทุกคน พวกเราเลยเลิกพูด แต่หนูไม่เลิก
+
+**T-V16 · ขุนทอง**
+> 💡 was walking คือ "กำลังเดินอยู่" ใช้กลางเรื่อง ตอนที่อยู่ดีๆ ก็มีอะไรเกิดขึ้น
+
+**T-V17 · พญานาคา** *(หลังต้นไม้ พึมพำกับตัวเอง)*
+> …มีคนตะโกนใส่ผี ใครจะทำแบบนั้น นิสัยไม่ดีจริงๆ
+
+**6. กับเพื่อน:** เพื่อนเล่าเรื่องของเขาเป็นภาษาไทยให้ผีกลุ่มเดียวกันฟัง
+- **คุณสอนเพื่อน:** ตกใจ แปลตรงตัวว่า "ใจตก"
+- **เพื่อนสอนคุณ:** then กับ suddenly ต่างกัน then คือเรื่องเดินไปตามปกติ suddenly คือมีอะไรโผล่มาแบบไม่ทันตั้งตัว
+
+**7. ถ้าพูดผิด**
+- **พูด "I walk in the jungle":** พญานาคาเผลอพูดออกมาจากหลังต้นไม้ "WALKED…" แล้วรีบเอาหางปิดปากตัวเอง ✅ I was walking
+- **พูด "Suddenly" เป็นประโยคแรก:** ป้าผีแต๋ว: "อยู่ดีๆ อะไรล่ะจ๊ะ เรายังไม่ได้เริ่มเลย!" ✅ At first ก่อน แล้วค่อย Suddenly
+- **พูด "I saw a lie" แทน "a light":** "เห็นคำโกหกเหรอ น่ากลัวกว่าผีอีก" ผีทุกตนพยักหน้า ✅ light มีเสียง t ตอนท้าย
+
+**8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🏆 **ป้ายคะแนน** (10 จากผีทุกตน 9 จากยายผีพลู) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> At first, Then, Suddenly, In the end หินสี่ก้อนข้ามเรื่องเล่า was walking คือกำลังเดินอยู่กลางเรื่อง
+> …คนที่ตะโกนน่ะ ข้าว่าเขาคงมีเหตุผลของเขาแหละ
+
+---
+
+### T-3.4 · If I Were a Ghost · ถ้าฉันเป็นผี
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 3 · ใต้ต้นไทรใหญ่ในป่า · 25 นาที · เปิดหลัง 3.3
+**2. เป้าหมาย:** พูดเรื่อง "ถ้า" ทั้งเรื่องที่อาจเกิดขึ้นและเรื่องที่ไม่จริง ให้คำแนะนำด้วย If I were you
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| If …, I'll … | ถ้า… จะ… |
+| If I were …, I'd … | ถ้าเป็น… จะ… (เรื่องที่ไม่จริง) |
+| If I were you, I'd … | ถ้าเป็นเรานะ จะ… |
+| brave · shy | กล้า · ขี้อาย |
+| read · listen | อ่าน · ฟัง |
+| everyone | ทุกคน |
+| tonight | คืนนี้ |
+| Will you stay with me? | อยู่ด้วยกันได้ไหม |
+| Of course! | ได้สิ |
+
+**4. ฉาก:** ต้นไทรใหญ่ทางฝั่งตะวันตกของป่า แก่กว่าวัดเสียอีก ผีชายในเสื้อคลุมยาวกับวิกผมขาว **ลอร์ดเพอร์ซี่** นั่งถอนหายใจใส่กระดาษแผ่นเดียว เขามากับเรือสินค้าเมื่อสามร้อยปีก่อน แล้วไม่เคยได้กลับบ้าน เป็นผีที่ดราม่าที่สุดในป่า
+
+**5. บทพูด**
+
+**T-I01 · ฉาก** *(ใต้ต้นไทรใหญ่ ผีชายในเสื้อคลุมยาวกับวิกผมขาวนั่งถอนหายใจเสียงดังมาก ใส่กระดาษแผ่นเดียว)*
+
+**T-I02 · ขุนทอง**
+> นั่นลอร์ดเพอร์ซี่ ผีจากอังกฤษ มากับเรือสินค้าเมื่อสามร้อยปีก่อน แล้วไม่ได้กลับอีกเลย
+
+**T-I03 · ลอร์ดเพอร์ซี่** *(ทาบหลังมือที่หน้าผาก)*
+> If I were brave, I would read my poem.
+> *อิ{ฟ} ไอ เวอร์ เบรฟ ไอ วู{ด} รี{ด} มาย โพเอ็ม*
+> = ถ้าข้าพเจ้ากล้าหาญ ข้าพเจ้าจะอ่านบทกวีของข้าพเจ้า
+
+**T-I04 · ขุนทอง**
+> 💡 If I were… ใช้กับเรื่องที่ไม่จริง ตอนนี้เขาไม่กล้า เลยต้องใช้ were ถึงจะเป็น I ก็ใช้ were
+
+**T-I05 · คุณ**
+> If you read it, I'll listen.
+> *อิ{ฟ} ยู รี{ด} อิท ไอล ลิสเซิน*
+> = ถ้าคุณอ่าน จะตั้งใจฟังเลย
+
+**T-I06 · ฉาก** *(ลอร์ดเพอร์ซี่ลดมือลง มองคุณผ่านแว่นข้างเดียว)*
+
+**T-I07 · ลอร์ดเพอร์ซี่**
+> นานมาแล้ว มีคนบอกว่ากลอนของข้าพเจ้ามีที่ผิดสามแห่ง ข้าพเจ้าเลยเก็บใส่กระเป๋า แล้วไม่เคยหยิบออกมาอีก
+
+**T-I08 · ขุนทอง**
+> ถามเขาสิ ถ้าไม่ขี้อาย เขาจะทำอะไร
+
+**T-I09 · คุณ**
+> If you weren't shy, what would you do?
+> *อิ{ฟ} ยู เวิน{ท} ชาย วอท วู{ด} ยู ดู*
+> = ถ้าคุณไม่ขี้อาย คุณจะทำอะไร
+
+**T-I10 · ลอร์ดเพอร์ซี่**
+> I'd read it to everyone at the market.
+> *ไอ{ด} รี{ด} อิท ทู เอฟวรีวัน แอท เดอะ มาร์เก็ท*
+> = ข้าพเจ้าจะอ่านให้ทุกคนที่ตลาดฟัง
+
+**T-I11 · ฉาก** *(หน้าเขาแดงก่ำ กระดาษกลอนในมือเปล่งแสงจางๆ)*
+
+**T-I12 · เพื่อน** *(ทางเสียงคุย)*
+> ถ้าเป็นเรานะ จะขายตั๋วเลย
+
+**T-I13 · คุณ** *(พูดกับลอร์ดเพอร์ซี่)*
+> If I were you, I'd read it tonight.
+> *อิ{ฟ} ไอ เวอร์ ยู ไอ{ด} รี{ด} อิท ทูไน{ท}*
+> = ถ้าเป็นเรานะ จะอ่านคืนนี้เลย
+
+**T-I14 · ลอร์ดเพอร์ซี่**
+> Will you stay with me?
+> *วิล ยู สเตย์ วิธ มี*
+> = อยู่ฟังด้วยกันได้ไหม
+
+**T-I15 · คุณ**
+> Of course!
+> *ออฟ คอร์{ส}*
+> = ได้สิ!
+
+**T-I16 · ขุนทอง**
+> 💡 Of course! คือ "ได้สิ" แบบเต็มใจ ส่วน OK เฉยๆ ฟังเหมือน "ก็ได้"
+
+**T-I17 · ฉาก** *(ลอร์ดเพอร์ซี่หัวเราะ ผีทั้งป่าหัวเราะตาม ใบไทรไหวเหมือนปรบมือ)*
+
+**T-I18 · พญานาคา** *(จากทางเดิน ตัวแข็งทื่อ)*
+> กลอนของเขามีที่ผิดสามแห่ง …แต่ก็เพราะมาก ข้าไม่เคยพูดครึ่งหลังเลย
+
+**6. กับเพื่อน:** เพื่อนไปเจอนางตานี ผีต้นกล้วยขี้อาย ที่มีความฝันค้างอยู่เหมือนกัน
+- **คุณสอนเพื่อน:** อาย และ "อายจัง!" ที่คนไทยพูดเวลาหัวเราะกลบเขิน
+- **เพื่อนสอนคุณ:** I'd ย่อมาจาก I would พูดเร็วๆ ฟังเหมือน "ไอ{ด}"
+
+**7. ถ้าพูดผิด**
+- **พูด "If I was you":** พญานาคาอ้าปากจะแก้ แล้วหุบปากเอง ลอร์ดเพอร์ซี่: "ในลอนดอนก็พูดกันแบบนี้แหละ แต่ข้าพเจ้าชอบ were มากกว่า" ✅ If I were you
+- **พูด "If you read it, I listen":** "เจ้าฟังอยู่แล้วตอนนี้เหรอ ข้าพเจ้ายังไม่ได้อ่านเลย!" ✅ I'll listen
+- **พูด "Of curse!" แทน "Of course!":** "คำสาปเหรอ ข้าพเจ้าเป็นผีนะ โดนมาแล้วหนึ่งรอบ" ✅ Of course!
+
+**8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 📜 **กลอนของลอร์ดเพอร์ซี่** (มีที่ผิดสามแห่ง และเพราะมาก) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> If you read it, I'll listen. If I were you, I'd… ใช้ were กับเรื่องที่ไม่จริง Of course! คือได้สิแบบเต็มใจ …ข้าน่าจะพูดครึ่งหลังตั้งแต่แรก
+
+---
+
+### T-3.★ · The Temple Giants · ยักษ์เฝ้าวัด
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 3 · ประตูหน้าวัดเก่า · 25 นาที · เปิดหลัง 3.4
+**2. เป้าหมาย:** พูดแบบสุภาพหรือแบบเพื่อนอย่างตั้งใจ ถามว่า "เป็นอะไรหรือเปล่า" และรู้ว่า "ไม่เป็นไร" ในภาษาอังกฤษมีหลายแบบ
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| Excuse me, sir. | ขอโทษครับท่าน · ขอโทษค่ะท่าน (สุภาพมาก) |
+| Could we possibly…? | ขออนุญาต…ได้ไหม (สุภาพมาก) |
+| Come on, let's… | มาเถอะ …กัน (แบบเพื่อน) |
+| come in · go in | เข้ามา · เข้าไป |
+| Are you all right? | เป็นอะไรหรือเปล่า |
+| I'm fine. | ไม่เป็นไร (บางทีก็เป็น) |
+| No worries. · Never mind. | ไม่เป็นไรแบบสบายๆ · ช่างมันเถอะ |
+| It's not your fault. | ไม่ใช่ความผิดของเธอหรอก |
+| mate | เพื่อน (แบบอังกฤษ ใช้กับคนสนิท) |
+
+**4. ฉาก:** ประตูหน้าวัดเก่า ยักษ์หินทาสีสองตนเอากระบองกั้นทางไว้ **ยักษ์ใหญ่** ตัวสีเขียว สุภาพมาก กับ **ยักษ์เล็ก** ตัวสีแดง สบายๆ มาก ประตูจะเปิดก็ต่อเมื่อยักษ์ทั้งสองยอมพร้อมกัน
+
+**5. บทพูด**
+
+**T-O01 · ฉาก** *(ยักษ์สองตนเอากระบองกั้นประตูไว้ ตาที่ทาสีไว้ค่อยๆ ลืมขึ้น)*
+
+**T-O02 · ยักษ์ใหญ่** *(เสียงทุ้ม ช้า)*
+> ผู้ใดเอ่ยวาจากับผู้เฝ้าประตู
+
+**T-O03 · ยักษ์เล็ก** *(หาว)*
+> เออ ใครอะ
+
+**T-O04 · ขุนทอง**
+> 💡 ยักษ์ใหญ่ฟังแต่ภาษาอังกฤษแบบสุภาพ ยักษ์เล็กฟังแต่แบบเพื่อนคุยกัน ภาษาอังกฤษไม่มีครับ/ค่ะ เลยต้องเปลี่ยนทั้งประโยคแทน
+
+**T-O05 · คุณ** *(พูดกับยักษ์ใหญ่ ก้มหัวเล็กน้อย)*
+> Excuse me, sir. Could we possibly come in?
+> *เอ็กซ์คิว{ซ} มี เซอร์ คู{ด} วี พอสซิบลี คัม อิน*
+> = ขอประทานโทษท่าน ขออนุญาตเข้าไปข้างในได้ไหม
+
+**T-O06 · ยักษ์ใหญ่** *(ยกกระบองขึ้น)*
+> อนุญาต ถามได้ถูกต้องยิ่งนัก
+
+**T-O07 · ยักษ์เล็ก** *(กระบองไม่ขยับ)*
+> น่าเบื่อออออ
+
+**T-O08 · คุณ** *(พูดกับยักษ์เล็ก)*
+> Come on, let's go in!
+> *คัมมอน เล็ท{ส} โก อิน*
+> = มาเถอะ เข้าไปกัน!
+
+**T-O09 · ยักษ์เล็ก** *(ยิ้มกว้าง)*
+> นี่สิ ค่อยคุยกันรู้เรื่องหน่อย!
+
+**T-O10 · ฉาก** *(ยักษ์เล็กยกกระบองเร็วจนทำหล่น หล่นใส่เท้ายักษ์ใหญ่พอดี)*
+
+**T-O11 · คุณ** *(พูดกับยักษ์ใหญ่)*
+> Are you all right, sir?
+> *อาร์ ยู ออล ไร{ท} เซอร์*
+> = ท่านเป็นอะไรหรือเปล่า
+
+**T-O12 · ยักษ์ใหญ่** *(ทำใจแข็ง น้ำตาหินไหลลงมาหนึ่งหยด)*
+> I'm fine.
+> *แอม ไฟน์*
+> = ไม่เป็นไร
+
+**T-O13 · ขุนทอง**
+> 💡 "ไม่เป็นไร" ภาษาอังกฤษมีหลายคำ I'm fine คือไม่เป็นไรทั้งที่เจ็บ No worries คือไม่เป็นไรแบบสบายๆ Never mind คือช่างมันเถอะ
+
+**T-O14 · ยักษ์เล็ก** *(ตัวหดเล็กลง)*
+> ผมผิดเอง ผิดตลอด ผิดมาสามร้อยปีแล้ว
+
+**T-O15 · คุณ** *(พูดกับยักษ์เล็ก)*
+> It's not your fault, mate.
+> *อิท{ส} น็อท ยัวร์ ฟอล{ท} เม{ท}*
+> = ไม่ใช่ความผิดของนายหรอก
+
+**T-O16 · ยักษ์เล็ก** *(สูดจมูก)*
+> นายนี่ใช้ได้เลยนะ
+
+**T-O17 · ฉาก** *(ยักษ์ทั้งสองหลีกทางพร้อมกัน ประตูวัดเปิดออกดังเอี๊ยด เป็นครั้งแรกในรอบสองร้อยปี)*
+
+**T-O18 · พญานาคา** *(พูดกับยักษ์ใหญ่ อย่างสุภาพมาก)*
+> ขอบพระคุณท่านผู้เฝ้าประตู
+
+**T-O19 · พญานาคา** *(หันไปหายักษ์เล็ก สบายๆ)*
+> ขอบใจนะเพื่อน
+
+**6. กับเพื่อน:** เพื่อนผ่านประตูเดียวกันเป็นภาษาไทย ยักษ์ใหญ่อยากได้ "ขออนุญาต…ครับ/ค่ะ" ยักษ์เล็กอยากได้ "…กันเถอะนะ"
+- **คุณสอนเพื่อน:** ไม่เป็นไร ใช้ได้ทั้ง "ไม่เป็นไร" "ไม่ต้องขอบคุณ" และ "ช่างมันเถอะ"
+- **เพื่อนสอนคุณ:** mate คือ "เพื่อน" แบบคนอังกฤษกับออสเตรเลีย ใช้กับคนสนิท ห้ามใช้กับยักษ์ใหญ่
+
+**7. ถ้าพูดผิด**
+- **พูดสุภาพกับยักษ์เล็ก:** เขาหลับทั้งที่ยืน กรนออกมาเป็นก้อนหินเล็กๆ ✅ แบบเพื่อน: Come on, let's go in!
+- **พูดแบบเพื่อนกับยักษ์ใหญ่:** ยักษ์ใหญ่เป็นลมเพราะตกใจ แผ่นดินสะเทือน มะพร้าวหล่นที่หมู่บ้านถัดไปสามลูก ✅ สุภาพ: Excuse me, sir. Could we possibly come in?
+- **พูด "Are you all white?":** ยักษ์ใหญ่ก้มมองตัวเอง "ข้าสีเขียว" ✅ right มีเสียง r และ t
+- **ตอบ "I'm fine" แทน "It's not your fault":** ยักษ์เล็ก: "ผมบอกว่าผมผิด ไม่ได้ถามว่านายสบายดีไหม" ✅ It's not your fault.
+
+**8. รางวัล:** 🪙 100 · ⭐ ดาวครู · 🏏 **กระบองสำรองของยักษ์เล็ก** (อันเล็กมาก) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> ยักษ์ใหญ่ชอบ Could we possibly…? ยักษ์เล็กชอบ Come on, let's… ภาษาเปลี่ยนเสื้อตามคนฟัง
+> I'm fine บางทีก็ไม่ fine ส่วน No worries คือไม่เป็นไรแบบสบายๆ …ดูเหมือนข้าก็เปลี่ยนได้นะ
+
+---
+
+### T-Boss 3 · The Midnight Bell · ระฆังเที่ยงคืน
+
+**1. ด่าน สถานที่ เวลา:** บททดสอบคู่หูด่าน 3 · หอระฆังตอนเที่ยงคืน · 15 นาที
+**2. เป้าหมาย:** ใช้ทุกอย่างในด่าน 3 กับบัดดี้: เล่าเรื่องของวัดตามลำดับ บอกว่าผีรู้สึกยังไง และคุณคิดยังไง
+**3. คำศัพท์:** ทั้งหมดในด่าน 3 ไม่มีคำใหม่
+**4. ฉาก:** เที่ยงคืนในลานวัด ผีทุกตนในป่ามารวมกันที่หอระฆัง ถือเทียนคนละเล่ม ม้วนภาพเรื่องเล่าของวัดถูกฉีกเป็นสองท่อนมานานแล้ว คุณถือครึ่งหนึ่ง บัดดี้ถืออีกครึ่ง
+
+**5. บทพูด**
+
+**T-X01 · ฉาก** *(เที่ยงคืน ผีถือเทียนมาล้อมหอระฆัง ระฆังเก่าแขวนนิ่ง)*
+
+**T-X02 · พญานาคา** *(เสียงเบา เป็นครั้งแรก)*
+> ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริงของวัดนี้ ม้วนภาพถูกฉีกเป็นสองท่อน …ข้าเป็นคนฉีกเอง
+
+**T-X03 · ขุนทอง**
+> คุณกับบัดดี้ถือเรื่องคนละครึ่ง เล่าด้วยกันให้เป็นลำดับ ต่างคนต่างเล่าเป็นภาษาที่กำลังเรียน
+
+**T-X04 · คุณ**
+> At first, all the ghosts talked and had fun.
+> *แอท เฟิร์ส{ท} ออล เดอะ โกส{ทส} ทอค{ท} แอน แฮ{ด} ฟัน*
+> = ตอนแรก ผีทุกตนคุยกันสนุกสนาน
+
+**T-X05 · เพื่อน**
+> แล้วก็มีพญานาคมาได้ยินว่าพวกผีพูดผิด
+
+**T-X06 · คุณ**
+> Suddenly, Phaya Naga shouted: "Wrong!"
+> *ซัดเดินลี่ พะยา นาคา เชาทิด รอง*
+> = อยู่ดีๆ พญานาคาก็ตะโกนว่า "ผิด!"
+
+**T-X07 · เพื่อน**
+> ในที่สุด ผีก็เลิกพูดไปสองร้อยปี
+
+**T-X08 · ขุนทอง**
+> ทีนี้ ต่างคนต่างบอกว่าผีรู้สึกยังไง ไม่มีคำตอบที่ผิด บัดดี้จะเลือกสิ่งที่เขาเข้าใจ
+
+**T-X09 · คุณ**
+> I think the ghosts felt lonely and scared.
+> *ไอ ธิง{ค} เดอะ โกส{ทส} เฟล{ท} โลนลี่ แอน สแกร์{ด}*
+> = คิดว่าผีรู้สึกเหงาแล้วก็กลัว
+
+**T-X10 · ฉาก** *(ผีทุกตนพยักหน้า ยายผีพลูเอาใบพลูซับน้ำตา)*
+
+**T-X11 · พญานาคา** *(ถอดแว่น)*
+> ข้าอยากให้ทุกคนพูดให้ถูก สุดท้ายทุกคนเลยเลิกพูดไปเลย
+
+**T-X12 · พญานาคา**
+> I'm sorry.
+> *แอม ซอร์รี่*
+> = ข้าขอโทษ
+
+**T-X13 · ขุนทอง**
+> ห้าร้อยปี ไม่เคยพูดคำนี้สักครั้ง ตอบเขาพร้อมกัน ต่างคนต่างพูดเป็นภาษาที่กำลังเรียน
+
+**T-X14 · คุณ + เพื่อน** *(พร้อมกัน)*
+> It's OK. + "ไม่เป็นไร"
+> *อิท{ส} โอเค*
+> = ไม่เป็นไร
+
+**T-X15 · ฉาก** *(ระฆังดังขึ้นเองหนึ่งครั้ง ทุ้มและอบอุ่น ผีทุกตนพูดขึ้นมาพร้อมกัน เรื่องทุเรียน เรื่องกล้วย เรื่องฝนตกเมื่อสองร้อยปีก่อน)*
+
+**T-X16 · ฉาก** *(สะพานช่วงที่สี่ยกขึ้นจากสระวัด มีใบบัวติดมาด้วย หยดน้ำติ๋งๆ แล้วล็อกเข้าที่ ป้ายทุกป้ายของวัดเก่ากลางป่ากลายเป็นสองภาษา)*
+
+**9. สรุปจากพญานาคา**
+> At first, Then, Suddenly, In the end เรื่องเล่ามีลำดับ คำขอโทษก็มี พูดก่อน แล้วค่อยทำให้เป็นจริง
+> สะพานช่วงสุดท้ายอยู่ที่เกาะสำนวน ที่ไม่มีใครพูดตรงๆ สักคน …ข้าจะพกพจนานุกรมไปด้วย
+
+---
+
 # Part E · Buddy Trials — you can't open the next gate alone
 
 **Status:** new design, for your review. Not in the game yet.
@@ -3216,6 +4406,23 @@ At the Floating Hub, the two ghost aunties' boats are side by side and the lunch
 - **Nobody from the other gate online:** Khun Thong can stand in after 10 minutes of waiting. You pass, but get no Teach Stars.
 - **Voice:** optional. Talk to each other if you like; 🔊 always works.
 - **Players who already passed** can come back and be the buddy for newer players' Trials (they earn Teach Stars, and the newer player opens their level).
+
+## E6 · Level 3 Trial · The Midnight Bell (for two)
+
+At midnight, at the bell tower in the Old Temple. The temple's picture scroll was torn in half: **each player holds three of its six pictures**, with a caption in their own language. The script is in B4 and C4 (*E-Boss 3* and *T-Boss 3*). It uses the same four parts as every Trial.
+
+| Round | English Gate player (learning Thai) | Thai Gate player (learning English) |
+|---|---|---|
+| **1 · Half a Message** | Reads their three English captions (pictures 1, 3, 5). Learns from the buddy: picks the Thai card for each of the buddy's Thai captions | Reads their three Thai captions (pictures 2, 4, 6). Learns from the buddy: picks the English card for each English caption |
+| **2 · Thunder Relay** | Puts the six pictures in order by calling the story words in Thai: ตอนแรก, แล้วก็, อยู่ดีๆ, ในที่สุด | Calls them in English: At first, Then, Suddenly, In the end |
+| **3 · Two Halves** | Builds **ผม/ฉันคิดว่าผีรู้สึกเหงาครับ/ค่ะ** from tiles | Builds **I think the ghosts felt lonely.** from tiles |
+| **Finale** | Answers Phaya Naga's ขอโทษ with **ไม่เป็นไรครับ/ค่ะ** | Answers his *I'm sorry* with **It's OK.** |
+
+**What's different at Level 3:** the relay is the story itself: each player calls the four stepping stones in the language they learn. Before the finale, Phaya Naga says sorry for the first time, and the bell rings when the trial is passed. (A free choice of feeling in Round 3 is an idea for later; the built game uses one sentence, as every other Trial does.)
+
+Phaya Naga, at the start: *"The bell only rings for the true story. …I tore it."* / *"ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริง …ข้าเป็นคนฉีกเอง"*
+
+The six pictures: ① the ghosts talking and laughing ② a naga arrives at the temple ③ he hears a mistake ④ he shouts "WRONG!" ⑤ the ghosts go silent ⑥ two hundred years of empty temple.
 
 ---
 

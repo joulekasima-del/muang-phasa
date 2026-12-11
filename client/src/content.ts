@@ -38,6 +38,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   beach: { en: 'Coconut Beach', th: 'หาดมะพร้าว' },
   mountain: { en: 'Misty Mountain', th: 'ดอยหมอก' },
   muaythai: { en: 'Muay Thai Village', th: 'หมู่บ้านมวยไทย' },
+  jungle: { en: 'The Old Temple in the Jungle', th: 'วัดเก่ากลางป่า' },
   maphouse: { en: "Khun Thong's Map House", th: 'บ้านแผนที่ของขุนทอง' },
   festival: { en: 'Festival Field', th: 'ลานเทศกาล' },
   boathouse: { en: 'The Floating Hub', th: 'ท่าน้ำกลาง' },
@@ -109,6 +110,10 @@ export const NPC_NAMES: Record<NpcId, Bi> = {
   khiao: { en: 'Uncle Khiao, the tuk-tuk driver', th: 'ลุงเขียว คนขับตุ๊กตุ๊ก' },
   barry: { en: 'Barry, the traveller', th: 'แบร์รี่ นักเดินทาง' },
   jum: { en: 'Auntie Ghost Jum', th: 'ป้าผีจุ๋ม' },
+  mak: { en: 'Grandpa Ghost Mak', th: 'ตาผีหมาก' },
+  phlu: { en: 'Granny Ghost Phlu', th: 'ยายผีพลู' },
+  tani: { en: 'Nang Tani, the banana-tree spirit', th: 'นางตานี ผีต้นกล้วย' },
+  percy: { en: 'Lord Percy, the English ghost', th: 'ลอร์ดเพอร์ซี่ ผีชาวอังกฤษ' },
   ...(Object.fromEntries(Object.values(VENDORS).map((v) => [v.id, v.name])) as Record<VendorId, Bi>),
 };
 

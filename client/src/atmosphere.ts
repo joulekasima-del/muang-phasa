@@ -84,6 +84,27 @@ export class Atmosphere {
     // (the soft vignette at the screen edges is CSS: #game::after in style.css)
   }
 
+  /** Level 3's jungle is always at dusk: a cool blue-violet over the whole region, warm
+   *  lights that show (candles, lanterns), and fireflies drifting between the trees. */
+  dusk(rect: { x: number; y: number; w: number; h: number }) {
+    this.scene.add.rectangle(rect.x, rect.y, rect.w, rect.h, 0x8a86c8, 1).setOrigin(0, 0).setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(90002);
+    const flies = this.scene.add.particles(0, 0, 'mote', {
+      emitZone: { type: 'random', source: new Phaser.Geom.Rectangle(rect.x + 16, rect.y + 16, rect.w - 32, rect.h - 32), quantity: 1 } as Phaser.Types.GameObjects.Particles.EmitZoneData,
+      lifespan: { min: 3000, max: 6000 },
+      speedX: { min: -8, max: 8 },
+      speedY: { min: -8, max: 6 },
+      alpha: { start: 0, end: 1, ease: (t: number) => Math.sin(t * Math.PI) },
+      scale: { min: 0.6, max: 1.2 },
+      tint: 0xe4ff8a,
+      blendMode: 'ADD',
+      frequency: 90,
+      maxAliveParticles: 120,
+    });
+    flies.setDepth(95400);
+  }
+  /** Is (x, y) in a dusk area? Glows there are always on. */
+  duskAt = (_x: number, _y: number) => false;
+
   /** A warm light spot. In daylight only markers (base ≥ 1) show, softly. */
   addGlow(x: number, y: number, scale = 1, base = 0.35) {
     return this.scene.add

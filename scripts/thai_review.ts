@@ -15,7 +15,7 @@ const name = (who: string) => (who === 'you' ? 'You' : who === 'stage' ? 'Scene'
 const out: string[] = [
   '# Thai review sheet',
   '',
-  'Every piece of Thai in the Two Gates story (Levels 0 to 2), in the order players meet it. Made by `scripts/thai_review.ts` from `docs/two-gates-scripts.md`; fix lines there, not here.',
+  'Every piece of Thai in the Two Gates story (Levels 0 to 3), in the order players meet it. Made by `scripts/thai_review.ts` from `docs/two-gates-scripts.md`; fix lines there, not here.',
   '',
   '**How to use it:** read each row. If it is natural and correct, leave it. If not, write the better Thai in the last column (or tell me the line id, such as `T-K14`).',
   '',

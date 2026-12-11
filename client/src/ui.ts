@@ -25,7 +25,7 @@ import { huntStop } from './huntdata';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, doneMissions, hasMap, missionDone, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './people';
 import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
-import type { Pic } from './gatescenes';
+import { GateStage, type Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
 import { REPORT_REASONS, type PlayState } from '../../shared/protocol';
@@ -407,6 +407,10 @@ function openNpc(id: NpcId) {
     mo: { en: 'Postie Mo waves: “Post for you! …Oh, not today.”', th: 'โมโบกมือ: “Post for you! …อ้าว วันนี้ไม่มี”' },
     taew: { en: 'Auntie Ghost Taew twirls her parasol: “Lovely evening, darling.” (It’s the afternoon.)', th: 'ป้าผีแต๋วหมุนร่ม: “Lovely evening, darling.” (นี่มันตอนบ่าย)' },
     khiao: { en: 'Uncle Khiao polishes his green tuk-tuk: “Where to? Five minutes!” (It is never five minutes.)', th: 'ลุงเขียวเช็ดตุ๊กตุ๊กสีเขียว: “ไปไหนจ๊ะ ห้านาที!” (ไม่เคยห้านาทีจริง)' },
+    mak: { en: 'Grandpa Ghost Mak sniffs the air: “Smell that? Wonderful.” (It’s the durian.)', th: 'ตาผีหมากสูดกลิ่น: “ได้กลิ่นไหม หอมชื่นใจ” (กลิ่นทุเรียน)' },
+    phlu: { en: 'Granny Ghost Phlu holds her nose, very politely: “Good evening, dear.”', th: 'ยายผีพลูบีบจมูกอย่างสุภาพ: “สวัสดีจ้ะหลาน”' },
+    tani: { en: 'Nang Tani peeks out from behind her banana tree, then hides again. The leaves rustle.', th: 'นางตานีแอบมองจากหลังต้นกล้วย แล้วหลบกลับไป ใบกล้วยไหวกรอบแกรบ' },
+    percy: { en: 'Lord Percy sighs at the moon: “Alas.” He doesn’t say what about.', th: 'ลอร์ดเพอร์ซี่ถอนหายใจใส่พระจันทร์: “Alas.” ไม่บอกว่าเรื่องอะไร' },
     barry: { en: 'Barry, in four pairs of elephant pants: “Same same, but different, mate!”', th: 'แบร์รี่ใส่กางเกงช้างสี่ตัว: “Same same, but different, mate!”' },
   };
   const hi = HI[id];
@@ -1088,7 +1092,8 @@ const wordsIn = (t: string) => (t.match(/[A-Za-z0-9'’]+/g)?.length ?? 0) + (t.
  * written as two paragraphs in docs/two-gates-scripts.md.
  */
 export function splitRecap(text: string, limit = 25): string[] {
-  const pieces = text.split(/\n|(?<=[.!?])\s+|\s+(?=…)/).filter(Boolean);
+  // a new thought starts at "…" right before a word ("…I was ngǎo"), not at a gap ("gam-lang … yùu")
+  const pieces = text.split(/\n|(?<=[.!?])\s+|\s+(?=…[\p{Lu}\u0E00-\u0E7F])/u).filter(Boolean);
   const boxes: string[] = [];
   let cur = '';
   for (const p of pieces) {
@@ -1219,9 +1224,10 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
   const pic = picOf(id, m);
   const fails = (FAILS[id] ?? []).map((f, i) => ({ ...f, fx: FAIL_FX[id]?.[i] || undefined }));
   // other phrases from the mission, but never one that is also right (e.g. "hello" inside "hello, Phlai Toon")
-  const core = (x: string) => fill(x, 'en').replace(/[!?.,·]/g, ' ').replace(/\s+/g, ' ').trim();
+  const core = (x: string) => fill(x, 'en').replace(/[’‘]/g, "'").replace(/[!?.,·]/g, ' ').replace(/\s+/g, ' ').trim();
   const overlaps = (a: string, b: string) => core(a).includes(core(b)) || core(b).includes(core(a));
-  const others = shuffle(missionPhrases(m).filter((o) => !o.learn!.includes(' · ') && !overlaps(o.learn!, l.learn!) && !overlaps(o.mean ?? '', l.mean ?? ''))).map((o) => ({
+  // …and never the same words as a funny wrong answer (Big Yak's wrong answer is Little Yak's right one)
+  const others = shuffle(missionPhrases(m).filter((o) => !o.learn!.includes(' · ') && !overlaps(o.learn!, l.learn!) && !overlaps(o.mean ?? '', l.mean ?? '') && !fails.some((f) => core(f.learn) === core(o.learn!)))).map((o) => ({
     learn: o.learn!,
     rom: o.rom,
     fx: undefined as string | undefined,
@@ -1270,6 +1276,7 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
   let queue: SceneLine[] = [];
   const first = ids[0] ? picOf(ids[0], m) : (MISSION_PIC[m.id] as Pic);
   if (stepIndex === 0) {
+    GateStage.forget(); // a new mission: every picture starts as the story begins
     queue.push({ who: '', html: `<b class="gt-title">📖 ${esc(tl(m.title))}</b>`, pic: m.intro ? picOf(m.intro, m) : first });
     if (m.intro) queue.push(...gateScene(m.intro, picOf(m.intro, m)));
   }
@@ -2179,6 +2186,14 @@ export function initUI(a: App) {
       [{ label: `🗺️ ${trn({ en: 'Map', th: 'แผนที่' })}`, onClick: () => openWorldMap(app, openModal) }],
     );
   });
+  bus.on('jungleLocked', () =>
+    toast(
+      `🌿 ${trn({ en: 'The jungle path opens at Level 3.', th: 'ทางเข้าป่าจะเปิดตอนเลเวล 3' })}<br/><small>${trn({ en: 'Phaya Naga says it’s closed because of the rain. It isn’t raining.', th: 'พญานาคาบอกว่าปิดเพราะฝนตก ทั้งที่ฝนไม่ได้ตกเลย' })}</small>`,
+      4500,
+      [],
+      'zone',
+    ),
+  );
   bus.on('districtLocked', (z: ZoneId | null) => {
     const d = districtOf(z);
     const nw = newestDistrict();

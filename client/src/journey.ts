@@ -48,9 +48,10 @@ const LEVELS: Bi[] = [
   { en: 'Level 0 · First words', th: 'ด่าน 0 · คำแรก' },
   { en: 'Level 1 · The Floating Market', th: 'ด่าน 1 · ตลาดน้ำ' },
   { en: 'Level 2 · Around town', th: 'ด่าน 2 · เที่ยวรอบเมือง' },
+  { en: 'Level 3 · The Old Temple in the Jungle', th: 'ด่าน 3 · วัดเก่ากลางป่า' },
 ];
 
-export type Spot = { x: number; y: number; where: 'town' | 'room' | 'village' | 'you' };
+export type Spot = { x: number; y: number; where: 'town' | 'room' | 'village' | 'jungle' | 'you' };
 /** Where a mission happens: a person or a thing in town, your room, the village, or wherever you are (Khun Thong comes to you). */
 export function missionSpot(m: Mission, info: MapInfo): Spot {
   const at = m.steps[0]?.at;
@@ -61,7 +62,7 @@ export function missionSpot(m: Mission, info: MapInfo): Spot {
   const x = 'ix' in p ? p.ix : p.x;
   const y = 'iy' in p ? p.iy : p.y;
   const room = roomAt(x, y);
-  return { x, y, where: room ? (room.id === 'inn' ? 'room' : 'village') : 'town' };
+  return { x, y, where: room ? (room.id === 'inn' ? 'room' : room.id === 'jungle' ? 'jungle' : 'village') : 'town' };
 }
 
 /** The town in brown ink (places not yet joined back together are drawn this way, faint). */
@@ -157,10 +158,10 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
 
   // one pin per spot in town; missions at the same person share it
   const pins = new Map<string, { x: number; y: number; ms: Mission[] }>();
-  const elsewhere: Record<'room' | 'village', Mission[]> = { room: [], village: [] };
+  const elsewhere: Record<'room' | 'village' | 'jungle', Mission[]> = { room: [], village: [], jungle: [] };
   for (const m of list) {
     const sp = missionSpot(m, info);
-    if (sp.where === 'room' || sp.where === 'village') elsewhere[sp.where].push(m);
+    if (sp.where === 'room' || sp.where === 'village' || sp.where === 'jungle') elsewhere[sp.where].push(m);
     if (sp.where !== 'town') continue;
     const k = `${Math.round(sp.x / 24)},${Math.round(sp.y / 24)}`;
     const pin = pins.get(k) ?? { x: sp.x, y: sp.y, ms: [] };
@@ -228,7 +229,7 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
       <div class="jn-frame" style="width:${W}px;aspect-ratio:${OUT_W}/${TOWN_H}">
         <canvas class="jn-canvas"></canvas>${labels}${huntHtml}${pinHtml}${me ?? ''}
       </div>
-      <div class="jn-badges">${badge('☁️', { en: 'Cloud Room', th: 'ห้องบนเมฆ' }, elsewhere.room)}${badge('🥊', ZONE_NAMES.muaythai, elsewhere.village)}</div>
+      <div class="jn-badges">${badge('☁️', { en: 'Cloud Room', th: 'ห้องบนเมฆ' }, elsewhere.room)}${badge('🥊', ZONE_NAMES.muaythai, elsewhere.village)}${badge('🌿', ZONE_NAMES.jungle, elsewhere.jungle)}</div>
       <p class="jn-note">${esc(bi({ en: 'Phaya Naga split the land in two. A place joins back together, in full colour, when two people from different gates finish a level together.', th: 'พญานาคาแบ่งแผ่นดินเป็นสองฝั่ง แต่ละที่จะกลับมามีสีสันเมื่อคนสองคนจากคนละประตูผ่านด่านไปด้วยกัน' }))}</p>
       ${trail}
     </div>`);

@@ -25,7 +25,7 @@ import { gendered, type VoiceG } from './audiokey';
 import { earn } from './rewards';
 import { esc } from './util';
 import { enKaraHtml } from './thai';
-import { FINALES, NUMBERS, ORDERS_EN, ORDERS_TH, RUSH_EN, RUSH_TH, type Word } from './trialwords';
+import { FINALES, NUMBERS, ORDERS_EN, ORDERS_TH, RUSH_EN, RUSH_TH, STORY_EN, STORY_TH, type Word } from './trialwords';
 
 type Bi = { en: string; th: string };
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
@@ -41,12 +41,14 @@ function levelSpan(lv: number): [number, number] {
 
 interface Level {
   title: Bi;
-  pic: 'bridge' | 'boats' | 'tuktuk';
+  pic: 'bridge' | 'boats' | 'tuktuk' | 'bell';
   /** Missions whose phrases the scrolls use (by index in MISSIONS). */
   from: [number, number];
   relay: (actor: Lang) => Word[];
   halves: (me: Me) => { tiles: { t: string; rom?: string }[]; ask: Bi };
   finale: Record<Lang, Word>;
+  /** What comes just before the finale (default: say it together). */
+  finaleAsk?: Bi;
   open: Bi;
 }
 interface Me {
@@ -128,6 +130,25 @@ const LEVELS: Record<number, Level> = {
           },
     finale: FINALES[2],
     open: { en: 'Rush hour. Twenty tuk-tuks, one Uncle Khiao. One of you reads the tickets, one of you gives the directions. GO.', th: 'ชั่วโมงเร่งด่วน ตุ๊กตุ๊กยี่สิบคัน ลุงเขียวคนเดียว คนหนึ่งอ่านตั๋ว อีกคนบอกทาง ลุย!' },
+  },
+  3: {
+    title: { en: 'Buddy Trial · The Midnight Bell', th: 'บททดสอบคู่หู · ระฆังเที่ยงคืน' },
+    pic: 'bell',
+    from: levelSpan(3),
+    relay: (actor) => (actor === 'en' ? STORY_TH : STORY_EN),
+    halves: (me) =>
+      me.native === 'en'
+        ? {
+            ask: { en: 'Khun Thong: “How did the ghosts feel, all those years? Tell Phaya Naga, in THAI.”', th: 'ขุนทอง: “ผีรู้สึกยังไงตลอดหลายปีนั้น บอกพญานาคาเป็นภาษาไทย”' },
+            tiles: [pronoun(me.g), { t: 'คิดว่า', rom: 'khít wâa' }, { t: 'ผี', rom: 'phǐi' }, { t: 'รู้สึก', rom: 'rúu-sùek' }, { t: 'เหงา', rom: 'ngǎo' }, polite(me.g)],
+          }
+        : {
+            ask: { en: 'Khun Thong: “How did the ghosts feel, all those years? Tell Phaya Naga, in ENGLISH.”', th: 'ขุนทอง: “ผีรู้สึกยังไงตลอดหลายปีนั้น บอกพญานาคาเป็นภาษาอังกฤษ”' },
+            tiles: [{ t: 'I' }, { t: 'think' }, { t: 'the' }, { t: 'ghosts' }, { t: 'felt' }, { t: 'lonely.' }],
+          },
+    finale: FINALES[3],
+    finaleAsk: { en: 'Phaya Naga takes off his glasses: “I’m sorry.” Five hundred years, and he has never said it. Answer him at the same moment as {n}, in {lang}:', th: 'พญานาคาถอดแว่น: “ข้าขอโทษ” ห้าร้อยปี ไม่เคยพูดคำนี้สักครั้ง ตอบเขาพร้อมกับ {n} เป็น{lang}:' },
+    open: { en: 'The bell only rings for the true story of this temple. The scroll was torn in half. …I tore it.', th: 'ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริงของวัดนี้ ม้วนภาพถูกฉีกเป็นสองท่อน …ข้าเป็นคนฉีกเอง' },
   },
 };
 export const hasTrial = (lv: number) => lv in LEVELS;
@@ -213,6 +234,7 @@ interface Trial {
   body: HTMLElement | null;
   close: (() => void) | null;
   stage: GateStage | null;
+  rang?: boolean;
 }
 
 let app: App;
@@ -511,7 +533,8 @@ function render() {
       ${t.doneMe ? `<p class="tr-wait">✅ ${esc(tr({ en: `Your half is right! Waiting for ${n}…`, th: `ครึ่งของคุณถูกแล้ว! รอ ${n}…` }))}</p>` : `<div class="ob-nav"><button class="primary" data-check ${t.answer.length === t.tiles.length ? '' : 'disabled'}>🔔 ${esc(tr({ en: 'Ring the bell', th: 'สั่นระฆัง' }))}</button></div>`}${coach}`;
   } else if (t.round === 4) {
     const w = t.L.finale[native];
-    main = `<p class="tr-role">🙌 ${esc(tr({ en: `Last one. Say it at the same moment as ${n}, in ${learnName}:`, th: `อันสุดท้าย พูดพร้อมกับ ${n} เป็น${learnName}:` }))}</p>
+    const ask = t.L.finaleAsk ? tr(t.L.finaleAsk).replace('{n}', n).replace('{lang}', learnName) : tr({ en: `Last one. Say it at the same moment as ${n}, in ${learnName}:`, th: `อันสุดท้าย พูดพร้อมกับ ${n} เป็น${learnName}:` });
+    main = `<p class="tr-role">🙌 ${esc(ask)}</p>
       <div class="tr-scroll">${wordHtml(w, learn, native)}<button class="icon" data-finale-hear>🔊</button></div>
       ${t.readyMe ? `<p class="tr-wait">⏳ ${esc(tr({ en: `Waiting for ${n} to say it too…`, th: `รอ ${n} พูดด้วย…` }))}</p>` : `<div class="ob-nav"><button class="primary" data-ready>🙌 ${esc(tr({ en: 'I said it!', th: 'พูดแล้ว!' }))}</button></div>`}`;
   } else {
@@ -525,9 +548,15 @@ function render() {
     t.body.innerHTML = `<div class="trial"><div class="tr-head">🤝 ${esc(tr(t.L.title))} <small>${esc(tr({ en: `with ${n}`, th: `กับ ${n}` }))}</small></div>
       <div class="tr-pic"></div><p class="tr-naga">🐉 ${esc(tr(t.L.open))}</p><div class="tr-panel"></div></div>`;
     t.stage = new GateStage(t.body.querySelector<HTMLElement>('.tr-pic')!);
+    GateStage.forget();
     t.stage.show(t.L.pic);
     if (t.L.pic === 'boats') t.stage.play('naga');
     if (t.L.pic === 'tuktuk') t.stage.play('rush');
+  }
+  // the bell rings when the trial is passed
+  if (t.round >= 5 && t.L.pic === 'bell' && t.stage && !t.rang) {
+    t.rang = true;
+    t.stage.play('ring');
   }
   const panel = t.body.querySelector<HTMLElement>('.tr-panel')!;
   panel.innerHTML = `<div class="tr-round"><b>${esc(roundName)}</b><span class="tr-planks" title="${planks}/${total}"><i style="width:${Math.round((100 * planks) / total)}%"></i></span></div>${main}`;

@@ -8,7 +8,8 @@
 
 import type { Look } from '../../shared/protocol';
 import { drawChar, birdDataUrl, petCanvas } from './art';
-import { boat, lantern, stallCounter, house, cloud, temple, R } from './pixelkit';
+import { boat, lantern, stallCounter, house, cloud, temple, bananaPlant, R } from './pixelkit';
+import { JUNGLE_SPRITES } from './jungleart';
 import { REGION_SPRITES } from './regionart';
 import { TOWN_SPRITES } from './townart';
 import { LOOKS } from './people';
@@ -34,7 +35,15 @@ export type Pic =
   | 'portraits'
   | 'fruit'
   | 'tuktuk'
-  | 'temple';
+  | 'temple'
+  | 'lostbarry'
+  | 'vinegate'
+  | 'durian'
+  | 'candles'
+  | 'banana'
+  | 'banyan'
+  | 'giants'
+  | 'bell';
 
 const W = 320;
 const H = 180;
@@ -115,6 +124,7 @@ const art = {
   house: () => once('house', house),
   cloud: (n: number) => once(`cloud${n}`, () => cloud(n)),
   dog: (f: number) => petCanvas(2, f),
+  banana: () => once('banana', bananaPlant),
 };
 
 /** A sky from top to horizon. */
@@ -360,11 +370,74 @@ function palm(c: C, x: number, y: number, h: number, t: number) {
   disc(c, x + 5, y + 5, 3, '#6b4a24');
 }
 
-function flower(c: C, x: number, y: number, kind: number, open: number) {
-  rect(c, x, y, 1, 12, R.leaf[0]);
+/** Phaya Naga at the next table, behind a newspaper, in tiny reading glasses. `low` brings the paper down (0→1). */
+function newspaper(c: C, x: number, y: number, low: number, t: number) {
+  oval(c, x + 40, y + 52, 14, 4, '#2f8f4e'); // his tail, curled under the table
+  rect(c, x + 2, y + 38, 40, 3, '#8a5a35'); // the table
+  rect(c, x + 6, y + 41, 3, 14, '#6e4024');
+  rect(c, x + 35, y + 41, 3, 14, '#6e4024');
+  const hy = y + Math.round(Math.sin(t / 900));
+  oval(c, x + 22, hy, 9, 8, '#3a9a5a'); // his head
+  rect(c, x + 16, hy - 9, 12, 2, '#e0a43a'); // the flame crest
+  // tiny round glasses: they slide to the tip of his nose as the paper comes down
+  const gy = hy - 3 + Math.round(low * 3);
+  c.strokeStyle = '#2a2a2a';
+  c.lineWidth = 1;
+  for (const gx of [x + 16, x + 24]) c.strokeRect(gx + 0.5, gy + 0.5, 4, 3);
+  rect(c, x + 21, gy + 1, 3, 1, '#2a2a2a');
+  // the newspaper, held up
+  const py = y + 2 + Math.round(low * 16);
+  rect(c, x + 6, py, 32, 22, '#f2eee2');
+  for (let k = 0; k < 5; k++) rect(c, x + 9, py + 4 + k * 3, k === 0 ? 26 : 12 + ((k * 7) % 12), 1, '#9a948a');
+  rect(c, x + 22, py, 1, 22, '#d6d0c2');
+}
+
+/** Market Street by the big temple: a lost visitor turning in circles (Khun Pui, or Barry with his map upside down). */
+function lostTourist(c: C, t: number, fx: string | null, fs: number, barry: boolean) {
+  sky(c, '#9fd3ef', '#fdebc0', 80);
+  water(c, 80, t, false, 14);
+  c.drawImage(art.temple(), 0, 0, 72, 58, 176, 6, 108, 87);
+  cobbles(c, 94, 86);
+  c.drawImage(townSprite('shop_seven'), 0, 0, 64, 64, 30, 14, 84, 84);
+  const photo = fx === 'photo' && fs >= 400;
+  // in Barry's photo: Phlai Toon, doing his wai
+  if (barry && photo) elephant(c, 222, 100, 1);
+  const turn = Math.floor(t / 600) % 2;
+  if (barry) {
+    // Barry, his map upside down
+    person(c, LOOKS.barry, 130, 92, turn, Math.floor(t / 300) % 2);
+    rect(c, turn ? 122 : 150, 104, 16, 11, '#f2e6c0');
+    rect(c, turn ? 124 : 152, 107, 12, 1, '#7fb0d8');
+    rect(c, turn ? 127 : 155, 110, 1, 4, '#c9483b');
+  } else {
+    // Khun Pui, and her selfie stick
+    person(c, { skin: 1, hair: 1, hairColor: 1, outfit: 3, acc: 3 }, 130, 92, turn, Math.floor(t / 300) % 2);
+    rect(c, turn ? 124 : 158, 70, 2, 30, '#3a3a3a');
+    rect(c, turn ? 120 : 156, 66, 8, 6, '#1c1c1c');
+  }
+  // Khao Tom, following in case anyone drops a snack
+  const d = art.dog(Math.floor(t / 300) % 2);
+  if (d) c.drawImage(d, 0, 0, 14, 12, 170, 140, 28, 24);
+  if (fx === 'photo' && fs < 400) rect(c, 0, 0, W, H, `rgba(255,255,255,${1 - fs / 400})`);
+  if (photo) {
+    // the peace sign from the canal
+    rect(c, 212, 84, 2, 8, '#3a8a5a');
+    rect(c, 217, 84, 2, 8, '#3a8a5a');
+  }
+}
+
+/** A flower: a closed green bud (open 0) that opens into its colour (open 1). `dip` pushes it down. */
+function flower(c: C, x: number, y: number, kind: number, open: number, dip = 0) {
   const cols = ['#f2c14e', '#e8834a', '#d65d8b', '#8e6cc0', '#4f86c6'];
+  const lift = [0, 4, -2, -5, -3][kind] * open - dip; // each tone blooms its own way
+  rect(c, x, y - lift, 1, 12 + lift, R.leaf[0]);
+  if (open < 0.3) {
+    // still a bud: green, closed tight, with just a hint of colour at the tip
+    oval(c, x, y - lift, 2, 3, R.leaf[2]);
+    rect(c, x, y - lift - 3, 1, 1, cols[kind]);
+    return;
+  }
   const r = 1 + Math.round(open * 4);
-  const lift = [0, 4, -2, -5, -3][kind] * open; // each tone blooms its own way
   disc(c, x, y - lift, r, cols[kind]);
   disc(c, x, y - lift, Math.max(1, r - 2), '#fff6d8');
 }
@@ -441,6 +514,58 @@ export class SignLayer {
   }
 }
 
+// ---------- the jungle (Level 3) ----------
+
+function jungleSprite(key: string) {
+  return once(`jungle:${key}`, () => {
+    const [w, h, paint] = JUNGLE_SPRITES[key];
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    paint(cv.getContext('2d')!);
+    return cv;
+  });
+}
+/** A jungle sprite at (x, y), scaled by k. */
+const jsp = (c: C, key: string, x: number, y: number, k = 1) => {
+  const cv = jungleSprite(key);
+  c.drawImage(cv, Math.round(x), Math.round(y), Math.round(cv.width * k), Math.round(cv.height * k));
+};
+/** A row of jungle trees behind everything, a little faded by the dusk. */
+function backTrees(c: C, y: number, dark = 0.35) {
+  for (let i = 0; i < 8; i++) jsp(c, 'jungletree', i * 44 - 24, y + (i % 3) * 7 - (i % 2) * 10, 1.3 + (i % 2) * 0.3);
+  rect(c, 0, 0, W, y + 100, `rgba(30,20,60,${dark})`);
+}
+function jungleFloor(c: C, y: number) {
+  rect(c, 0, y, W, H - y, '#2e4a2c');
+  for (let i = 0; i < 70; i++) rect(c, (i * 41) % W, y + ((i * 31) % (H - y)), 3, 1, i % 2 ? '#3d5f36' : '#24391f');
+}
+/** A soft round glow (candles, lanterns). */
+function glow(c: C, x: number, y: number, r: number, col: string) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, col);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g;
+  c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function fireflies(c: C, t: number, n = 14) {
+  for (let i = 0; i < n; i++) {
+    if ((Math.floor(t / 400) + i) % 5 === 0) continue;
+    const x = wrap(i * 53 + Math.sin(t / 900 + i) * 20, W);
+    const y = 30 + ((i * 37) % 110) + Math.sin(t / 700 + i * 2) * 6;
+    rect(c, x - 1, y - 1, 3, 3, 'rgba(228,255,138,0.3)');
+    rect(c, x, y, 1, 1, '#e4ff8a');
+  }
+}
+/** A ghost: a person, a little see-through, floating gently. */
+const ghost = (c: C, look: Look | undefined, x: number, y: number, t: number, dir = 0, alpha = 0.72) => person(c, look, x, y + Math.sin(t / 500 + x) * 2, dir, 0, alpha);
+/** A small "z" (asleep). */
+function zz(c: C, x: number, y: number, s: number) {
+  rect(c, x, y, s, 1, '#fff6d8');
+  for (let k = 0; k < s; k++) rect(c, x + s - 1 - k, y + k, 1, 1, '#fff6d8');
+  rect(c, x, y + s - 1, s, 1, '#fff6d8');
+}
+
 // ---------- the stage ----------
 
 export class GateStage {
@@ -459,6 +584,14 @@ export class GateStage {
   private layer: SignLayer;
   /** A picture shown again right after the last one keeps its finished state (no replay). */
   private static last: { pic: Pic; at: number } | null = null;
+  /** What has already happened in each picture during this mission (flowers that bloomed stay bloomed). */
+  private static memory = new Map<Pic, Set<string>>();
+  /** The moments this picture has seen so far, so a later moment doesn't undo an earlier one. */
+  seen = new Set<string>();
+  /** A new mission starts every picture fresh. */
+  static forget() {
+    GateStage.memory.clear();
+  }
 
   constructor(parent: HTMLElement) {
     this.cv = document.createElement('canvas');
@@ -483,10 +616,19 @@ export class GateStage {
     // shown again just after: start as it was left, not from the beginning
     this.picAt = last && last.pic === pic && now - last.at < 4000 ? now - 60_000 : now;
     this.fx = null;
+    let seen = GateStage.memory.get(pic);
+    if (!seen) GateStage.memory.set(pic, (seen = new Set()));
+    this.seen = seen;
   }
   play(fx: string) {
     this.fx = fx;
     this.fxAt = performance.now();
+    this.seen.add(fx);
+  }
+  /** A lasting change: happening now (0→1 over `ms`), or already done (1). */
+  done(fx: string, now: string | null, fs: number, ms = 700) {
+    if (now === fx) return ease(fs / ms);
+    return this.seen.has(fx) ? 1 : 0;
   }
   stop() {
     cancelAnimationFrame(this.raf);
@@ -672,7 +814,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** The broken bridge at dusk: Phaya Naga coiled across the gap, a bell on his tail. */
-  bridge(c, t, since, fx, fs) {
+  bridge(c, t, since, fx, fs, st) {
     sky(c, '#e8825a', '#6a4a8c', 100);
     disc(c, 60, 70, 14, '#ffd48a');
     water(c, 120, t);
@@ -683,10 +825,10 @@ const SCENES: Record<Pic, Scene> = {
     rect(c, 0, 112, 110, 6, R.teak[2]);
     rect(c, 210, 112, 110, 6, R.teak[2]);
     // the span coming back (after the boss)
-    const span = fx === 'span' ? ease(fs / 1200) : 0;
+    const span = st.done('span', fx, fs, 1200);
     if (span > 0) rect(c, 110, 112 + (1 - span) * 40, 100, 6, R.gold[2]);
     // Phaya Naga, coiled in the gap; his eye opens when the bell rings
-    const awake = fx === 'thunder' || fx === 'span' || since > 1200;
+    const awake = st.seen.has('thunder') || st.seen.has('span') || since > 1200;
     const tail = naga(c, t, (tt) => {
       const x = 160 + Math.sin(tt / 2600) * 48;
       return [x, 112 + Math.sin(x / 11) * 12];
@@ -700,7 +842,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** The Thai side of Gate Plaza: Pa Jit's roti, Uncle Chai's moo ping, Phlai Toon. */
-  plaza(c, t, since, fx, fs) {
+  plaza(c, t, since, fx, fs, st) {
     sky(c, '#9fd3ef', '#fdebc0', 80);
     grass(c, 80);
     // the Spirit Tree behind
@@ -715,7 +857,9 @@ const SCENES: Record<Pic, Scene> = {
     // a skewer rolling off the cart
     if (fx === 'skewer') rect(c, 120 + ease(fs / 600) * 30, 128 + ease(fs / 600) * 18, 10, 2, '#8a5a35');
     // Phlai Toon, eyes closed, across the path; a wai when greeted, a rain cloud when not
-    elephant(c, 220, 110, fx === 'wai' ? 1 : 0);
+    const wai = st.done('wai', fx, fs, 300);
+    const aside = fx === 'wai' ? ease((fs - 900) / 900) : wai;
+    elephant(c, 220 + aside * 44, 110, wai);
     if (fx === 'cloud') {
       c.drawImage(art.cloud(3), 212, 70);
       for (let i = 0; i < 6; i++) rect(c, 222 + i * 7, 96 + ((t / 8 + i * 9) % 14), 1, 3, R.water[2]);
@@ -724,18 +868,29 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** Uncle Som's flower beds: five kinds of flowers, one for each tone; Khao Tom asleep. */
-  garden(c, t, since, fx, fs) {
+  garden(c, t, since, fx, fs, st) {
     sky(c, '#a9dcf2', '#fdf0c8', 70);
     grass(c, 70);
     rect(c, 20, 96, 280, 50, '#6b4a2e');
-    const bloom = fx === 'bloom' || fx === 'all' ? ease(fs / 700) : 0.15;
+    // every bed is still in bud; the dog flowers (the last bed) hear หมา, dip, shoot up and open
+    const now = fx === 'bloom';
+    const dip = now ? Math.sin(Math.min(1, fs / 500) * Math.PI) * 4 : 0;
+    const bloom = now ? ease((fs - 350) / 700) : st.seen.has('bloom') ? 1 : 0;
+    const all = st.done('all', fx, fs);
     for (let k = 0; k < 5; k++)
-      for (let i = 0; i < 5; i++) flower(c, 38 + k * 56 + i * 9, 104 + (i % 2) * 14, k, fx === 'all' ? bloom : k === 4 && fx === 'bloom' ? bloom : 0.2 + (Math.sin(t / 600 + k) + 1) * 0.05);
+      for (let i = 0; i < 5; i++) {
+        const open = Math.max(all, k === 4 ? bloom : 0);
+        flower(c, 38 + k * 56 + i * 9, 104 + (i % 2) * 14, k, open, k === 4 ? dip : 0);
+      }
     person(c, LOOKS.som, 270, 54);
-    // Khao Tom asleep among the dog flowers
+    // Khao Tom asleep among the dog flowers: he opens one eye when he hears หมา, then goes back to sleep
     const d = art.dog(0);
     if (d) c.drawImage(d, 0, 0, 14, 12, 250, 132, 28, 24);
-    if (Math.floor(t / 900) % 2) rect(c, 278, 128, 3, 1, '#ffffff');
+    const peek = now && fs > 900 && fs < 2600;
+    if (peek) {
+      rect(c, 254, 138, 3, 3, '#ffffff');
+      rect(c, 255, 139, 2, 2, '#1c1c1c');
+    } else if (Math.floor(t / 900) % 2) rect(c, 278, 128, 3, 1, '#ffffff');
     // a carousel horse when you call one
     if (fx === 'horse') {
       const x = 330 - ease(fs / 900) * 80;
@@ -790,7 +945,10 @@ const SCENES: Record<Pic, Scene> = {
     for (let i = 0; i < 6; i++) rect(c, 126, 36 + i * 20 + rip, 68, 1, 'rgba(255,255,255,0.5)');
     person(c, st.me ?? { skin: 2, hair: 1, hairColor: 0, outfit: 1 }, 144 + rip, 82);
     // the Beginner's outfit, a piece at a time
-    if (fx === 'hat') rect(c, 150 + rip, 70 + ease(fs / 500) * 10, 20, 6, '#e8cf8f');
+    const hat = st.done('hat', fx, fs, 500);
+    if (hat) rect(c, 150 + rip, 70 + hat * 10, 20, 6, '#e8cf8f');
+    const sash = st.done('sash', fx, fs, 500);
+    if (sash) for (let i = 0; i < 10; i++) rect(c, 147 + i * 2 + rip, 96 + i * 2, 3, 3, `rgba(201,72,59,${sash})`);
     if (fx === 'fog') rect(c, 126, 28, 68, 124, `rgba(255,255,255,${Math.min(0.7, fs / 800)})`);
     c.restore();
     // the mirror's face in the glass: two shining eyes
@@ -802,7 +960,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** The English side of Gate Plaza: the stone arch, a red post box, Postie Mo, Barry, Taew. */
-  postbox(c, t, since, fx, fs) {
+  postbox(c, t, since, fx, fs, st) {
     sky(c, '#a9d6f2', '#e6f2fb', 80);
     grass(c, 80);
     cobbles(c, 120, 60);
@@ -813,6 +971,11 @@ const SCENES: Record<Pic, Scene> = {
     rect(c, 126, 82, 18, 5, '#9e241f');
     rect(c, 131, 94, 8, 2, '#3a1210');
     person(c, LOOKS.mo, 150, 78);
+    if (st.seen.has('letters') && !st.seen.has('sent'))
+      for (let i = 0; i < 7; i++) {
+        rect(c, 146 + ((i * 3) % 7), 70 - i * 4, 16, 4, i % 2 ? '#fbf3e0' : '#e6dcc4');
+        rect(c, 146 + ((i * 3) % 7), 70 - i * 4, 16, 1, '#bfb49a');
+      }
     person(c, LOOKS.barry, 206, 82, 1, Math.floor(t / 400) % 2);
     // Auntie Ghost Taew, a little see-through, under her lace parasol
     person(c, LOOKS.taew, 252, 76, 0, 0, 0.7);
@@ -827,15 +990,41 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** Auntie Ghost Taew's rose garden by her tea boat. */
-  roses(c, t, since, fx, fs) {
+  roses(c, t, since, fx, fs, st) {
     sky(c, '#a9d6f2', '#fdf0c8', 70);
     water(c, 70, t, false, 30);
     bigBoat(c, 190, 58);
     grass(c, 100);
-    const bloom = fx === 'bloom' ? ease(fs / 700) : 0.3;
+    // the white fence at the back of the garden; a sheep peeks over it once the roses bloom
+    const sheep = st.done('bloom', fx, fs, 1200);
+    if (sheep > 0) {
+      const sy = 112 - ease(sheep) * 12 + Math.sin(t / 500);
+      oval(c, 44, sy, 8, 6, '#f4f1ea');
+      oval(c, 44, sy + 3, 4, 4, '#3a3a3a');
+      oval(c, 38, sy + 1, 3, 1, '#3a3a3a');
+      oval(c, 50, sy + 1, 3, 1, '#3a3a3a');
+      rect(c, 42, sy + 2, 1, 1, '#ffffff');
+      rect(c, 46, sy + 2, 1, 1, '#ffffff');
+    }
+    for (let x = 2; x < 96; x += 8) rect(c, x, 104, 4, 18, '#f4f1ea');
+    rect(c, 0, 108, 98, 2, '#ddd6c8');
+    rect(c, 0, 116, 98, 2, '#ddd6c8');
+    // the roses: closed green buds until they hear "sheep" said long, then wide open like a smile
+    const bloom = st.done('bloom', fx, fs);
     for (let i = 0; i < 7; i++) {
-      oval(c, 30 + i * 40, 140, 14, 10, R.leaf[0]);
-      for (let k = 0; k < 3; k++) disc(c, 22 + i * 40 + k * 8, 134 + (k % 2) * 6, 1 + Math.round(bloom * 3), ['#d65d8b', '#e05a3a', '#f4a6c0'][k]);
+      if (i === 5) {
+        // the sheep-shaped rose bush you talk to
+        oval(c, 226, 140, 16, 9, R.leaf[0]);
+        oval(c, 244, 133, 6, 5, R.leaf[0]);
+        for (const lx of [214, 222, 230, 236]) rect(c, lx, 146, 3, 6, R.leaf[0]);
+      } else oval(c, 30 + i * 40, 140, 14, 10, R.leaf[0]);
+      for (let k = 0; k < 3; k++) {
+        const [x, y, col] = [22 + i * 40 + k * 8, 134 + (k % 2) * 6, ['#d65d8b', '#e05a3a', '#f4a6c0'][k]];
+        if (bloom < 0.3) {
+          oval(c, x, y, 2, 3, R.leaf[2]);
+          rect(c, x, y - 3, 1, 1, col);
+        } else disc(c, x, y, 1 + Math.round(bloom * 3), col);
+      }
     }
     person(c, LOOKS.taew, 140, 76, 0, 0, 0.7);
     if (fx === 'sheep') {
@@ -850,7 +1039,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** Night at the Floating Hub: Auntie Ghost Jum's boat kitchen and Auntie Taew's tea boat. */
-  boats(c, t, since, fx, fs) {
+  boats(c, t, since, fx, fs, st) {
     sky(c, '#151b3a', '#3b2e5a', 80);
     stars(c, t);
     lanternString(c, 14, t);
@@ -880,11 +1069,17 @@ const SCENES: Record<Pic, Scene> = {
       for (let i = 0; i < 10; i++) disc(c, 100 + i * 4, 90 - i * 3 - Math.sin(i + t / 200) * 3, 3 - i * 0.2, 'rgba(255,120,80,0.6)');
       rect(c, 138, 58, 3, 2, '#ffde8a');
     }
-    if (fx === 'naga')
+    if (fx === 'chilli') {
+      // a chilli the size of a cucumber, bursting into flame
+      oval(c, 124, 84, 12, 4, '#d8352a');
+      rect(c, 134, 81, 4, 3, '#4a8a3f');
+      if (fs > 500) flame(c, 122, 82, 10 + Math.min(8, (fs - 500) / 80), t);
+    }
+    if (st.seen.has('naga'))
       naga(c, t, (tt) => {
         const x = 290 + Math.sin(tt / 1800) * 18;
         return [x, 86 + Math.sin(x / 9) * 8];
-      }, 92, 0.9, { rise: fs / 1400 });
+      }, 92, 0.9, { rise: fx === 'naga' ? fs / 1400 : 1 });
     if (fx === 'rye') oval(c, 216, 96, 10, 5, '#a8733f');
     void since;
   },
@@ -936,13 +1131,14 @@ const SCENES: Record<Pic, Scene> = {
       rect(c, 156, 70, 8, 8, '#dcae3a');
       rect(c, 158, 78, 4, 4, '#7a5313');
     }
+    if (st.seen.has('paper')) newspaper(c, 262, 94, st.done('lower', fx, fs, 1200), t);
     if (fx === 'leg') rect(c, 150 + ease(fs / 500) * 20, 136, 8, 24, '#4a8a3f');
     if (fx === 'thunder') lightning(c, fs, 0);
     void since;
   },
 
   /** Yai Bua's grill: smoke, skewers, and her family photos pinned along the awning. */
-  grill(c, t, since, fx, fs) {
+  grill(c, t, since, fx, fs, st) {
     sky(c, '#9fd3ef', '#fdebc0', 70);
     grass(c, 70, 30);
     cobbles(c, 100, 80);
@@ -950,12 +1146,15 @@ const SCENES: Record<Pic, Scene> = {
     rect(c, 96, 14, 128, 8, '#c9483b');
     rect(c, 96, 22, 128, 2, '#7a2a22');
     for (const x of [98, 220]) rect(c, x, 22, 3, 86, '#6e4024');
-    for (let i = 0; i < 4; i++) {
-      const x = 112 + i * 26;
-      rect(c, x - 1, 26, 20, 22, '#dcae3a');
-      rect(c, x + 1, 28, 16, 18, ['#e6d8bc', '#c9e0f0', '#f6d2b0', '#e6d8bc'][i]);
-      disc(c, x + 9, 35, 3, R.skin[2]);
-      rect(c, x + 5, 40, 8, 6, ['#c9483b', '#4f84c4', '#4a8a3f', '#7f4592'][i]);
+    const pin = st.done('pin', fx, fs, 700);
+    for (let i = 0; i < (pin ? 5 : 4); i++) {
+      const k = pin ? [0, 1, -1, 2, 3][i] : i; // -1 is your new photo, pinned in the middle
+      const x = pin ? 103 + i * 23 : 112 + i * 26;
+      const y = k < 0 ? Math.round(-(1 - pin) * 24) : 0;
+      rect(c, x - 1, 26 + y, 20, 22, '#dcae3a');
+      rect(c, x + 1, 28 + y, 16, 18, k < 0 ? '#fff2c8' : ['#e6d8bc', '#c9e0f0', '#f6d2b0', '#e6d8bc'][k]);
+      disc(c, x + 9, 35 + y, 3, R.skin[2]);
+      rect(c, x + 5, 40 + y, 8, 6, k < 0 ? '#dcae3a' : ['#c9483b', '#4f84c4', '#4a8a3f', '#7f4592'][k]);
     }
     person(c, LOOKS.grandma, 146, 62);
     // her jade earrings
@@ -974,13 +1173,17 @@ const SCENES: Record<Pic, Scene> = {
     for (let i = 0; i < 5 * puff; i++) disc(c, 120 + ((i * 29) % 80), 94 - ((t / 25 + i * 11) % 50), 3 + (i % 3), 'rgba(230,230,230,0.45)');
     rect(c, 110, 120, 5, 40, '#5a5a5a');
     rect(c, 205, 120, 5, 40, '#5a5a5a');
+    if (st.seen.has('paper')) {
+      const low = fx === 'lower' ? ease(fs / 900) : fx === 'raise' ? 1 - ease(fs / 900) : st.seen.has('lower') && !st.seen.has('raise') ? 1 : 0;
+      newspaper(c, 250, 92, low, t);
+    }
     if (fx === 'thunder') lightning(c, fs, 0);
     if (fx === 'clap') for (let i = 0; i < 8; i++) if (Math.floor(fs / 150 + i) % 2) rect(c, 96 + i * 18, 150 + (i % 2) * 8, 4, 4, '#ffffff');
     void since;
   },
 
   /** Auntie Ghost Taew's tea boat: oil portraits in gold frames, and the people in them still move. */
-  portraits(c, t, since, fx, fs) {
+  portraits(c, t, since, fx, fs, st) {
     rect(c, 0, 0, W, H, R.teak[2]);
     for (let y = 6; y < H; y += 9) rect(c, 0, y, W, 1, R.teak[1]);
     rect(c, 0, 140, W, 40, R.teak[0]);
@@ -1012,8 +1215,8 @@ const SCENES: Record<Pic, Scene> = {
       rect(c, 146, 106, 28, 26, '#b8466e');
     }
     person(c, LOOKS.taew, 146, 84, 0, 0, 0.7);
-    if (fx === 'paint') {
-      const k = ease(fs / 900);
+    if (st.seen.has('paint')) {
+      const k = st.done('paint', fx, fs, 900);
       rect(c, 182, 92, 24, 30, `rgba(220,174,58,${k})`);
       rect(c, 185, 95, 18, 24, `rgba(251,243,224,${k})`);
       disc(c, 194, 104, 4, `rgba(232,180,138,${k})`);
@@ -1022,7 +1225,7 @@ const SCENES: Record<Pic, Scene> = {
   },
 
   /** Auntie Lamai's fruit boat on the canal: mangoes, bananas and mangosteens. */
-  fruit(c, t, since, fx, fs) {
+  fruit(c, t, since, fx, fs, st) {
     sky(c, '#a9d6f2', '#fdf0c8', 60);
     rect(c, 0, 60, W, 18, R.leaf[1]);
     water(c, 78, t);
@@ -1033,7 +1236,24 @@ const SCENES: Record<Pic, Scene> = {
     bigBoat(c, 96, 104 + bob);
     const y = 122 + bob;
     for (let i = 0; i < 6; i++) disc(c, 140 + (i % 3) * 7, y - Math.floor(i / 3) * 5, 3, '#f2c14e'); // mangoes
-    for (let i = 0; i < 4; i++) oval(c, 163 + i * 4, y - 2, 2, 6, '#f6dd7a'); // a hand of bananas
+    for (let i = 0; i < (st.seen.has('banana') && !(fx === 'banana' && fs < 800) ? 3 : 4); i++) oval(c, 163 + i * 4, y - 2, 2, 6, '#f6dd7a'); // a hand of bananas
+    // the king of fruits, on the deck (Auntie Lamai holds it up like a trophy)
+    const up = fx === 'durian' ? ease(fs / 700) : 0;
+    const [dx, dy] = [214 - up * 88, y - 5 - up * 46];
+    oval(c, dx, dy, 8, 7, '#8a8a3a');
+    for (let i = 0; i < 7; i++) rect(c, dx - 7 + i * 2, dy - 8 + (i % 2) * 15, 1, 2, '#5a5a22');
+    // the reeds by the bank, where something small and brown is counting the bananas
+    for (let i = 0; i < 9; i++) rect(c, 4 + i * 7, 62 + (i % 3) * 5, 2, 34 - (i % 3) * 5, i % 2 ? R.leaf[2] : R.leaf[0]);
+    if (fx === 'hand') {
+      const k = ease(fs / 600);
+      rect(c, 60, 90, 4 + k * 8, 3, '#9a6b3f');
+      rect(c, 62 + k * 8, 88, 3, 3, '#9a6b3f');
+    }
+    if (fx === 'banana' && fs < 1600) {
+      // Mr Jo swings out, takes exactly one banana, and is back in the reeds
+      const ph = Math.sin((fs / 1600) * Math.PI);
+      monkey(c, 40 + ph * 124, 92 + ph * 16, t);
+    }
     rect(c, 161, y + 3, 18, 2, '#7a5313');
     for (let i = 0; i < 6; i++) disc(c, 184 + (i % 3) * 7, y - Math.floor(i / 3) * 5, 3, '#5a2a4a'); // mangosteens
     if (fx === 'mangoes') for (let i = 0; i < 12; i++) disc(c, 40 + i * 20, 150 + Math.sin(i + fs / 200) * 4, 4, '#f2c14e');
@@ -1043,14 +1263,15 @@ const SCENES: Record<Pic, Scene> = {
 
   /** Uncle Khiao's green tuk-tuk: a garland on the mirror, and a clock that jumps an hour for every "five minutes". */
   tuktuk(c, t, since, fx, fs, st) {
-    sky(c, fx === 'rush' ? '#f2a96a' : '#9fd3ef', '#fdebc0', 70);
+    const rush = st.seen.has('rush');
+    sky(c, rush ? '#f2a96a' : '#9fd3ef', '#fdebc0', 70);
     rect(c, 0, 70, W, 20, '#cdbb97');
     cobbles(c, 90, 90);
     // the stand's sign, hung between two posts
     for (const x of [126, 214]) rect(c, x, 24, 3, 66, '#6e4024');
     board(c, st.signs, 132, 20, 80, 13, 'ท่าตุ๊กตุ๊ก · Tuk-tuks');
     // the rush: tuk-tuks streaming past behind
-    if (fx === 'rush') for (let i = 0; i < 6; i++) c.drawImage(regionSprite(i % 2 ? 'ride_tuktuk' : 'tuktuk_green'), Math.round(wrap(i * 70 + t / 8, W + 80) - 60), 56 + (i % 2) * 6);
+    if (rush) for (let i = 0; i < 6; i++) c.drawImage(regionSprite(i % 2 ? 'ride_tuktuk' : 'tuktuk_green'), Math.round(wrap(i * 70 + t / 8, W + 80) - 60), 56 + (i % 2) * 6);
     // Uncle Khiao in the driver's seat, then his tuk-tuk around him
     person(c, { skin: 3, hair: 0, hairColor: 7, outfit: 1, style: 0, brows: 1 }, 166, 92);
     c.drawImage(regionSprite('tuktuk_green'), 0, 0, 36, 28, 106, 80, 108, 84);
@@ -1058,10 +1279,12 @@ const SCENES: Record<Pic, Scene> = {
     for (let i = 0; i < 5; i++) disc(c, 202 + i * 2, 96 + i * 3, 2, i % 2 ? '#ffffff' : '#f2c14e');
     for (let i = 0; i < 12; i++) if ((i + Math.floor(t / 300)) % 3) rect(c, 110 + i * 8, 86, 2, 2, ['#e05a3a', '#4f84c4', '#f2c14e'][i % 3]);
     // the dashboard clock: it jumps an hour on "five minutes"
-    // 'clock2' jumps from 2 to 3 o'clock (the story's first "five minutes"), plain 'clock' from 4 to 5
+    // the tour starts at 2:00 ('two'); 'clockN' jumps from N to N+1; plain 'clock' jumps from wherever it is
+    let at = st.seen.has('two') ? 2 : 4;
+    for (const n of [2, 3, 4]) if (st.seen.has(`clock${n}`) && fx !== `clock${n}`) at = n + 1;
     const tick = /^clock(\d)?$/.exec(fx ?? '');
     const jump = tick ? Math.min(1, fs / 700) : 0;
-    const hour = tick?.[1] ? Number(tick[1]) : 4;
+    const hour = tick?.[1] ? Number(tick[1]) : at;
     const [kx, ky] = [108, 44];
     disc(c, kx, ky, 15, '#fbf3e0');
     disc(c, kx, ky, 13, '#ffffff');
@@ -1075,35 +1298,33 @@ const SCENES: Record<Pic, Scene> = {
     c.lineTo(kx + Math.cos(-Math.PI / 2 + jump * 2 * Math.PI) * 11, ky + Math.sin(-Math.PI / 2 + jump * 2 * Math.PI) * 11);
     c.stroke();
     if (fx === 'leaf') for (let i = 0; i < 10; i++) oval(c, wrap(i * 33 + fs / 6, W), 40 + ((i * 17 + fs / 20) % 60), 4, 2, R.leaf[2]);
-    void since;
-  },
-
-  /** Market Street and the big temple by the river: a lost visitor with a selfie stick. */
-  temple(c, t, since, fx, fs) {
-    sky(c, '#9fd3ef', '#fdebc0', 80);
-    water(c, 80, t, false, 14);
-    c.drawImage(art.temple(), 0, 0, 72, 58, 176, 6, 108, 87);
-    cobbles(c, 94, 86);
-    c.drawImage(townSprite('shop_seven'), 0, 0, 64, 64, 30, 14, 84, 84);
-    // the visitor turning in circles, and her selfie stick
-    const turn = Math.floor(t / 600) % 2;
-    person(c, { skin: 1, hair: 1, hairColor: 1, outfit: 3, acc: 3 }, 130, 92, turn, Math.floor(t / 300) % 2);
-    rect(c, turn ? 124 : 158, 70, 2, 30, '#3a3a3a');
-    rect(c, turn ? 120 : 156, 66, 8, 6, '#1c1c1c');
-    // Khao Tom, following in case she drops a snack
-    const d = art.dog(Math.floor(t / 300) % 2);
-    if (d) c.drawImage(d, 0, 0, 14, 12, 170, 140, 28, 24);
-    if (fx === 'photo' && fs < 400) rect(c, 0, 0, W, H, `rgba(255,255,255,${1 - fs / 400})`);
-    if (fx === 'photo' && fs >= 400) {
-      // the peace sign from the canal
-      rect(c, 212, 84, 2, 8, '#3a8a5a');
-      rect(c, 217, 84, 2, 8, '#3a8a5a');
+    // Khao Tom, the boss of this street, lying in the road
+    if (fx === 'dog') c.drawImage(townSprite('sleepdog'), 0, 0, 24, 12, 26, 146, 48, 24);
+    // Phaya Naga, up out of the canal (in a tiny traffic police hat at rush hour)
+    if (st.seen.has('naga')) {
+      const path = (tt: number): [number, number] => [282 + Math.sin(tt / 1500) * 20, 150 + Math.sin(tt / 700) * 8];
+      naga(c, t, path, H + 10, 0.7, { rise: fx === 'naga' ? fs / 1400 : 1 });
+      if (rush) {
+        const [hx, hy] = path(t);
+        rect(c, hx - 6, hy - 16, 12, 5, '#24345a');
+        rect(c, hx - 8, hy - 12, 16, 2, '#1a2440');
+        rect(c, hx - 1, hy - 15, 2, 2, R.gold[2]);
+      }
     }
     void since;
   },
 
+  /** Market Street and the big temple by the river: a lost visitor with a selfie stick. */
+  temple(c, t, _since, fx, fs) {
+    lostTourist(c, t, fx, fs, false);
+  },
+  /** The same street on the Thai Gate: it's Barry who is lost, looking for Phlai Toon. */
+  lostbarry(c, t, _since, fx, fs) {
+    lostTourist(c, t, fx, fs, true);
+  },
+
   /** The Seven: sliding glass doors, ding-dong, and Khao Tom across the doormat. */
-  seven(c, t, since, fx, fs) {
+  seven(c, t, since, fx, fs, st) {
     sky(c, '#9fd3ef', '#fdebc0', 60);
     rect(c, 0, 60, W, 30, '#cdbb97');
     c.drawImage(townSprite('shop_seven'), 0, 0, 64, 64, 108, 4, 104, 104);
@@ -1112,14 +1333,36 @@ const SCENES: Record<Pic, Scene> = {
     const open = Math.max(0, Math.sin(t / 700)) * 10;
     rect(c, 142 - open, 80, 18, 26, 'rgba(200,235,245,0.8)');
     rect(c, 160 + open, 80, 18, 26, 'rgba(200,235,245,0.8)');
-    // Khao Tom: asleep belly-up on the mat, or up and away to Lek's bike
-    const up = fx === 'dogup' ? ease(fs / 800) : 0;
+    // Khao Tom: asleep belly-up on the mat, or up and away to Lek's bike (until he's back on the mat)
+    const running = fx === 'dogup';
+    const up = running ? ease(fs / 800) : st.seen.has('dogup') && !st.seen.has('mat') ? 1 : 0;
     const dog = townSprite('sleepdog');
     if (!up) c.drawImage(dog, 0, 0, 24, 12, 136, 104, 48, 24);
     else {
-      const d = art.dog(Math.floor(t / 120) % 2);
+      const d = art.dog(running && up < 1 ? Math.floor(t / 120) % 2 : 0);
       if (d) c.drawImage(d, 0, 0, 14, 12, 150 + up * 110, 118 - Math.sin(up * Math.PI) * 30, 28, 24);
     }
+    // the new fruit shelf by the door, priced in English (and Mr Jo, counting the bananas too)
+    if (st.seen.has('fruit')) {
+      rect(c, 34, 108, 66, 4, '#8a5a35');
+      rect(c, 36, 112, 3, 18, '#6e4024');
+      rect(c, 95, 112, 3, 18, '#6e4024');
+      for (let i = 0; i < 5; i++) disc(c, 40 + i * 5, 104, 3, '#d8352a'); // apples
+      for (let i = 0; i < 3; i++) disc(c, 66 + i * 5, 104, 3, '#f2c14e'); // mangoes
+      const bananas = st.seen.has('banana') && !(fx === 'banana' && fs < 800) ? 3 : 4;
+      for (let i = 0; i < bananas; i++) oval(c, 86 + i * 3, 102, 1, 5, '#f6dd7a');
+    }
+    if (fx === 'hand') {
+      // a small brown hand, reaching up from behind the shelf
+      const k = ease(fs / 600);
+      rect(c, 82, 112 - k * 14, 3, 6 + k * 14, '#7a5232');
+      rect(c, 80, 110 - k * 14, 7, 4, '#7a5232');
+    }
+    if (fx === 'banana' && fs < 1600) {
+      const ph = Math.sin((fs / 1600) * Math.PI);
+      monkey(c, 108 - ph * 16, 120 - ph * 22, t);
+    }
+    if (fx === 'extra') oval(c, 90 + ease(fs / 700) * 40, 102 + ease(fs / 700) * 26, 1, 5, '#f6dd7a');
     if (fx === 'offended') {
       rect(c, 176, 104, 3, 7, '#ffffff');
       rect(c, 176, 113, 3, 2, '#ffffff');
@@ -1133,5 +1376,274 @@ const SCENES: Record<Pic, Scene> = {
     if (fx === 'buns') for (let i = 0; i < 12; i++) disc(c, 40 + (i % 6) * 10, 140 - Math.floor(i / 6) * 8, 4, '#fbf3e0');
     if (fx === 'bags') for (let i = 0; i < 3; i++) rect(c, 40 + i * 14, 132, 10, 14, '#ffffff');
     void since;
+  },
+  // ---------- Level 3 · The Old Temple in the Jungle (always dusk or night) ----------
+
+  /** The vine gate at dusk: Phaya Naga "inspecting" a gate post much thinner than he is. */
+  vinegate(c, t, since, fx, fs, st) {
+    sky(c, '#3b2e5a', '#e8825a', 110);
+    backTrees(c, 26);
+    jungleFloor(c, 124);
+    rect(c, 132, 124, 56, H - 124, '#7a5a3c'); // the path in
+    // lanterns up the path: they light one by one when the ghosts laugh
+    const lit = fx === 'lanterns' ? Math.floor(fs / 260) : st.seen.has('lanterns') ? 4 : 0;
+    [[40, 112], [96, 118], [224, 118], [280, 112]].forEach(([x, y], i) => {
+      if (i < lit) glow(c, x + 7, y + 10, 16, 'rgba(255,200,120,0.35)');
+      jsp(c, 'jlantern', x, y - 32);
+    });
+    jsp(c, 'junglegate', 107, 16, 2.4);
+    // Phaya Naga, coiled behind the left post (not hidden at all); the 'coil' wraps him round it twice
+    const path = (tt: number): [number, number] => [92 + Math.sin(tt / 1500) * 26, 146 + Math.sin(tt / 700) * 9];
+    naga(c, t, path, H + 10, 0.8);
+    if (fx === 'coil') for (let k = 0; k < 2; k++) oval(c, 118, 96 + k * 18, 12, 4, '#2f8f4e');
+    if (fx === 'moth') {
+      // a very big moth lands on his nose
+      const [hx, hy] = path(t);
+      const k = ease(fs / 900);
+      const mx = 40 + (hx + 10 - 40) * k;
+      const my = 30 + (hy - 8 - 30) * k;
+      const flap = Math.floor(t / 90) % 2 ? 4 : 2;
+      oval(c, mx - 4, my, flap, 3, '#c9b48a');
+      oval(c, mx + 4, my, flap, 3, '#c9b48a');
+      rect(c, mx - 1, my - 2, 2, 5, '#5a4632');
+    }
+    fireflies(c, t);
+    void since;
+  },
+
+  /** The durian tree at dusk: Grandpa Ghost Mak and Granny Ghost Phlu, back to back. */
+  durian(c, t, since, fx, fs, st) {
+    sky(c, '#2c2650', '#c86a5a', 100);
+    backTrees(c, 30);
+    jungleFloor(c, 120);
+    jsp(c, 'durian_tree', 108, 10, 2);
+    // the one durian, hanging very low between them, like a bomb (until Mr Jo takes it)
+    const gone = fx === 'steal' ? ease(fs / 900) : 0;
+    const swing = Math.sin(t / 700) * 3;
+    if (!st.seen.has('steal') || (fx === 'steal' && fs < 2600)) {
+      const dx = 160 + swing + gone * 170;
+      const dy = 92 - gone * 80;
+      if (!gone) rect(c, 160, 62, 1, 26, '#5a4632');
+      oval(c, dx, dy, 7, 9, '#8a8a3a');
+      for (let i = 0; i < 6; i++) rect(c, dx - 7 + i * 3, dy - 8 + (i % 2) * 14, 1, 2, '#5a5a22');
+      if (gone) monkey(c, dx + 10, dy - 14, t);
+    }
+    // two stone seats; back to back, or side by side once they agree
+    const side = st.done('together', fx, fs, 900);
+    jsp(c, 'stoneseat', 88 + side * 40, 132, 2);
+    jsp(c, 'stoneseat', 204 - side * 40, 132, 2);
+    ghost(c, LOOKS.mak, 88 + side * 40, 92, t, side > 0.5 ? 0 : 1);
+    ghost(c, LOOKS.phlu, 204 - side * 40, 92, t, side > 0.5 ? 0 : 2);
+    if (fx === 'dark') rect(c, 0, 0, W, H, `rgba(6,6,20,${0.6 * ease(fs / 300)})`);
+    else fireflies(c, t);
+    void since;
+  },
+
+  /** Ghost Story Night: a ring of candles, two aunties on a log, ghosts with scorecards. */
+  candles(c, t, since, fx, fs, st) {
+    sky(c, '#0f1430', '#2a2350', 110);
+    stars(c, t);
+    backTrees(c, 20, 0.6);
+    jungleFloor(c, 104);
+    oval(c, 160, 134, 140, 34, '#5e4630'); // the clearing
+    // the audience at the back: ghosts holding scorecards (they duck when the story gets scary)
+    const duck = fx === 'dive' ? (fs < 2600 ? ease(fs / 250) : 1 - ease((fs - 2600) / 600)) : 0;
+    [60, 112, 164, 216, 268].forEach((x, i) => {
+      const y = 58 + duck * 40 + Math.sin(t / 600 + i) * 2;
+      c.globalAlpha = 0.75;
+      oval(c, x, y + 8, 10, 12, '#e8eef8');
+      rect(c, x - 10, y + 8, 20, 12, '#e8eef8');
+      rect(c, x - 4, y + 4, 2, 3, '#2a2350');
+      rect(c, x + 2, y + 4, 2, 3, '#2a2350');
+      c.globalAlpha = 1;
+      if (st.seen.has('scores') && i < 4) board(c, st.signs, x - 9, y - 16, 18, 12, i === 3 ? '9' : '10');
+    });
+    // the candle ring
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const x = 160 + Math.cos(a) * 118;
+      const y = 134 + Math.sin(a) * 26;
+      glow(c, x, y - 12, 10, 'rgba(255,190,110,0.25)');
+      jsp(c, 'candle', x - 8, y - 26, 2);
+    }
+    // the front log: Auntie Jum and Auntie Taew under one blanket
+    jsp(c, 'logseat', 60, 140, 2);
+    ghost(c, LOOKS.jum, 66, 104 + duck * 30, t);
+    ghost(c, LOOKS.taew, 94, 104 + duck * 30, t);
+    rect(c, 64, 136 + duck * 30, 60, 10, '#8e6cc0');
+    jsp(c, 'logseat', 196, 140, 2);
+    if (fx === 'dive' && fs < 1400) {
+      // Auntie Taew's tea, flying
+      const k = fs / 1400;
+      rect(c, 110 + k * 60, 120 - Math.sin(k * Math.PI) * 70, 5, 4, '#fbf3e0');
+    }
+    if (fx === 'rhino') {
+      const x = -60 + ease(fs / 2200) * 420;
+      oval(c, x, 150, 22, 11, '#8a8f96');
+      oval(c, x + 20, 146, 9, 7, '#8a8f96');
+      rect(c, x + 27, 136, 2, 8, '#e8e2d4');
+    }
+    if (fx === 'light') glow(c, 160, 120, 40 + Math.sin(t / 200) * 4, 'rgba(255,240,170,0.55)');
+    fireflies(c, t, 10);
+    void since;
+  },
+
+  /** Nang Tani's banana grove: one old tree tied with three-coloured cloth, and someone shy behind it. */
+  banana(c, t, since, fx, fs, st) {
+    sky(c, '#3b2e5a', '#e89a6a', 100);
+    backTrees(c, 28);
+    jungleFloor(c, 118);
+    const shake = fx === 'laugh' && fs < 2400 ? Math.sin(fs / 60) * 2 : 0;
+    [[10, 60], [60, 52], [236, 56], [278, 64]].forEach(([x, y]) => c.drawImage(art.banana(), Math.round(x + shake), y, 54, 69));
+    // Nang Tani: hiding behind her tree and peeking out, until she steps out ('step'), one step
+    const out = st.done('step', fx, fs, 600);
+    const fade = fx === 'vanish' ? 1 - ease(fs / 700) : 1;
+    const tx = out ? 170 + out * 18 : Math.sin(t / 900) > 0.2 ? 170 : 159;
+    if (!out) ghost(c, LOOKS.tani, tx, 92, t, 0, 0.8);
+    jsp(c, 'banana_ribbon', 108 + shake, 8, 2.8);
+    // the bunches: green, until she blushes and every one goes ripe
+    const ripe = Math.max(st.done('blush', fx, fs, 600), st.done('laugh', fx, fs, 600));
+    for (const [x, y] of [[40, 96], [88, 92], [262, 94], [302, 100], [150, 86]]) for (let k = 0; k < 4; k++) oval(c, x + (k % 2) * 4 + shake, y + Math.floor(k / 2) * 4, 3, 2, ripe > 0.5 ? '#f2cf4a' : '#8fbf4a');
+    // once she's out, in front of her tree (or gone, if you ask about bathing)
+    if (out && fade > 0) {
+      ghost(c, LOOKS.tani, tx, 92, t, 0, 0.8 * fade);
+      if (st.seen.has('blush')) {
+        rect(c, tx + 8, 114, 3, 2, '#f08aa0');
+        rect(c, tx + 19, 114, 3, 2, '#f08aa0');
+      }
+    }
+    fireflies(c, t);
+    void since;
+  },
+
+  /** The great banyan, older than the temple: Lord Percy, sighing at one sheet of paper. */
+  banyan(c, t, since, fx, fs, st) {
+    sky(c, '#2c2650', '#d27a5c', 100);
+    backTrees(c, 30, 0.7);
+    jungleFloor(c, 122);
+    jsp(c, 'banyan', 20, 4, 2);
+    if (fx === 'laugh' && fs < 3000) for (let i = 0; i < 8; i++) oval(c, 40 + i * 28 + Math.sin(fs / 200 + i) * 6, 20 + ((fs / 12 + i * 20) % 120), 3, 2, R.leaf[2]);
+    // Lord Percy on a root: a long coat, a white wig, a monocle and his poem
+    ghost(c, LOOKS.percy, 196, 92, t, 1, 0.8);
+    rect(c, 204, 104, 2, 2, '#fff6d8'); // the monocle's glint
+    const shine = st.seen.has('blush') || st.seen.has('laugh');
+    if (shine) glow(c, 196, 126, 12 + Math.sin(t / 180) * 2, 'rgba(255,240,170,0.5)');
+    rect(c, 190, 120, 10, 12, '#fbf3e0');
+    for (let k = 0; k < 4; k++) rect(c, 192, 123 + k * 2, 6, 1, '#9a8f7a');
+    if (shine) {
+      rect(c, 203, 106, 3, 2, '#f08aa0');
+      rect(c, 213, 106, 3, 2, '#f08aa0');
+    }
+    fireflies(c, t);
+    void since;
+  },
+
+  /** The old temple's front gate: Big Yak (green, very formal) and Little Yak (red, very casual). */
+  giants(c, t, since, fx, fs, st) {
+    sky(c, '#1d1a3c', '#7a4a6a', 110);
+    stars(c, t);
+    jsp(c, 'chedi', 122, 6, 1);
+    for (let x = -10; x < W; x += 64) jsp(c, 'ruinwall', x, 70, 2);
+    jungleFloor(c, 126);
+    rect(c, 120, 100, 80, H - 100, '#9a9488'); // the walkway
+    // the gate between them: shut, or opening with warm light inside
+    const open = st.done('open', fx, fs, 1400);
+    rect(c, 128, 54, 64, 72, '#8a4a32'); // the old brick arch
+    rect(c, 124, 50, 72, 6, '#a65a3a');
+    rect(c, 140, 42, 40, 9, '#a65a3a');
+    rect(c, 157, 34, 6, 9, R.gold[2]);
+    rect(c, 136, 62, 48, 64, '#e8c27a'); // warm light inside
+    if (open) glow(c, 160, 100, 34 * open, 'rgba(255,214,140,0.6)');
+    // the two teak doors, sliding open
+    for (const side of [-1, 1]) {
+      const x = side < 0 ? 136 - open * 22 : 160 + open * 22;
+      rect(c, x, 62, 24, 64, '#5a3a22');
+      rect(c, x + 2, 64, 20, 60, '#6e4a2c');
+      for (let k = 0; k < 3; k++) rect(c, x + (side < 0 ? 19 : 3), 74 + k * 18, 2, 2, R.gold[2]);
+    }
+    rect(c, 120, 62, 16, 64, '#8a4a32'); // the arch hides the open doors
+    rect(c, 184, 62, 16, 64, '#8a4a32');
+    // the giants (they step aside once the gate opens)
+    const faint = fx === 'faint' ? ease(fs / 500) : 0;
+    c.save();
+    c.translate(36 - open * 30 + 44, 172);
+    c.rotate(-faint * 1.4);
+    jsp(c, 'giant_big', -44, -128, 2);
+    c.restore();
+    jsp(c, 'giant_small', 222 + open * 30, 84, 2);
+    // their clubs, crossed over the way
+    // their clubs: crossed over the way, until Big Yak raises his and Little Yak drops his
+    const dropped = st.seen.has('drop');
+    if (!open) {
+      c.strokeStyle = '#6a4424';
+      c.lineWidth = 4;
+      c.beginPath();
+      if (st.seen.has('club')) {
+        c.moveTo(110, 86);
+        c.lineTo(116, 34);
+      } else {
+        c.moveTo(116, 70);
+        c.lineTo(206, 120);
+      }
+      if (!dropped) {
+        c.moveTo(224, 86);
+        c.lineTo(124, 128);
+      }
+      c.stroke();
+      c.lineWidth = 1;
+    }
+    if (dropped && !open) {
+      // Little Yak's club, dropped right on Big Yak's foot, and one stone tear
+      const k = fx === 'drop' ? ease(fs / 500) : 1;
+      rect(c, 200 - k * 100, 96 + k * 64, 30, 6, '#6a4424');
+      const tear = fx === 'drop' ? (fs - 800) / 60 : 16;
+      if (tear > 0) rect(c, 96, 52 + Math.min(16, tear), 2, 3, '#bfe4f2');
+    }
+    if (fx === 'sleep') for (let i = 0; i < 3; i++) zz(c, 258 + i * 10, 74 - i * 10 - ((fs / 40) % 10), 3 + i);
+    if (fx === 'faint' && fs > 500 && fs < 1600) {
+      // the ground shakes; coconuts fall in the next village
+      c.translate(Math.sin(fs / 25) * 2, 0);
+      for (let i = 0; i < 3; i++) disc(c, 290 + i * 9, ((fs - 500) / 4 + i * 20) % 180, 3, '#6b4a24');
+      c.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    fireflies(c, t, 8);
+    void since;
+  },
+
+  /** Midnight at the bell tower: every ghost in the jungle, a candle each, and the old bell. */
+  bell(c, t, since, fx, fs, st) {
+    sky(c, '#0b0f26', '#241c46', 120);
+    stars(c, t);
+    disc(c, 270, 30, 12, '#f4efd6');
+    backTrees(c, 36, 0.5);
+    rect(c, 0, 126, W, H - 126, '#6e6a60');
+    for (let i = 0; i < 30; i++) rect(c, (i * 47) % W, 128 + ((i * 29) % 50), 14, 6, i % 2 ? '#7e7a6e' : '#5e5a52');
+    // the temple pond (the span rises out of it), bottom right
+    oval(c, 262, 166, 70, 16, '#1d3a5c');
+    const span = st.done('span', fx, fs, 1600);
+    if (span > 0) {
+      rect(c, 214, 160 - span * 38, 96, 6, R.gold[2]);
+      for (let i = 0; i < 3; i++) oval(c, 228 + i * 30, 160 - span * 38 + 7, 6, 2, R.leaf[2]);
+    }
+    // the bell tower; the bell swings and rings
+    jsp(c, 'belltower', 120, 2, 2);
+    const ring = st.seen.has('ring') || st.seen.has('span');
+    if (ring) {
+      const k = (fs % 1400) / 1400;
+      c.strokeStyle = `rgba(255,226,150,${1 - k})`;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.ellipse(160, 56, 10 + k * 90, 6 + k * 50, 0, 0, Math.PI * 2);
+      c.stroke();
+    }
+    // the ghosts round the tower, each with a candle
+    const who = [LOOKS.jum, LOOKS.taew, LOOKS.tani, LOOKS.mak, LOOKS.phlu, LOOKS.percy];
+    [6, 44, 82, 204, 242, 280].forEach((x, i) => {
+      ghost(c, who[i], x, 96, t, 0, 0.7);
+      flame(c, x + 26, 120, 5, t + i * 200, 0);
+    });
+    // Phaya Naga, quietly coiled at the foot of the tower
+    naga(c, t, (tt) => [160 + Math.sin(tt / 1700) * 22, 160 + Math.sin(tt / 900) * 4], H + 10, 0.7, { blink: !ring && since < 1500 });
+    fireflies(c, t, 8);
   },
 };

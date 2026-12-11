@@ -30,6 +30,7 @@ const TILE_COUNT = 18;
 import { TOWN_SPRITES } from './townart';
 import { innBed, wardrobe, storageChest, storyPortal, buddyBoard, mapHouse, boathouse, festivalStage, woodFence, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
+import { JUNGLE_SPRITES } from './jungleart';
 
 type C = CanvasRenderingContext2D;
 
@@ -1771,7 +1772,7 @@ export function generateArt(scene: Phaser.Scene) {
     scene.textures.addCanvas(key, cv);
   }
   if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
-  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES, ...REGION_SPRITES, ...NEW_STYLE })) {
+  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES, ...REGION_SPRITES, ...JUNGLE_SPRITES, ...NEW_STYLE })) {
     if (scene.textures.exists(key)) continue;
     const { cv, c } = makeCanvas(w, h);
     paint(c);

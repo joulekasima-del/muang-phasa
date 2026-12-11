@@ -30,12 +30,16 @@ WHO = {
     "Kru Chat": "kru", "Nong Mint": "mint", "Lek": "lek", "Uncle Khiao": "khiao",
     "Nong Fah": "fah", "Yai Bua": "bua", "Auntie Lamai": "lamai", "Khun Pui": "pui",
     "Family card": "card", "Shopping list": "list",
+    "Auntie Ghost Taew": "taew", "Grandpa Ghost Mak": "mak", "Granny Ghost Phlu": "phlu",
+    "Nang Tani": "tani", "Big Yak": "bigyak", "Little Yak": "smallyak",
     # Thai Gate
     "ขุนทอง": "thong", "พญานาคา": "naga", "ฉาก": "stage", "ผลลัพธ์": "result",
     "คุณ": "you", "เพื่อน": "partner", "คุณ + เพื่อน": "you", "โม": "mo",
     "แบร์รี่": "barry", "ป้าผีแต๋ว": "taew", "ป้าผีจุ๋ม": "jum", "เจ้าโจ": "jo",
     "คุณกระจก": "krajok", "ใบสั่ง": "ticket", "ครูชาติ": "kru", "มิ้นท์อีกคน": "mint2",
     "เล็ก": "lek", "ลุงเขียว": "khiao", "การ์ดครอบครัว": "card", "รายการซื้อของ": "list",
+    "ตาผีหมาก": "mak", "ยายผีพลู": "phlu", "ลอร์ดเพอร์ซี่": "percy",
+    "ยักษ์ใหญ่": "bigyak", "ยักษ์เล็ก": "smallyak",
 }
 
 THAI = re.compile(r"[฀-๿]")

@@ -5,18 +5,18 @@ import { cloud } from './pixelkit';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
-import { chapterAt, myTrack } from './chapters';
+import { chapterAt, myTrack, jungleOpen } from './chapters';
 import { huntTogetherSpot } from './hunt';
 import * as review from './review';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { isRegion, roomShown, EAST_GATE, STORY_ONLY, type Thing } from './map';
+import { isRegion, roomShown, EAST_GATE, STORY_ONLY, GHOSTS, type Thing } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
 import { setCine } from './cinema';
 import { setStudy, studyError, classroomGate } from './study';
 import { RIDES } from './regionart';
-import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
+import { buildWorld, zoneAt, roomAt, ROOMS, ZONES, OUT_W, MAP_W, MAP_H, TOWN_H, type World, type Table, type ZoneId, type Sign, type Npc, type Room } from './map';
 import { generateArt, ensureChar, ensurePet, TS, TILE, TILE_MARGIN, TILE_SPACING } from './art';
 import { Atmosphere } from './atmosphere';
 import { paintGround, naturalGround } from './ground';
@@ -357,6 +357,12 @@ export class WorldScene extends Phaser.Scene {
 
     // Day and night (overlay, window glows, fireflies)
     this.atmo = new Atmosphere(this, w, MAP_W * TS, MAP_H * TS);
+    {
+      const j = ROOMS.find((r) => r.id === 'jungle')!;
+      const rect = { x: j.rx * TS, y: j.ry * TS, w: j.w * TS, h: j.h * TS };
+      this.atmo.dusk(rect);
+      this.atmo.duskAt = (x, y) => x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
+    }
 
     // Decorations
     for (const d of w.decos) {
@@ -365,7 +371,8 @@ export class WorldScene extends Phaser.Scene {
       if (d.flip) img.setFlipX(true);
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
+      if (d.glow && this.atmo.duskAt(d.x, d.y)) this.atmo.addGlow(d.x, d.y - (d.key === 'candle' ? 8 : 26), d.key === 'candle' ? 0.55 : 0.9, 1).setAlpha(d.key === 'candle' ? 0.7 : 0.6);
+      else if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
       if (d.when === 'day') img.setVisible(false); // day only now: the market stalls are always open
     }
     // Tables and their seats
@@ -406,6 +413,11 @@ export class WorldScene extends Phaser.Scene {
       const key = ensureChar(this, n.look);
       this.add.image(n.x, n.y + 1, ensureShadow(this)).setDepth(-3);
       const sprite = this.add.sprite(n.x, n.y, key, `${n.dir}_0`).setOrigin(0.5, 22 / 24).setDepth(n.y);
+      // a ghost: a little see-through, bobbing gently
+      if (GHOSTS.has(n.id)) {
+        sprite.setAlpha(0.72);
+        this.tweens.add({ targets: sprite, y: n.y - 2, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      }
       const bubble = this.add.text(n.x, n.y - 22, '💬', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100000);
       this.tweens.add({ targets: bubble, y: n.y - 24, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       this.npcSprites.push({ npc: n, sprite, bubble });
@@ -476,7 +488,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Camera
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
+    cam.setBounds(0, 0, OUT_W * TS, TOWN_H * TS);
     cam.startFollow(this.me.sprite, true, 0.09, 0.09); // a soft glide behind you, never a jerk
     cam.setRoundPixels(true);
     this.fitZoom();
@@ -882,6 +894,10 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private enterRoom(room: Room) {
+    if (room.id === 'jungle' && !jungleOpen()) {
+      bus.emit('jungleLocked');
+      return;
+    }
     if (!isOpen(room.id)) {
       bus.emit('districtLocked', room.id);
       return;
@@ -954,7 +970,7 @@ export class WorldScene extends Phaser.Scene {
     const cam = this.cameras.main;
     if (room && isRegion(room)) {
       cam.setBounds(room.rx * TS, room.ry * TS, room.w * TS, room.h * TS);
-      cam.setBackgroundColor('#4b873c');
+      cam.setBackgroundColor(room.id === 'jungle' ? '#1f3324' : '#4b873c');
     } else if (room) {
       // Centre the room on screen (rooms are smaller than most screens).
       const vw = cam.width / cam.zoom,
@@ -967,7 +983,7 @@ export class WorldScene extends Phaser.Scene {
       cam.setBackgroundColor(room.id === 'inn' ? '#9fd4f2' : '#2b1d16');
       if (room.id === 'inn') this.cloudSky(room); // ☁️ your room floats above the clouds
     } else {
-      cam.setBounds(0, 0, OUT_W * TS, MAP_H * TS);
+      cam.setBounds(0, 0, OUT_W * TS, TOWN_H * TS);
       cam.setBackgroundColor('rgba(0,0,0,0)');
     }
     this.ring.setVisible(!room || isRegion(room));

@@ -52,6 +52,24 @@ export const RUSH_EN: Word[] = [
   { en: 'It’s ten to four.', rom: 'อิท{ส} เท็น ทู โฟร์', th: 'อีกสิบนาทีสี่โมง', cue: '⏰' },
 ];
 
+/** Level 3's relay: the temple's story, told in order with the four stepping stones. The first three are played. */
+export const STORY_TH: Word[] = [
+  { th: 'ตอนแรก', rom: 'dtorn-râek', en: 'At first', cue: '1️⃣👻😄' },
+  { th: 'แล้วก็', rom: 'láew gôr', en: 'And then', cue: '2️⃣🐉' },
+  { th: 'อยู่ดีๆ ก็…', rom: 'yùu dee-dee gôr…', en: 'Suddenly…', cue: '3️⃣⚡' },
+  { th: 'ในที่สุด', rom: 'nai thîi-sùt', en: 'In the end', cue: '4️⃣🔔' },
+  { th: 'เมื่อคืนนี้', rom: 'mûea-khuen-níi', en: 'Last night', cue: '🌙' },
+  { th: 'กำลังเดินอยู่', rom: 'gam-lang dern yùu', en: 'was walking', cue: '🚶…' },
+];
+export const STORY_EN: Word[] = [
+  { en: 'At first…', rom: 'แอท เฟิร์ส{ท}', th: 'ตอนแรก', cue: '1️⃣👻😄' },
+  { en: 'Then…', rom: 'เดน', th: 'แล้วก็', cue: '2️⃣🐉' },
+  { en: 'Suddenly…', rom: 'ซัดเดินลี่', th: 'อยู่ดีๆ ก็', cue: '3️⃣⚡' },
+  { en: 'In the end…', rom: 'อิน ดิ เอน{ด}', th: 'ในที่สุด', cue: '4️⃣🔔' },
+  { en: 'Last night…', rom: 'ลาส{ท} ไน{ท}', th: 'เมื่อคืนนี้', cue: '🌙' },
+  { en: 'I was walking…', rom: 'ไอ วอ{ซ} วอคกิ้ง', th: 'กำลังเดินอยู่', cue: '🚶…' },
+];
+
 export const FINALES: Record<'en' | 'th', Word>[] = [
   {
         en: { th: 'ขอบคุณครับ / ค่ะ', rom: 'khòop-khun khráp / khâ', en: 'Thank you!' },
@@ -64,5 +82,9 @@ export const FINALES: Record<'en' | 'th', Word>[] = [
   {
         en: { th: 'ห้านาที!', rom: 'hâa naa-thii!', en: 'Five minutes!' },
         th: { en: 'Five minutes!', rom: 'ไฟ{ฟ} มินิท{ส}', th: 'ห้านาที' },
+  },
+  {
+        en: { th: 'ไม่เป็นไรครับ / ค่ะ', rom: 'mâi bpen rai khráp / khâ', en: "It's OK." },
+        th: { en: "It's OK.", rom: 'อิท{ส} โอเค', th: 'ไม่เป็นไร' },
   },
 ];

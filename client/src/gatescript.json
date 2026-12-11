@@ -370,6 +370,164 @@
     "Left, right, straight. Seven in the morning; one thûm at night. Yesterday you WENT, and the grandma is BEAUTIFUL. The next span is in the Haunted Temple. …I'm not scared. You're scared."
    ]
   },
+  "E-3.1": {
+   "title": "The Scaredy Naga",
+   "lines": [
+    "E-N01",
+    "E-N02",
+    "E-N03",
+    "E-N04",
+    "E-N05",
+    "E-N06",
+    "E-N07",
+    "E-N08",
+    "E-N09",
+    "E-N10",
+    "E-N11",
+    "E-N12",
+    "E-N13",
+    "E-N14",
+    "E-N15",
+    "E-N16",
+    "E-N17",
+    "E-N18",
+    "E-N19",
+    "E-N20"
+   ],
+   "recap": [
+    "glua: scared. Not salt. dtùen-dtên: excited. ngǎo: lonely, with ng. Put ná at the end, and it's a hand on the shoulder. …I was not scared. I was ngǎo."
+   ]
+  },
+  "E-3.2": {
+   "title": "The Great Durian Debate",
+   "lines": [
+    "E-R01",
+    "E-R02",
+    "E-R03",
+    "E-R04",
+    "E-R05",
+    "E-R06",
+    "E-R07",
+    "E-R08",
+    "E-R09",
+    "E-R10",
+    "E-R11",
+    "E-R12",
+    "E-R13",
+    "E-R14",
+    "E-R15",
+    "E-R16",
+    "E-R17",
+    "E-R18",
+    "E-R19",
+    "E-R20"
+   ],
+   "recap": [
+    "khít wâa: I think. hěn dûai: I agree. To disagree, start with what's true: gôr jing ná, tàe… An opinion can't be wrong. …Who decided that? Fine. FINE."
+   ]
+  },
+  "E-3.3": {
+   "title": "Ghost Story Night",
+   "lines": [
+    "E-V01",
+    "E-V02",
+    "E-V03",
+    "E-V04",
+    "E-V05",
+    "E-V06",
+    "E-V07",
+    "E-V08",
+    "E-V09",
+    "E-V10",
+    "E-V11",
+    "E-V12",
+    "E-V13",
+    "E-V14",
+    "E-V15",
+    "E-V16",
+    "E-V17"
+   ],
+   "recap": [
+    "dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt: four stones across a story. gam-lang … yùu: in the middle of it. …The person who shouted. I'm sure they had their reasons."
+   ]
+  },
+  "E-3.4": {
+   "title": "If I Were a Ghost",
+   "lines": [
+    "E-I01",
+    "E-I02",
+    "E-I03",
+    "E-I04",
+    "E-I05",
+    "E-I06",
+    "E-I07",
+    "E-I08",
+    "E-I09",
+    "E-I10",
+    "E-I11",
+    "E-I12",
+    "E-I13",
+    "E-I14",
+    "E-I15",
+    "E-I16",
+    "E-I17",
+    "E-I18"
+   ],
+   "recap": [
+    "thâa … gôr …: if, then. thâa bpen phǒm: if I were you. dâi sì: of course, said warmly. …I should have said the second part."
+   ]
+  },
+  "E-3.★": {
+   "title": "The Temple Giants",
+   "lines": [
+    "E-O01",
+    "E-O02",
+    "E-O03",
+    "E-O04",
+    "E-O05",
+    "E-O06",
+    "E-O07",
+    "E-O08",
+    "E-O09",
+    "E-O10",
+    "E-O11",
+    "E-O12",
+    "E-O13",
+    "E-O14",
+    "E-O15",
+    "E-O16",
+    "E-O17",
+    "E-O18",
+    "E-O19"
+   ],
+   "recap": [
+    "khǒr à-nú-yâat for Big Yak. … gan thòe ná for Little Yak. bpen à-rai: what's wrong. mâi bpen rai: nothing, even when it's something. Thai changes its clothes. …So, it seems, do I."
+   ]
+  },
+  "E-Boss3": {
+   "title": "The Midnight Bell",
+   "lines": [
+    "E-X01",
+    "E-X02",
+    "E-X03",
+    "E-X04",
+    "E-X05",
+    "E-X06",
+    "E-X07",
+    "E-X08",
+    "E-X09",
+    "E-X10",
+    "E-X11",
+    "E-X12",
+    "E-X13",
+    "E-X14",
+    "E-X15",
+    "E-X16"
+   ],
+   "recap": [
+    "dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt. A story has an order. So does a sorry: first you say it, then you mean it. The last span is on the Island of Idioms, where nobody means what they say. …I'll bring a dictionary."
+   ]
+  },
   "T-open": {
    "title": "บทเปิด · วันที่โลกแยกเป็นสอง",
    "lines": [
@@ -746,6 +904,167 @@
    "recap": [
     "ซ้าย ขวา ตรงไป half past three, ten to four เมื่อวานเจ้า WENT ไม่ใช่ GO สะพานช่วงต่อไปอยู่ที่วัดผีสิง …ข้าไม่กลัวหรอก เจ้านั่นแหละกลัว"
    ]
+  },
+  "T-3.1": {
+   "title": "The Scaredy Naga · นาคขี้กลัว",
+   "lines": [
+    "T-N01",
+    "T-N02",
+    "T-N03",
+    "T-N04",
+    "T-N05",
+    "T-N06",
+    "T-N07",
+    "T-N08",
+    "T-N09",
+    "T-N10",
+    "T-N11",
+    "T-N12",
+    "T-N13",
+    "T-N14",
+    "T-N15",
+    "T-N16",
+    "T-N17",
+    "T-N18",
+    "T-N19",
+    "T-N20"
+   ],
+   "recap": [
+    "scared คือรู้สึกกลัว scary คือน่ากลัว excited ไม่ใช่ exciting lonely มีเสียง n …ข้าไม่ได้ scared ข้า lonely"
+   ]
+  },
+  "T-3.2": {
+   "title": "The Great Durian Debate · ศึกทุเรียน",
+   "lines": [
+    "T-R01",
+    "T-R02",
+    "T-R03",
+    "T-R04",
+    "T-R05",
+    "T-R06",
+    "T-R07",
+    "T-R08",
+    "T-R09",
+    "T-R10",
+    "T-R11",
+    "T-R12",
+    "T-R13",
+    "T-R14",
+    "T-R15",
+    "T-R16",
+    "T-R17",
+    "T-R18",
+    "T-R19",
+    "T-R20"
+   ],
+   "recap": [
+    "I think ก่อนความเห็น I agree ไม่มี am จะแย้งก็ That's true, but… ความเห็นผิดไม่ได้ …ใครเป็นคนตั้งกฎนี้ ก็ได้ ก็ได้!"
+   ]
+  },
+  "T-3.3": {
+   "title": "Ghost Story Night · คืนเล่าเรื่องผี",
+   "lines": [
+    "T-V01",
+    "T-V02",
+    "T-V03",
+    "T-V04",
+    "T-V05",
+    "T-V06",
+    "T-V07",
+    "T-V08",
+    "T-V09",
+    "T-V10",
+    "T-V11",
+    "T-V12",
+    "T-V13",
+    "T-V14",
+    "T-V15",
+    "T-V16",
+    "T-V17"
+   ],
+   "recap": [
+    "At first, Then, Suddenly, In the end หินสี่ก้อนข้ามเรื่องเล่า was walking คือกำลังเดินอยู่กลางเรื่อง",
+    "…คนที่ตะโกนน่ะ ข้าว่าเขาคงมีเหตุผลของเขาแหละ"
+   ]
+  },
+  "T-3.4": {
+   "title": "If I Were a Ghost · ถ้าฉันเป็นผี",
+   "lines": [
+    "T-I01",
+    "T-I02",
+    "T-I03",
+    "T-I04",
+    "T-I05",
+    "T-I06",
+    "T-I07",
+    "T-I08",
+    "T-I09",
+    "T-I10",
+    "T-I11",
+    "T-I12",
+    "T-I13",
+    "T-I14",
+    "T-I15",
+    "T-I16",
+    "T-I17",
+    "T-I18"
+   ],
+   "recap": [
+    "If you read it, I'll listen. If I were you, I'd… ใช้ were กับเรื่องที่ไม่จริง Of course! คือได้สิแบบเต็มใจ …ข้าน่าจะพูดครึ่งหลังตั้งแต่แรก"
+   ]
+  },
+  "T-3.★": {
+   "title": "The Temple Giants · ยักษ์เฝ้าวัด",
+   "lines": [
+    "T-O01",
+    "T-O02",
+    "T-O03",
+    "T-O04",
+    "T-O05",
+    "T-O06",
+    "T-O07",
+    "T-O08",
+    "T-O09",
+    "T-O10",
+    "T-O11",
+    "T-O12",
+    "T-O13",
+    "T-O14",
+    "T-O15",
+    "T-O16",
+    "T-O17",
+    "T-O18",
+    "T-O19"
+   ],
+   "recap": [
+    "ยักษ์ใหญ่ชอบ Could we possibly…? ยักษ์เล็กชอบ Come on, let's… ภาษาเปลี่ยนเสื้อตามคนฟัง",
+    "I'm fine บางทีก็ไม่ fine ส่วน No worries คือไม่เป็นไรแบบสบายๆ …ดูเหมือนข้าก็เปลี่ยนได้นะ"
+   ]
+  },
+  "T-Boss3": {
+   "title": "The Midnight Bell · ระฆังเที่ยงคืน",
+   "lines": [
+    "T-X01",
+    "T-X02",
+    "T-X03",
+    "T-X04",
+    "T-X05",
+    "T-X06",
+    "T-X07",
+    "T-X08",
+    "T-X09",
+    "T-X10",
+    "T-X11",
+    "T-X12",
+    "T-X13",
+    "T-X14",
+    "T-X15",
+    "T-X16"
+   ],
+   "recap": [
+    "At first, Then, Suddenly, In the end เรื่องเล่ามีลำดับ คำขอโทษก็มี พูดก่อน แล้วค่อยทำให้เป็นจริง",
+    "สะพานช่วงสุดท้ายอยู่ที่เกาะสำนวน ที่ไม่มีใครพูดตรงๆ สักคน …ข้าจะพกพจนานุกรมไปด้วย"
+   ]
   }
  },
  "order": [
@@ -765,6 +1084,12 @@
   "E-2.3",
   "E-2.4",
   "E-Boss2",
+  "E-3.1",
+  "E-3.2",
+  "E-3.3",
+  "E-3.4",
+  "E-3.★",
+  "E-Boss3",
   "T-open",
   "T-0.1",
   "T-0.2",
@@ -780,7 +1105,13 @@
   "T-2.2",
   "T-2.3",
   "T-2.4",
-  "T-Boss2"
+  "T-Boss2",
+  "T-3.1",
+  "T-3.2",
+  "T-3.3",
+  "T-3.4",
+  "T-3.★",
+  "T-Boss3"
  ],
  "lines": {
   "E-P01": {
@@ -845,7 +1176,7 @@
   },
   "E-P15": {
    "who": "result",
-   "say": "🗺️ New: your Journey map (🗺️). Level 0 · First words. First mission: Wave and Say Hi."
+   "say": "🗺️ New: the Merge Map (📜). Level 0 · Gate Plaza. First mission: Wave and Say Hi."
   },
   "E-L0": {
    "who": "naga",
@@ -2025,6 +2356,560 @@
    "who": "stage",
    "stage": "the third span rises out of the stream and clicks into place. Tuk-Tuk Town's signs settle into both languages."
   },
+  "E-L3": {
+   "who": "naga",
+   "stage": "from somewhere behind you, very close",
+   "say": "The jungle. Ghosts. The dark. None of it bothers me. You walk in front."
+  },
+  "E-N01": {
+   "who": "stage",
+   "stage": "the vine gate creaks. Fireflies drift out of the jungle. Behind the gate post, Phaya Naga is trying to look thin."
+  },
+  "E-N02": {
+   "who": "naga",
+   "say": "I am inspecting this post. For grammar. Go ahead. I'll catch up."
+  },
+  "E-N03": {
+   "who": "thong",
+   "say": "He's scared. Ask him how he feels. Gently: he's a very big naga with a very small courage."
+  },
+  "E-N04": {
+   "who": "you",
+   "mean": "Phaya Naga, how do you feel?",
+   "rom": "phá-yaa naa-khaa rúu-sùek yang-ngai bâang khráp/khá?",
+   "learn": "พญานาคารู้สึกยังไงบ้างครับ/คะ"
+  },
+  "E-N05": {
+   "who": "naga",
+   "stage": "the tip of his tail is shaking",
+   "mean": "I'm not scared!",
+   "rom": "mâi glua!",
+   "learn": "ไม่กลัว!"
+  },
+  "E-N06": {
+   "who": "stage",
+   "stage": "a moth lands on his nose. He screams, and hides behind you."
+  },
+  "E-N07": {
+   "who": "thong",
+   "say": "💡 Thai has a little word for this moment: ná. Put it at the end, and your words land softly, like a hand on the shoulder."
+  },
+  "E-N08": {
+   "who": "you",
+   "mean": "Don't be scared.",
+   "rom": "mâi dtông glua ná khráp/khá",
+   "learn": "ไม่ต้องกลัวนะครับ/คะ"
+  },
+  "E-N09": {
+   "who": "naga",
+   "stage": "quietly",
+   "say": "…It was a very big moth."
+  },
+  "E-N10": {
+   "who": "you",
+   "mean": "We're here together.",
+   "rom": "rao yùu dûai gan ná khráp/khá",
+   "learn": "เราอยู่ด้วยกันนะครับ/คะ"
+  },
+  "E-N11": {
+   "who": "stage",
+   "stage": "his tail stops shaking. A little. He cleans his glasses on a leaf."
+  },
+  "E-N12": {
+   "who": "thong",
+   "say": "Now tell him how YOU feel. Honestly. Nobody has walked into this jungle at night for two hundred years."
+  },
+  "E-N13": {
+   "who": "you",
+   "mean": "A little scared, but excited too.",
+   "rom": "glua nít-nòi, tàe gôr dtùen-dtên khráp/khâ",
+   "learn": "กลัวนิดหน่อย แต่ก็ตื่นเต้นครับ/ค่ะ"
+  },
+  "E-N14": {
+   "who": "naga",
+   "stage": "very quietly",
+   "mean": "I'm not scared. I'm lonely.",
+   "rom": "mâi dâi glua. ngǎo.",
+   "learn": "ไม่ได้กลัว เหงา"
+  },
+  "E-N15": {
+   "who": "naga",
+   "say": "In there, nobody has said a word to me for two hundred years."
+  },
+  "E-N16": {
+   "who": "stage",
+   "stage": "from the dark trees, a small voice: \"…Who's there?\" Then nothing."
+  },
+  "E-N17": {
+   "who": "thong",
+   "say": "💡 Worried your Thai is wrong? Say so first: phìt-phìt thùuk-thùuk, \"a bit wrong, a bit right\". Thai people always smile at it."
+  },
+  "E-N18": {
+   "who": "you",
+   "stage": "to the dark trees",
+   "mean": "My Thai is a bit wrong, a bit right.",
+   "rom": "phǒm/chǎn phûut thai phìt-phìt thùuk-thùuk ná khráp/khá",
+   "learn": "ผม/ฉันพูดไทยผิดๆ ถูกๆ นะครับ/คะ"
+  },
+  "E-N19": {
+   "who": "stage",
+   "stage": "a giggle from the trees. A lantern lights by itself, then another, all the way up the path."
+  },
+  "E-N20": {
+   "who": "naga",
+   "say": "…They laughed. Not AT you. WITH you. I had forgotten there was a difference."
+  },
+  "E-R01": {
+   "who": "stage",
+   "stage": "two old ghosts sit back to back under the durian tree. Neither of them is speaking. Both of them are speaking very loudly by not speaking."
+  },
+  "E-R02": {
+   "who": "thong",
+   "say": "Grandpa Ghost Mak and Granny Ghost Phlu. Married for two hundred years. Arguing about durian for a hundred and ninety-nine."
+  },
+  "E-R03": {
+   "who": "mak",
+   "mean": "Durian smells wonderful!",
+   "rom": "thú-rian hǎawm mâak!",
+   "learn": "ทุเรียนหอมมาก!"
+  },
+  "E-R04": {
+   "who": "phlu",
+   "mean": "It stinks!",
+   "rom": "měn!",
+   "learn": "เหม็น!"
+  },
+  "E-R05": {
+   "who": "mak",
+   "stage": "to you",
+   "say": "You decide. With your words. Not your nose."
+  },
+  "E-R06": {
+   "who": "thong",
+   "say": "💡 Start an opinion with khít wâa, \"I think that\". It tells everyone it's only your opinion, so nobody has to fight about it."
+  },
+  "E-R07": {
+   "who": "you",
+   "mean": "I think durian is delicious.",
+   "rom": "phǒm/chǎn khít wâa thú-rian à-ròi khráp/khâ",
+   "learn": "ผม/ฉันคิดว่าทุเรียนอร่อยครับ/ค่ะ"
+  },
+  "E-R08": {
+   "who": "mak",
+   "stage": "floating up off his seat with joy",
+   "mean": "I agree!",
+   "rom": "hěn dûai!",
+   "learn": "เห็นด้วย!"
+  },
+  "E-R09": {
+   "who": "phlu",
+   "stage": "turning round, very slowly",
+   "mean": "I disagree.",
+   "rom": "mâi hěn dûai.",
+   "learn": "ไม่เห็นด้วย"
+  },
+  "E-R10": {
+   "who": "stage",
+   "stage": "the air goes cold. The durian swings, gently."
+  },
+  "E-R11": {
+   "who": "thong",
+   "say": "💡 To disagree kindly, start with what's true: gôr jing ná, tàe… Thai people disagree like this all day, and nobody loses face."
+  },
+  "E-R12": {
+   "who": "you",
+   "stage": "to Granny Ghost Phlu",
+   "mean": "That's true, it smells a little. But it's tasty.",
+   "rom": "gôr jing ná khráp/khá, měn nít-nòi. tàe à-ròi.",
+   "learn": "ก็จริงนะครับ/คะ เหม็นนิดหน่อย แต่อร่อย"
+  },
+  "E-R13": {
+   "who": "phlu",
+   "stage": "sniffing",
+   "say": "A LITTLE? …Fine. A little."
+  },
+  "E-R14": {
+   "who": "you",
+   "mean": "And you, Granny? What do you like?",
+   "rom": "láew khun yaai lâ khráp/khá? chôp à-rai?",
+   "learn": "แล้วคุณยายล่ะครับ/คะ ชอบอะไร"
+  },
+  "E-R15": {
+   "who": "phlu",
+   "say": "Mangosteen. Small, polite, and it never walks into a room before you do."
+  },
+  "E-R16": {
+   "who": "stage",
+   "stage": "Mr Jo drops from the branch, takes the durian, and is gone. Both ghosts stare at the empty branch."
+  },
+  "E-R17": {
+   "who": "you",
+   "mean": "Everyone likes different things.",
+   "rom": "tàe-lá khon gôr chôp mâi mǔean gan khráp/khâ",
+   "learn": "แต่ละคนก็ชอบไม่เหมือนกันครับ/ค่ะ"
+  },
+  "E-R18": {
+   "who": "stage",
+   "stage": "Grandpa Mak and Granny Phlu, together, for the first time in a hundred years: \"…That's true.\" They turn round, and sit side by side."
+  },
+  "E-R19": {
+   "who": "naga",
+   "stage": "from behind the tree",
+   "say": "I also think durian is… no. I have no opinion. An opinion can be WRONG."
+  },
+  "E-R20": {
+   "who": "thong",
+   "say": "An opinion can't be wrong. That's the lovely thing about it."
+  },
+  "E-V01": {
+   "who": "stage",
+   "stage": "the candle ring. Two ghost aunties share a blanket and a bag of peanuts. Behind them, ghosts with scorecards."
+  },
+  "E-V02": {
+   "who": "taew",
+   "say": "Darling! Ghost Story Night. We've heard every ghost story ever told. We ARE the ghost stories."
+  },
+  "E-V03": {
+   "who": "jum",
+   "mean": "Tell us a story!",
+   "rom": "lào rûeang nòi!",
+   "learn": "เล่าเรื่องหน่อย!"
+  },
+  "E-V04": {
+   "who": "taew",
+   "say": "Something that scares US, darling. Nobody has managed it in eighty years."
+  },
+  "E-V05": {
+   "who": "thong",
+   "say": "💡 A Thai story crosses four stepping stones: dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt. At first, then, suddenly, in the end."
+  },
+  "E-V06": {
+   "who": "you",
+   "mean": "Last night, at first, I was walking in the jungle.",
+   "rom": "mûea-khuen-níi dtorn-râek, phǒm/chǎn gam-lang dern yùu nai bpàa",
+   "learn": "เมื่อคืนนี้ ตอนแรกผม/ฉันกำลังเดินอยู่ในป่า"
+  },
+  "E-V07": {
+   "who": "jum",
+   "stage": "nodding, eating peanuts",
+   "say": "Mm. A jungle. Classic."
+  },
+  "E-V08": {
+   "who": "you",
+   "mean": "And then I saw a light.",
+   "rom": "láew gôr phǒm/chǎn hěn sǎeng fai",
+   "learn": "แล้วก็ผม/ฉันเห็นแสงไฟ"
+  },
+  "E-V09": {
+   "who": "stage",
+   "stage": "the ghosts lean in. One of them drops his scorecard."
+  },
+  "E-V10": {
+   "who": "you",
+   "mean": "Suddenly, a voice shouted: \"WRONG!\"",
+   "rom": "yùu dee-dee gôr mii sǐang dtà-gohn wâa \"phûut phìt!\"",
+   "learn": "อยู่ดีๆ ก็มีเสียงตะโกนว่า \"พูดผิด!\""
+  },
+  "E-V11": {
+   "who": "stage",
+   "stage": "every ghost screams and dives behind the logs. Auntie Ghost Taew's tea flies into the air. Behind a tree, Phaya Naga goes very still."
+  },
+  "E-V12": {
+   "who": "taew",
+   "stage": "from behind the log",
+   "say": "Darling. That was TERRIFYING. Finish it, quickly, I can't bear it."
+  },
+  "E-V13": {
+   "who": "you",
+   "mean": "In the end, I kept on talking.",
+   "rom": "nai thîi-sùt phǒm/chǎn gôr phûut dtòr",
+   "learn": "ในที่สุดผม/ฉันก็พูดต่อ"
+  },
+  "E-V14": {
+   "who": "stage",
+   "stage": "silence. Then the ghosts cheer and hold up their scorecards: 10, 10, 10, and a 9 from Granny Phlu."
+  },
+  "E-V15": {
+   "who": "jum",
+   "stage": "wiping her eyes",
+   "say": "Two hundred years ago, someone shouted that at all of us. We stopped talking. You didn't."
+  },
+  "E-V16": {
+   "who": "thong",
+   "say": "💡 yùu dee-dee really means \"while all was well\". That's why Thai stories use it just before everything goes wrong."
+  },
+  "E-V17": {
+   "who": "naga",
+   "stage": "behind the tree, to himself",
+   "say": "…Someone shouted at ghosts. Who would do that. A terrible person."
+  },
+  "E-I01": {
+   "who": "stage",
+   "stage": "the banana grove. Behind the tree with the three-coloured cloth, someone in green peeks out, then hides. The leaves rustle."
+  },
+  "E-I02": {
+   "who": "thong",
+   "say": "That's Nang Tani, the spirit of the banana tree. Very shy. She has a wish she has never told anyone."
+  },
+  "E-I03": {
+   "who": "tani",
+   "stage": "very softly",
+   "mean": "If I could talk to people, that would be nice.",
+   "rom": "thâa phûut gàp khon dâi gôr dii",
+   "learn": "ถ้าพูดกับคนได้ก็ดี"
+  },
+  "E-I04": {
+   "who": "thong",
+   "say": "💡 thâa … gôr … is the Thai \"if\". The wish goes after thâa; the happy part goes after gôr."
+  },
+  "E-I05": {
+   "who": "you",
+   "mean": "If you talk to me, I'll listen.",
+   "rom": "thâa khun phûut gàp phǒm/chǎn, phǒm/chǎn gôr jà fang khráp/khâ",
+   "learn": "ถ้าคุณพูดกับผม/ฉัน ผม/ฉันก็จะฟังครับ/ค่ะ"
+  },
+  "E-I06": {
+   "who": "stage",
+   "stage": "the leaves go still. Nang Tani steps out from behind the tree. One step."
+  },
+  "E-I07": {
+   "who": "tani",
+   "say": "Long ago, someone told me my Thai was old-fashioned. So I stopped using it."
+  },
+  "E-I08": {
+   "who": "thong",
+   "say": "Ask her what she would do if she weren't shy."
+  },
+  "E-I09": {
+   "who": "you",
+   "mean": "If you weren't shy, what would you do?",
+   "rom": "thâa mâi aai, khun jà tham à-rai khráp/khá?",
+   "learn": "ถ้าไม่อาย คุณจะทำอะไรครับ/คะ"
+  },
+  "E-I10": {
+   "who": "tani",
+   "mean": "I'd go to the market and give everyone bananas.",
+   "rom": "jà bpai dtà-làat, láew jàek glûay hâi thúk khon",
+   "learn": "จะไปตลาด แล้วแจกกล้วยให้ทุกคน"
+  },
+  "E-I11": {
+   "who": "stage",
+   "stage": "she turns pink. Every banana in the grove goes ripe at once."
+  },
+  "E-I12": {
+   "who": "partner",
+   "stage": "over the voice chat",
+   "say": "If I were her, I'd sell them."
+  },
+  "E-I13": {
+   "who": "you",
+   "stage": "to Nang Tani",
+   "mean": "If I were you, I'd go tomorrow morning.",
+   "rom": "thâa bpen phǒm/chǎn, jà bpai phrûng-níi cháao loei",
+   "learn": "ถ้าเป็นผม/ฉัน จะไปพรุ่งนี้เช้าเลย"
+  },
+  "E-I14": {
+   "who": "tani",
+   "mean": "Can we go together?",
+   "rom": "bpai dûai gan dâi mǎi?",
+   "learn": "ไปด้วยกันได้ไหม"
+  },
+  "E-I15": {
+   "who": "you",
+   "mean": "Of course!",
+   "rom": "dâi sì khráp/khá!",
+   "learn": "ได้สิครับ/คะ!"
+  },
+  "E-I16": {
+   "who": "thong",
+   "say": "💡 sì makes a yes warm and sure, like \"of course!\". Without it, dâi is just \"OK\"."
+  },
+  "E-I17": {
+   "who": "stage",
+   "stage": "Nang Tani laughs, and the whole grove laughs with her, leaves clapping."
+  },
+  "E-I18": {
+   "who": "naga",
+   "stage": "from the path, stiffly",
+   "say": "Her Thai is old-fashioned. …It is also very beautiful. I never said the second part."
+  },
+  "E-O01": {
+   "who": "stage",
+   "stage": "two giants hold their clubs across the gate. Their painted eyes open, slowly."
+  },
+  "E-O02": {
+   "who": "bigyak",
+   "stage": "deep and slow",
+   "say": "Who speaks to the guardians of the gate?"
+  },
+  "E-O03": {
+   "who": "smallyak",
+   "stage": "yawning",
+   "say": "Yeah. Who's that?"
+  },
+  "E-O04": {
+   "who": "thong",
+   "say": "💡 Big Yak only hears formal Thai. Little Yak only hears friendly Thai. Thai changes its clothes for the person you're talking to."
+  },
+  "E-O05": {
+   "who": "you",
+   "stage": "to Big Yak, with a wai",
+   "mean": "May I go inside, please?",
+   "rom": "khǒr à-nú-yâat khâo bpai khâang-nai khráp/khâ",
+   "learn": "ขออนุญาตเข้าไปข้างในครับ/ค่ะ"
+  },
+  "E-O06": {
+   "who": "bigyak",
+   "stage": "raising his club",
+   "say": "Permission granted. Most correctly asked."
+  },
+  "E-O07": {
+   "who": "smallyak",
+   "stage": "his club doesn't move",
+   "say": "Boooring."
+  },
+  "E-O08": {
+   "who": "you",
+   "stage": "to Little Yak",
+   "mean": "Come on, let's go in together.",
+   "rom": "khâo bpai dûai gan thòe ná",
+   "learn": "เข้าไปด้วยกันเถอะนะ"
+  },
+  "E-O09": {
+   "who": "smallyak",
+   "stage": "grinning",
+   "say": "Now we're talking!"
+  },
+  "E-O10": {
+   "who": "stage",
+   "stage": "Little Yak lifts his club so fast that he drops it. It lands on Big Yak's foot."
+  },
+  "E-O11": {
+   "who": "you",
+   "stage": "to Big Yak",
+   "mean": "Are you all right, sir?",
+   "rom": "thâan bpen à-rai rǔe-bplào khráp/khá?",
+   "learn": "ท่านเป็นอะไรหรือเปล่าครับ/คะ"
+  },
+  "E-O12": {
+   "who": "bigyak",
+   "stage": "bravely, as one stone tear rolls down",
+   "mean": "It's nothing.",
+   "rom": "mâi bpen rai",
+   "learn": "ไม่เป็นไร"
+  },
+  "E-O13": {
+   "who": "thong",
+   "say": "💡 bpen à-rai asks \"what's wrong?\". mâi bpen rai answers \"nothing\", even when it's something. Thai people say it to keep everyone calm."
+  },
+  "E-O14": {
+   "who": "smallyak",
+   "stage": "very small now",
+   "say": "It was my fault. It's always my fault. Three hundred years of my fault."
+  },
+  "E-O15": {
+   "who": "you",
+   "stage": "to Little Yak",
+   "mean": "It's not your fault, really.",
+   "rom": "mâi châi khwaam-phìt khǎwng naai rɔ̀ɔk",
+   "learn": "ไม่ใช่ความผิดของนายหรอก"
+  },
+  "E-O16": {
+   "who": "smallyak",
+   "stage": "sniffing",
+   "say": "You're all right, you."
+  },
+  "E-O17": {
+   "who": "stage",
+   "stage": "the giants step aside together. The temple gate creaks open for the first time in two hundred years."
+  },
+  "E-O18": {
+   "who": "naga",
+   "stage": "to Big Yak, very formally",
+   "say": "Thank you, honoured guardian."
+  },
+  "E-O19": {
+   "who": "naga",
+   "stage": "to Little Yak, very casually",
+   "say": "Cheers, mate."
+  },
+  "E-X01": {
+   "who": "stage",
+   "stage": "midnight. The ghosts gather round the bell tower holding candles. The old bell hangs still."
+  },
+  "E-X02": {
+   "who": "naga",
+   "stage": "quietly, for once",
+   "say": "The bell only rings for the true story of this temple. The scroll was torn in half. …I tore it."
+  },
+  "E-X03": {
+   "who": "thong",
+   "say": "You each hold half of the story. Tell it together, in order, each in the language you're learning."
+  },
+  "E-X04": {
+   "who": "you",
+   "mean": "At first, all the ghosts talked and had fun.",
+   "rom": "dtorn-râek, phǐi thúk dton phûut gan sà-nùk",
+   "learn": "ตอนแรก ผีทุกตนพูดกันสนุก"
+  },
+  "E-X05": {
+   "who": "partner",
+   "say": "Then a naga came, and heard their mistakes."
+  },
+  "E-X06": {
+   "who": "you",
+   "mean": "Suddenly, Phaya Naga shouted: \"WRONG!\"",
+   "rom": "yùu dee-dee, phá-yaa naa-khaa gôr dtà-gohn wâa \"phûut phìt!\"",
+   "learn": "อยู่ดีๆ พญานาคาก็ตะโกนว่า \"พูดผิด!\""
+  },
+  "E-X07": {
+   "who": "partner",
+   "say": "In the end, the ghosts stopped talking. For two hundred years."
+  },
+  "E-X08": {
+   "who": "thong",
+   "say": "Now, each of you: how did the ghosts feel? There's no wrong answer. Your buddy picks what they understood."
+  },
+  "E-X09": {
+   "who": "you",
+   "mean": "I think the ghosts felt lonely, and scared.",
+   "rom": "phǒm/chǎn khít wâa phǐi rúu-sùek ngǎo láew gôr glua",
+   "learn": "ผม/ฉันคิดว่าผีรู้สึกเหงาแล้วก็กลัว"
+  },
+  "E-X10": {
+   "who": "stage",
+   "stage": "the ghosts nod. Granny Phlu dabs her eyes with a betel leaf."
+  },
+  "E-X11": {
+   "who": "naga",
+   "stage": "taking off his glasses",
+   "say": "I wanted everyone to speak correctly. So everyone stopped speaking."
+  },
+  "E-X12": {
+   "who": "naga",
+   "mean": "I'm sorry.",
+   "rom": "khǒr-thôot",
+   "learn": "ขอโทษ"
+  },
+  "E-X13": {
+   "who": "thong",
+   "say": "Five hundred years, and he has never said that. Answer him together, each in the language you're learning."
+  },
+  "E-X14": {
+   "who": "you",
+   "stage": "at the same time",
+   "mean": "It's OK.",
+   "rom": "mâi bpen rai khráp/khâ",
+   "learn": "ไม่เป็นไรครับ/ค่ะ"
+  },
+  "E-X15": {
+   "who": "stage",
+   "stage": "the bell rings by itself, once, deep and warm. Every ghost starts talking at once: about durian, about bananas, about the weather in 1826."
+  },
+  "E-X16": {
+   "who": "stage",
+   "stage": "the fourth span rises out of the temple pond, dripping lotus leaves, and clicks into place. The Old Temple's signs settle into both languages."
+  },
   "T-P01": {
    "who": "thong",
    "stage": "ใช้จะงอยปากเคาะหน้าต่าง",
@@ -2087,7 +2972,7 @@
   },
   "T-P15": {
    "who": "result",
-   "say": "🗺️ ใหม่: แผนที่เส้นทางของคุณ (🗺️) ด่าน 0 · คำแรก ภารกิจแรก: Good Morning!"
+   "say": "🗺️ ใหม่: แผนที่สองฝั่ง (📜) ด่าน 0 · ลานประตู ภารกิจแรก: Good Morning!"
   },
   "T-L0": {
    "who": "naga",
@@ -3266,6 +4151,560 @@
   "T-Z08": {
    "who": "stage",
    "stage": "สะพานช่วงที่สามยกขึ้นจากลำธาร แล้วล็อกเข้าที่ ป้ายทุกป้ายในเมืองตุ๊กตุ๊กกลายเป็นสองภาษา"
+  },
+  "T-L3": {
+   "who": "naga",
+   "stage": "เสียงดังมาจากข้างหลังคุณ ใกล้มาก",
+   "say": "ป่า ผี ความมืด ข้าไม่สะทกสะท้านสักนิด เจ้าเดินนำไปก่อนเลย"
+  },
+  "T-N01": {
+   "who": "stage",
+   "stage": "ประตูเถาวัลย์ดังเอี๊ยด หิ่งห้อยลอยออกมาจากป่า พญานาคาแอบอยู่หลังเสาประตู พยายามทำตัวให้ผอม"
+  },
+  "T-N02": {
+   "who": "naga",
+   "say": "ข้ากำลังตรวจเสาต้นนี้ ตรวจไวยากรณ์ เจ้าไปก่อนเลย เดี๋ยวข้าตามไป"
+  },
+  "T-N03": {
+   "who": "thong",
+   "say": "เขากลัวน่ะ ถามเขาสิว่ารู้สึกยังไง เบาๆ นะ พญานาคตัวใหญ่มาก แต่ความกล้านิดเดียว"
+  },
+  "T-N04": {
+   "who": "you",
+   "mean": "พญานาคารู้สึกยังไงบ้าง",
+   "rom": "ฮาว ดู ยู ฟีล พะยา นาคา",
+   "learn": "How do you feel, Phaya Naga?"
+  },
+  "T-N05": {
+   "who": "naga",
+   "stage": "ปลายหางสั่นระริก",
+   "mean": "ข้าไม่กลัว!",
+   "rom": "แอม น็อท สแกร์{ด}",
+   "learn": "I'm not scared!"
+  },
+  "T-N06": {
+   "who": "stage",
+   "stage": "ผีเสื้อกลางคืนตัวหนึ่งเกาะจมูกเขา เขากรีดร้อง แล้วหลบไปอยู่ข้างหลังคุณ"
+  },
+  "T-N07": {
+   "who": "thong",
+   "say": "💡 ภาษาอังกฤษไม่มีคำว่า \"นะ\" ไว้ทำให้เสียงนุ่ม เลยเลือกประโยคแทน Don't worry. ฟังอบอุ่นกว่า Don't be scared. ที่ฟังเหมือนคำสั่ง"
+  },
+  "T-N08": {
+   "who": "you",
+   "mean": "ไม่ต้องห่วงนะ มีเราอยู่ตรงนี้",
+   "rom": "ด้อน{ท} วอร์รี่ แอม เฮียร์",
+   "learn": "Don't worry. I'm here."
+  },
+  "T-N09": {
+   "who": "naga",
+   "stage": "เสียงเบา",
+   "say": "…ผีเสื้อตัวนั้นใหญ่มากเลยนะ"
+  },
+  "T-N10": {
+   "who": "you",
+   "mean": "เราอยู่ด้วยกันนะ",
+   "rom": "เวียร์ เฮียร์ ทูเกเธอร์",
+   "learn": "We're here together."
+  },
+  "T-N11": {
+   "who": "stage",
+   "stage": "หางของเขาหยุดสั่น นิดหนึ่ง เขาเอาใบไม้เช็ดแว่น"
+  },
+  "T-N12": {
+   "who": "thong",
+   "say": "ทีนี้บอกเขาบ้างว่าคุณรู้สึกยังไง พูดตรงๆ เลย ไม่มีใครเดินเข้าป่านี้ตอนกลางคืนมาสองร้อยปีแล้ว"
+  },
+  "T-N13": {
+   "who": "you",
+   "mean": "กลัวนิดหน่อย แต่ก็ตื่นเต้นด้วย",
+   "rom": "แอม อะ บิท สแกร์{ด} บัท แอม อิคไซทิด ทู",
+   "learn": "I'm a bit scared, but I'm excited too."
+  },
+  "T-N14": {
+   "who": "naga",
+   "stage": "เบามาก",
+   "mean": "ข้าไม่ได้กลัว ข้าเหงา",
+   "rom": "แอม น็อท สแกร์{ด} แอม โลนลี่",
+   "learn": "I'm not scared. I'm lonely."
+  },
+  "T-N15": {
+   "who": "naga",
+   "say": "ในป่านั่น ไม่มีใครพูดกับข้าสักคำมาสองร้อยปีแล้ว"
+  },
+  "T-N16": {
+   "who": "stage",
+   "stage": "เสียงเล็กๆ ดังมาจากต้นไม้ในความมืด \"…ใครน่ะ\" แล้วก็เงียบไป"
+  },
+  "T-N17": {
+   "who": "thong",
+   "say": "💡 กลัวพูดผิดใช่ไหม บอกเขาไปก่อนเลยว่าภาษาอังกฤษยังไม่ค่อยเก่ง คนฟังจะใจเย็นลงทันที"
+  },
+  "T-N18": {
+   "who": "you",
+   "stage": "พูดกับต้นไม้ในความมืด",
+   "mean": "ขอโทษนะ ภาษาอังกฤษยังไม่ค่อยเก่ง",
+   "rom": "ซอร์รี่ มาย อิงลิช อิสเซิน{ท} เพอร์เฟก{ท}",
+   "learn": "Sorry, my English isn't perfect."
+  },
+  "T-N19": {
+   "who": "stage",
+   "stage": "เสียงหัวเราะคิกคักดังมาจากต้นไม้ ตะเกียงดวงหนึ่งสว่างขึ้นเอง แล้วอีกดวง เรียงไปตลอดทาง"
+  },
+  "T-N20": {
+   "who": "naga",
+   "say": "…เขาหัวเราะ ไม่ได้หัวเราะเยาะเจ้า แต่หัวเราะไปด้วยกัน ข้าลืมไปแล้วว่ามันต่างกัน"
+  },
+  "T-R01": {
+   "who": "stage",
+   "stage": "ผีแก่สองตนนั่งหันหลังชนกันใต้ต้นทุเรียน ไม่มีใครพูดสักคำ แต่ทั้งคู่เงียบได้เสียงดังมาก"
+  },
+  "T-R02": {
+   "who": "thong",
+   "say": "ตาผีหมากกับยายผีพลู แต่งงานกันมาสองร้อยปี เถียงเรื่องทุเรียนกันมาร้อยเก้าสิบเก้าปี"
+  },
+  "T-R03": {
+   "who": "mak",
+   "mean": "ทุเรียนหอมมาก!",
+   "rom": "ดูเรียน สเมล{ส} วันเดอร์ฟุล",
+   "learn": "Durian smells wonderful!"
+  },
+  "T-R04": {
+   "who": "phlu",
+   "mean": "เหม็น!",
+   "rom": "อิท สติง{คส}",
+   "learn": "It stinks!"
+  },
+  "T-R05": {
+   "who": "mak",
+   "stage": "หันมาหาคุณ",
+   "say": "เจ้าตัดสินเลย ใช้ปากนะ ไม่ใช่ใช้จมูก"
+  },
+  "T-R06": {
+   "who": "thong",
+   "say": "💡 เริ่มความเห็นด้วย I think คนฟังจะรู้ว่าเป็นแค่ความคิดของคุณ ไม่ต้องทะเลาะกัน"
+  },
+  "T-R07": {
+   "who": "you",
+   "mean": "คิดว่าทุเรียนอร่อยนะ",
+   "rom": "ไอ ธิง{ค} ดูเรียน อิ{ซ} ดิลิเชิ{ส}",
+   "learn": "I think durian is delicious."
+  },
+  "T-R08": {
+   "who": "mak",
+   "stage": "ลอยขึ้นจากม้านั่งด้วยความดีใจ",
+   "mean": "เห็นด้วย!",
+   "rom": "ไอ อะกรี",
+   "learn": "I agree!"
+  },
+  "T-R09": {
+   "who": "phlu",
+   "stage": "ค่อยๆ หันกลับมาช้าๆ",
+   "mean": "ไม่เห็นด้วย",
+   "rom": "ไอ ดิสอะกรี",
+   "learn": "I disagree."
+  },
+  "T-R10": {
+   "who": "stage",
+   "stage": "อากาศเย็นวาบ ทุเรียนแกว่งไปมาเบาๆ"
+  },
+  "T-R11": {
+   "who": "thong",
+   "say": "💡 จะแย้งให้นุ่มนวล พูดส่วนที่จริงก่อน That's true, but… คนอังกฤษก็ไม่อยากให้ใครเสียหน้าเหมือนกัน"
+  },
+  "T-R12": {
+   "who": "you",
+   "stage": "พูดกับยายผีพลู",
+   "mean": "ก็จริงนะ กลิ่นแรงนิดหน่อย แต่อร่อย",
+   "rom": "แด็ท{ส} ทรู อิท สเมล{ส} อะ บิท บัท อิท{ส} ดิลิเชิ{ส}",
+   "learn": "That's true, it smells a bit. But it's delicious."
+  },
+  "T-R13": {
+   "who": "phlu",
+   "stage": "สูดจมูก",
+   "say": "นิดหน่อยเหรอ …ก็ได้ นิดหน่อยก็นิดหน่อย"
+  },
+  "T-R14": {
+   "who": "you",
+   "mean": "แล้วคุณยายล่ะ ชอบอะไร",
+   "rom": "วอท อะเบา{ท} ยู แกรนนี่ วอท ดู ยู ไล{ค}",
+   "learn": "What about you, Granny? What do you like?"
+  },
+  "T-R15": {
+   "who": "phlu",
+   "say": "มังคุด ลูกเล็ก สุภาพ แล้วก็ไม่เคยเดินเข้าห้องมาก่อนเจ้าของ"
+  },
+  "T-R16": {
+   "who": "stage",
+   "stage": "เจ้าโจโหนลงมาจากกิ่ง คว้าทุเรียนไป แล้วหายวับ ผีทั้งสองจ้องกิ่งที่ว่างเปล่า"
+  },
+  "T-R17": {
+   "who": "you",
+   "mean": "แต่ละคนชอบไม่เหมือนกัน",
+   "rom": "เอฟวรีวัน ไล{คส} ดิฟเฟอเรน{ท} ธิง{ส}",
+   "learn": "Everyone likes different things."
+  },
+  "T-R18": {
+   "who": "stage",
+   "stage": "ตาผีหมากกับยายผีพลูพูดพร้อมกันเป็นครั้งแรกในรอบร้อยปี \"…ก็จริง\" แล้วทั้งคู่ก็หันมานั่งเคียงกัน"
+  },
+  "T-R19": {
+   "who": "naga",
+   "stage": "จากหลังต้นไม้",
+   "say": "ข้าก็คิดว่าทุเรียน… ไม่ละ ข้าไม่มีความเห็น ความเห็นอาจจะผิดได้"
+  },
+  "T-R20": {
+   "who": "thong",
+   "say": "ความเห็นผิดไม่ได้หรอก นั่นแหละข้อดีของมัน"
+  },
+  "T-V01": {
+   "who": "stage",
+   "stage": "วงเทียน ป้าผีสองคนห่มผ้าผืนเดียวกัน แบ่งถั่วถุงเดียวกัน ข้างหลังมีผีถือป้ายคะแนน"
+  },
+  "T-V02": {
+   "who": "taew",
+   "mean": "เล่าเรื่องให้ฟังหน่อยสิจ๊ะ ที่รัก",
+   "rom": "เทล อัส อะ สตอรี่ ดาร์ลิ่ง",
+   "learn": "Tell us a story, darling!"
+  },
+  "T-V03": {
+   "who": "jum",
+   "say": "เรื่องผีทุกเรื่องในโลก พวกป้าฟังมาหมดแล้ว ก็พวกป้านี่แหละคือเรื่องผี"
+  },
+  "T-V04": {
+   "who": "taew",
+   "say": "เอาเรื่องที่ทำให้พวกเรากลัวนะจ๊ะ แปดสิบปีแล้วยังไม่มีใครทำได้เลย"
+  },
+  "T-V05": {
+   "who": "thong",
+   "say": "💡 เรื่องเล่าภาษาอังกฤษมีหินสี่ก้อนให้เหยียบข้าม At first, Then, Suddenly, In the end"
+  },
+  "T-V06": {
+   "who": "you",
+   "mean": "เมื่อคืนนี้ ตอนแรกกำลังเดินอยู่ในป่า",
+   "rom": "ลาส{ท} ไน{ท} แอท เฟิร์ส{ท} ไอ วอ{ซ} วอคกิ้ง อิน เดอะ จังเกิ้ล",
+   "learn": "Last night, at first, I was walking in the jungle."
+  },
+  "T-V07": {
+   "who": "jum",
+   "stage": "พยักหน้า แกะถั่วกิน",
+   "say": "อืม ป่า คลาสสิก"
+  },
+  "T-V08": {
+   "who": "you",
+   "mean": "แล้วก็เห็นแสงไฟ",
+   "rom": "เดน ไอ ซอ อะ ไล{ท}",
+   "learn": "Then I saw a light."
+  },
+  "T-V09": {
+   "who": "stage",
+   "stage": "ผีทุกตนชะโงกเข้ามา ผีตนหนึ่งทำป้ายคะแนนหล่น"
+  },
+  "T-V10": {
+   "who": "you",
+   "mean": "อยู่ดีๆ ก็มีคนตะโกนว่า \"ผิด!\"",
+   "rom": "ซัดเดินลี่ ซัมวัน เชาทิด รอง",
+   "learn": "Suddenly, someone shouted: \"Wrong!\""
+  },
+  "T-V11": {
+   "who": "stage",
+   "stage": "ผีทุกตนกรีดร้องแล้วมุดหลบหลังขอนไม้ ชาของป้าผีแต๋วกระเด็นขึ้นฟ้า หลังต้นไม้ต้นหนึ่ง พญานาคานิ่งไปทั้งตัว"
+  },
+  "T-V12": {
+   "who": "taew",
+   "stage": "จากหลังขอนไม้",
+   "say": "ที่รัก น่ากลัวที่สุดเลย เล่าให้จบเร็วๆ ป้าทนไม่ไหวแล้ว"
+  },
+  "T-V13": {
+   "who": "you",
+   "mean": "ในที่สุดก็พูดต่อไป",
+   "rom": "อิน ดิ เอน{ด} ไอ เคป{ท} ทอคกิ้ง",
+   "learn": "In the end, I kept talking."
+  },
+  "T-V14": {
+   "who": "stage",
+   "stage": "เงียบกริบ แล้วผีทุกตนก็โห่ร้อง ชูป้ายคะแนน 10, 10, 10 และ 9 จากยายผีพลู"
+  },
+  "T-V15": {
+   "who": "jum",
+   "stage": "ปาดน้ำตา",
+   "say": "สองร้อยปีก่อน มีคนตะโกนแบบนั้นใส่พวกเราทุกคน พวกเราเลยเลิกพูด แต่หนูไม่เลิก"
+  },
+  "T-V16": {
+   "who": "thong",
+   "say": "💡 was walking คือ \"กำลังเดินอยู่\" ใช้กลางเรื่อง ตอนที่อยู่ดีๆ ก็มีอะไรเกิดขึ้น"
+  },
+  "T-V17": {
+   "who": "naga",
+   "stage": "หลังต้นไม้ พึมพำกับตัวเอง",
+   "say": "…มีคนตะโกนใส่ผี ใครจะทำแบบนั้น นิสัยไม่ดีจริงๆ"
+  },
+  "T-I01": {
+   "who": "stage",
+   "stage": "ใต้ต้นไทรใหญ่ ผีชายในเสื้อคลุมยาวกับวิกผมขาวนั่งถอนหายใจเสียงดังมาก ใส่กระดาษแผ่นเดียว"
+  },
+  "T-I02": {
+   "who": "thong",
+   "say": "นั่นลอร์ดเพอร์ซี่ ผีจากอังกฤษ มากับเรือสินค้าเมื่อสามร้อยปีก่อน แล้วไม่ได้กลับอีกเลย"
+  },
+  "T-I03": {
+   "who": "percy",
+   "stage": "ทาบหลังมือที่หน้าผาก",
+   "mean": "ถ้าข้าพเจ้ากล้าหาญ ข้าพเจ้าจะอ่านบทกวีของข้าพเจ้า",
+   "rom": "อิ{ฟ} ไอ เวอร์ เบรฟ ไอ วู{ด} รี{ด} มาย โพเอ็ม",
+   "learn": "If I were brave, I would read my poem."
+  },
+  "T-I04": {
+   "who": "thong",
+   "say": "💡 If I were… ใช้กับเรื่องที่ไม่จริง ตอนนี้เขาไม่กล้า เลยต้องใช้ were ถึงจะเป็น I ก็ใช้ were"
+  },
+  "T-I05": {
+   "who": "you",
+   "mean": "ถ้าคุณอ่าน จะตั้งใจฟังเลย",
+   "rom": "อิ{ฟ} ยู รี{ด} อิท ไอล ลิสเซิน",
+   "learn": "If you read it, I'll listen."
+  },
+  "T-I06": {
+   "who": "stage",
+   "stage": "ลอร์ดเพอร์ซี่ลดมือลง มองคุณผ่านแว่นข้างเดียว"
+  },
+  "T-I07": {
+   "who": "percy",
+   "say": "นานมาแล้ว มีคนบอกว่ากลอนของข้าพเจ้ามีที่ผิดสามแห่ง ข้าพเจ้าเลยเก็บใส่กระเป๋า แล้วไม่เคยหยิบออกมาอีก"
+  },
+  "T-I08": {
+   "who": "thong",
+   "say": "ถามเขาสิ ถ้าไม่ขี้อาย เขาจะทำอะไร"
+  },
+  "T-I09": {
+   "who": "you",
+   "mean": "ถ้าคุณไม่ขี้อาย คุณจะทำอะไร",
+   "rom": "อิ{ฟ} ยู เวิน{ท} ชาย วอท วู{ด} ยู ดู",
+   "learn": "If you weren't shy, what would you do?"
+  },
+  "T-I10": {
+   "who": "percy",
+   "mean": "ข้าพเจ้าจะอ่านให้ทุกคนที่ตลาดฟัง",
+   "rom": "ไอ{ด} รี{ด} อิท ทู เอฟวรีวัน แอท เดอะ มาร์เก็ท",
+   "learn": "I'd read it to everyone at the market."
+  },
+  "T-I11": {
+   "who": "stage",
+   "stage": "หน้าเขาแดงก่ำ กระดาษกลอนในมือเปล่งแสงจางๆ"
+  },
+  "T-I12": {
+   "who": "partner",
+   "stage": "ทางเสียงคุย",
+   "say": "ถ้าเป็นเรานะ จะขายตั๋วเลย"
+  },
+  "T-I13": {
+   "who": "you",
+   "stage": "พูดกับลอร์ดเพอร์ซี่",
+   "mean": "ถ้าเป็นเรานะ จะอ่านคืนนี้เลย",
+   "rom": "อิ{ฟ} ไอ เวอร์ ยู ไอ{ด} รี{ด} อิท ทูไน{ท}",
+   "learn": "If I were you, I'd read it tonight."
+  },
+  "T-I14": {
+   "who": "percy",
+   "mean": "อยู่ฟังด้วยกันได้ไหม",
+   "rom": "วิล ยู สเตย์ วิธ มี",
+   "learn": "Will you stay with me?"
+  },
+  "T-I15": {
+   "who": "you",
+   "mean": "ได้สิ!",
+   "rom": "ออฟ คอร์{ส}",
+   "learn": "Of course!"
+  },
+  "T-I16": {
+   "who": "thong",
+   "say": "💡 Of course! คือ \"ได้สิ\" แบบเต็มใจ ส่วน OK เฉยๆ ฟังเหมือน \"ก็ได้\""
+  },
+  "T-I17": {
+   "who": "stage",
+   "stage": "ลอร์ดเพอร์ซี่หัวเราะ ผีทั้งป่าหัวเราะตาม ใบไทรไหวเหมือนปรบมือ"
+  },
+  "T-I18": {
+   "who": "naga",
+   "stage": "จากทางเดิน ตัวแข็งทื่อ",
+   "say": "กลอนของเขามีที่ผิดสามแห่ง …แต่ก็เพราะมาก ข้าไม่เคยพูดครึ่งหลังเลย"
+  },
+  "T-O01": {
+   "who": "stage",
+   "stage": "ยักษ์สองตนเอากระบองกั้นประตูไว้ ตาที่ทาสีไว้ค่อยๆ ลืมขึ้น"
+  },
+  "T-O02": {
+   "who": "bigyak",
+   "stage": "เสียงทุ้ม ช้า",
+   "say": "ผู้ใดเอ่ยวาจากับผู้เฝ้าประตู"
+  },
+  "T-O03": {
+   "who": "smallyak",
+   "stage": "หาว",
+   "say": "เออ ใครอะ"
+  },
+  "T-O04": {
+   "who": "thong",
+   "say": "💡 ยักษ์ใหญ่ฟังแต่ภาษาอังกฤษแบบสุภาพ ยักษ์เล็กฟังแต่แบบเพื่อนคุยกัน ภาษาอังกฤษไม่มีครับ/ค่ะ เลยต้องเปลี่ยนทั้งประโยคแทน"
+  },
+  "T-O05": {
+   "who": "you",
+   "stage": "พูดกับยักษ์ใหญ่ ก้มหัวเล็กน้อย",
+   "mean": "ขอประทานโทษท่าน ขออนุญาตเข้าไปข้างในได้ไหม",
+   "rom": "เอ็กซ์คิว{ซ} มี เซอร์ คู{ด} วี พอสซิบลี คัม อิน",
+   "learn": "Excuse me, sir. Could we possibly come in?"
+  },
+  "T-O06": {
+   "who": "bigyak",
+   "stage": "ยกกระบองขึ้น",
+   "say": "อนุญาต ถามได้ถูกต้องยิ่งนัก"
+  },
+  "T-O07": {
+   "who": "smallyak",
+   "stage": "กระบองไม่ขยับ",
+   "say": "น่าเบื่อออออ"
+  },
+  "T-O08": {
+   "who": "you",
+   "stage": "พูดกับยักษ์เล็ก",
+   "mean": "มาเถอะ เข้าไปกัน!",
+   "rom": "คัมมอน เล็ท{ส} โก อิน",
+   "learn": "Come on, let's go in!"
+  },
+  "T-O09": {
+   "who": "smallyak",
+   "stage": "ยิ้มกว้าง",
+   "say": "นี่สิ ค่อยคุยกันรู้เรื่องหน่อย!"
+  },
+  "T-O10": {
+   "who": "stage",
+   "stage": "ยักษ์เล็กยกกระบองเร็วจนทำหล่น หล่นใส่เท้ายักษ์ใหญ่พอดี"
+  },
+  "T-O11": {
+   "who": "you",
+   "stage": "พูดกับยักษ์ใหญ่",
+   "mean": "ท่านเป็นอะไรหรือเปล่า",
+   "rom": "อาร์ ยู ออล ไร{ท} เซอร์",
+   "learn": "Are you all right, sir?"
+  },
+  "T-O12": {
+   "who": "bigyak",
+   "stage": "ทำใจแข็ง น้ำตาหินไหลลงมาหนึ่งหยด",
+   "mean": "ไม่เป็นไร",
+   "rom": "แอม ไฟน์",
+   "learn": "I'm fine."
+  },
+  "T-O13": {
+   "who": "thong",
+   "say": "💡 \"ไม่เป็นไร\" ภาษาอังกฤษมีหลายคำ I'm fine คือไม่เป็นไรทั้งที่เจ็บ No worries คือไม่เป็นไรแบบสบายๆ Never mind คือช่างมันเถอะ"
+  },
+  "T-O14": {
+   "who": "smallyak",
+   "stage": "ตัวหดเล็กลง",
+   "say": "ผมผิดเอง ผิดตลอด ผิดมาสามร้อยปีแล้ว"
+  },
+  "T-O15": {
+   "who": "you",
+   "stage": "พูดกับยักษ์เล็ก",
+   "mean": "ไม่ใช่ความผิดของนายหรอก",
+   "rom": "อิท{ส} น็อท ยัวร์ ฟอล{ท} เม{ท}",
+   "learn": "It's not your fault, mate."
+  },
+  "T-O16": {
+   "who": "smallyak",
+   "stage": "สูดจมูก",
+   "say": "นายนี่ใช้ได้เลยนะ"
+  },
+  "T-O17": {
+   "who": "stage",
+   "stage": "ยักษ์ทั้งสองหลีกทางพร้อมกัน ประตูวัดเปิดออกดังเอี๊ยด เป็นครั้งแรกในรอบสองร้อยปี"
+  },
+  "T-O18": {
+   "who": "naga",
+   "stage": "พูดกับยักษ์ใหญ่ อย่างสุภาพมาก",
+   "say": "ขอบพระคุณท่านผู้เฝ้าประตู"
+  },
+  "T-O19": {
+   "who": "naga",
+   "stage": "หันไปหายักษ์เล็ก สบายๆ",
+   "say": "ขอบใจนะเพื่อน"
+  },
+  "T-X01": {
+   "who": "stage",
+   "stage": "เที่ยงคืน ผีถือเทียนมาล้อมหอระฆัง ระฆังเก่าแขวนนิ่ง"
+  },
+  "T-X02": {
+   "who": "naga",
+   "stage": "เสียงเบา เป็นครั้งแรก",
+   "say": "ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริงของวัดนี้ ม้วนภาพถูกฉีกเป็นสองท่อน …ข้าเป็นคนฉีกเอง"
+  },
+  "T-X03": {
+   "who": "thong",
+   "say": "คุณกับบัดดี้ถือเรื่องคนละครึ่ง เล่าด้วยกันให้เป็นลำดับ ต่างคนต่างเล่าเป็นภาษาที่กำลังเรียน"
+  },
+  "T-X04": {
+   "who": "you",
+   "mean": "ตอนแรก ผีทุกตนคุยกันสนุกสนาน",
+   "rom": "แอท เฟิร์ส{ท} ออล เดอะ โกส{ทส} ทอค{ท} แอน แฮ{ด} ฟัน",
+   "learn": "At first, all the ghosts talked and had fun."
+  },
+  "T-X05": {
+   "who": "partner",
+   "say": "แล้วก็มีพญานาคมาได้ยินว่าพวกผีพูดผิด"
+  },
+  "T-X06": {
+   "who": "you",
+   "mean": "อยู่ดีๆ พญานาคาก็ตะโกนว่า \"ผิด!\"",
+   "rom": "ซัดเดินลี่ พะยา นาคา เชาทิด รอง",
+   "learn": "Suddenly, Phaya Naga shouted: \"Wrong!\""
+  },
+  "T-X07": {
+   "who": "partner",
+   "say": "ในที่สุด ผีก็เลิกพูดไปสองร้อยปี"
+  },
+  "T-X08": {
+   "who": "thong",
+   "say": "ทีนี้ ต่างคนต่างบอกว่าผีรู้สึกยังไง ไม่มีคำตอบที่ผิด บัดดี้จะเลือกสิ่งที่เขาเข้าใจ"
+  },
+  "T-X09": {
+   "who": "you",
+   "mean": "คิดว่าผีรู้สึกเหงาแล้วก็กลัว",
+   "rom": "ไอ ธิง{ค} เดอะ โกส{ทส} เฟล{ท} โลนลี่ แอน สแกร์{ด}",
+   "learn": "I think the ghosts felt lonely and scared."
+  },
+  "T-X10": {
+   "who": "stage",
+   "stage": "ผีทุกตนพยักหน้า ยายผีพลูเอาใบพลูซับน้ำตา"
+  },
+  "T-X11": {
+   "who": "naga",
+   "stage": "ถอดแว่น",
+   "say": "ข้าอยากให้ทุกคนพูดให้ถูก สุดท้ายทุกคนเลยเลิกพูดไปเลย"
+  },
+  "T-X12": {
+   "who": "naga",
+   "mean": "ข้าขอโทษ",
+   "rom": "แอม ซอร์รี่",
+   "learn": "I'm sorry."
+  },
+  "T-X13": {
+   "who": "thong",
+   "say": "ห้าร้อยปี ไม่เคยพูดคำนี้สักครั้ง ตอบเขาพร้อมกัน ต่างคนต่างพูดเป็นภาษาที่กำลังเรียน"
+  },
+  "T-X14": {
+   "who": "you",
+   "stage": "พร้อมกัน",
+   "mean": "ไม่เป็นไร",
+   "rom": "อิท{ส} โอเค",
+   "learn": "It's OK."
+  },
+  "T-X15": {
+   "who": "stage",
+   "stage": "ระฆังดังขึ้นเองหนึ่งครั้ง ทุ้มและอบอุ่น ผีทุกตนพูดขึ้นมาพร้อมกัน เรื่องทุเรียน เรื่องกล้วย เรื่องฝนตกเมื่อสองร้อยปีก่อน"
+  },
+  "T-X16": {
+   "who": "stage",
+   "stage": "สะพานช่วงที่สี่ยกขึ้นจากสระวัด มีใบบัวติดมาด้วย หยดน้ำติ๋งๆ แล้วล็อกเข้าที่ ป้ายทุกป้ายของวัดเก่ากลางป่ากลายเป็นสองภาษา"
   }
  }
 }

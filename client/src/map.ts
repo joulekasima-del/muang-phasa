@@ -8,9 +8,11 @@ import { ALL_STOPS } from './huntdata';
 
 export const OUT_W = 72; // the outdoor town
 export const MAP_W = 320; // + the Fun Lane and Board Game Sala interiors, far off to the east (never on screen together)
-export const MAP_H = 64; // the town is 44 tall; the regions (garden, beach, mountain) sit below the rooms
+export const MAP_H = 106; // the town is 44 tall; the regions sit below the rooms, and the jungle below them
+/** How much of the map the town views show (the town, its river and the empty edge below). */
+export const TOWN_H = 64;
 
-export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai';
+export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai' | 'jungle';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
 export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | 'inn' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
@@ -27,7 +29,9 @@ const HANGOUT_ROOMS = new Set<string>(['karaoke', 'lounge', 'arcade', 'cinema', 
  *  all still here; set this to false to bring them back. */
 export const STORY_ONLY = true;
 /** The people in the story (gatesdata.ts), the ones who stay in town when STORY_ONLY. */
-export const STORY_NPCS = new Set<string>(['jit', 'som', 'mo', 'fah', 'barry', 'khiao', 'lamai', 'jum', 'taew', 'kru', 'bua']);
+export const STORY_NPCS = new Set<string>(['jit', 'som', 'mo', 'fah', 'barry', 'khiao', 'lamai', 'jum', 'taew', 'kru', 'bua', 'mak', 'phlu', 'tani', 'percy']);
+/** The ghosts and spirits: drawn a little see-through. */
+export const GHOSTS = new Set<string>(['jum', 'taew', 'mak', 'phlu', 'tani', 'percy']);
 /** The things in town the story uses (and your room's mirror and chest). */
 const STORY_THINGS = new Set<Thing['act']>(['story', 'mirror', 'chest', 'buddy']);
 const OLD_REGIONS = new Set<string>(['thaigarden', 'beach', 'mountain']);
@@ -97,16 +101,22 @@ const REGION_RECTS: Record<RegionId, { rx: number; ry: number; w: number; h: num
   beach: { rx: 128, ry: 26, w: 60, h: 34 },
   mountain: { rx: 194, ry: 26, w: 56, h: 36 },
   muaythai: { rx: 256, ry: 26, w: 44, h: 32 },
+  // Level 3: the Old Temple in the Jungle. Below the other regions, because the game server
+  // keeps positions within 5000 px across.
+  jungle: { rx: 80, ry: 64, w: 60, h: 40 },
 };
+/** The path into the jungle: a vine gate at the town's north edge, just east of where the
+ *  stream comes out of the forest. */
+export const JUNGLE_GATE = { x: 23 * 16 + 8, y: 2 * 16 + 12 };
 /** The east gate, where the road to the beach and the mountain starts. */
 export const EAST_GATE = { x: 68 * 16 + 8, y: 19 * 16 };
 for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_RECTS)[RegionId]][]) {
-  const walk = id === 'thaigarden';
+  const walk = id === 'thaigarden' || id === 'jungle';
   const arrive = walk ? { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 } : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
   ROOMS.push({
     id,
     ...r,
-    door: walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
+    door: id === 'jungle' ? JUNGLE_GATE : walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
     inside: arrive,
     exit: { x: arrive.x, y: arrive.y + (walk || id === 'mountain' || id === 'muaythai' ? 18 : -18) },
     house: '',
@@ -198,7 +208,7 @@ export interface Sign {
   x: number;
   y: number;
 }
-export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | 'jum' | 'khiao' | 'barry' | VendorId;
+export type NpcId = 'noi' | 'ken' | 'som' | 'lamai' | 'fah' | 'chai' | 'jit' | 'mon' | 'pong' | 'ploy' | 'kru' | 'nam' | 'bua' | 'mo' | 'taew' | 'jum' | 'khiao' | 'barry' | 'mak' | 'phlu' | 'tani' | 'percy' | VendorId;
 export interface Npc {
   id: NpcId;
   x: number;
@@ -860,8 +870,9 @@ export function buildWorld(): World {
   ].forEach(([x, y]) => lantern(x, y));
 
   // --- Trees: a border, plus small groups that frame each place
-  for (let x = 0; x < OUT_W; x += 2) if (x !== 14) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
+  for (let x = 0; x < OUT_W; x += 2) if (x !== 14 && x !== 22 && x !== 24) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
   decos.push({ key: 'gardengate', x: 14 * TS + 8, y: bottom(1) + 2, depth: bottom(2) });
+  decos.push({ key: 'junglegate', x: JUNGLE_GATE.x, y: bottom(1) + 2, depth: bottom(2) });
   for (let y = 3; y < 37; y += 2) {
     tree(0, y);
     if (y < 16 || y > 21) tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
@@ -1163,6 +1174,114 @@ export function buildWorld(): World {
     npcs.push({ id: 'bua', x: cx(X(13)), y: bottom(Y(16)) - 2, ix: cx(X(13)), iy: bottom(Y(16)) + 6, dir: 0, look: { skin: 4, hair: 2, hairColor: 7, outfit: 5, style: 2, extra: 'apron', brows: 1 } });
     roundTable('muaythai', 1, X(27), Y(20));
     roundTable('muaythai', 2, X(15), Y(27));
+  }
+
+  // --- Level 3: the Old Temple in the Jungle (a walk up the stream, through the vine gate).
+  // The ruined temple and its pond at the top, the stream running down from the pond, the
+  // durian tree and the Ghost Story Night clearing on the right, Nang Tani's banana grove on
+  // the left, and the path from the gate home at the bottom. Always dusk (atmosphere.ts).
+  {
+    const r = R('jungle');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    openRegion(r, TILE.GRASS2, 'tree');
+    for (let y = Y(1); y < Y(r.h - 1); y++) for (let x = X(1); x < X(r.w - 1); x++) if (hash(x, y) < 7) ground[y][x] = TILE.GRASS;
+    // the main path, from the gate home up to the temple's front gate, and side paths
+    fill(X(29), Y(17), 3, r.h - 18, TILE.DIRT);
+    fill(X(12), Y(27), 17, 2, TILE.DIRT); // west, to the banana grove
+    fill(X(32), Y(26), 14, 2, TILE.DIRT); // east, to the durian tree
+    fill(X(44), Y(28), 2, 4, TILE.DIRT); // and down to the clearing
+    // the temple courtyard: old stone, a broken wall around it with a gap at the front
+    // the temple grounds: grass has grown over the old stone. Loose flagstones, the walkways
+    // and the platforms are what's left.
+    for (let y = Y(3); y < Y(16); y++) for (let x = X(10); x < X(50); x++) if (hash(x, y) < 22) ground[y][x] = TILE.STONE;
+    fill(X(25), Y(4), 10, 8, TILE.STONE); // the chedi's platform
+    fill(X(12), Y(4), 7, 5, TILE.STONE); // the bell tower's
+    fill(X(29), Y(11), 3, 6, TILE.PATH); // the walkway from the front gate
+    fill(X(14), Y(12), 26, 2, TILE.PATH); // and across, from the bell tower to the pond
+    // the stream: out of the pond's east end, through the old wall, and down the east side
+    // to the bottom edge (it runs on to town)
+    for (let x = 45; x <= 55; x++) fill(X(x), Y(9), 1, 2, TILE.WATER);
+    for (let y = 9; y < r.h - 1; y++) {
+      const c = Math.round(54 + 1.2 * Math.sin(y / 3.5));
+      fill(X(c), Y(y), 2, 1, TILE.WATER);
+    }
+    for (let y = Y(1); y < Y(r.h - 1); y++) for (let x = X(1); x < X(r.w - 1); x++) if (ground[y][x] === TILE.WATER) blocked[y][x] = true;
+    const dry = (tx: number, ty: number) => ground[Y(ty)][X(tx)] !== TILE.WATER && ground[Y(ty)][X(tx) + 1] !== TILE.WATER;
+    for (let x = 9; x <= 50; x += 2) {
+      if (x >= 27 && x <= 33) continue; // the front gate
+      if (hash(x, 5) < 25) continue; // fallen bits
+      if (dry(x, 16)) put('ruinwall', X(x), Y(16), 2, 1);
+    }
+    for (let y = 4; y <= 14; y += 2) {
+      if (hash(9, y) >= 25) put('ruinwall', X(9), Y(y), 1, 1);
+      if (hash(50, y) >= 25 && dry(49, y) && dry(49, y - 1)) put('ruinwall', X(50), Y(y), 1, 1);
+    }
+    put('chedi', X(30), Y(10), 5, 4); // the old brick chedi, straight up the walkway from the gate
+    for (const [tx, ty] of [[27, 14], [33, 14], [12, 11], [18, 11]] as [number, number][]) put('ruinpillar', X(tx), Y(ty)); // the old gallery
+    put('belltower', X(15), Y(8), 2, 2); // the Midnight Bell (Boss 3)
+    // the temple pond: the stream starts here
+    fill(X(35), Y(7), 11, 5, TILE.WATER);
+    fill(X(35), Y(7), 11, 1, TILE.WATER_EDGE);
+    block(X(35), Y(7), 11, 5);
+    for (const [tx, ty] of [[37, 9], [41, 10], [43, 8]] as [number, number][]) decos.push({ key: 'lotus', x: cx(X(tx)), y: bottom(Y(ty)) - 2 });
+    // the two stone giants either side of the front gate (3.★)
+    put('giant_big', X(27), Y(17), 2, 1);
+    put('giant_small', X(33), Y(17), 1, 1);
+    // the banyan tree, older than the temple
+    put('banyan', X(5), Y(12), 3, 2);
+    // Nang Tani's banana grove, and the one tree tied with three-coloured cloth
+    for (const [tx, ty] of [[4, 22], [8, 21], [13, 22], [5, 31], [10, 32], [15, 31], [3, 26]] as [number, number][]) put('tree_banana', X(tx), Y(ty), 2, 1);
+    put('banana_ribbon', X(9), Y(26), 2, 1);
+    // the durian tree, where two ghosts have argued for 200 years (3.2)
+    put('durian_tree', X(48), Y(24), 2, 1);
+    put('stoneseat', X(45), Y(25), 1, 1);
+    put('stoneseat', X(51), Y(25), 1, 1);
+    // the Ghost Story Night clearing: a ring of candles and two logs (3.3)
+    fill(X(42), Y(32), 9, 5, TILE.DIRT);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      decos.push({ key: 'candle', x: cx(X(46)) + Math.round(Math.cos(a) * 52), y: bottom(Y(34)) + Math.round(Math.sin(a) * 26), glow: true });
+    }
+    put('logseat', X(44), Y(34), 2, 1);
+    put('logseat', X(49), Y(34), 2, 1);
+    // lanterns along the main path, so nobody gets lost (Phaya Naga especially)
+    for (const ty of [21, 29, 35]) {
+      decos.push({ key: 'jlantern', x: cx(X(28)), y: bottom(Y(ty)) - 1, glow: true });
+      block(X(28), Y(ty));
+    }
+    // the gate home
+    put('junglegate', X(30), Y(r.h - 1), 1, 1, false);
+    // Level 3's people (gatesdata.ts) and the places its story happens
+    npcs.push({ id: 'mak', x: cx(X(45)), y: bottom(Y(25)) - 6, ix: cx(X(46)), iy: bottom(Y(26)) + 2, dir: 0, look: { skin: 2, hair: 0, hairColor: 7, outfit: 6, style: 2, brows: 1, beard: 1 } });
+    npcs.push({ id: 'phlu', x: cx(X(51)), y: bottom(Y(25)) - 6, ix: cx(X(50)), iy: bottom(Y(26)) + 2, dir: 0, look: { skin: 1, hair: 2, hairColor: 7, outfit: 8, style: 2, brows: 1 } });
+    npcs.push({ id: 'tani', x: cx(X(11)), y: bottom(Y(26)) - 2, ix: cx(X(11)), iy: bottom(Y(27)) + 2, dir: 0, look: { skin: 1, hair: 2, hairColor: 0, outfit: 2, style: 1 } });
+    npcs.push({ id: 'percy', x: cx(X(8)), y: bottom(Y(13)) - 2, ix: cx(X(8)), iy: bottom(Y(14)) + 2, dir: 0, look: { skin: 0, hair: 1, hairColor: 7, outfit: 7, style: 0, brows: 1 } });
+    things.push({ id: 'jungle.gate', x: cx(X(31)), y: bottom(Y(36)), act: 'story', word: '' }); // 3.1, just inside the vine gate
+    things.push({ id: 'jungle.candles', x: cx(X(46)) + 8, y: bottom(Y(34)), act: 'story', word: '' }); // 3.3
+    things.push({ id: 'jungle.giants', x: cx(X(30)), y: bottom(Y(18)), act: 'story', word: '' }); // 3.★
+    things.push({ id: 'jungle.bell', x: cx(X(16)), y: bottom(Y(10)), act: 'story', word: '' }); // Boss 3
+    // the jungle itself: big trees, ferns and roots wherever there's room
+    for (let i = 0; i < 150; i++) {
+      const tx = X(2 + (hash(i, 17) % (r.w - 4)));
+      const ty = Y(2 + (hash(i, 29) % (r.h - 4)));
+      const g = ground[ty][tx];
+      if ((g !== TILE.GRASS2 && g !== TILE.GRASS) || blocked[ty][tx] || blocked[ty + 1]?.[tx] || ground[ty + 1]?.[tx] === TILE.DIRT) continue;
+      if (Math.abs(tx - X(30)) < 4 && ty > Y(r.h - 6)) continue; // keep the gate clear
+      if (ALL_STOPS.some((h) => Math.abs(h.tile[0] - tx) <= 1 && Math.abs(h.tile[1] - ty) <= 1)) continue; // and the Lost Glasses dig spots
+      // keep the special places open: the banyan, the banana grove, the durian tree and the clearing
+      const inside = (x0: number, y0: number, x1: number, y1: number) => tx >= X(x0) && tx <= X(x1) && ty >= Y(y0) && ty <= Y(y1);
+      if (inside(1, 8, 10, 15) || inside(1, 19, 18, 34) || inside(42, 20, 54, 27) || inside(40, 29, 53, 37)) {
+        if (i % 3 === 0) decos.push({ key: 'fern', x: cx(tx), y: bottom(ty) - 1 });
+        continue;
+      }
+      if (tx > X(9) && tx < X(51) && ty < Y(17)) {
+        if (i % 2) decos.push({ key: 'fern', x: cx(tx), y: bottom(ty) - 1 }); // only ferns grow in the temple grounds
+        continue;
+      }
+      if (i % 4 === 3) decos.push({ key: 'fern', x: cx(tx), y: bottom(ty) - 1 });
+      else put(i % 3 ? 'jungletree' : 'tree2', tx, ty);
+    }
   }
 
   const lights: World['lights'] = [];

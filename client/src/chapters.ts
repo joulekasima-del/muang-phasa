@@ -69,6 +69,8 @@ export const inked = () => st.inked.slice();
 export const chaptersDone = () => at();
 /** Have you finished this mission? */
 export const missionDone = (id: string) => st.done.includes(id);
+/** Level 3's jungle opens once Level 2's Buddy Trial (Rush Hour) is done. */
+export const jungleOpen = () => st.done.some((id) => /^[ET]-Boss2$/.test(id));
 /** The missions you've finished, in story order. */
 export const doneMissions = (): Mission[] => MISSIONS[track].filter((m) => st.done.includes(m.id));
 

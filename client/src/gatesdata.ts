@@ -38,7 +38,7 @@ export const SCRIPT_DATA = SCRIPT as ScriptFile;
 export const gateLine = (id: string): GateLine | undefined => SCRIPT_DATA.lines[id];
 
 /** Where a mission step happens: Khun Thong finds you, a person, or a thing (an id with a dot). */
-export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge' | 'gates.seven' | `hunt.${number}`;
+export type StoryAt = 'thong' | NpcId | 'inn.mirror' | 'gates.palms' | 'gates.bridge' | 'gates.seven' | 'jungle.gate' | 'jungle.candles' | 'jungle.giants' | 'jungle.bell' | `hunt.${number}`;
 
 export interface MissionStep {
   at: StoryAt;
@@ -95,6 +95,13 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'E-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('bua', "Have breakfast at Yai Bua's grill", 'ไปกินข้าวเช้าที่ร้านปิ้งย่างยายบัว'), dig(11)], coins: 70 },
     { id: 'E-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน'), dig(12)], coins: 70 },
     { id: 'E-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the Thai Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
+    // Level 3 · The Old Temple in the Jungle (opens after Boss 2; docs/level-3-plan.md)
+    { id: 'E-3.1', title: { en: '3.1 · The Scaredy Naga', th: '3.1 · นาคขี้กลัว' }, intro: 'E-L3', steps: [step('jungle.gate', 'The jungle is open! Walk up through the vine gate at the top of town', 'ป่าเปิดแล้ว! เดินผ่านประตูเถาวัลย์ทางเหนือของเมือง'), dig(13)], coins: 80 },
+    { id: 'E-3.2', title: { en: '3.2 · The Great Durian Debate', th: '3.2 · ศึกทุเรียน' }, steps: [step('mak', 'Two old ghosts are arguing under the durian tree, east of the jungle path', 'ผีแก่สองตนกำลังเถียงกันใต้ต้นทุเรียน ทางตะวันออกของทางเดินในป่า'), dig(14)], coins: 80 },
+    { id: 'E-3.3', title: { en: '3.3 · Ghost Story Night', th: '3.3 · คืนเล่าเรื่องผี' }, steps: [step('jungle.candles', 'Ghost Story Night: find the ring of candles in the clearing, south-east in the jungle', 'คืนเล่าเรื่องผี: ไปที่วงเทียนในลานโล่ง ทางตะวันออกเฉียงใต้ของป่า'), dig(15)], coins: 80 },
+    { id: 'E-3.4', title: { en: '3.4 · If I Were a Ghost', th: '3.4 · ถ้าฉันเป็นผี' }, steps: [step('tani', 'Someone shy is hiding in the banana grove, west of the jungle path', 'มีใครขี้อายแอบอยู่ในสวนกล้วย ทางตะวันตกของทางเดินในป่า'), dig(16)], coins: 80 },
+    { id: 'E-3.★', title: { en: '★ The Temple Giants', th: '★ ยักษ์เฝ้าวัด' }, steps: [step('jungle.giants', 'Ask the two stone giants to open the old temple’s front gate', 'ขอให้ยักษ์หินสองตนเปิดประตูหน้าวัดเก่า')], coins: 100 },
+    { id: 'E-Boss3', title: { en: 'Buddy Trial · The Midnight Bell', th: 'บททดสอบคู่หู · ระฆังเที่ยงคืน' }, steps: [step('jungle.bell', 'Bring a buddy from the Thai Gate to the bell tower in the Old Temple at midnight: high five there or at the Buddy Board', 'พาบัดดี้จากประตูไทยไปหอระฆังในวัดเก่าตอนเที่ยงคืน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 160, trial: 3 },
   ],
   th: [
     { id: 'T-open', title: { en: 'How the land split', th: 'วันที่โลกแยกเป็นสอง' }, steps: [step('thong', 'Khun Thong is on his way', 'ขุนทองกำลังบินมา')], coins: 0 },
@@ -116,6 +123,13 @@ export const MISSIONS: Record<Track, Mission[]> = {
     { id: 'T-2.3', title: { en: '2.3 · What Did You Do Yesterday?', th: '2.3 · เมื่อวานทำอะไร' }, steps: [step('barry', 'Barry is writing postcards at his stall, south of Spirit Tree Plaza', 'แบร์รี่กำลังเขียนโปสการ์ดอยู่ที่แผงของเขา ทางใต้ของลานต้นไม้ศักดิ์สิทธิ์'), dig(11)], coins: 70 },
     { id: 'T-2.4', title: { en: '2.4 · The Lost Tourist', th: '2.4 · นักท่องเที่ยวหลงทาง' }, steps: [step('thong', 'Khun Thong is flying over with an emergency', 'ขุนทองกำลังบินมาพร้อมเรื่องด่วน'), dig(12)], coins: 70 },
     { id: 'T-Boss2', title: { en: 'Buddy Trial · Rush Hour', th: 'บททดสอบคู่หู · ชั่วโมงเร่งด่วน' }, steps: [step('khiao', 'Bring a buddy from the English Gate to Uncle Khiao’s tuk-tuk stand for Rush Hour: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปท่าตุ๊กตุ๊กของลุงเขียวเพื่อชั่วโมงเร่งด่วน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 140, inks: ['garden', 'canal'], trial: 2 },
+    // Level 3 · The Old Temple in the Jungle (opens after Boss 2; docs/level-3-plan.md)
+    { id: 'T-3.1', title: { en: '3.1 · The Scaredy Naga', th: '3.1 · นาคขี้กลัว' }, intro: 'T-L3', steps: [step('jungle.gate', 'The jungle is open! Walk up through the vine gate at the top of town', 'ป่าเปิดแล้ว! เดินผ่านประตูเถาวัลย์ทางเหนือของเมือง'), dig(13)], coins: 80 },
+    { id: 'T-3.2', title: { en: '3.2 · The Great Durian Debate', th: '3.2 · ศึกทุเรียน' }, steps: [step('mak', 'Two old ghosts are arguing under the durian tree, east of the jungle path', 'ผีแก่สองตนกำลังเถียงกันใต้ต้นทุเรียน ทางตะวันออกของทางเดินในป่า'), dig(14)], coins: 80 },
+    { id: 'T-3.3', title: { en: '3.3 · Ghost Story Night', th: '3.3 · คืนเล่าเรื่องผี' }, steps: [step('jungle.candles', 'Ghost Story Night: find the ring of candles in the clearing, south-east in the jungle', 'คืนเล่าเรื่องผี: ไปที่วงเทียนในลานโล่ง ทางตะวันออกเฉียงใต้ของป่า'), dig(15)], coins: 80 },
+    { id: 'T-3.4', title: { en: '3.4 · If I Were a Ghost', th: '3.4 · ถ้าฉันเป็นผี' }, steps: [step('percy', 'An English ghost is sighing under the big banyan tree, west of the old temple', 'ผีชาวอังกฤษนั่งถอนหายใจอยู่ใต้ต้นไทรใหญ่ ทางตะวันตกของวัดเก่า'), dig(16)], coins: 80 },
+    { id: 'T-3.★', title: { en: '★ The Temple Giants', th: '★ ยักษ์เฝ้าวัด' }, steps: [step('jungle.giants', 'Ask the two stone giants to open the old temple’s front gate', 'ขอให้ยักษ์หินสองตนเปิดประตูหน้าวัดเก่า')], coins: 100 },
+    { id: 'T-Boss3', title: { en: 'Buddy Trial · The Midnight Bell', th: 'บททดสอบคู่หู · ระฆังเที่ยงคืน' }, steps: [step('jungle.bell', 'Bring a buddy from the English Gate to the bell tower in the Old Temple at midnight: high five there or at the Buddy Board', 'พาบัดดี้จากประตูอังกฤษไปหอระฆังในวัดเก่าตอนเที่ยงคืน: ไฮไฟว์กันที่นั่นหรือที่บอร์ดหาบัดดี้')], coins: 160, trial: 3 },
   ],
 };
 
@@ -149,8 +163,14 @@ export const SPEAKERS: Record<string, Bi> = {
   nam: { en: 'Nong Nam', th: 'น้องน้ำ' },
   card: { en: 'Family card', th: 'การ์ดครอบครัว' },
   list: { en: 'Shopping list', th: 'รายการซื้อของ' },
+  mak: { en: 'Grandpa Ghost Mak', th: 'ตาผีหมาก' },
+  phlu: { en: 'Granny Ghost Phlu', th: 'ยายผีพลู' },
+  tani: { en: 'Nang Tani', th: 'นางตานี' },
+  percy: { en: 'Lord Percy', th: 'ลอร์ดเพอร์ซี่' },
+  bigyak: { en: 'Big Yak', th: 'ยักษ์ใหญ่' },
+  smallyak: { en: 'Little Yak', th: 'ยักษ์เล็ก' },
 };
-export const VOICES: Record<string, VoiceG> = { thong: 'm', naga: 'm', partner: 'f', jit: 'f', chai: 'm', som: 'm', jo: 'm', krajok: 'f', mo: 'f', barry: 'm', taew: 'f', jum: 'f', mint: 'f', mint2: 'f', kru: 'm', lek: 'm', khiao: 'm', fah: 'f', bua: 'f', lamai: 'f', pui: 'f', nam: 'f' };
+export const VOICES: Record<string, VoiceG> = { thong: 'm', naga: 'm', partner: 'f', jit: 'f', chai: 'm', som: 'm', jo: 'm', krajok: 'f', mo: 'f', barry: 'm', taew: 'f', jum: 'f', mint: 'f', mint2: 'f', kru: 'm', lek: 'm', khiao: 'm', fah: 'f', bua: 'f', lamai: 'f', pui: 'f', nam: 'f', mak: 'm', phlu: 'f', tani: 'f', percy: 'm', bigyak: 'm', smallyak: 'm' };
 
 /** A reaction line. `mean`: what an English line means, in Thai, for Thai Gate beginners. */
 const r = (who: string, say: string, mean?: string) => (mean ? { who, say, mean } : { who, say });
@@ -292,6 +312,57 @@ export const FAILS: Record<string, Fail[]> = {
   'T-H07': [{ learn: 'The big one, next to the liver.', react: [r('barry', 'LIVER? ตับ? …ผมงดข้าวเที่ยงดีกว่า'), r('thong', 'river ต้องเป็นเสียง r')] }],
   'T-H09': [{ learn: 'Yes, it’s not far. Go pass the Seven.', react: [r('stage', 'แบร์รี่ส่งบอลให้ข้าวต้ม ข้าวต้มโหม่งกลับ'), r('thong', 'pass คือส่งบอล past คือเดินผ่าน')] }],
   'T-H12': [{ learn: 'Sure! Say chess!', react: [r('stage', 'แบร์รี่หยิบกระดานหมากรุกออกมาจากกระเป๋า'), r('thong', 'cheese ลากเสียงอียาวๆ แล้วยิ้ม')] }],
+  // ---------- Level 3 · English Gate ----------
+  'E-N08': [{ learn: 'ไม่ต้องกลัวครับ/ค่ะ', rom: 'mâi dtông glua khráp/khâ', react: [r('naga', 'Yes, sir. Not scared, sir.'), r('stage', 'He salutes.'), r('thong', 'Right, but it sounds like an order. Add ná, and it’s a hug.')] }],
+  'E-N10': [{ learn: 'เราอยู่คนเดียวนะครับ/คะ', rom: 'rao yùu khon diao ná khráp/khá', react: [r('naga', 'ALONE? We’re ALONE? In the JUNGLE? At NIGHT?'), r('stage', 'He wraps himself round the gate post twice.'), r('thong', 'Together is yùu dûai gan.')] }],
+  'E-N13': [
+    { learn: 'เกลือนิดหน่อย แต่ก็ตื่นเต้นครับ/ค่ะ', rom: 'gluea nít-nòi, tàe gôr dtùen-dtên khráp/khâ', react: [r('naga', 'A little SALT? …Am I salty?'), r('stage', 'He licks the tip of his tail to check.'), r('thong', 'Scared is glua, with no ue.')] },
+    { learn: 'กลัวนิดหน่อย แต่ก็ตื่นครับ/ค่ะ', rom: 'glua nít-nòi, tàe gôr dtùen khráp/khâ', react: [r('naga', 'Awake? I AM awake. I may never sleep again.'), r('thong', 'Excited is dtùen-dtên, both halves.')] },
+  ],
+  'E-R07': [
+    { learn: 'ผม/ฉันคิดถึงทุเรียนครับ/ค่ะ', rom: 'phǒm/chǎn khít thǔeng thú-rian khráp/khâ', react: [r('mak', 'You MISS durian? It’s right there! It’s hanging over my head!'), r('thong', 'I think that… is khít wâa.')] },
+    { learn: 'ผม/ฉันคิดว่าทุเรียนอะไรครับ/คะ', rom: 'phǒm/chǎn khít wâa thú-rian à-rai khráp/khá', react: [r('phlu', 'Durian… what? Durian WHAT? Finish the sentence!'), r('thong', 'Tasty is à-ròi.')] },
+  ],
+  'E-R12': [{ learn: 'ไม่ใช่! อร่อย!', rom: 'mâi châi! à-ròi!', react: [r('stage', 'Granny Phlu’s hair floats straight up. Every candle in the jungle goes out.'), r('thong', 'Start with what’s true: gôr jing ná, tàe…')] }],
+  'E-R17': [{ learn: 'แต่ละคนก็ชอบเหมือนกันครับ/ค่ะ', rom: 'tàe-lá khon gôr chôp mǔean gan khráp/khâ', react: [r('stage', 'Both ghosts, together: “The SAME? We have NEVER liked the same thing!”'), r('thong', 'Different is mâi mǔean gan.')] }],
+  'E-V06': [
+    { learn: 'เมื่อคืนนี้ ตอนแรดผม/ฉันกำลังเดินอยู่ในป่า', rom: 'mûea-khuen-níi dtorn râet, phǒm/chǎn gam-lang dern yùu nai bpàa', react: [r('jum', 'Rhino time? Is there a rhino in your story? …Keep it. I like it.'), r('thong', 'At first is dtorn-râek, with a k at the end.')] },
+    { learn: 'เมื่อคืนนี้ ในที่สุดผม/ฉันกำลังเดินอยู่ในป่า', rom: 'mûea-khuen-níi nai thîi-sùt, phǒm/chǎn gam-lang dern yùu nai bpàa', react: [r('taew', 'In the END? Darling, we haven’t had the beginning!'), r('thong', 'dtorn-râek first.')] },
+  ],
+  'E-V08': [{ learn: 'แล้วก็ผม/ฉันเป็นแสงไฟ', rom: 'láew gôr phǒm/chǎn bpen sǎeng fai', react: [r('taew', 'And then you BECAME a light? You turned INTO it? Spooky!'), r('stage', 'The ghosts applaud anyway.'), r('thong', 'Saw is hěn.')] }],
+  'E-I05': [{ learn: 'ทาคุณพูดกับผม/ฉัน ผม/ฉันก็จะฟังครับ/ค่ะ', rom: 'thaa khun phûut gàp phǒm/chǎn, phǒm/chǎn gôr jà fang khráp/khâ', react: [r('tani', 'Paint… me? With… banana yellow?'), r('thong', 'If is thâa, falling.')] }],
+  'E-I09': [{ learn: 'ถ้าไม่อาบ คุณจะทำอะไรครับ/คะ', rom: 'thâa mâi àap, khun jà tham à-rai khráp/khá?', react: [r('tani', 'If I didn’t… BATHE?'), r('stage', 'Nang Tani vanishes into the tree completely.'), r('thong', 'Shy is aai, flat.')] }],
+  'E-I13': [{ learn: 'ถ้าเป็นผม/ฉัน จะไปเมื่อวานเลย', rom: 'thâa bpen phǒm/chǎn, jà bpai mûea-waan loei', react: [r('tani', 'Yesterday? I’m a ghost, and even I can’t do that.'), r('thong', 'Tomorrow morning is phrûng-níi cháao.')] }],
+  'E-O05': [{ learn: 'เข้าไปด้วยกันเถอะนะ', rom: 'khâo bpai dûai gan thòe ná', react: [r('stage', 'Big Yak faints from shock. The ground shakes, and three coconuts fall in the next village.'), r('thong', 'Big Yak needs formal Thai: khǒr à-nú-yâat.')] }],
+  'E-O08': [
+    { learn: 'ขออนุญาตเข้าไปข้างในครับ/ค่ะ', rom: 'khǒr à-nú-yâat khâo bpai khâang-nai khráp/khâ', react: [r('stage', 'Little Yak falls asleep standing up, and snores small stones.'), r('thong', 'Friendly for Little Yak: … gan thòe ná.')] },
+    { learn: 'เข้าไปด้วยกันเถอะครับ/ค่ะ', rom: 'khâo bpai dûai gan thòe khráp/khâ', react: [r('smallyak', 'Half boring.'), r('stage', 'His club goes up halfway.'), r('thong', 'Drop khráp/khâ with a friend.')] },
+  ],
+  'E-O15': [{ learn: 'ไม่ใช่ความผิดของท่านหรอกครับ/ค่ะ', rom: 'mâi châi khwaam-phìt khǎwng thâan rɔ̀ɔk khráp/khâ', react: [r('smallyak', 'SIR? Me? …Say it again.'), r('stage', 'He stands very tall.'), r('thong', 'Lovely, but he’s your mate: naai.')] }],
+  // ---------- Level 3 · Thai Gate ----------
+  'T-N08': [{ learn: 'Don’t scared. I’m here.', react: [r('naga', 'Don’t BE scared ขาด be ไปตัวหนึ่ง'), r('stage', 'แล้วเขาก็นึกขึ้นได้ว่าตัวเองกำลังกลัวอยู่'), r('thong', 'Don’t worry. ฟังอบอุ่นกว่า')] }],
+  'T-N10': [{ learn: 'We’re here alone.', react: [r('naga', 'ALONE? เราอยู่กันตามลำพังเหรอ ในป่า ตอนกลางคืนเนี่ยนะ'), r('stage', 'เขาเอาตัวพันเสาประตูไว้สองรอบ'), r('thong', 'ด้วยกันคือ together')] }],
+  'T-N13': [
+    { learn: 'I’m a bit scary, but I’m excited too.', react: [r('naga', 'ใช่! ข้าน่ากลัวมาก!'), r('stage', 'พญานาคายืดตัวขึ้นอย่างภูมิใจ ผีเสื้อกลางคืนบินหนีไปหนึ่งตัว'), r('thong', 'รู้สึกกลัวคือ scared ส่วน scary คือน่ากลัว')] },
+    { learn: 'I’m a bit scared, but I’m exciting too.', react: [r('naga', 'เจ้าน่าตื่นเต้นเหรอ เจ้าเป็นดอกไม้ไฟหรือไง'), r('thong', 'รู้สึกตื่นเต้นคือ excited')] },
+  ],
+  'T-R07': [
+    { learn: 'I am think durian is delicious.', react: [r('stage', 'พญานาคาโผล่หัวออกมาจากหลังต้นไม้ อ้าปากจะแก้ แล้วฝืนใจหดหัวกลับไปเงียบๆ'), r('thong', 'I think ไม่มี am')] },
+    { learn: 'I think durian is dangerous.', react: [r('mak', 'อันตรายเหรอ ก็มันห้อยอยู่เหนือหัวข้าเนี่ย!'), r('thong', 'อร่อยคือ delicious')] },
+  ],
+  'T-R12': [{ learn: 'No! You’re wrong! It’s delicious.', react: [r('stage', 'ผมของยายผีพลูชี้ตั้งขึ้น เทียนทุกเล่มในป่าดับพรึ่บ'), r('thong', 'พูดส่วนที่จริงก่อน That’s true, but…')] }],
+  'T-V06': [
+    { learn: 'Last night, at first, I walk in the jungle.', react: [r('naga', 'WALKED…'), r('stage', 'พญานาคาเผลอพูดออกมาจากหลังต้นไม้ แล้วรีบเอาหางปิดปากตัวเอง'), r('thong', 'กำลังเดินอยู่กลางเรื่อง: I was walking')] },
+    { learn: 'Last night, suddenly, I was walking in the jungle.', react: [r('taew', 'อยู่ดีๆ อะไรล่ะจ๊ะ เรายังไม่ได้เริ่มเลย!'), r('thong', 'At first ก่อน แล้วค่อย Suddenly')] },
+  ],
+  'T-V08': [{ learn: 'Then I saw a lie.', react: [r('jum', 'เห็นคำโกหกเหรอ น่ากลัวกว่าผีอีก'), r('stage', 'ผีทุกตนพยักหน้า'), r('thong', 'light มีเสียง t ตอนท้าย')] }],
+  'T-I05': [{ learn: 'If you read it, I listen.', react: [r('percy', 'เจ้าฟังอยู่แล้วตอนนี้เหรอ ข้าพเจ้ายังไม่ได้อ่านเลย!'), r('thong', 'จะฟังทีหลัง: I’ll listen')] }],
+  'T-I13': [{ learn: 'If I was you, I’d read it tonight.', react: [r('stage', 'พญานาคาอ้าปากจะแก้ แล้วหุบปากเอง'), r('percy', 'ในลอนดอนก็พูดกันแบบนี้แหละ แต่ข้าพเจ้าชอบ were มากกว่า')] }],
+  'T-I15': [{ learn: 'Of curse!', react: [r('percy', 'คำสาปเหรอ ข้าพเจ้าเป็นผีนะ โดนมาแล้วหนึ่งรอบ'), r('thong', 'Of course! คือได้สิ')] }],
+  'T-O05': [{ learn: 'Come on, let’s go in!', react: [r('stage', 'ยักษ์ใหญ่เป็นลมเพราะตกใจ แผ่นดินสะเทือน มะพร้าวหล่นที่หมู่บ้านถัดไปสามลูก'), r('thong', 'ยักษ์ใหญ่ต้องสุภาพ: Excuse me, sir. Could we possibly…?')] }],
+  'T-O08': [{ learn: 'Excuse me, sir. Could we possibly come in?', react: [r('stage', 'ยักษ์เล็กหลับทั้งที่ยืน กรนออกมาเป็นก้อนหินเล็กๆ'), r('thong', 'ยักษ์เล็กชอบแบบเพื่อน: Come on, let’s…')] }],
+  'T-O11': [{ learn: 'Are you all white, sir?', react: [r('bigyak', 'ข้าสีเขียว'), r('stage', 'ยักษ์ใหญ่ก้มมองตัวเอง'), r('thong', 'right มีเสียง r และ t')] }],
+  'T-O15': [{ learn: 'I’m fine, mate.', react: [r('smallyak', 'ผมบอกว่าผมผิด ไม่ได้ถามว่านายสบายดีไหม'), r('thong', 'It’s not your fault.')] }],
 };
 
 /** Words for the gentle hint when a wrong choice is another phrase. */
@@ -425,8 +496,14 @@ export const MISSION_PIC: Record<string, string> = {
   'E-2.1': 'tuktuk', 'T-2.1': 'tuktuk',
   'E-2.2': 'ring', 'T-2.2': 'postbox',
   'E-2.3': 'grill', 'T-2.3': 'stall',
-  'E-2.4': 'temple', 'T-2.4': 'temple',
+  'E-2.4': 'temple', 'T-2.4': 'lostbarry',
   'E-Boss2': 'tuktuk', 'T-Boss2': 'tuktuk',
+  'E-3.1': 'vinegate', 'T-3.1': 'vinegate',
+  'E-3.2': 'durian', 'T-3.2': 'durian',
+  'E-3.3': 'candles', 'T-3.3': 'candles',
+  'E-3.4': 'banana', 'T-3.4': 'banyan',
+  'E-3.★': 'giants', 'T-3.★': 'giants',
+  'E-Boss3': 'bell', 'T-Boss3': 'bell',
 };
 const both = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).flatMap(([k, v]) => [[`E-${k}`, v], [`T-${k}`, v]]));
 export const LINE_PIC: Record<string, string> = both({
@@ -437,14 +514,24 @@ export const LINE_PIC: Record<string, string> = both({
 Object.assign(LINE_PIC, { 'E-T16': 'tuktuk', 'T-T09': 'tuktuk' });
 /** Moments that start with a line. */
 export const LINE_FX: Record<string, string> = both({
-  W11: 'skewer', W18: 'wai', G05: 'bloom', C06: 'steal', M06: 'hat',
-  B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', S19: 'naga', S15: 'naga', D12: 'dogup',
-  A14: 'duel', Z01: 'rush', Z08: 'span',
+  G05: 'bloom', C06: 'steal', M06: 'hat',
+  B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', D12: 'dogup', D20: 'mat',
+  A14: 'duel', K01: 'two', Z01: 'rush', Z02: 'naga', Z08: 'span',
+  // Level 3
+  N06: 'moth', N19: 'lanterns', R16: 'steal', R18: 'together', V11: 'dive', V14: 'scores',
+  I11: 'blush', I17: 'laugh', O06: 'club', O10: 'drop', O17: 'open', X15: 'ring', X16: 'span',
 });
 // moments whose line numbers differ between the gates
 Object.assign(LINE_FX, {
   'E-T16': 'clock', 'T-T09': 'clock', 'E-K03': 'clock2', 'E-K14': 'clock3', 'E-K16': 'clock4', 'T-K16': 'clock2', 'E-Y16': 'clap', 'E-U17': 'extra',
   'E-H12': 'photo', 'T-H13': 'photo', 'T-F06': 'hat', 'T-F18': 'paint',
+  // what each script's stage directions show (so the picture follows the story)
+  'E-W11': 'skewer', 'E-W18': 'wai', 'E-M11': 'sash', 'T-M09': 'sash',
+  'E-S05': 'chilli', 'E-S19': 'naga', 'T-S15': 'naga',
+  'E-U08': 'hand', 'E-U13': 'durian', 'E-U16': 'banana',
+  'T-U01': 'fruit', 'T-U08': 'hand', 'T-U15': 'banana', 'T-U16': 'extra',
+  'E-F18': 'pin', 'E-K09': 'dog', 'E-I06': 'step', 'T-K19': 'naga', 'T-T01': 'letters', 'T-T12': 'sent',
+  'E-Y01': 'paper', 'E-Y04': 'lower', 'E-Y06': 'raise', 'T-Y01': 'paper', 'T-Y05': 'lower',
 });
 /** The moment each funny wrong answer plays (in the order of FAILS). */
 export const FAIL_FX: Record<string, string[]> = {
@@ -454,4 +541,6 @@ export const FAIL_FX: Record<string, string[]> = {
   'T-C05': ['tree', 'steal'], 'T-C09': ['', 'steal'], 'T-S06': ['rye'], 'T-D11': ['offended'], 'T-D16': ['bags'], 'T-D18': ['buns'],
   'E-U12': ['mangoes'], 'E-K08': ['clock'], 'E-K13': ['clock'], 'E-Y10': ['skewers'], 'E-Y15': ['thunder'],
   'T-A16': ['leg'], 'T-F10': ['big'], 'T-F16': ['roses'], 'T-K08': ['leaf'], 'T-Y04': ['thunder'],
+  'E-N10': ['coil'], 'T-N10': ['coil'], 'E-R12': ['dark'], 'T-R12': ['dark'], 'E-V06': ['rhino'], 'E-V08': ['light'],
+  'E-I09': ['vanish'], 'E-O05': ['faint'], 'T-O05': ['faint'], 'E-O08': ['sleep'], 'T-O08': ['sleep'],
 };

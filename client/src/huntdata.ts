@@ -381,6 +381,107 @@ export const HUNT2: HuntStop[] = [
   },
 ];
 
+/** Level 3's stops (3.1 → 3.4): Phaya Naga's reading glasses, lost in the jungle while he ran from a moth. */
+export const HUNT3: HuntStop[] = [
+  {
+    id: 'hunt.13',
+    m: '3.1',
+    tile: [80 + 52, 64 + 37],
+    piece: { en: 'left lens', th: 'เลนส์ข้างซ้าย' },
+    icon: '🔍',
+    place: { en: 'where the stream leaves the jungle', th: 'ตรงที่ลำธารไหลออกจากป่า' },
+    half: {
+      en: { en: 'Phaya Naga got scared of a moth and ran, holding his glasses…', th: 'พญานาคากลัวผีเสื้อกลางคืน เลยวิ่งหนีทั้งที่ถือแว่นอยู่…' },
+      th: { en: '…The moth wasn’t even scary. A lens fell out where the stream leaves the jungle. Dig there.', th: '…ผีเสื้อตัวนั้นไม่น่ากลัวสักนิด เลนส์หลุดตกตรงที่ลำธารไหลออกจากป่า ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'กลัว', rom: 'glua', mean: 'scared' },
+        { learn: 'เกลือ', rom: 'gluea', mean: 'salt', react: { en: 'เกลือ is salt. Ploy sprinkles salt on the moth. The moth is offended.', th: 'เกลือ แปลว่า salt พลอยโรยเกลือใส่ผีเสื้อ ผีเสื้องอนเลย' } },
+        { learn: 'กล้วย', rom: 'glûay', mean: 'banana', react: { en: 'กล้วย is a banana. Ploy offers the moth a banana.', th: 'กล้วย แปลว่า banana พลอยยื่นกล้วยให้ผีเสื้อ' } },
+      ],
+      th: [
+        { learn: 'scary', rom: 'สแกรี่', mean: 'น่ากลัว' },
+        { learn: 'scared', rom: 'สแกร์{ด}', mean: 'กลัว', react: { en: 'Scared is how Phaya Naga felt. The moth itself was scary.', th: 'scared คือคนที่รู้สึกกลัว ส่วนผีเสื้อต่างหากที่ scary' } },
+        { learn: 'scarf', rom: 'สกา{ฟ}', mean: 'ผ้าพันคอ', react: { en: 'A scarf? Sam wraps the moth in a scarf. It looks cosy.', th: 'ผ้าพันคอเหรอ แซมเอาผ้าพันคอห่มผีเสื้อ ดูอุ่นดี' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.14',
+    m: '3.2',
+    tile: [80 + 48, 64 + 25],
+    piece: { en: 'right lens', th: 'เลนส์ข้างขวา' },
+    icon: '🔍',
+    place: { en: 'under the durian tree', th: 'ใต้ต้นทุเรียน' },
+    half: {
+      en: { en: 'Grandpa Mak thinks the best seat in the jungle is under the durian tree…', th: 'ตาผีหมากคิดว่าที่นั่งที่ดีที่สุดในป่าคือใต้ต้นทุเรียน…' },
+      th: { en: '…and for once, Granny Phlu agrees. The other lens is under that tree. Dig there.', th: '…แล้วครั้งนี้ยายผีพลูก็เห็นด้วย เลนส์อีกข้างอยู่ใต้ต้นนั้น ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'คิด', rom: 'khít', mean: 'thinks' },
+        { learn: 'คิ้ว', rom: 'khíu', mean: 'eyebrow', react: { en: 'คิ้ว is an eyebrow. Ploy stares at Grandpa Mak’s eyebrows. They are very bushy.', th: 'คิ้ว แปลว่า eyebrow พลอยจ้องคิ้วตาผีหมาก ดกมาก' } },
+        { learn: 'ติด', rom: 'dtìt', mean: 'stuck', react: { en: 'ติด is “stuck”. Ploy checks whether Grandpa Mak is stuck to his seat. (A little.)', th: 'ติด แปลว่า stuck พลอยดูว่าตาผีหมากติดเก้าอี้ไหม (นิดหน่อย)' } },
+      ],
+      th: [
+        { learn: 'agrees', rom: 'อะกรี{ส}', mean: 'เห็นด้วย' },
+        { learn: 'angry', rom: 'แองกรี่', mean: 'โกรธ', react: { en: 'Angry? For once, nobody is angry. That’s the surprise.', th: 'โกรธเหรอ ครั้งนี้ไม่มีใครโกรธเลย นั่นแหละที่น่าแปลก' } },
+        { learn: 'a tree', rom: 'อะ ทรี', mean: 'ต้นไม้', react: { en: 'A tree? There are a thousand trees here. Granny Phlu AGREES.', th: 'ต้นไม้เหรอ ที่นี่มีเป็นพันต้น ยายผีพลู AGREES ต่างหาก' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.15',
+    m: '3.3',
+    tile: [80 + 46, 64 + 34], // the middle of the ring (map.ts: candles round X(46), Y(34))
+    piece: { en: 'frame', th: 'กรอบแว่น' },
+    icon: '🕯️',
+    place: { en: 'in the middle of the ring of candles', th: 'กลางวงเทียน' },
+    half: {
+      en: { en: 'At Ghost Story Night, Phaya Naga sat in the ring of candles. Suddenly, a ghost said “Boo!”…', th: 'คืนเล่าเรื่องผี พญานาคานั่งอยู่ในวงเทียน อยู่ดีๆ ก็มีผีร้อง “แฮ่!”…' },
+      th: { en: '…He jumped so high that, in the end, the frame fell in the middle of the candles. Dig there.', th: '…เขากระโดดสูงมาก ในที่สุดกรอบแว่นก็หล่นอยู่กลางวงเทียน ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'อยู่ดีๆ', rom: 'yùu dee-dee', mean: 'suddenly' },
+        { learn: 'หมูดีๆ', rom: 'mǔu dee-dee', mean: 'good pork', react: { en: 'หมูดีๆ is “good pork”. Ploy goes looking for a butcher in the jungle.', th: 'หมูดีๆ แปลว่า good pork พลอยออกไปหาร้านหมูกลางป่า' } },
+        { learn: 'ดูดีๆ', rom: 'duu dee-dee', mean: 'look carefully', react: { en: 'ดูดีๆ is “look carefully”. Good advice! But it’s not your word.', th: 'ดูดีๆ แปลว่า look carefully คำแนะนำดีนะ แต่ไม่ใช่คำของเรา' } },
+      ],
+      th: [
+        { learn: 'in the end', rom: 'อิน ดิ เอน{ด}', mean: 'ในที่สุด' },
+        { learn: 'in the sand', rom: 'อิน เดอะ แซน{ด}', mean: 'ในทราย', react: { en: 'In the sand? Sam looks for sand. There is no sand. Only candles.', th: 'ในทรายเหรอ แซมหาทราย ไม่มีทรายเลย มีแต่เทียน' } },
+        { learn: 'in the hand', rom: 'อิน เดอะ แฮน{ด}', mean: 'ในมือ', react: { en: 'In his hand? If it were in his hand, he wouldn’t have lost it.', th: 'ในมือเหรอ ถ้าอยู่ในมือ เขาก็ไม่ทำหายสิ' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.16',
+    m: '3.4',
+    tile: [80 + 8, 64 + 27],
+    piece: { en: 'glasses case', th: 'กล่องแว่น' },
+    icon: '👓',
+    place: { en: 'under the banana tree tied with three-coloured cloth', th: 'ใต้ต้นกล้วยที่ผูกผ้าสามสี' },
+    half: {
+      en: { en: 'If you want the glasses back, ask the shy spirit of the banana tree…', th: 'ถ้าอยากได้แว่นคืน ไปถามผีขี้อายแห่งต้นกล้วย…' },
+      th: { en: '…Of course she kept everything safe, in the case under her banana tree. Dig there.', th: '…แน่นอนสิ เธอเก็บไว้อย่างดีในกล่องแว่นใต้ต้นกล้วยของเธอ ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'ถ้า', rom: 'thâa', mean: 'if' },
+        { learn: 'ทา', rom: 'thaa', mean: 'spread on', react: { en: 'ทา is “spread on”. Ploy spreads jam on the banana tree.', th: 'ทา แปลว่า spread on พลอยทาแยมบนต้นกล้วยซะแล้ว' } },
+        { learn: 'ท้า', rom: 'tháa', mean: 'dare', react: { en: 'ท้า is “dare”. Ploy dares the banana tree to a staring contest. The tree wins.', th: 'ท้า แปลว่า dare พลอยท้าต้นกล้วยแข่งจ้องตา ต้นกล้วยชนะ' } },
+      ],
+      th: [
+        { learn: 'Of course', rom: 'ออฟ คอร์{ส}', mean: 'แน่นอน' },
+        { learn: 'Of curse', rom: 'ออฟ เคิร์{ส}', mean: 'คำสาป', react: { en: 'A curse? Every ghost in the grove gasps. Nobody wants a curse.', th: 'คำสาปเหรอ ผีทั้งดงกล้วยสะดุ้ง ไม่มีใครอยากโดนสาปนะ' } },
+        { learn: 'Off course', rom: 'ออฟ คอร์{ส}', mean: 'หลงทาง', react: { en: '“Off course” means lost. That’s Phaya Naga, not you.', th: 'Off course แปลว่าหลงทาง นั่นพญานาคาต่างหาก ไม่ใช่เรา' } },
+      ],
+    },
+    before: { en: 'Nang Tani peeks out from the tree and nods. Say the dig word:', th: 'นางตานีโผล่หน้าออกมาจากต้นกล้วยแล้วพยักหน้า พูดคำว่าขุด:' },
+  },
+];
+
 /** Every level's hunt, in order. */
 export const HUNTS: Hunt[] = [
   {
@@ -415,6 +516,21 @@ export const HUNTS: Hunt[] = [
     icon: '📸',
     finale: { en: 'Barry’s camera is back! Now bring a buddy and get him to the ferry in Rush Hour.', th: 'ได้กล้องแบร์รี่คืนแล้ว! พาบัดดี้มาพาเขาไปขึ้นเรือในชั่วโมงเร่งด่วนกัน' },
     stops: HUNT2,
+  },
+  {
+    level: 3,
+    title: { en: 'Phaya Naga’s Lost Glasses', th: 'แว่นที่หายไปของพญานาคา' },
+    intro: {
+      en: 'Phaya Naga ran from a moth and lost his reading glasses in the jungle. Find both lenses, the frame and the case.',
+      th: 'พญานาคาวิ่งหนีผีเสื้อกลางคืนจนแว่นอ่านหนังสือหายในป่า หาเลนส์ทั้งสองข้าง กรอบแว่น และกล่องแว่นให้ครบ',
+    },
+    pieces: { en: 'pieces of his glasses', th: 'ชิ้นส่วนแว่น' },
+    icon: '👓',
+    finale: {
+      en: 'Phaya Naga puts his glasses on, looks at you, and takes them off again. “I don’t think I need them to listen.” Now bring a buddy to the Midnight Bell.',
+      th: 'พญานาคาใส่แว่น มองหน้าคุณ แล้วถอดออกอีกครั้ง “ข้าว่าไม่ต้องใช้แว่นก็ฟังได้” พาบัดดี้ไปที่ระฆังเที่ยงคืนกัน',
+    },
+    stops: HUNT3,
   },
 ];
 /** Every stop of every hunt, in story order. */
