@@ -32,6 +32,7 @@ WHO = {
     "Family card": "card", "Shopping list": "list",
     "Auntie Ghost Taew": "taew", "Grandpa Ghost Mak": "mak", "Granny Ghost Phlu": "phlu",
     "Nang Tani": "tani", "Big Yak": "bigyak", "Little Yak": "smallyak",
+    "Grandpa Chalawan": "chalawan", "The Headman Ghost": "headman", "Mae Yim": "yim",
     # Thai Gate
     "ขุนทอง": "thong", "พญานาคา": "naga", "ฉาก": "stage", "ผลลัพธ์": "result",
     "คุณ": "you", "เพื่อน": "partner", "คุณ + เพื่อน": "you", "โม": "mo",
@@ -40,6 +41,7 @@ WHO = {
     "เล็ก": "lek", "ลุงเขียว": "khiao", "การ์ดครอบครัว": "card", "รายการซื้อของ": "list",
     "ตาผีหมาก": "mak", "ยายผีพลู": "phlu", "ลอร์ดเพอร์ซี่": "percy",
     "ยักษ์ใหญ่": "bigyak", "ยักษ์เล็ก": "smallyak",
+    "กัปตันพัฟฟิน": "puffin", "ผีผู้ใหญ่บ้าน": "headman", "มิสเตอร์พันช์ไลน์": "punch",
 }
 
 THAI = re.compile(r"[฀-๿]")

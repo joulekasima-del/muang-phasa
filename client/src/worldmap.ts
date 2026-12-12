@@ -237,14 +237,14 @@ export function openWorldMap(app: App, openModal: (html: string, onClose?: () =>
     return `<button class="wm-place" data-place="${p.id}" style="left:${P(p.cx)}px;top:${P(p.cy)}px">
       <span>${PLACE_ICON[p.id] ?? '📍'} ${esc(bi(name))}${districtWords(p.id as ZoneId).done ? ' 🏅' : ''}</span><small lang="${other}">${esc(name[other])}</small></button>`;
   };
-  const REGION_ICON: Record<string, string> = { thaigarden: '🥬', beach: '🏖️', mountain: '⛰️', muaythai: '🥊', jungle: '🌿' };
+  const REGION_ICON: Record<string, string> = { thaigarden: '🥬', beach: '🏖️', mountain: '⛰️', muaythai: '🥊', jungle: '🌿', island: '🏝️' };
   const hiddenRoom = (id: RoomId) => { const d = districtOf(id); return !!d && LATER.includes(d) && !isOpen(d); };
   const rooms = ROOMS.filter((r) => (r.house !== '' || r.mode === 'region') && roomShown(r) && !hiddenRoom(r.id)).map(
     (r) =>
       r.id === 'studylobby'
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 6.4}px"><span>🎓 ${esc(bi(ZONE_NAMES.study))}</span><small lang="${other}">${esc(ZONE_NAMES.study[other])}</small></button>`
         : r.mode === 'region'
-        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x) - (r.id === 'beach' ? s * 4 : 0)}px;top:${P(r.door.y) + s * (r.id === 'thaigarden' ? 1.6 : r.id === 'beach' ? 3 : r.id === 'muaythai' ? 6 : r.id === 'jungle' ? 1.6 : -3)}px"><span>${REGION_ICON[r.id]} ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
+        ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x) - (r.id === 'beach' ? s * 4 : 0)}px;top:${P(r.door.y) + s * (r.id === 'thaigarden' ? 1.6 : r.id === 'beach' ? 3 : r.id === 'muaythai' ? 6 : r.id === 'jungle' ? 1.6 : r.id === 'island' ? 2 : -3)}px"><span>${REGION_ICON[r.id]} ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
         : r.mode === 'hall'
         ? `<button class="wm-place" data-room="${r.id}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 5.6}px"><span>🎲 ${esc(bi(ZONE_NAMES[r.id]))}</span><small lang="${other}">${esc(ZONE_NAMES[r.id][other])}</small></button>`
         : `<button class="wm-room" data-room="${r.id}" title="${esc(bi(ZONE_NAMES[r.id]))}" style="left:${P(r.door.x)}px;top:${P(r.door.y) - s * 3.2}px">🏮</button>`,

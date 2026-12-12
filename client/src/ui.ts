@@ -24,6 +24,7 @@ import { isHuntSpot, huntTold, huntFound, showClue, digStop, initHunt, huntToget
 import { huntStop } from './huntdata';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, doneMissions, hasMap, missionDone, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './people';
+import { openPlacement } from './placement';
 import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
 import { GateStage, type Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
@@ -1486,6 +1487,7 @@ function openMissionWords(m: Mission) {
   };
   // after the card: places that joined back together are inked onto the map, then what's next
   const after = (newly: ZoneId[]) => {
+    if (/-End$/.test(m.id)) return void setTimeout(() => showCredits(() => newly.length && openJourneyMap(newly)), 800);
     if (newly.length) openJourneyMap(newly);
     setTimeout(announceChapter, newly.length ? 9000 : 3000);
   };
@@ -1521,6 +1523,33 @@ function openMissionWords(m: Mission) {
       close();
       bus.emit('buddyBoard');
     }
+  });
+}
+
+/** The end of the story: the cast, in both languages, and the line the whole story was about. */
+function showCredits(then: () => void) {
+  const other = gateLang() === 'en' ? 'th' : 'en';
+  const cast = ['thong', 'naga', 'jit', 'som', 'mo', 'taew', 'jum', 'krajok', 'fah', 'barry', 'bua', 'lamai', 'kru', 'khiao', 'mak', 'phlu', 'tani', 'percy', 'bigyak', 'smallyak', 'chalawan', 'puffin', 'headman', 'yim', 'punch', 'jo'];
+  const th = app.profile.native === 'th' ? ' lang="th"' : '';
+  const { body, close } = openModal(
+    `<div class="npc story credits">
+      <div class="story-head">🌉 ${esc(tl({ en: 'Sanuk Lands is one town again', th: 'สนุกแลนด์กลับมาเป็นเมืองเดียวกันแล้ว' }))}</div>
+      <p class="cr-line"><b>Wrong is how right begins.</b><br/><i>phìt khue jùt-rêrm-dtôn khǒng thùuk</i><br/><b lang="th">ผิดคือจุดเริ่มต้นของถูก</b></p>
+      <h3${th}>${esc(tl({ en: 'Starring', th: 'นักแสดง' }))}</h3>
+      <ul class="cr-cast">${cast.map((k) => `<li><b${th}>${esc(tl(SPEAKERS[k]))}</b> <small lang="${other}">${esc(SPEAKERS[k][other])}</small></li>`).join('')}<li><b${th}>${esc(tl({ en: 'Khao Tom, asleep', th: 'ข้าวต้ม (หลับอยู่)' }))}</b></li></ul>
+      <h3${th}>${esc(tl({ en: 'And', th: 'และ' }))}</h3>
+      <p class="cr-you"${th}>${esc(tl({ en: 'You, and every buddy who taught you and learned from you.', th: 'คุณ และบัดดี้ทุกคนที่สอนคุณและเรียนจากคุณ' }))}</p>
+      <p class="tr-sub"${th}>${esc(tl({ en: 'Every mission stays open to play again. New players at the Buddy Board need a teacher like you.', th: 'ทุกภารกิจยังเล่นซ้ำได้ ผู้เล่นใหม่ที่บอร์ดหาบัดดี้ยังต้องการครูอย่างคุณ' }))}</p>
+      <div class="ob-nav"><button class="ghost" data-partner>🤝 ${esc(tl({ en: 'Buddy Board', th: 'บอร์ดหาบัดดี้' }))}</button><button class="primary" data-go>${esc(tl({ en: 'Back to town', th: 'กลับเข้าเมือง' }))}</button></div>
+    </div>`,
+    then,
+  );
+  app.sound.fanfare();
+  body.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    close();
+    if (b.dataset.partner !== undefined) bus.emit('buddyBoard');
   });
 }
 
@@ -1883,7 +1912,13 @@ async function replayMission(m: Mission) {
 }
 
 function openJourneyMap(reveal: ZoneId[] = []) {
-  return openJourney(app, openModal, { go: goNext, replay: (m) => void replayMission(m) }, reveal);
+  const place = () =>
+    openPlacement(openModal, myTrack(), (lv) => {
+      refreshStats();
+      if (lv) toast(`🎯 <b>${esc(tl({ en: 'Placed!', th: 'วัดระดับแล้ว!' }))}</b> ${esc(tl({ en: `You start at Level ${lv}.`, th: `คุณเริ่มที่ด่าน ${lv}` }))}`, 6000);
+      setTimeout(announceChapter, 1200);
+    });
+  return openJourney(app, openModal, { go: goNext, replay: (m) => void replayMission(m), place }, reveal);
 }
 
 /** "+5 🪙" floating up from the stats bar. */
@@ -2189,6 +2224,14 @@ export function initUI(a: App) {
   bus.on('jungleLocked', () =>
     toast(
       `🌿 ${trn({ en: 'The jungle path opens at Level 3.', th: 'ทางเข้าป่าจะเปิดตอนเลเวล 3' })}<br/><small>${trn({ en: 'Phaya Naga says it’s closed because of the rain. It isn’t raining.', th: 'พญานาคาบอกว่าปิดเพราะฝนตก ทั้งที่ฝนไม่ได้ตกเลย' })}</small>`,
+      4500,
+      [],
+      'zone',
+    ),
+  );
+  bus.on('islandLocked', () =>
+    toast(
+      `🏝️ ${trn({ en: 'Grandpa Chalawan’s ferry sails to the Island of Idioms at Level 4.', th: 'เรือข้ามฟากของตาชาละวันจะไปเกาะสำนวนตอนเลเวล 4' })}<br/><small>${trn({ en: 'He’s asleep in the boat, with one eye open.', th: 'ตานอนหลับอยู่ในเรือ ลืมตาข้างเดียว' })}</small>`,
       4500,
       [],
       'zone',

@@ -1001,7 +1001,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **7. If it goes wrong**
 - **dtua instead of khon:** "One older brother… dtua? Is your brother a dog, dear?" ✅ people count with *khon*; *dtua* is for animals.
-- **nîi mǎa (this is a dog), at your mum's photo:** "Your mother… oh, the dog in the photo. Lovely dog. Where's Mum?" ✅ *nîi mâe*.
+- **nîi maew (this is a cat), at your mum's photo:** "Your mother… oh, the cat in the photo. Lovely cat. Where's Mum?" ✅ *nîi mâe*.
 - **nîi phîi (this is my older brother), at your dad's photo:** "That's a very old brother!" ✅ *nîi phôr*.
 - **bpâa bua (Auntie Bua):** "Auntie? AUNTIE? Oh, you sweet child. I'm seventy-eight. Say it again." ✅ she's your *yaai* now.
 
@@ -1102,7 +1102,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **7. If it goes wrong**
 - **sǒong wǐi (two hands) of mangoes:** "Two HANDS of mangoes? Mangoes don't hold hands, dear." ✅ *má-mûang sǒong lûuk*.
 - **glûai nùeng lûuk (one banana):** she hands you one single banana, very carefully, in its own little bag. Mr Jo laughs. ✅ *nùeng wǐi*, a whole hand.
-- **mang-khút thâo-rài, with no gì-loh lá:** "For the whole boat? Two million." ✅ *gì-loh lá thâo-rài*.
+- **mang-khút gìi gì-loh (how many kilos?), not gì-loh lá:** "How many kilos? The whole boat! Two million." ✅ *gì-loh lá thâo-rài*.
 - **sìp gì-loh (ten kilos):** the boat tips. "Ten KILOS? Are you feeding an elephant?" Phlai Toon's trunk appears over the wall, hopefully. ✅ *nùeng gì-loh*.
 
 **8. Reward:** 🪙 60 · ⭐ Teach Stars · 🥭 **Fruit Basket** · 🌉 a plank for the bridge.
@@ -1740,7 +1740,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Now tell him how YOU feel. Honestly. Nobody has walked into this jungle at night for two hundred years.
 
 **E-N13 · You**
-> *glua nít-nòi, tàe gôr dtùen-dtên khráp/khâ*
+> *glua nít-nòi, dtàe gôr dtùen-dtên khráp/khâ*
 > กลัวนิดหน่อย แต่ก็ตื่นเต้นครับ/ค่ะ
 > = A little scared, but excited too.
 
@@ -1796,11 +1796,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | hěn dûai | เห็นด้วย | I agree |
 | mâi hěn dûai | ไม่เห็นด้วย | I disagree |
 | gôr jing ná, tàe… | ก็จริงนะ แต่… | that's true, but… |
-| hǎawm | หอม | smells nice |
+| hǒrm | หอม | smells nice |
 | měn | เหม็น | smells bad |
 | láew … lâ? | แล้ว…ล่ะ | and what about …? |
 | chôp à-rai? | ชอบอะไร | what do you like? |
-| tàe-lá khon gôr chôp mâi mǔean gan | แต่ละคนก็ชอบไม่เหมือนกัน | everyone likes different things |
+| dtàe-lá khon gôr chôp mâi mǔean gan | แต่ละคนก็ชอบไม่เหมือนกัน | everyone likes different things |
 
 **4. Scene:** the durian tree on the east side of the jungle. Under it, on two stone seats, sit two old ghosts, back to back: **Grandpa Ghost Mak · ตาผีหมาก** and **Granny Ghost Phlu · ยายผีพลู**, named after the betel nut and the betel leaf, which always go together. One durian hangs between them, very low, like a bomb.
 
@@ -1812,7 +1812,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Grandpa Ghost Mak and Granny Ghost Phlu. Married for two hundred years. Arguing about durian for a hundred and ninety-nine.
 
 **E-R03 · Grandpa Ghost Mak**
-> *thú-rian hǎawm mâak!*
+> *thú-rian hǒrm mâak!*
 > ทุเรียนหอมมาก!
 > = Durian smells wonderful!
 
@@ -1848,7 +1848,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > 💡 To disagree kindly, start with what's true: *gôr jing ná, tàe…* Thai people disagree like this all day, and nobody loses face.
 
 **E-R12 · You** *(to Granny Ghost Phlu)*
-> *gôr jing ná khráp/khá, měn nít-nòi. tàe à-ròi.*
+> *gôr jing ná khráp/khá, měn nít-nòi. dtàe à-ròi.*
 > ก็จริงนะครับ/คะ เหม็นนิดหน่อย แต่อร่อย
 > = That's true, it smells a little. But it's tasty.
 
@@ -1866,7 +1866,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **E-R16 · Stage** *(Mr Jo drops from the branch, takes the durian, and is gone. Both ghosts stare at the empty branch.)*
 
 **E-R17 · You**
-> *tàe-lá khon gôr chôp mâi mǔean gan khráp/khâ*
+> *dtàe-lá khon gôr chôp mâi mǔean gan khráp/khâ*
 > แต่ละคนก็ชอบไม่เหมือนกันครับ/ค่ะ
 > = Everyone likes different things.
 
@@ -1909,7 +1909,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | gam-lang … yùu | กำลัง…อยู่ | was in the middle of …ing |
 | láew gôr | แล้วก็ | and then |
 | hěn | เห็น | saw |
-| yùu dee-dee | อยู่ดีๆ | suddenly (literally "while all was well") |
+| yùu dii-dii | อยู่ดีๆ | suddenly (literally "while all was well") |
 | dtà-gohn | ตะโกน | shout |
 | nai thîi-sùt | ในที่สุด | in the end |
 
@@ -1931,7 +1931,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Something that scares US, darling. Nobody has managed it in eighty years.
 
 **E-V05 · Khun Thong**
-> 💡 A Thai story crosses four stepping stones: *dtorn-râek*, *láew gôr*, *yùu dee-dee*, *nai thîi-sùt*. At first, then, suddenly, in the end.
+> 💡 A Thai story crosses four stepping stones: *dtorn-râek*, *láew gôr*, *yùu dii-dii*, *nai thîi-sùt*. At first, then, suddenly, in the end.
 
 **E-V06 · You**
 > *mûea-khuen-níi dtorn-râek, phǒm/chǎn gam-lang dern yùu nai bpàa*
@@ -1942,14 +1942,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Mm. A jungle. Classic.
 
 **E-V08 · You**
-> *láew gôr phǒm/chǎn hěn sǎeng fai*
-> แล้วก็ผม/ฉันเห็นแสงไฟ
+> *láew phǒm/chǎn gôr hěn sǎeng fai*
+> แล้วผม/ฉันก็เห็นแสงไฟ
 > = And then I saw a light.
 
 **E-V09 · Stage** *(the ghosts lean in. One of them drops his scorecard.)*
 
 **E-V10 · You**
-> *yùu dee-dee gôr mii sǐang dtà-gohn wâa "phûut phìt!"*
+> *yùu dii-dii gôr mii sǐang dtà-gohn wâa "phûut phìt!"*
 > อยู่ดีๆ ก็มีเสียงตะโกนว่า "พูดผิด!"
 > = Suddenly, a voice shouted: "WRONG!"
 
@@ -1969,7 +1969,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Two hundred years ago, someone shouted that at all of us. We stopped talking. You didn't.
 
 **E-V16 · Khun Thong**
-> 💡 *yùu dee-dee* really means "while all was well". That's why Thai stories use it just before everything goes wrong.
+> 💡 *yùu dii-dii* really means "while all was well". That's why Thai stories use it just before everything goes wrong.
 
 **E-V17 · Phaya Naga** *(behind the tree, to himself)*
 > …Someone shouted at ghosts. Who would do that. A terrible person.
@@ -1986,7 +1986,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. Reward:** 🪙 80 · ⭐ Teach Stars · 🏆 **The Scorecard** (10 from every ghost, 9 from Granny Phlu) · 🌉 a plank for the bridge.
 
 **9. Phaya Naga's recap**
-> dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt: four stones across a story. gam-lang … yùu: in the middle of it. …The person who shouted. I'm sure they had their reasons.
+> dtorn-râek, láew gôr, yùu dii-dii, nai thîi-sùt: four stones across a story. gam-lang … yùu: in the middle of it. …The person who shouted. I'm sure they had their reasons.
 
 ---
 
@@ -2044,7 +2044,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = If you weren't shy, what would you do?
 
 **E-I10 · Nang Tani**
-> *jà bpai dtà-làat, láew jàek glûay hâi thúk khon*
+> *jà bpai dtà-làat, láew jàek glûai hâi thúk khon*
 > จะไปตลาด แล้วแจกกล้วยให้ทุกคน
 > = I'd go to the market and give everyone bananas.
 
@@ -2106,7 +2106,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | naai | นาย | you (casual, to a guy your age) |
 | bpen à-rai rǔe-bplào? | เป็นอะไรหรือเปล่า | are you all right? (is something wrong?) |
 | mâi bpen rai | ไม่เป็นไร | it's nothing, never mind |
-| mâi châi … rɔ̀ɔk | ไม่ใช่…หรอก | it's not … really (a gentle no) |
+| mâi châi … ròrk | ไม่ใช่…หรอก | it's not … really (a gentle no) |
 | khwaam-phìt | ความผิด | fault |
 | khâo bpai | เข้าไป | go in |
 
@@ -2163,7 +2163,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > It was my fault. It's always my fault. Three hundred years of my fault.
 
 **E-O15 · You** *(to Little Yak)*
-> *mâi châi khwaam-phìt khǎwng naai rɔ̀ɔk*
+> *mâi châi khwaam-phìt khǒrng naai ròrk*
 > ไม่ใช่ความผิดของนายหรอก
 > = It's not your fault, really.
 
@@ -2221,7 +2221,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Then a naga came, and heard their mistakes.
 
 **E-X06 · You**
-> *yùu dee-dee, phá-yaa naa-khaa gôr dtà-gohn wâa "phûut phìt!"*
+> *yùu dii-dii, phá-yaa naa-khaa gôr dtà-gohn wâa "phûut phìt!"*
 > อยู่ดีๆ พญานาคาก็ตะโกนว่า "พูดผิด!"
 > = Suddenly, Phaya Naga shouted: "WRONG!"
 
@@ -2259,7 +2259,692 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **E-X16 · Stage** *(the fourth span rises out of the temple pond, dripping lotus leaves, and clicks into place. The Old Temple's signs settle into both languages.)*
 
 **9. Phaya Naga's recap**
-> dtorn-râek, láew gôr, yùu dee-dee, nai thîi-sùt. A story has an order. So does a sorry: first you say it, then you mean it. The last span is on the Island of Idioms, where nobody means what they say. …I'll bring a dictionary.
+> dtorn-râek, láew gôr, yùu dii-dii, nai thîi-sùt. A story has an order. So does a sorry: first you say it, then you mean it. The last span is on the Island of Idioms, where nobody means what they say. …I'll bring a dictionary.
+
+---
+
+## B5 · Level 4 · The Island of Idioms (C1–C2)
+
+**E-L4 · Phaya Naga** *(arms folded, as far as a naga can fold anything)*
+> The island. Fine. Everything there is said wrong on purpose. Do NOT repeat anything you hear.
+
+---
+
+### E-4.1 · Keep a Cool Heart
+
+**1. Level, place, time:** Level 4 · Grandpa Chalawan's ferry and the island pier · 30 minutes · opens after Boss 3.
+**2. Goal:** ask what an idiom means; understand and use four everyday Thai idioms at the right moment.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| sǎm-nuan | สำนวน | an idiom |
+| …mǎai-khwaam wâa à-rai? | …หมายความว่าอะไร | what does … mean? |
+| jai-yen-yen | ใจเย็นๆ | calm down (literally "cool heart") |
+| jai-rórn | ใจร้อน | impatient (literally "hot heart") |
+| mǔean … loei | เหมือน…เลย | it's just like … |
+| khìi cháang jàp dták-gà-dtaen | ขี่ช้างจับตั๊กแตน | overkill (literally "ride an elephant to catch a grasshopper") |
+| nám khûen hâi rîip dtàk | น้ำขึ้นให้รีบตัก | make hay while the sun shines (literally "when the water rises, scoop it fast") |
+| châat nâa dtorn bàai-bàai | ชาติหน้าตอนบ่ายๆ | when pigs fly (literally "next life, in the afternoon") |
+| ròk | หรอก | softens a "not": "it won't, don't worry" |
+
+**4. Scene:** a ferry pier on the river. An old crocodile in a straw hat and a dented gold crown leans on his oar: **Grandpa Chalawan · ตาชาละวัน**, a crocodile king long retired, who now rows the ferry. His boat is very small. Phaya Naga is in it. Out on the river, an island sits under its own small storm cloud.
+
+**5. Dialogue**
+
+**E-ID01 · Stage** *(the ferry rocks. Phaya Naga is in it, and so is most of the river. Grandpa Chalawan doesn't seem worried.)*
+
+**E-ID02 · Khun Thong**
+> That's Grandpa Chalawan. He used to be a crocodile king. Now he rows the ferry, and every other thing he says is an idiom.
+
+**E-ID03 · Grandpa Chalawan**
+> *jai-yen-yen ná lûuk, ruea mâi lôm ròk*
+> ใจเย็นๆ นะลูก เรือไม่ล่มหรอก
+> = Calm down, child. The boat won't sink.
+
+**E-ID04 · Phaya Naga**
+> "Cool heart." Hearts are not cool. Hearts are warm. Thirty-seven degrees. THIS is why I locked them all on an island.
+
+**E-ID05 · Khun Thong**
+> 💡 An idiom, *sǎm-nuan*, means something its words don't say. Ask what it means. Thai people love explaining their idioms.
+
+**E-ID06 · You**
+> *jai-yen-yen mǎai-khwaam wâa à-rai khráp/khá?*
+> ใจเย็นๆ หมายความว่าอะไรครับ/คะ
+> = What does jai-yen-yen mean?
+
+**E-ID07 · Grandpa Chalawan**
+> *mǎai-khwaam wâa mâi dtông rîip, mâi dtông gròot*
+> หมายความว่าไม่ต้องรีบ ไม่ต้องโกรธ
+> = It means don't rush, don't get angry.
+
+**E-ID08 · Stage** *(the island comes out of the mist. Out of its little storm cloud, very gently, fall cats. And dogs.)*
+
+**E-ID09 · Khun Thong**
+> An English idiom: raining cats and dogs. On this island, idioms come TRUE. So mind what you say.
+
+**E-ID10 · Stage** *(the ferry bumps the pier. Phaya Naga is already climbing out, before the boat has stopped, and the boat nearly goes over.)*
+
+**E-ID11 · Grandpa Chalawan**
+> *jai-rórn jang loei*
+> ใจร้อนจังเลย
+> = So impatient!
+
+**E-ID12 · Khun Thong**
+> Tell Phaya Naga to calm down. With the idiom.
+
+**E-ID13 · You**
+> *phá-yaa naa-khaa jai-yen-yen khráp/khâ*
+> พญานาคา ใจเย็นๆ ครับ/ค่ะ
+> = Calm down, Phaya Naga.
+
+**E-ID14 · Phaya Naga** *(dripping cats)*
+> I am perfectly calm. I am going to stop this rain. I shall drink the entire cloud.
+
+**E-ID15 · You**
+> *mǔean khìi cháang jàp dták-gà-dtaen loei khráp/khâ*
+> เหมือนขี่ช้างจับตั๊กแตนเลยครับ/ค่ะ
+> = That's like riding an elephant to catch a grasshopper.
+
+**E-ID16 · Stage** *(on the hill, an elephant tiptoes after a grasshopper. The grasshopper is winning.)*
+
+**E-ID17 · Phaya Naga**
+> …Fine. I shall drink half.
+
+**E-ID18 · Stage** *(the cloud runs out of cats. The sun comes out. Somewhere, a dog shakes itself dry.)*
+
+**E-ID19 · Khun Thong**
+> 💡 The rain has stopped, and won't stay stopped. Tell everyone to hurry up the hill, the Thai way: when the water rises, scoop it fast.
+
+**E-ID20 · You**
+> *nám khûen hâi rîip dtàk khráp/khâ!*
+> น้ำขึ้นให้รีบตักครับ/ค่ะ
+> = Make hay while the sun shines!
+
+**E-ID21 · Phaya Naga** *(halfway up the hill, out of breath)*
+> I will say sorry to every idiom on this island when pigs fly.
+
+**E-ID22 · Stage** *(a pig flies past, quite slowly, and looks at him.)*
+
+**E-ID23 · You**
+> *châat nâa dtorn bàai-bàai châi mǎi khráp/khá?*
+> ชาติหน้าตอนบ่ายๆ ใช่ไหมครับ/คะ
+> = Next life, in the afternoon, you mean? (= never)
+
+**E-ID24 · Phaya Naga** *(as the pig lands gently on his head)*
+> …Nobody saw that. And I did NOT just use an idiom.
+
+**6. With your partner:** your partner is on the English side of the pier, where Captain Puffin says it's raining cats and dogs.
+- **They teach you:** *a piece of cake*: easy. In Thai: *ngâai mǔean bpòk glûai khâo bpàak*, "as easy as peeling a banana into your mouth".
+- **You teach them:** *jai-yen-yen*. They'll need it with Phaya Naga.
+
+**7. If it goes wrong**
+- **jai-rórn-rórn (hot heart) instead of jai-yen-yen:** "HOT heart? It IS hot!" Steam comes out of his ears. ✅ *jai-yen-yen*: cool heart, calm.
+- **jai-dam (black heart, mean) instead of jai-yen-yen:** "BLACK-hearted?! My heart is green and gold, thank you." ✅ *jai-yen-yen*.
+- **jàp dtaeng-moo (catch a watermelon) instead of jàp dták-gà-dtaen:** an elephant gallops past with a watermelon, very proud. ✅ *dták-gà-dtaen*, a grasshopper.
+- **rîip dtàak (dry in the sun) instead of rîip dtàk (scoop):** everyone lies down on the pier to sunbathe. ✅ *dtàk*, short: scoop.
+- **dtorn cháo-cháo (in the morning) instead of dtorn bàai-bàai:** "Next life, in the MORNING? That's… sooner." ✅ *bàai-bàai*: the afternoon is even later.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · ☂️ **An Umbrella for Cats and Dogs** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> sǎm-nuan: an idiom. jai-yen-yen: calm down. khìi cháang jàp dták-gà-dtaen: too much for a small job. nám khûen hâi rîip dtàk: hurry while you can. châat nâa dtorn bàai-bàai: never. …The pig is still on my head.
+
+---
+
+### E-4.2 · The Headman's Feast
+
+**1. Level, place, time:** Level 4 · the Headman's hall on the island · 30 minutes · opens after 4.1.
+**2. Goal:** give a short formal speech in Thai: open it, say you're honoured, thank your host on behalf of others; know when to drop back to everyday Thai; recognise old-style ข้า / เจ้า.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| thâan | ท่าน | you, he or she (respectful, for someone important) |
+| grà-phǒm · dì-chǎn | กระผม · ดิฉัน | I (formal: a man · a woman) |
+| rian… | เรียน… | dear… (opens a formal speech or letter) |
+| khàek phûu mii gìat | แขกผู้มีเกียรติ | honoured guests |
+| yin-dii yàang yîng | ยินดีอย่างยิ่ง | delighted (formal) |
+| nai naam khǒng… | ในนามของ… | on behalf of… |
+| khǒr-khòop-phrá-khun | ขอขอบพระคุณ | thank you very much (formal) |
+| bpen gìat | เป็นเกียรติ | an honour |
+| khâa · jâo | ข้า · เจ้า | I · you (old-style: in old stories, and Phaya Naga) |
+| chai-yoo! | ไชโย | hooray! (a Thai cheer and toast) |
+
+**4. Scene:** the Headman's hall, an open wooden sala on stilts above the island's one rice field. A table is set for a hundred. At the head of it stands **the Village Headman Ghost · ผีผู้ใหญ่บ้าน**, in a crisp white shirt with a pha khao ma cloth over his shoulder. He welcomes every guest with a feast, and every guest makes a speech.
+
+**5. Dialogue**
+
+**E-HF01 · Stage** *(the Headman Ghost strikes a small gong. A hundred ghost villagers sit down at once, without moving their chairs.)*
+
+**E-HF02 · Khun Thong**
+> The Village Headman Ghost. Every guest gets a feast, and every guest gives a speech. A FORMAL one.
+
+**E-HF03 · The Headman Ghost**
+> *yin-dii dtôn-ráp sùu gò sǎm-nuan khráp*
+> ยินดีต้อนรับสู่เกาะสำนวนครับ
+> = Welcome to the Island of Idioms.
+
+**E-HF04 · Phaya Naga** *(loudly, from the far end of the table)*
+> *khâa hǐw láew, jâo jà bpèrt ngaan mûea-rài?*
+> ข้าหิวแล้ว เจ้าจะเปิดงานเมื่อไหร่
+> = I'm hungry. When will you open the feast? (old-style, and very rude)
+
+**E-HF05 · Stage** *(the hall goes silent. A ghost drops a spoon. It takes a long time to land.)*
+
+**E-HF06 · Khun Thong**
+> 💡 *khâa* and *jâo* are old-story "I" and "you", and to a host they sound lordly and rude. In a speech: *grà-phǒm* (men) or *dì-chǎn* (women), and *thâan* for "you".
+
+**E-HF07 · Phaya Naga** *(in a whisper)*
+> …Is that why nobody has invited me anywhere for four hundred years?
+
+**E-HF08 · The Headman Ghost**
+> *chern khun glàao bpèrt ngaan khráp*
+> เชิญคุณกล่าวเปิดงานครับ
+> = Please, would you open the feast with a few words?
+
+**E-HF09 · You** *(standing up)*
+> *rian thâan phûu-yài-bâan láe khàek phûu mii gìat thúk thâan*
+> เรียนท่านผู้ใหญ่บ้าน และแขกผู้มีเกียรติทุกท่าน
+> = Dear Headman, and all our honoured guests.
+
+**E-HF10 · Stage** *(every ghost sits up straight. One of them is suddenly wearing a tie.)*
+
+**E-HF11 · You**
+> *grà-phǒm/dì-chǎn yin-dii yàang yîng thîi dâi maa thîi nîi khráp/khâ*
+> กระผม/ดิฉันยินดีอย่างยิ่งที่ได้มาที่นี่ครับ/ค่ะ
+> = I am delighted to be here.
+
+**E-HF12 · Khun Thong**
+> Now thank him for everyone who came with you. *nai naam khǒng*: on behalf of.
+
+**E-HF13 · You**
+> *nai naam khǒng phûean-phûean thúk khon, khǒr-khòop-phrá-khun thâan thîi dtôn-ráp rao khráp/khâ*
+> ในนามของเพื่อนๆ ทุกคน ขอขอบพระคุณท่านที่ต้อนรับเราครับ/ค่ะ
+> = On behalf of all my friends, thank you so much for welcoming us.
+
+**E-HF14 · The Headman Ghost** *(a hand on his heart)*
+> *bpen gìat yàang yîng khráp*
+> เป็นเกียรติอย่างยิ่งครับ
+> = It is a great honour.
+
+**E-HF15 · Stage** *(dessert arrives: khanom chan, in nine layers. The hall relaxes. The tie disappears.)*
+
+**E-HF16 · Khun Thong**
+> 💡 The speech is over, so be normal again. Formal Thai at the dessert table is like wearing a suit to the beach.
+
+**E-HF17 · The Headman Ghost** *(with a spoon in each hand)*
+> *à-ròi mǎi?*
+> อร่อยไหม
+> = Tasty?
+
+**E-HF18 · You**
+> *à-ròi mâak loei khráp/khâ!*
+> อร่อยมากเลยครับ/ค่ะ
+> = It's really delicious!
+
+**E-HF19 · Khun Thong**
+> And the Thai toast: glasses up, and everybody shouts it three times.
+
+**E-HF20 · You** *(glass up)*
+> *chai-yoo!*
+> ไชโย!
+> = Hooray!
+
+**E-HF21 · Phaya Naga** *(standing, carefully, as if the words might break)*
+> *grà-phǒm… khǒr-khòop-phrá-khun… thâan khráp*
+> กระผม… ขอขอบพระคุณ… ท่านครับ
+> = I… thank you… sir.
+
+**E-HF22 · Stage** *(he turns pink to the tip of his tail. The Headman Ghost bows. The gong rings by itself.)*
+
+**6. With your partner:** your partner is giving a speech in English at the same feast, on the other side of the table.
+- **They teach you:** *I'd like to propose a toast.* Then everybody says *Cheers!*
+- **You teach them:** *chai-yoo!* Three times, louder each time.
+
+**7. If it goes wrong**
+- **jâo (old-style "you") in the speech:** the gong sounds by itself and the soup goes cold. Everyone looks at Phaya Naga. ✅ *thâan*.
+- **khâa (old-style "I") instead of grà-phǒm/dì-chǎn:** the whole hall freezes, as if a lord from an old play had walked in. Nobody dares to eat. ✅ *grà-phǒm* or *dì-chǎn*.
+- **khòop-jai ná (thanks, to a friend or someone younger) in the speech:** the gong sounds and the rice goes cold. ✅ *khǒr-khòop-phrá-khun*.
+- **A formal speech about the dessert:** every ghost in the hall falls asleep in their khanom chan. ✅ *à-ròi mâak loei*. The speech is over.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · 🔔 **The Headman's Little Gong** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> thâan, grà-phǒm, dì-chǎn: for speeches. khâa and jâo: for old stories. And for me, until today. A speech is a suit: put it on, then take it off for dessert. …I have been wearing a suit for four hundred years.
+
+---
+
+### E-4.3 · The Comedy Boat
+
+**1. Level, place, time:** Level 4 · Mae Yim's comedy boat, moored in the island's cove · 30 minutes · opens after 4.2.
+**2. Goal:** say famous Thai tongue twisters with the tones right; explain why a joke is funny; know the words for jokes that land and jokes that flop.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| lên múk | เล่นมุก | to crack a joke |
+| khǎm · haa | ขำ · ฮา | funny · hilarious |
+| múk bpâek | มุกแป้ก | a joke that flops |
+| khrai khǎai khài gài? | ใครขายไข่ไก่ | Who sells chicken eggs? (a tone twister) |
+| mái mài mâi mâi | ไม้ใหม่ไม่ไหม้ | New wood doesn't burn. (a tone twister) |
+| yák yài lâi yák lék | ยักษ์ใหญ่ไล่ยักษ์เล็ก | The big giant chases the little giant. (a tongue twister) |
+| bplae wâa | แปลว่า | means |
+| múk níi khǎm phrór wâa… | มุกนี้ขำเพราะว่า… | this joke is funny because… |
+| khà-nǒm jiin | ขนมจีน | khanom jeen: rice noodles (not a dessert, not Chinese) |
+
+**4. Scene:** a comedy boat moored in the island's cove: a little stage, a red curtain, fairy lights, and an audience of islanders who seem to have forgotten how to laugh. Behind the curtain: **Mae Yim · แม่ยิ้ม**, queen of café comedy, who stopped performing forty years ago, the day Phaya Naga started marking jokes out of ten. He is in the front row, with a notebook.
+
+**5. Dialogue**
+
+**E-CB01 · Stage** *(the curtain opens. Mae Yim steps out in a sequined jacket that has been waiting forty years for this.)*
+
+**E-CB02 · Mae Yim**
+> *maa lên múk gan mǎi lûuk?*
+> มาเล่นมุกกันไหมลูก
+> = Shall we crack some jokes, dear?
+
+**E-CB03 · Phaya Naga** *(without looking up from his notebook)*
+> A joke is a sentence that means two things. That is one thing too many. Four out of ten.
+
+**E-CB04 · Khun Thong**
+> 💡 Thai comedy loves tones. Start with a tone twister: nearly the same sounds in different tones. Right is clever; wrong is funnier.
+
+**E-CB05 · You**
+> *khrai khǎai khài gài?*
+> ใครขายไข่ไก่
+> = Who sells chicken eggs?
+
+**E-CB06 · Stage** *(the audience says it back, slowly, then fast. A chicken in the back row looks offended.)*
+
+**E-CB07 · You**
+> *mái mài mâi mâi*
+> ไม้ใหม่ไม่ไหม้
+> = New wood doesn't burn.
+
+**E-CB08 · Mae Yim**
+> *haa! khǎm mâak!*
+> ฮา! ขำมาก!
+> = Ha! Very funny!
+
+**E-CB09 · Phaya Naga** *(writing)*
+> Six out of ten. The tones were correct, which is not funny at all.
+
+**E-CB10 · Mae Yim**
+> *khà-nǒm jiin mâi châi khà-nǒm, láew gôr mâi châi khǒng jiin*
+> ขนมจีนไม่ใช่ขนม แล้วก็ไม่ใช่ของจีน
+> = Khanom jeen isn't a dessert, and it isn't Chinese either.
+
+**E-CB11 · Stage** *(the audience roars. Phaya Naga frowns at his notebook. He does not get it.)*
+
+**E-CB12 · Khun Thong**
+> 💡 Explaining a joke is a very grown-up skill, and in Thai it starts like this: *múk níi khǎm phrór wâa…*, "this joke is funny because…"
+
+**E-CB13 · You** *(to Phaya Naga)*
+> *múk níi khǎm phrór wâa khà-nǒm bplae wâa khǒng-wǎan, dtàe khà-nǒm-jiin bpen sên khráp/khâ*
+> มุกนี้ขำเพราะว่าขนมแปลว่าของหวาน แต่ขนมจีนเป็นเส้นครับ/ค่ะ
+> = It's funny because khanom means a sweet, but khanom jeen is noodles.
+
+**E-CB14 · Phaya Naga** *(a long pause)*
+> It is NOODLES. And it is called DESSERT. And it is not even… *(a sound comes out of him, like a drain unblocking)* …HA.
+
+**E-CB15 · Stage** *(Phaya Naga laughs. Out loud. For the first time in four hundred years. The whole boat goes quiet, then laughs with him.)*
+
+**E-CB16 · Phaya Naga** *(horrified)*
+> That was not me. That was the boat.
+
+**E-CB17 · Mae Yim**
+> One more, for the big finish. The hardest twister in Thailand.
+
+**E-CB18 · You**
+> *yák yài lâi yák lék, yák lék lâi yák yài*
+> ยักษ์ใหญ่ไล่ยักษ์เล็ก ยักษ์เล็กไล่ยักษ์ใหญ่
+> = The big giant chases the little giant, the little giant chases the big giant.
+
+**E-CB19 · Stage** *(at the back, two stone giants who walked all the way from the jungle to be here applaud like falling rocks.)*
+
+**E-CB20 · Mae Yim** *(wiping her eyes)*
+> *haa sùt-sùt!*
+> ฮาสุดๆ!
+> = Hilarious!
+
+**6. With your partner:** your partner is on the English side of the boat, with Mr Punchline, a stand-up seagull.
+- **They teach you:** *red lorry, yellow lorry*. It ties English tongues in knots too.
+- **You teach them:** *khrai khǎai khài gài?* Four words, three tones, and *khài* and *gài* love to swap places.
+
+**7. If it goes wrong**
+- **gài khǎai khài khrai? (the chicken sells whose eggs?):** a chicken in an apron sets up an egg stall on stage. ✅ *khrai khǎai khài gài?*
+- **mái mâi mâi mài (burnt wood isn't new):** a corner of the stage catches a small fire. Mae Yim puts it out with her tea. ✅ *mái mài mâi mâi*.
+- **"It's funny because it's noodles" with no reason:** Phaya Naga writes *múk bpâek* (a joke that flopped) in his notebook. ✅ say what *khà-nǒm* means first.
+- **yák yài wâi yák lék (the big giant wais the little one):** the two giants bow to each other, politely, and can't stop. ✅ *lâi*: chases.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · 🎤 **Mae Yim's Sequined Jacket** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> khrai khǎai khài gài. mái mài mâi mâi. All five tones, no mistakes, and still they laughed. A joke is a sentence that means two things, and that is… not one thing too many. I gave myself ten out of ten. Don't tell anyone.
+
+---
+
+### E-4.4 · Saying No Nicely
+
+**1. Level, place, time:** Level 4 · the island's little opera house, at rehearsal · 30 minutes · opens after 4.3.
+**2. Goal:** disagree and say no politely; turn down an offer; understand a Thai "no" that sounds like "maybe"; leave the choice to someone else, kindly.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| gôr dii ná, dtàe wâa… | ก็ดีนะ แต่ว่า… | that's good, but… (a soft "no") |
+| khòop-khun, dtàe mâi bpen rai | ขอบคุณ แต่ไม่เป็นไร | thanks, but I'll pass |
+| thâa… lorng duu mǎi? | ถ้า… ลองดูไหม | what if…? shall we try? |
+| khǒr khít duu gòn ná | ขอคิดดูก่อนนะ | let me think about it (usually: no) |
+| greng-jai | เกรงใจ | not wanting to trouble or upset someone |
+| dtaam jai | ตามใจ | as you like; it's up to you |
+| lorng duu gôr dâi | ลองดูก็ได้ | we could give it a try |
+| phûean-phûean | เพื่อนๆ | friends; everybody |
+| rórng phleng | ร้องเพลง | to sing |
+
+**4. Scene:** the opera house at the top of the island: red velvet, flaking gold, one dusty chandelier. On stage, a chorus of the cats and dogs that fell in 4.1. In the orchestra pit, Phaya Naga, in a beret, with a baton. He is directing his opera, *Correctness*, and nothing is correct.
+
+**5. Dialogue**
+
+**E-SN01 · Stage** *(the chorus sings. A dog howls the high note. Phaya Naga's baton snaps.)*
+
+**E-SN02 · Phaya Naga**
+> STOP. That was a B, not a B-flat. Everybody is fired. I shall sing all the parts myself.
+
+**E-SN03 · Phaya Naga** *(to you)*
+> *dii mǎi?*
+> ดีไหม
+> = Good idea?
+
+**E-SN04 · Khun Thong**
+> It isn't. But nobody in Thailand says a bare "no". Start with "that's good, but…".
+
+**E-SN05 · You**
+> *gôr dii ná khráp/khá, dtàe wâa phûean-phûean yàak rórng phleng dûai*
+> ก็ดีนะครับ/คะ แต่ว่าเพื่อนๆ อยากร้องเพลงด้วย
+> = That's good, but… everybody wants to sing too.
+
+**E-SN06 · Phaya Naga**
+> Hm. Then YOU will sing. You will play the Silent Tree in Act Two. It has no lines. It is the most correct part in the opera.
+
+**E-SN07 · Khun Thong**
+> 💡 To turn down an offer without hurting anyone, thank them first, then *mâi bpen rai*: "it's all right". It's the softest no there is.
+
+**E-SN08 · You**
+> *khòop-khun mâak khráp/khâ, dtàe mâi bpen rai khráp/khâ*
+> ขอบคุณมากครับ/ค่ะ แต่ไม่เป็นไรครับ/ค่ะ
+> = Thank you so much, but I'll pass.
+
+**E-SN09 · Phaya Naga** *(lowering what's left of his baton)*
+> …Nobody ever says no to me nicely. They just swim away.
+
+**E-SN10 · You**
+> *thâa hâi thúk khon rórng phleng dûai gan, lorng duu mǎi khráp/khá?*
+> ถ้าให้ทุกคนร้องเพลงด้วยกัน ลองดูไหมครับ/คะ
+> = What if everyone sings together? Shall we try?
+
+**E-SN11 · Phaya Naga**
+> *khǒr khít duu gòn ná*
+> ขอคิดดูก่อนนะ
+> = Let me think about it.
+
+**E-SN12 · Khun Thong**
+> 💡 "Let me think about it" is usually a Thai no. He's *greng-jai*: he doesn't want to say no to your face. Don't push. Give the choice back to him.
+
+**E-SN13 · You**
+> *dtaam jai phá-yaa naa-khaa loei khráp/khâ*
+> ตามใจพญานาคาเลยครับ/ค่ะ
+> = It's up to you, Phaya Naga.
+
+**E-SN14 · Stage** *(the cats and dogs look at him. All of them. With very big eyes.)*
+
+**E-SN15 · Phaya Naga**
+> *lorng duu gôr dâi*
+> ลองดูก็ได้
+> = We could give it a try.
+
+**E-SN16 · Stage** *(the chorus sings. It's a little flat and very loud. A dog howls the high note. Phaya Naga's new baton trembles, then keeps time.)*
+
+**E-SN17 · Phaya Naga**
+> It is wrong in eleven places. …Again! From the top! With EVERYONE!
+
+**6. With your partner:** your partner is in the same rehearsal, saying no to him in English.
+- **They teach you:** *That's an interesting idea.* In England it often means "no".
+- **You teach them:** *khǒr khít duu gòn ná*. In Thailand it often means "no" too.
+
+**7. If it goes wrong**
+- **mâi dii loei (not good at all):** he slams the score shut, and the chandelier swings. ✅ *gôr dii ná, dtàe wâa…*
+- **mâi ao (don't want):** the cats hiss at you, on his behalf. ✅ *khòop-khun mâak, dtàe mâi bpen rai*.
+- **thúk khon dtông rórng (everyone MUST sing):** he coils up three times tighter. ✅ *thâa… lorng duu mǎi?* A question, not an order.
+- **dtaam jai chǎn (as I like):** "As YOU like? Who is the director here?" ✅ *dtaam jai phá-yaa naa-khaa*.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · 🎼 **A Baton (Slightly Broken)** · 🌉 a plank for the bridge.
+
+**9. Phaya Naga's recap**
+> gôr dii ná, dtàe wâa: yes-but, which means no. khǒr khít duu gòn: let me think, which means no. dtaam jai: up to you, which means… you win. Thai is very kind about saying no. I said "no" for four hundred years and never once said it kindly.
+
+---
+
+### E-4.★ · The Riddle Door
+
+**1. Level, place, time:** Level 4 · the stage door at the side of the opera house · 25 minutes · opens after 4.4.
+**2. Goal:** understand and answer Thai riddles; ask for a hint; give up gracefully; ask a riddle of your own and reveal the answer.
+**3. Words:**
+
+| Karaoke | Thai | Meaning |
+|---|---|---|
+| à-rai òei? | อะไรเอ่ย | what is it? (how every Thai riddle starts) |
+| bprì-sà-nǎa kham-thaai | ปริศนาคำทาย | a riddle |
+| yîng… yîng… | ยิ่ง…ยิ่ง… | the more… the more… |
+| wǐi | หวี | a comb; also a hand of bananas |
+| bâi nòi dâi mǎi? | ใบ้หน่อยได้ไหม | can you give me a hint? |
+| thà-nǒn | ถนน | a road |
+| phâa-chét-dtua | ผ้าเช็ดตัว | a towel |
+| yorm pháe | ยอมแพ้ | I give up |
+| chà-lǒei | เฉลย | the answer (when you reveal it) |
+| sàp-bpà-rót | สับปะรด | a pineapple |
+
+**4. Scene:** the stage door at the side of the opera house. On a barrel beside it sits **Mr Jo**, in a tiny waistcoat. On this island, where everything said comes true, even a monkey can talk. He has waited three levels to say something, and he has decided it will be riddles.
+
+**5. Dialogue**
+
+**E-RD01 · Stage** *(Mr Jo clears his throat. It's the first sound he has made that isn't a chatter.)*
+
+**E-RD02 · Khun Thong**
+> Mr Jo is… TALKING. Of course he is. It's that kind of island.
+
+**E-RD03 · Mr Jo**
+> *à-rai òei, sǐi lǔeang, bpen wǐi, dtàe wǐi phǒm mâi dâi?*
+> อะไรเอ่ย สีเหลือง เป็นหวี แต่หวีผมไม่ได้
+> = What's yellow, comes in "combs", but can't comb your hair?
+
+**E-RD04 · Khun Thong**
+> 💡 A hand of bananas is a *wǐi* in Thai, the same word as a comb. Thai riddles all start with *à-rai òei*: "what is it?"
+
+**E-RD05 · You**
+> *glûai!*
+> กล้วย!
+> = Bananas!
+
+**E-RD06 · Mr Jo** *(peeling one, delighted)*
+> *à-rai òei, yîng dtàt yîng yaao?*
+> อะไรเอ่ย ยิ่งตัดยิ่งยาว
+> = What gets longer the more you cut it?
+
+**E-RD07 · You**
+> *bâi nòi dâi mǎi khráp/khá?*
+> ใบ้หน่อยได้ไหมครับ/คะ
+> = Can you give me a hint?
+
+**E-RD08 · Mr Jo**
+> *rót wîng bon man*
+> รถวิ่งบนมัน
+> = Cars run on it.
+
+**E-RD09 · You**
+> *thà-nǒn!*
+> ถนน!
+> = A road!
+
+**E-RD10 · Mr Jo**
+> *à-rai òei, yîng chét yîng bpìak?*
+> อะไรเอ่ย ยิ่งเช็ดยิ่งเปียก
+> = What gets wetter the more it dries?
+
+**E-RD11 · You**
+> *phâa-chét-dtua!*
+> ผ้าเช็ดตัว!
+> = A towel!
+
+**E-RD12 · Mr Jo** *(the door is still locked; he looks at his feet)*
+> Before you go in… could YOU ask ME one? Nobody has ever asked me a riddle. They just chase me.
+
+**E-RD13 · Khun Thong**
+> 💡 Ask him the pineapple one. Pineapples have "eyes", *dtaa*, all over them. Then, when he gives up, reveal it with *chà-lǒei*: "the answer is…"
+
+**E-RD14 · You**
+> *à-rai òei, mii dtaa dtem dtua?*
+> อะไรเอ่ย มีตาเต็มตัว
+> = What has eyes all over its body?
+
+**E-RD15 · Stage** *(Mr Jo thinks with his whole face. He checks his own body for extra eyes, worried.)*
+
+**E-RD16 · Mr Jo**
+> *yorm pháe*
+> ยอมแพ้
+> = I give up.
+
+**E-RD17 · You**
+> *chà-lǒei: sàp-bpà-rót khráp/khâ!*
+> เฉลย สับปะรดครับ/ค่ะ!
+> = The answer is: a pineapple!
+
+**E-RD18 · Stage** *(Mr Jo laughs so hard he falls off his barrel. The stage door swings open.)*
+
+**E-RD19 · Phaya Naga** *(from inside)*
+> Who is laughing at my stage door? …Is that the MONKEY? He can TALK?
+
+**E-RD20 · Mr Jo**
+> Only on this island. And only to friends.
+
+**6. With your partner:** your partner is at the same door, where Mr Jo asks English riddles.
+- **They teach you:** *What has keys but can't open locks?* (A piano.)
+- **You teach them:** *à-rai òei* and the banana comb. Their face when they get it is worth it.
+
+**7. If it goes wrong**
+- **wǐi (a comb) instead of glûai:** Mr Jo hands you a comb, very slowly, as if you were a little silly. ✅ *glûai*: the "comb" is a hand of bananas.
+- **phǒm (hair) instead of thà-nǒn:** "Hair? Your hair gets SHORTER when you cut it. I hope." ✅ *thà-nǒn*: a road.
+- **fǒn (rain) instead of phâa-chét-dtua:** it starts raining cats again, just a little. ✅ *phâa-chét-dtua*: a towel.
+- **chà-lǒei before asking the riddle:** Mr Jo covers his ears. "No spoilers!" ✅ the riddle first, then *chà-lǒei*.
+
+**8. Reward:** 🪙 100 · ⭐ Teach Stars · 🍍 **A Pineapple With Eyes** · 🗝️ the stage door key.
+
+**9. Phaya Naga's recap**
+> à-rai òei: what is it. yîng… yîng…: the more, the more. wǐi: a comb, and bananas, which is unfair. chà-lǒei: the answer. The monkey could talk all along, and nobody asked him anything. …I know how that feels.
+
+---
+
+### E-Boss 4 · The Grammar Opera
+
+**1. Level, place, time:** the final Buddy Trial · the opera house, at night · 20 minutes.
+**2. Goal:** use all of Level 4 with your buddy: sing the opera's verses in each other's languages, and write its last line together.
+**3. Words:** all of Level 4, and one new line: *phìt khue jùt-rêrm-dtôn khǒng thùuk* · ผิดคือจุดเริ่มต้นของถูก · wrong is how right begins.
+**4. Scene:** the opera house, every seat full: Yai Bua, Uncle Khiao, the ghosts, Lord Percy, Nang Tani, the giants standing at the back, Khao Tom asleep across two seats. Phaya Naga's opera *Correctness* has four acts. The fifth page is blank. You and your buddy stand on either side of the stage, each with half of the libretto.
+
+**5. Dialogue**
+
+**E-GO01 · Stage** *(the house lights go down. Somewhere, Mr Jo shushes a giant.)*
+
+**E-GO02 · Phaya Naga** *(in a cape, at the front of the stage)*
+> Ladies, gentlemen, ghosts. *Correctness*: an opera in five acts. Four are finished. The fifth… I never found an ending that was correct.
+
+**E-GO03 · Khun Thong**
+> Your buddy has the other half of the libretto. Sing it together: you in Thai, them in English.
+
+**E-GO04 · You** *(Act One)*
+> *jai-yen-yen ná, nám khûen hâi rîip dtàk*
+> ใจเย็นๆ นะ น้ำขึ้นให้รีบตัก
+> = Keep calm, and make hay while the sun shines.
+
+**E-GO05 · Your partner** *(Act Two)*
+> Keep your hair on! It's raining cats and dogs!
+
+**E-GO06 · You** *(Act Three)*
+> *gôr dii ná, dtàe wâa thúk khon yàak rórng phleng dûai gan*
+> ก็ดีนะ แต่ว่าทุกคนอยากร้องเพลงด้วยกัน
+> = That's lovely, but everyone wants to sing together.
+
+**E-GO07 · Your partner** *(Act Four)*
+> That's a lovely idea, but everyone wants to sing together.
+
+**E-GO08 · Stage** *(the orchestra stops. The fifth page is blank. Everyone looks at the two of you.)*
+
+**E-GO09 · Khun Thong**
+> The last line is yours. Not correct. True. Say it together, each in the language you're learning.
+
+**E-GO10 · You + your partner**
+> *phìt khue jùt-rêrm-dtôn khǒng thùuk*
+> ผิดคือจุดเริ่มต้นของถูก
+> = Wrong is how right begins.
+
+**E-GO11 · Stage** *(silence. Then a sound from the front of the stage, like a river breaking through a dam. Phaya Naga is crying.)*
+
+**E-GO12 · Phaya Naga**
+> *phìt khue jùt-rêrm-dtôn khǒng thùuk.* I split a town in two to keep it correct. It was never wrong. It was learning.
+
+**E-GO13 · Phaya Naga** *(taking off his glasses, very small for someone so long)*
+> …May I come with you? I will only correct people when they ask. Mostly.
+
+**E-GO14 · Stage** *(the stage floor lifts. It is the last span of the bridge. It rises through the roof and flies upriver, trailing confetti and one surprised cat.)*
+
+**6. With your partner:** this whole trial is with your partner.
+
+**7. If it goes wrong:** there's no wrong in the last act. Earlier verses work like every trial: Khun Thong helps, and you try again.
+
+**8. Reward:** 🪙 300 · ⭐ Teach Stars · 🎭 **The Opera Mask** · 🌉 **the last span of the bridge**.
+
+**9. Phaya Naga's recap**
+> ใจเย็นๆ, raining cats and dogs, ก็ดีนะ แต่ว่า…, break a leg. And the fifth act: ผิดคือจุดเริ่มต้นของถูก. Wrong is how right begins. I wrote four acts alone. The fifth took two people and one mistake each.
+
+---
+
+### E-End · One Town
+
+**1. Level, place, time:** the ending · the mended bridge · 5 minutes · opens after the Grammar Opera.
+
+**5. Dialogue**
+
+**E-EN01 · Stage** *(the last span clicks into place. The bridge is whole. Every sign in Sanuk Lands settles into both languages, and colour runs back into the map like ink into water.)*
+
+**E-EN02 · Khun Thong**
+> Two worlds. One town again. And all it took was two people being wrong together.
+
+**E-EN03 · Stage** *(Yai Bua walks onto the bridge with her grill tongs. Phaya Naga, his glasses on a string round his neck, straightens up.)*
+
+**E-EN04 · Phaya Naga** *(carefully, with the right tone)*
+> *yaai sǔai mâak khráp*
+> ยายสวยมากครับ
+> = You look very beautiful, Grandma.
+
+**E-EN05 · Stage** *(Yai Bua drops her tongs. Then she laughs so hard the whole bridge shakes, and she hugs him. Most of him.)*
+
+**E-EN06 · Phaya Naga**
+> I shall wait here, on the bridge. Everyone who crosses, I shall greet in their own language. Probably wrongly.
+
+**E-EN07 · Khun Thong**
+> And me? I can finally stop translating. …I'll keep going. I like it.
+
+**E-EN08 · You**
+> *khòop-khun thúk khon khráp/khâ*
+> ขอบคุณทุกคนครับ/ค่ะ
+> = Thank you, everyone.
+
+**E-EN09 · Result**
+> 🌉 The bridge is whole, and Sanuk Lands is one town again. Every mission stays open to play again, and your buddies are still out there. Wrong is how right begins.
+
+**9. Phaya Naga's recap**
+> sà-wàt-dii. sǔai, not suai. ผิดคือจุดเริ่มต้นของถูก. You began at hello. Look at you now. …I am not crying. It's the river.
 
 ---
 
@@ -2287,12 +2972,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-P05 · ขุนทอง**
 > ส่วนที่ตลาด นักท่องเที่ยวคนหนึ่งอยากชมยายบัวว่า "สวยมาก" แต่ออกเสียงผิด กลายเป็น "ซวยมาก"
 
-**T-P06 · ฉาก** *(ยายบัวทำที่คีบหล่น ทั้งตลาดเงียบกริบ หมาหยุดเคี้ยว ใต้แม่น้ำ ดวงตาใหญ่สองดวงลืมขึ้นหลังแว่นกลมจิ๋ว)*
+**T-P06 · ฉาก** *(ยายบัวทำที่คีบหล่น ทั้งตลาดเงียบกริบ หมาหยุดเคี้ยว ใต้ท้องน้ำ ดวงตาโตสองดวงเบิกโพลงขึ้นหลังแว่นกลมจิ๋ว)*
 
 **T-P07 · พญานาคา** *(ผุดขึ้นจากแม่น้ำ ตัวเขียวทอง น้ำหยดติ๋งๆ)*
 > อภัยให้ไม่ได้! "Yesterday I GO" งั้นรึ! บอกยายว่า "ซวยมาก" งั้นรึ! ถ้าพูดภาษาของกันและกันให้ถูกไม่ได้ ก็เก็บภาษาตัวเองไว้! ภาษาไทยอยู่ฝั่งนี้! ภาษาอังกฤษอยู่ฝั่งโน้น!
 
-**T-P08 · ฉาก** *(หางฟาดลงพื้น ฟ้าร้อง รอยแยกวิ่งผ่านกลางเมือง ลำธารไหลลงไปในรอยแยก ประตูโผล่ขึ้นที่ริมฝั่งทั้งสองข้าง สะพานระหว่างนั้นหักกลาง)*
+**T-P08 · ฉาก** *(หางฟาดลงพื้น ฟ้าร้อง พื้นแยกออกเป็นทางยาวผ่ากลางเมือง ลำธารไหลลงไปในรอยแยก ประตูโผล่ขึ้นที่ริมฝั่งทั้งสองข้าง สะพานที่เชื่อมสองฝั่งหักกลาง)*
 
 **T-P09 · ขุนทอง**
 > นั่นคือพญานาคา ผู้พิทักษ์แม่น้ำ รักภาษาที่ถูกต้องมากกว่าข้าวเช้า
@@ -2303,7 +2988,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > คุณมาลีที่เคาน์เตอร์รู้แค่ประโยคตรวจพาสปอร์ต สำคัญมาก แล้วก็เหนื่อยมาก
 
 **T-P11 · ขุนทอง**
-> แต่มีความลับนะ สองโลกจะกลับมาต่อกัน เมื่อคนสองคน คนละฝั่ง ช่วยกัน
+> แต่มีความลับอยู่อย่างหนึ่งนะ สองโลกจะกลับมาเชื่อมกันได้ ถ้าคนสองคนจากคนละฝั่งช่วยกัน
 > คุณสอนภาษาไทยให้เพื่อนจากประตูอังกฤษ เพื่อนสอนภาษาอังกฤษให้คุณ ทุกที่ที่ช่วยกันซ่อม จะกลับมาเชื่อมกัน
 
 **T-P12 · ขุนทอง**
@@ -2355,7 +3040,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = สวัสดี
 
 **T-W03 · ขุนทอง**
-> ภาษาอังกฤษไม่มีครับ ไม่มีค่ะ อยากให้สุภาพ ก็ยิ้มด้วยน้ำเสียง แล้วทักให้ตรงช่วงเวลา ตอนนี้เช้า ใช้ Good morning
+> ภาษาอังกฤษไม่มีคำว่า "ครับ" "ค่ะ" อยากให้สุภาพ ก็พูดด้วยน้ำเสียงยิ้มแย้ม แล้วทักให้ตรงช่วงเวลา ตอนนี้เช้า ใช้ Good morning
 
 **T-W04 · โม** *(โบกมือ ยิ้มกว้าง)*
 > Good morning!
@@ -2399,7 +3084,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-W13 · ป้าผีแต๋ว** *(ใต้ร่มลูกไม้)*
 > Good evening, darling!
-> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง*
+> *กู๊ด อีฟนิ่ง ดาร์ลิ่ง*
 > = สวัสดีตอนเย็นจ้ะ ที่รัก
 
 **T-W14 · ขุนทอง**
@@ -2428,7 +3113,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 - **เพื่อนสอนคุณ:** ตอบ How are you? ให้เป็นธรรมชาติ หลายแบบ (Good, thanks! · Not bad! · Great!)
 
 **7. ถ้าพูดผิด**
-- **พูด Good night ตอนเช้า:** โมหาวยาวๆ แล้วนอนหลับไปบนทางเท้า ✅ Good night ใช้ตอนจะเข้านอนเท่านั้น ตอนเช้าใช้ Good morning
+- **พูด Good night ตอนเช้า:** โมหาวยาวๆ แล้วนอนหลับไปบนทางเท้า ✅ Good night ใช้ตอนลากันกลางคืนหรือก่อนเข้านอน ไม่ใช่คำทักทาย ตอนเช้าใช้ Good morning
 - **ตอบ "I'm fine, thank you, and you?" แบบท่องจำ:** โมตอบกลับแบบหุ่นยนต์ "I. Am. Fine. Too." แล้วทั้งคู่ก็แข็งค้างเป็นหุ่นยนต์ ขุนทอง: "ถูก แต่เหมือนอ่านจากตำรา" ✅ Good, thanks! And you?
 - **ตอบ How are you? ว่า Yes!:** โมงง "Yes… what?" ✅ Good, thanks!
 
@@ -2460,7 +3145,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > กุหลาบของฉันบานเฉพาะเวลาได้ยินเสียงที่ถูกต้องเท่านั้นนะ ที่รัก พูดกับมันดีๆ
 
 **T-G02 · ขุนทอง**
-> ภาษาอังกฤษ ความยาวของสระสำคัญมาก sheep ยาวเหมือนยิ้ม ship สั้นและเร็ว ฟังดีๆ นะ
+> ในภาษาอังกฤษ ความยาวของสระสำคัญมาก sheep ลากเสียงยาว ปากยิ้มกว้าง ship สั้นและเร็ว ฟังดีๆ นะ
 
 **T-G03 · ขุนทอง** *(การ์ดวลี)*
 > sheep · ship
@@ -2478,7 +3163,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-G05 · ฉาก** *(กุหลาบบานกว้างเหมือนยิ้ม แกะตัวหนึ่งโผล่หน้ามาดูจากหลังรั้ว)*
 
 **T-G06 · ขุนทอง**
-> ต่อไป เสียงท้ายคำ คนไทยมักไม่ออกเสียงท้าย แต่ภาษาอังกฤษ เสียงท้ายเปลี่ยนความหมาย bike มีเสียง k ตอนท้าย ไม่งั้นจะกลายเป็นอีกคำ
+> ต่อไป เสียงท้ายคำ คนไทยมักกลืนเสียงท้ายของคำภาษาอังกฤษ แต่ในภาษาอังกฤษ เสียงท้ายเปลี่ยนความหมายได้ bike มีเสียง k ตอนท้าย ไม่งั้นจะกลายเป็นอีกคำ
 
 **T-G07 · คุณ**
 > bike
@@ -2604,14 +3289,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-M03 · คุณ**
 > My name is [ชื่อ].
-> *มาย เนม อิส [ชื่อ]*
+> *มาย เนม อิ{ซ} [ชื่อ]*
 > = ฉัน/ผมชื่อ [ชื่อ]
 
-**T-M04 · คุณกระจก** *(อ่านชื่อคุณผิดอย่างมั่นใจ เช่น "นนทนัตถ์" กลายเป็น "นอน-คะ-นาร์ท")*
-> ยินดีที่ได้รู้จัก นอน-คะ-นาร์ท!
+**T-M04 · คุณกระจก** *(อ่านชื่อคุณผิดอย่างมั่นใจ เช่น "นนทนันท์" กลายเป็น "นอน-แธ-แนน")*
+> ยินดีที่ได้รู้จัก นอน-แธ-แนน!
 
 **T-M05 · ขุนทอง**
-> พูดใหม่ ช้าๆ ชัดๆ เดี๋ยวมันก็ใกล้เข้ามาเอง
+> พูดใหม่ ช้าๆ ชัดๆ เดี๋ยวมันก็อ่านใกล้เคียงขึ้นเอง
 
 **T-M06 · คุณกระจก** *(อ่านถูกในที่สุด หมวกใบหนึ่งหล่นลงบนหัวคุณ)*
 > อ๋อ แน่นอน รู้อยู่แล้ว แล้วมาจากไหนล่ะ
@@ -2642,7 +3327,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** กระจกส่องให้เห็นคุณในชุดมือใหม่เต็มชุด 🪙 30 · ⭐ ดาวครู · 🪞 สติกเกอร์ **Hello, Me**
 
 **9. สรุปจากพญานาคา**
-> My name IS ห้ามลืม is I'm from หรือ I come from เลือกอย่างเดียว แล้วก็ Nice to meet you …ถึงจะเป็นข้าก็เถอะ
+> My name IS ห้ามลืม is I'm from หรือ I come from เลือกอย่างเดียว แล้วก็ Nice to meet you …แม้แต่กับข้าก็ต้องพูดนะ
 
 ---
 
@@ -2655,7 +3340,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **5. บทพูด**
 
-**T-B01 · ฉาก** *(คุณสั่นกระดิ่ง ฟ้าร้อง ดวงตาใหญ่ลืมขึ้นหลังแว่นจิ๋ว)*
+**T-B01 · ฉาก** *(คุณสั่นกระดิ่ง ฟ้าร้อง ดวงตาโตเบิกโพลงขึ้นหลังแว่นจิ๋ว)*
 
 **T-B02 · พญานาคา**
 > ใครสั่นกริ่งของข้า สองคนรึ มาจากทั้งสองฝั่งรึ …แปลกจริง
@@ -2665,7 +3350,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B04 · คุณ**
 > Good evening!
-> *กู๊ด อีฟวนิ่ง*
+> *กู๊ด อีฟนิ่ง*
 > = สวัสดีตอนเย็น
 
 **T-B05 · พญานาคา**
@@ -2673,11 +3358,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-B06 · คุณ**
 > My name is [ชื่อ]. I'm from Thailand.
-> *มาย เนม อิส [ชื่อ] อาย{ม} ฟรอม ไทแลน{ด}*
+> *มาย เนม อิ{ซ} [ชื่อ] อาย{ม} ฟรอม ไทแลน{ด}*
 > = ฉัน/ผมชื่อ [ชื่อ] มาจากประเทศไทย
 
 **T-B07 · พญานาคา**
-> นับฟ้าร้องของข้า ด้วยกัน คนละตัวเลข เจ้านับเลขคู่เป็นภาษาอังกฤษ ห้ามข้ามเด็ดขาด!
+> นับเสียงฟ้าร้องของข้า ผลัดกันนับคนละเลข เจ้านับเลขคู่เป็นภาษาอังกฤษ ห้ามข้ามเด็ดขาด!
 
 **T-B08 · ฉาก** *(ฟ้าร้องสิบครั้ง เพื่อนนับ "หนึ่ง" คุณนับ "two" เพื่อนนับ "สาม" คุณนับ "four"… ไปจนถึงสิบ)*
 
@@ -2693,7 +3378,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = ขอบคุณ
 
 **T-B12 · พญานาคา** *(เงียบไปนาน แว่นขึ้นฝ้า)*
-> ขอบคุณ… ข้าเหรอ ข้าแบ่งเมืองของเจ้าเป็นสองฝั่ง สี่สิบปีไม่มีใครขอบคุณข้าเลย
+> ขอบคุณ… ข้ารึ ข้าผ่าเมืองเจ้าเป็นสองซีกแท้ๆ … สี่สิบปีมานี้ ไม่มีใครขอบคุณข้าสักคำ
 
 **T-B13 · ขุนทอง**
 > ตอบว่า You're welcome สิ เจ้าเส้นหมี่ตัวใหญ่
@@ -2714,7 +3399,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **9. สรุปจากพญานาคา**
 > Hello, Good morning, How are you, Thank you, You're welcome
-> หนึ่งถึงสิบ ชื่อของเจ้า แล้วยังพูดกับคนจากอีกฝั่งด้วย …ข้าเกลียดที่มันน่ารัก ไป ไปกินข้าว ระวังอย่าสั่งข้าวไรย์ล่ะ
+> หนึ่งถึงสิบ ชื่อของเจ้า แล้วยังพูดกับคนจากอีกฝั่งด้วย …น่ารักจนข้าหมั่นไส้ ไป ไปกินข้าว ระวังอย่าสั่งข้าวไรย์ล่ะ
 
 ---
 
@@ -2748,7 +3433,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S03 · ป้าผีแต๋ว** *(โบกพัดลูกไม้)*
 > Good evening, darling! What would you like?
-> *กู๊ด อีฟวนิ่ง ดาร์ลิ่ง วอท วูด ยู ไล{ค}*
+> *กู๊ด อีฟนิ่ง ดาร์ลิ่ง วอท วูด ยู ไล{ค}*
 > = สวัสดีจ้ะที่รัก รับอะไรดี
 
 **T-S04 · ใบสั่ง**
@@ -2772,17 +3457,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S09 · คุณ**
 > I'd like an orange juice, please.
-> *อาย{ด} ไล{ค} แอน ออเรน{จ} จูซ พลี{ส}*
+> *อาย{ด} ไล{ค} แอน ออเรน{จ} จู{ซ} พลี{ส}*
 > = ขอน้ำส้มหนึ่งแก้ว
 
 **T-S10 · ป้าผีแต๋ว** *(ซับน้ำตาที่เป็นหมอก)*
 > AN orange juice! With the "an"! Oh, darling, I could cry.
-> *แอน ออเรน{จ} จูซ วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย*
+> *แอน ออเรน{จ} จู{ซ} วิธ ดิ แอน โอ ดาร์ลิ่ง อาย คุด คราย*
 > = มีคำว่า an ด้วย! โอ๊ย ฉันจะร้องไห้
 
 **T-S11 · คุณ**
 > How much is it?
-> *ฮาว มัช อิส อิท*
+> *ฮาว มัช อิ{ซ} อิท*
 > = เท่าไหร่
 
 **T-S12 · ป้าผีแต๋ว**
@@ -2794,7 +3479,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-S14 · คุณ** *(ชิมแล้ว)*
 > It's delicious!
-> *อิท{ส} ดิลิเชียส*
+> *อิท{ส} ดิลิเชีย{ส}*
 > = อร่อยมาก
 
 **T-S15 · พญานาคา** *(ค่อยๆ โผล่หัวขึ้นหลังเรือ แว่นขึ้นไอ)*
@@ -2806,7 +3491,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **7. ถ้าพูดผิด**
 - **พูด "fried rye" ไม่มีเสียง s:** "Fried… RYE? ขนมปังไรย์ทอดทั้งก้อนเลยเหรอ How continental!" ขนมปังร้อนๆ ทั้งก้อนลอยมาวางบนโต๊ะ ✅ rice ลากเสียง s
-- **พูด "No spicy":** พญานาคาฟ้าร้อง "No spicy คือป้ายติดผนัง! Not spicy, please คือการขอร้อง!" ✅ Not spicy, please.
+- **พูด "No spicy":** พญานาคาฟ้าร้อง "No spicy ฟังเหมือนป้ายห้าม แบบ No smoking! สั่งอาหารต้อง Not spicy, please!" ✅ Not spicy, please.
 - **พูด "a orange juice":** น้ำส้มมาแบบไม่มีแก้ว ลอยเป็นก้อนกลมๆ กลางอากาศ ป้าแต๋ว: "No 'an', no glass, darling." ✅ an orange juice
 
 **8. รางวัล:** ทั้งท่าน้ำกินข้าวด้วยกัน ข้าวต้มได้เส้นก๋วยเตี๋ยวเปล่าหนึ่งเส้น 🪙 60 · ⭐ ดาวครู · ☕ สติกเกอร์ **Tea for Two** · **ผ้ากันเปื้อนลูกไม้** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
@@ -2840,7 +3525,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > แบร์รี่ซื้อกางเกงช้างมาเยอะเกินไป เลยเปิดร้านขายต่อ
 
 **T-A02 · ขุนทอง**
-> 💡 ฝั่งอังกฤษ ร้านส่วนใหญ่ไม่ต่อราคา แต่แผงตลาดนัดแบบนี้ต่อได้ ยิ้มไว้
+> 💡 ฝั่งอังกฤษ ร้านส่วนใหญ่ต่อราคาไม่ได้ แต่แผงตลาดนัดแบบนี้ต่อได้ ยิ้มไว้
 
 **T-A03 · แบร์รี่** *(ชูกางเกงช้างสีเขียว)*
 > Elephant pants! Same same, but different!
@@ -2865,15 +3550,15 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-A08 · คุณ** *(ยิ้ม)*
 > That's too expensive!
-> *แดท{ส} ทู เอ็ก{ซ}สเปนซิฟ*
+> *แดท{ส} ทู เอ็ก{ซ}สเปนซิ{ฟ}*
 > = แพงไป!
 
 **T-A09 · แบร์รี่** *(กุมหัวใจ)*
-> แพงเหรอ! นี่วาดด้วยมือนะ! โดยลุงคนหนึ่งที่เชียงใหม่ …มั้ง
+> แพงเหรอ! นี่วาดมือนะ! ลุงคนนึงที่เชียงใหม่วาดเองกับมือเลย …มั้ง
 
 **T-A10 · คุณ**
 > Can I have a discount, please?
-> *แคน อาย แฮฟ อะ ดิสเคาน{ท} พลี{ส}*
+> *แคน อาย แฮ{ฟ} อะ ดิสเคาน{ท} พลี{ส}*
 > = ลดได้ไหม
 
 **T-A11 · แบร์รี่**
@@ -2889,11 +3574,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *ฮาว อะเบา{ท} ธรี ฮันเดร็ด*
 > = สามร้อยได้ไหม
 
-**T-A14 · ฉาก** *(คุณกับแบร์รี่จ้องตากัน ที่ไหนสักแห่งมีเสียงระฆังดวล ข้าวต้มกระดิกหูข้างเดียว)*
+**T-A14 · ฉาก** *(คุณกับแบร์รี่จ้องตากัน ที่ไหนสักแห่งมีเสียงระฆังมวยดังเป๊ง ข้าวต้มกระดิกหูข้างเดียว)*
 
 **T-A15 · แบร์รี่** *(หัวเราะ)*
 > Deal!
-> *ดีล*
+> *ดี{ล}*
 > = ตกลง!
 
 **T-A16 · คุณ**
@@ -2904,7 +3589,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-A17 · ขุนทอง**
 > 💡 cheap แปลว่าถูก แต่ถ้าบอกคนขายว่าของ cheap อาจฟังเหมือนของไม่ดี ชมว่า That's a good price! ดีกว่า
 
-**T-A18 · ฉาก** *(ฝั่งไทย น้องฟ้าตะโกนมาว่าเธอขายตัวนี้ให้แบร์รี่ไปหกร้อย แบร์รี่ทำหน้าเหมือนเพิ่งเข้าใจอะไรบางอย่าง)*
+**T-A18 · ฉาก** *(ฝั่งไทย น้องฟ้าตะโกนมาว่า "กางเกงตัวนั้นหนูขายให้แบร์รี่ไปหกร้อยนะ!" แบร์รี่ทำหน้าเหมือนเพิ่งเข้าใจอะไรบางอย่าง)*
 
 **6. กับเพื่อน:** เพื่อนกำลังต่อราคาเป็นภาษาไทยที่แผงน้องฟ้า
 - **คุณสอนเพื่อน:** แพงจัง กับ ลดได้ไหม ยิ้มไว้ด้วย
@@ -2919,7 +3604,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** 🪙 60 · ⭐ ดาวครู · 🐘 **กางเกงช้างสีเขียว** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> How much are these? ใช้กับของที่เป็นคู่ อย่าง pants
+> How much are these? ใช้กับของหลายชิ้น หรือของที่มาเป็นคู่ อย่าง pants
 > That's too expensive คือแพงไป Can I have a discount? คือขอลด แล้วก็ I'll take them …แบร์รี่ซื้อมาหกร้อย ข้ารู้
 
 ---
@@ -2968,7 +3653,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-F08 · ป้าผีแต๋ว**
 > Do you have any brothers or sisters?
-> *ดู ยู แฮฟ เอนี่ บราเธอร์{ซ} ออร์ ซิสเตอร์{ซ}*
+> *ดู ยู แฮ{ฟ} เอนี่ บราเธอร์{ซ} ออร์ ซิสเตอร์{ซ}*
 > = มีพี่น้องไหมจ๊ะ
 
 **T-F09 · การ์ดครอบครัว**
@@ -2976,7 +3661,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-F10 · คุณ**
 > I have one brother and two sisters.
-> *อาย แฮฟ วัน บราเธอร์ แอน{ด} ทู ซิสเตอร์{ซ}*
+> *อาย แฮ{ฟ} วัน บราเธอร์ แอน{ด} ทู ซิสเตอร์{ซ}*
 > = มีพี่ชายหนึ่งคน กับน้องสาวสองคน
 
 **T-F11 · ขุนทอง**
@@ -3002,7 +3687,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = นี่ยายของคุณใช่ไหม
 
 **T-F17 · ป้าผีแต๋ว**
-> ใช่แล้ว! ท่านต้องดีใจมาก ท่านคิดว่าตัวเองเป็นพี่สาวฉันมาตลอด
+> ใช่แล้ว! …แต่อย่าพูดดังนะ ท่านคิดมาตลอดว่าตัวเองเป็นพี่สาวฉัน
 
 **T-F18 · ฉาก** *(ป้าผีแต๋ววาดรูปคุณเพิ่มลงในภาพครอบครัว ข้างๆ คุณยายมงกุฎกุหลาบ)*
 
@@ -3099,7 +3784,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-U14 · คุณ**
 > No, thank you. I have one.
-> *โน แธง{ค} ยู อาย แฮฟ วัน*
+> *โน แธง{ค} ยู อาย แฮ{ฟ} วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
 **T-U15 · ฉาก** *(เจ้าโจหยิบกล้วยไปหนึ่งลูก ลูกเดียวเท่านั้น แล้วโบกมือ มิ้นท์อีกคนถอนหายใจ)*
@@ -3164,7 +3849,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D05 · คุณ** *(อ่านป้าย)*
 > Please do not feed Khao Tom. He is on a diet.
-> *พลี{ส} ดู น็อท ฟีด ข้าวต้ม ฮี อิส ออน อะ ไดเอ็ท*
+> *พลี{ส} ดู น็อท ฟีด ข้าวต้ม ฮี อิ{ซ} ออน อะ ไดเอ็ท*
 > = กรุณาอย่าให้อาหารข้าวต้ม เขากำลังลดน้ำหนัก
 
 **T-D06 · ขุนทอง**
@@ -3175,12 +3860,12 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D08 · คุณ**
 > Excuse me, could you move, please?
-> *เอ็ก{ซ}คิว{ส} มี คุด ยู มูฟ พลี{ส}*
+> *เอ็ก{ซ}คิว{ส} มี คุด ยู มู{ฟ} พลี{ส}*
 > = ขอโทษนะ ช่วยขยับหน่อยได้ไหม
 
 **T-D09 · ฉาก** *(ข้าวต้มลืมตาข้างเดียว กระดิกหางตุบหนึ่งที แล้วไม่ขยับ)*
 
-**T-D10 · เล็ก** *(ตะโกนมาจากวินมอเตอร์ไซค์ฝั่งตรงข้าม ในเสื้อกั๊กสีส้ม)*
+**T-D10 · เล็ก** *(ใส่เสื้อวินสีส้ม ตะโกนมาจากวินมอเตอร์ไซค์ฝั่งตรงข้าม)*
 > ฮ่าๆ ต้องพูดว่าไปเที่ยวกัน มันคิดว่าจะได้ซ้อนมอเตอร์ไซค์พี่ แต่มันโตมากับทั้งนักท่องเที่ยวทั้งป้าๆ ต้องได้ยินสองภาษาพร้อมกันมันถึงจะลุก
 
 **T-D11 · คุณ + เพื่อน** *(พร้อมกัน)*
@@ -3207,7 +3892,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D16 · คุณ**
 > No, thank you. I have one.
-> *โน แธง{ค} ยู อาย แฮฟ วัน*
+> *โน แธง{ค} ยู อาย แฮ{ฟ} วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
 **T-D17 · มิ้นท์อีกคน**
@@ -3248,7 +3933,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **9. สรุปจากพญานาคา**
 > Could you… please คือขอร้องแบบสุภาพ แม้แต่กับหมา
-> No, thank you คือการปฏิเสธที่ครบถ้วนแล้ว ไม่ต้องรับซาลาเปาทุกครั้ง แล้วห้ามพูดคำว่า bath เด็ดขาด
+> No, thank you แค่นี้ก็ปฏิเสธได้ครบแล้ว ไม่ต้องรับซาลาเปาทุกรอบ แล้วห้ามพูดคำว่า bath เด็ดขาด
 
 ---
 
@@ -3304,7 +3989,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K08 · คุณ**
 > Turn left at the Seven.
-> *เทิร์น เลฟ{ท} แอท เดอะ เซเวิน*
+> *เทิร์น เล{ฟ}{ท} แอท เดอะ เซเวิน*
 > = เลี้ยวซ้ายที่เซเว่น
 
 **T-K09 · แบร์รี่**
@@ -3319,7 +4004,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-K11 · แบร์รี่** *(มองรอบๆ)*
 > They ALL have a dog.
-> *เดย์ ออล แฮฟ อะ ด็อก*
+> *เดย์ ออล แฮ{ฟ} อะ ด็อก*
 > = มีหมาทุกร้านเลยนะ
 
 **T-K12 · เพื่อน**
@@ -3351,7 +4036,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > Beach! Five minutes! My English is very good! My grandson will be shock!
 
 **T-K19 · พญานาคา** *(โผล่จากคลองเบาๆ ฟ้าร้องเบาๆ อย่างสุภาพ)*
-> ShockED มี d …แต่เก่งมากๆ เลยลุง
+> Shock-ED! ต้องเติม -ed …แต่เจ้าเก่งนัก ลุงเขียว
 
 **T-K20 · ขุนทอง**
 > 💡 คนไทยบอกทางด้วยเซเว่น แต่บางซอยมีสี่ร้าน เวลาบอกทางเป็นภาษาอังกฤษ เติม next to หรือ opposite ช่วยได้มาก
@@ -3362,13 +4047,13 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **7. ถ้าพูดผิด**
 - **พูด "Turn lef" ไม่มีเสียง t:** ลุงเขียวได้ยินเป็น "Turn leaf?" แล้วขับเข้าสวนลุงส้ม ใบตองปลิวว่อน ลุงส้ม: "…ใบไม้ ตลกมาก" ✅ left มี t
-- **พูด "Go street":** ลุงเขียวขับวนไปวนมาบนถนนเส้นเดียวอย่างมีความสุข พญานาคา: "STRAIGHT คือทิศทาง STREET คือสถานที่ เลือกชะตากรรมของเจ้า!" ✅ Go straight.
+- **พูด "Go street":** ลุงเขียวขับวนไปวนมาบนถนนเส้นเดียวอย่างมีความสุข พญานาคา: "STRAIGHT คือตรงไป STREET คือถนน จงเลือกชะตาของเจ้าเอง!" ✅ Go straight.
 - **สลับซ้ายขวา:** ตุ๊กตุ๊กไปจอดที่เวทีมวย ครูชาติ: "นักมวยใหม่! ซ้อมเดี๋ยวนี้!" ✅ left = ซ้าย, right = ขวา
 
 **8. รางวัล:** แบร์รี่แจกเสื้อ **Same Same** ให้ทุกคน 🛺 **เปิดตุ๊กตุ๊กแล้ว:** เรียกลุงเขียวที่ท่าไหนก็ได้ เดินทางไปมาระหว่างสถานที่ ทุกเที่ยว "ห้านาที" 🪙 70 · ⭐ ดาวครู · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> Go straight ตรงไป Turn left มี t ตอนท้าย Turn right Stop here, please แล้ว straight ไม่ใช่ street ส่วน shocked มี d …ลุงเขียว ข้าภูมิใจมาก
+> Go straight ตรงไป Turn left เลี้ยวซ้าย มี t ตอนท้าย Turn right เลี้ยวขวา Stop here, please จอดตรงนี้ แล้ว straight ไม่ใช่ street ส่วน shocked ต้องเติม -ed (ออกเสียง ช็อก{ท}) …ลุงเขียว ข้าภูมิใจมาก
 
 ---
 
@@ -3412,7 +4097,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-T05 · โม**
 > It's half past three.
-> *อิท{ส} ฮาฟ พาส{ท} ธรี*
+> *อิท{ส} ฮา{ฟ} พาส{ท} ธรี*
 > = สามโมงครึ่ง
 
 **T-T06 · ขุนทอง**
@@ -3447,7 +4132,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = อีกสิบนาทีสี่โมง
 
 **T-T15 · ป้าผีแต๋ว**
-> สี่โมงเช้าหรือบ่ายสี่โมงจ๊ะ ฉันแยกไม่ออกเลย
+> ตีสี่หรือบ่ายสี่โมงจ๊ะ ฉันแยกไม่ออกเลย
 
 **T-T16 · คุณ**
 > In the afternoon!
@@ -3465,11 +4150,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 - **เพื่อนสอนคุณ:** half past กับ quarter to และ I'm sorry I'm late ไม่ใช่ Sorry for late
 
 **7. ถ้าพูดผิด**
-- **พูด "Sorry for late.":** โม: "Sorry for… late? Late อะไร อาหารเช้าสายเหรอ" ✅ I'm sorry I'm late.
+- **พูด "Sorry for late.":** โม: "Sorry for… late? Late อะไร มื้อสายเหรอ" ✅ I'm sorry I'm late.
 - **พูด "How time is it?":** โมมองนาฬิกา แล้วมองหน้าคุณ "เวลา… สบายดีมั้ง" ✅ What time is it?
 - **พูด "At four clock?":** นาฬิกานกกุ๊กกูโผล่ออกมาจากกระเป๋าโม ร้องกุ๊กกูสี่ครั้งอย่างงอนๆ ✅ four o'clock
 - **พูด "It's more quick!":** พญานาคา: "MORE QUICK! คำสั้นๆ เติม -er! QUICKER!" ✅ It's quicker!
-- **พูด "It's four to ten.":** ป้าผีแต๋ว: "สิบโมงขาดสี่นาทีเหรอ ดึกขนาดนี้แล้ว ได้เวลานอนแล้วสิ" ✅ ten to four
+- **พูด "It's four to ten.":** ป้าผีแต๋ว: "อีกสี่นาทีสี่ทุ่มเหรอ ดึกขนาดนี้แล้ว ได้เวลานอนแล้วสิ" ✅ ten to four
 - **พูด "In the night!":** ป้าผีแต๋วปิดม่านทุกบาน แล้วเข้านอนตอนบ่ายสี่โมง ✅ In the afternoon!
 
 **8. รางวัล:** 🪙 70 · ⭐ ดาวครู · ⏰ **นาฬิกาพกของโม** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
@@ -3508,7 +4193,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > 💡 เรื่องที่จบไปแล้ว ภาษาอังกฤษต้องเปลี่ยนคำกริยา go เป็น went, eat เป็น ate ภาษาไทยแค่บอกว่าเมื่อวาน
 
 **T-Y03 · ขุนทอง** *(กระซิบ)*
-> นี่แหละประโยคที่ทำให้เมืองแตก พูดให้ถูกนะ
+> นี่แหละประโยคที่ทำให้เมืองแตกเป็นสองฝั่ง พูดให้ถูกนะ
 
 **T-Y04 · คุณ**
 > Yesterday I went to the market.
@@ -3597,7 +4282,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-H02 · คุณ**
 > Excuse me, can I help you?
-> *เอ็ก{ซ}คิว{ส} มี แคน อาย เฮลพ์ ยู*
+> *เอ็ก{ซ}คิว{ซ} มี แคน อาย เฮ{ล}{พ} ยู*
 > = ขอโทษนะ ให้ช่วยไหม
 
 **T-H03 · แบร์รี่**
@@ -3608,7 +4293,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-H05 · คุณ**
 > He's opposite the temple.
-> *ฮี{ซ} ออพเพอะซิท เดอะ เทมเปิ้ล*
+> *ฮี{ซ} ออพเพอะซิท เดอะ เทมเปิ{ล}*
 > = อยู่ตรงข้ามวัด
 
 **T-H06 · แบร์รี่**
@@ -3632,7 +4317,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-H11 · แบร์รี่** *(ชูไม้เซลฟี่)*
 > Could you take a photo of us?
-> *คุด ยู เทค อะ โฟโต้ ออฟ อัส*
+> *คุด ยู เทค อะ โฟโต้ ออ{ฟ} อัส*
 > = ช่วยถ่ายรูปให้หน่อยได้ไหม
 
 **T-H12 · คุณ**
@@ -3679,14 +4364,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-Z01 · ฉาก** *(ชั่วโมงเร่งด่วน ตุ๊กตุ๊กยี่สิบคันบีบแตรพร้อมกัน ลุงเขียวเป่านกหวีดใส่ทุกคัน)*
 
 **T-Z02 · พญานาคา** *(โผล่จากลำธาร สวมหมวกตำรวจจราจรใบจิ๋ว)*
-> บอกทาง บอกเวลา เล่าเรื่องเมื่อวาน พาผู้โดยสารพวกนี้กลับบ้านด้วยกัน ไม่งั้นสะพานก็ยังหักอยู่อย่างนั้น
+> จงบอกทาง บอกเวลา เล่าเรื่องเมื่อวาน แล้วพาผู้โดยสารพวกนี้กลับบ้านไปด้วยกัน มิฉะนั้นสะพานก็จะหักอยู่อย่างนี้ตลอดไป
 
 **T-Z03 · ขุนทอง**
 > บัดดี้อ่านตั๋วผู้โดยสารเป็นภาษาไทย คุณบอกลุงเขียวเป็นภาษาอังกฤษ แล้วสลับกัน
 
 **T-Z04 · คุณ**
 > Turn left at the temple, then stop here, please.
-> *เทิร์น เลฟ{ท} แอท เดอะ เทมเปิ้ล เดน สต็อป เฮียร์ พลี{ส}*
+> *เทิร์น เล{ฟ}{ท} แอท เดอะ เทมเปิ{ล} เดน สต็อป เฮียร์ พลี{ซ}*
 > = เลี้ยวซ้ายที่วัด แล้วจอดตรงนี้
 
 **T-Z05 · พญานาคา**
@@ -3700,7 +4385,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-Z08 · ฉาก** *(สะพานช่วงที่สามยกขึ้นจากลำธาร แล้วล็อกเข้าที่ ป้ายทุกป้ายในเมืองตุ๊กตุ๊กกลายเป็นสองภาษา)*
 
 **9. สรุปจากพญานาคา**
-> ซ้าย ขวา ตรงไป half past three, ten to four เมื่อวานเจ้า WENT ไม่ใช่ GO สะพานช่วงต่อไปอยู่ที่วัดผีสิง …ข้าไม่กลัวหรอก เจ้านั่นแหละกลัว
+> left ซ้าย right ขวา go straight ตรงไป half past three, ten to four เมื่อวานเจ้า WENT ไม่ใช่ GO สะพานช่วงต่อไปอยู่ที่วัดเก่ากลางป่า ได้ยินว่าผีเยอะ …ข้าไม่กลัวหรอก เจ้านั่นแหละกลัว
 
 ---
 
@@ -3733,7 +4418,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **5. บทพูด**
 
-**T-N01 · ฉาก** *(ประตูเถาวัลย์ดังเอี๊ยด หิ่งห้อยลอยออกมาจากป่า พญานาคาแอบอยู่หลังเสาประตู พยายามทำตัวให้ผอม)*
+**T-N01 · ฉาก** *(ประตูเถาวัลย์ดังเอี๊ยด หิ่งห้อยลอยออกมาจากป่า พญานาคาแอบอยู่หลังเสาประตู พยายามทำตัวให้ลีบที่สุด)*
 
 **T-N02 · พญานาคา**
 > ข้ากำลังตรวจเสาต้นนี้ ตรวจไวยากรณ์ เจ้าไปก่อนเลย เดี๋ยวข้าตามไป
@@ -3748,17 +4433,17 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-N05 · พญานาคา** *(ปลายหางสั่นระริก)*
 > I'm not scared!
-> *แอม น็อท สแกร์{ด}*
+> *อาย{ม} น็อท สแกร์{ด}*
 > = ข้าไม่กลัว!
 
 **T-N06 · ฉาก** *(ผีเสื้อกลางคืนตัวหนึ่งเกาะจมูกเขา เขากรีดร้อง แล้วหลบไปอยู่ข้างหลังคุณ)*
 
 **T-N07 · ขุนทอง**
-> 💡 ภาษาอังกฤษไม่มีคำว่า "นะ" ไว้ทำให้เสียงนุ่ม เลยเลือกประโยคแทน Don't worry. ฟังอบอุ่นกว่า Don't be scared. ที่ฟังเหมือนคำสั่ง
+> 💡 ภาษาอังกฤษไม่มีคำว่า "นะ" ไว้ทำให้เสียงนุ่ม เลยต้องเลือกประโยคให้ดี อย่าง Don't worry. ฟังอบอุ่นกว่า Don't be scared. ซึ่งฟังเหมือนออกคำสั่ง
 
 **T-N08 · คุณ**
 > Don't worry. I'm here.
-> *ด้อน{ท} วอร์รี่ แอม เฮียร์*
+> *ด้อน{ท} วอร์รี่ อาย{ม} เฮียร์*
 > = ไม่ต้องห่วงนะ มีเราอยู่ตรงนี้
 
 **T-N09 · พญานาคา** *(เสียงเบา)*
@@ -3769,19 +4454,19 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *เวียร์ เฮียร์ ทูเกเธอร์*
 > = เราอยู่ด้วยกันนะ
 
-**T-N11 · ฉาก** *(หางของเขาหยุดสั่น นิดหนึ่ง เขาเอาใบไม้เช็ดแว่น)*
+**T-N11 · ฉาก** *(หางของเขาสั่นน้อยลงนิดหนึ่ง เขาเอาใบไม้เช็ดแว่น)*
 
 **T-N12 · ขุนทอง**
 > ทีนี้บอกเขาบ้างว่าคุณรู้สึกยังไง พูดตรงๆ เลย ไม่มีใครเดินเข้าป่านี้ตอนกลางคืนมาสองร้อยปีแล้ว
 
 **T-N13 · คุณ**
 > I'm a bit scared, but I'm excited too.
-> *แอม อะ บิท สแกร์{ด} บัท แอม อิคไซทิด ทู*
+> *อาย{ม} อะ บิท สแกร์{ด} บัท อาย{ม} อิคไซทิด ทู*
 > = กลัวนิดหน่อย แต่ก็ตื่นเต้นด้วย
 
 **T-N14 · พญานาคา** *(เบามาก)*
 > I'm not scared. I'm lonely.
-> *แอม น็อท สแกร์{ด} แอม โลนลี่*
+> *อาย{ม} น็อท สแกร์{ด} อาย{ม} โลนลี่*
 > = ข้าไม่ได้กลัว ข้าเหงา
 
 **T-N15 · พญานาคา**
@@ -3790,7 +4475,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-N16 · ฉาก** *(เสียงเล็กๆ ดังมาจากต้นไม้ในความมืด "…ใครน่ะ" แล้วก็เงียบไป)*
 
 **T-N17 · ขุนทอง**
-> 💡 กลัวพูดผิดใช่ไหม บอกเขาไปก่อนเลยว่าภาษาอังกฤษยังไม่ค่อยเก่ง คนฟังจะใจเย็นลงทันที
+> 💡 กลัวพูดผิดใช่ไหม บอกเขาไปก่อนเลยว่าภาษาอังกฤษยังไม่ค่อยเก่ง คนฟังจะใจเย็นและเอ็นดูเราขึ้นทันที
 
 **T-N18 · คุณ** *(พูดกับต้นไม้ในความมืด)*
 > Sorry, my English isn't perfect.
@@ -3815,7 +4500,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🫙 **โหลหิ่งห้อย** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> scared คือรู้สึกกลัว scary คือน่ากลัว excited ไม่ใช่ exciting lonely มีเสียง n …ข้าไม่ได้ scared ข้า lonely
+> scared คือรู้สึกกลัว scary คือน่ากลัว รู้สึกตื่นเต้นคือ excited ไม่ใช่ exciting lonely คือเหงา …ข้าไม่ได้ scared ข้า lonely
 
 ---
 
@@ -3841,7 +4526,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **5. บทพูด**
 
-**T-R01 · ฉาก** *(ผีแก่สองตนนั่งหันหลังชนกันใต้ต้นทุเรียน ไม่มีใครพูดสักคำ แต่ทั้งคู่เงียบได้เสียงดังมาก)*
+**T-R01 · ฉาก** *(ผีแก่สองตนนั่งหันหลังชนกันใต้ต้นทุเรียน ไม่มีใครพูดสักคำ แต่ความเงียบนั้นดังกว่าเสียงเถียงกันเสียอีก)*
 
 **T-R02 · ขุนทอง**
 > ตาผีหมากกับยายผีพลู แต่งงานกันมาสองร้อยปี เถียงเรื่องทุเรียนกันมาร้อยเก้าสิบเก้าปี
@@ -3880,7 +4565,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-R10 · ฉาก** *(อากาศเย็นวาบ ทุเรียนแกว่งไปมาเบาๆ)*
 
 **T-R11 · ขุนทอง**
-> 💡 จะแย้งให้นุ่มนวล พูดส่วนที่จริงก่อน That's true, but… คนอังกฤษก็ไม่อยากให้ใครเสียหน้าเหมือนกัน
+> 💡 จะแย้งให้นุ่มนวล ยอมรับส่วนที่อีกฝ่ายพูดถูกก่อน That's true, but… คนพูดภาษาอังกฤษก็ไม่อยากให้ใครเสียหน้าเหมือนกัน
 
 **T-R12 · คุณ** *(พูดกับยายผีพลู)*
 > That's true, it smells a bit. But it's delicious.
@@ -3896,7 +4581,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = แล้วคุณยายล่ะ ชอบอะไร
 
 **T-R15 · ยายผีพลู**
-> มังคุด ลูกเล็ก สุภาพ แล้วก็ไม่เคยเดินเข้าห้องมาก่อนเจ้าของ
+> มังคุด ลูกเล็ก เรียบร้อย แล้วกลิ่นก็ไม่เคยเข้าห้องไปก่อนคนถือ
 
 **T-R16 · ฉาก** *(เจ้าโจโหนลงมาจากกิ่ง คว้าทุเรียนไป แล้วหายวับ ผีทั้งสองจ้องกิ่งที่ว่างเปล่า)*
 
@@ -3911,7 +4596,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > ข้าก็คิดว่าทุเรียน… ไม่ละ ข้าไม่มีความเห็น ความเห็นอาจจะผิดได้
 
 **T-R20 · ขุนทอง**
-> ความเห็นผิดไม่ได้หรอก นั่นแหละข้อดีของมัน
+> ความเห็นไม่มีผิดหรอก นั่นแหละข้อดีของมัน
 
 **6. กับเพื่อน:** เพื่อนช่วยห้ามทัพเรื่องเดียวกันเป็นภาษาไทย อยู่อีกฝั่งของต้นไม้
 - **คุณสอนเพื่อน:** เห็นด้วย แปลตรงตัวว่า "เห็นไปด้วยกัน"
@@ -3925,7 +4610,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🟣 **มังคุดของยายผีพลู** · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> I think ก่อนความเห็น I agree ไม่มี am จะแย้งก็ That's true, but… ความเห็นผิดไม่ได้ …ใครเป็นคนตั้งกฎนี้ ก็ได้ ก็ได้!
+> ขึ้นต้นความเห็นด้วย I think, I agree ไม่มี am จะแย้งก็ That's true, but… ความเห็นไม่มีผิด …ใครเป็นคนตั้งกฎนี้ ก็ได้ ก็ได้!
 
 ---
 
@@ -3959,7 +4644,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = เล่าเรื่องให้ฟังหน่อยสิจ๊ะ ที่รัก
 
 **T-V03 · ป้าผีจุ๋ม**
-> เรื่องผีทุกเรื่องในโลก พวกป้าฟังมาหมดแล้ว ก็พวกป้านี่แหละคือเรื่องผี
+> เรื่องผีทุกเรื่องในโลก พวกป้าฟังมาหมดแล้ว ก็พวกป้านี่แหละ ผีตัวจริงในเรื่องผีทุกเรื่อง
 
 **T-V04 · ป้าผีแต๋ว**
 > เอาเรื่องที่ทำให้พวกเรากลัวนะจ๊ะ แปดสิบปีแล้วยังไม่มีใครทำได้เลย
@@ -3995,7 +4680,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-V13 · คุณ**
 > In the end, I kept talking.
 > *อิน ดิ เอน{ด} ไอ เคป{ท} ทอคกิ้ง*
-> = ในที่สุดก็พูดต่อไป
+> = สุดท้ายก็ยังพูดต่อไม่หยุด
 
 **T-V14 · ฉาก** *(เงียบกริบ แล้วผีทุกตนก็โห่ร้อง ชูป้ายคะแนน 10, 10, 10 และ 9 จากยายผีพลู)*
 
@@ -4003,7 +4688,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > สองร้อยปีก่อน มีคนตะโกนแบบนั้นใส่พวกเราทุกคน พวกเราเลยเลิกพูด แต่หนูไม่เลิก
 
 **T-V16 · ขุนทอง**
-> 💡 was walking คือ "กำลังเดินอยู่" ใช้กลางเรื่อง ตอนที่อยู่ดีๆ ก็มีอะไรเกิดขึ้น
+> 💡 was walking คือ "กำลังเดินอยู่" ใช้เล่าว่าตอนนั้นกำลังทำอะไรอยู่ แล้วอยู่ดีๆ ก็มีอะไรเกิดขึ้นแทรกเข้ามา
 
 **T-V17 · พญานาคา** *(หลังต้นไม้ พึมพำกับตัวเอง)*
 > …มีคนตะโกนใส่ผี ใครจะทำแบบนั้น นิสัยไม่ดีจริงๆ
@@ -4020,7 +4705,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 🏆 **ป้ายคะแนน** (10 จากผีทุกตน 9 จากยายผีพลู) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
 
 **9. สรุปจากพญานาคา**
-> At first, Then, Suddenly, In the end หินสี่ก้อนข้ามเรื่องเล่า was walking คือกำลังเดินอยู่กลางเรื่อง
+> At first, Then, Suddenly, In the end หินสี่ก้อนสำหรับเหยียบข้ามเรื่องเล่า was walking คือกำลังเดินอยู่ ตอนที่มีอะไรเกิดขึ้น
 > …คนที่ตะโกนน่ะ ข้าว่าเขาคงมีเหตุผลของเขาแหละ
 
 ---
@@ -4047,7 +4732,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **5. บทพูด**
 
-**T-I01 · ฉาก** *(ใต้ต้นไทรใหญ่ ผีชายในเสื้อคลุมยาวกับวิกผมขาวนั่งถอนหายใจเสียงดังมาก ใส่กระดาษแผ่นเดียว)*
+**T-I01 · ฉาก** *(ใต้ต้นไทรใหญ่ ผีผู้ชายสวมเสื้อคลุมยาว ใส่วิกผมขาว นั่งจ้องกระดาษแผ่นเดียวแล้วถอนหายใจเฮือกใหญ่)*
 
 **T-I02 · ขุนทอง**
 > นั่นลอร์ดเพอร์ซี่ ผีจากอังกฤษ มากับเรือสินค้าเมื่อสามร้อยปีก่อน แล้วไม่ได้กลับอีกเลย
@@ -4055,14 +4740,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-I03 · ลอร์ดเพอร์ซี่** *(ทาบหลังมือที่หน้าผาก)*
 > If I were brave, I would read my poem.
 > *อิ{ฟ} ไอ เวอร์ เบรฟ ไอ วู{ด} รี{ด} มาย โพเอ็ม*
-> = ถ้าข้าพเจ้ากล้าหาญ ข้าพเจ้าจะอ่านบทกวีของข้าพเจ้า
+> = ถ้าข้าพเจ้ากล้าหาญกว่านี้ ข้าพเจ้าจะอ่านบทกวีของข้าพเจ้า
 
 **T-I04 · ขุนทอง**
-> 💡 If I were… ใช้กับเรื่องที่ไม่จริง ตอนนี้เขาไม่กล้า เลยต้องใช้ were ถึงจะเป็น I ก็ใช้ were
+> 💡 If I were… ใช้กับเรื่องสมมติที่ไม่เป็นจริง (ตอนนี้เขาไม่กล้า) และใช้ were เสมอ ถึงประธานจะเป็น I ก็ตาม
 
 **T-I05 · คุณ**
 > If you read it, I'll listen.
-> *อิ{ฟ} ยู รี{ด} อิท ไอล ลิสเซิน*
+> *อิ{ฟ} ยู รี{ด} อิท อาย{ล} ลิสเซิน*
 > = ถ้าคุณอ่าน จะตั้งใจฟังเลย
 
 **T-I06 · ฉาก** *(ลอร์ดเพอร์ซี่ลดมือลง มองคุณผ่านแว่นข้างเดียว)*
@@ -4117,7 +4802,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **7. ถ้าพูดผิด**
 - **พูด "If I was you":** พญานาคาอ้าปากจะแก้ แล้วหุบปากเอง ลอร์ดเพอร์ซี่: "ในลอนดอนก็พูดกันแบบนี้แหละ แต่ข้าพเจ้าชอบ were มากกว่า" ✅ If I were you
-- **พูด "If you read it, I listen":** "เจ้าฟังอยู่แล้วตอนนี้เหรอ ข้าพเจ้ายังไม่ได้อ่านเลย!" ✅ I'll listen
+- **พูด "If you read it, I listen":** "ท่านฟังเป็นประจำอย่างนั้นหรือ ข้าพเจ้ายังไม่เคยอ่านให้ใครฟังเลย!" ✅ I'll listen
 - **พูด "Of curse!" แทน "Of course!":** "คำสาปเหรอ ข้าพเจ้าเป็นผีนะ โดนมาแล้วหนึ่งรอบ" ✅ Of course!
 
 **8. รางวัล:** 🪙 80 · ⭐ ดาวครู · 📜 **กลอนของลอร์ดเพอร์ซี่** (มีที่ผิดสามแห่ง และเพราะมาก) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
@@ -4163,7 +4848,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-O05 · คุณ** *(พูดกับยักษ์ใหญ่ ก้มหัวเล็กน้อย)*
 > Excuse me, sir. Could we possibly come in?
 > *เอ็กซ์คิว{ซ} มี เซอร์ คู{ด} วี พอสซิบลี คัม อิน*
-> = ขอประทานโทษท่าน ขออนุญาตเข้าไปข้างในได้ไหม
+> = ขอประทานโทษท่าน พวกเราขออนุญาตเข้าไปข้างในได้หรือไม่
 
 **T-O06 · ยักษ์ใหญ่** *(ยกกระบองขึ้น)*
 > อนุญาต ถามได้ถูกต้องยิ่งนัก
@@ -4188,11 +4873,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-O12 · ยักษ์ใหญ่** *(ทำใจแข็ง น้ำตาหินไหลลงมาหนึ่งหยด)*
 > I'm fine.
-> *แอม ไฟน์*
+> *อาย{ม} ไฟน์*
 > = ไม่เป็นไร
 
 **T-O13 · ขุนทอง**
-> 💡 "ไม่เป็นไร" ภาษาอังกฤษมีหลายคำ I'm fine คือไม่เป็นไรทั้งที่เจ็บ No worries คือไม่เป็นไรแบบสบายๆ Never mind คือช่างมันเถอะ
+> 💡 "ไม่เป็นไร" ภาษาอังกฤษมีหลายแบบ I'm fine คือบอกว่าตัวเองไม่เป็นไร (บางทีก็พูดทั้งที่เจ็บ) No worries คือไม่เป็นไรแบบสบายๆ Never mind คือช่างมันเถอะ
 
 **T-O14 · ยักษ์เล็ก** *(ตัวหดเล็กลง)*
 > ผมผิดเอง ผิดตลอด ผิดมาสามร้อยปีแล้ว
@@ -4220,7 +4905,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **7. ถ้าพูดผิด**
 - **พูดสุภาพกับยักษ์เล็ก:** เขาหลับทั้งที่ยืน กรนออกมาเป็นก้อนหินเล็กๆ ✅ แบบเพื่อน: Come on, let's go in!
 - **พูดแบบเพื่อนกับยักษ์ใหญ่:** ยักษ์ใหญ่เป็นลมเพราะตกใจ แผ่นดินสะเทือน มะพร้าวหล่นที่หมู่บ้านถัดไปสามลูก ✅ สุภาพ: Excuse me, sir. Could we possibly come in?
-- **พูด "Are you all white?":** ยักษ์ใหญ่ก้มมองตัวเอง "ข้าสีเขียว" ✅ right มีเสียง r และ t
+- **พูด "Are you all white?":** ยักษ์ใหญ่ก้มมองตัวเอง "ข้าสีเขียว" ✅ right ขึ้นต้นด้วยเสียง r ไม่ใช่ w
 - **ตอบ "I'm fine" แทน "It's not your fault":** ยักษ์เล็ก: "ผมบอกว่าผมผิด ไม่ได้ถามว่านายสบายดีไหม" ✅ It's not your fault.
 
 **8. รางวัล:** 🪙 100 · ⭐ ดาวครู · 🏏 **กระบองสำรองของยักษ์เล็ก** (อันเล็กมาก) · 🌉 ไม้หนึ่งแผ่นสำหรับสะพาน
@@ -4242,11 +4927,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-X01 · ฉาก** *(เที่ยงคืน ผีถือเทียนมาล้อมหอระฆัง ระฆังเก่าแขวนนิ่ง)*
 
-**T-X02 · พญานาคา** *(เสียงเบา เป็นครั้งแรก)*
+**T-X02 · พญานาคา** *(เสียงเบาผิดวิสัย)*
 > ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริงของวัดนี้ ม้วนภาพถูกฉีกเป็นสองท่อน …ข้าเป็นคนฉีกเอง
 
 **T-X03 · ขุนทอง**
-> คุณกับบัดดี้ถือเรื่องคนละครึ่ง เล่าด้วยกันให้เป็นลำดับ ต่างคนต่างเล่าเป็นภาษาที่กำลังเรียน
+> คุณกับบัดดี้ถือม้วนภาพไว้คนละครึ่ง ช่วยกันเล่าให้ถูกลำดับ แต่ละคนเล่าเป็นภาษาที่ตัวเองกำลังเรียน
 
 **T-X04 · คุณ**
 > At first, all the ghosts talked and had fun.
@@ -4254,7 +4939,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > = ตอนแรก ผีทุกตนคุยกันสนุกสนาน
 
 **T-X05 · เพื่อน**
-> แล้วก็มีพญานาคมาได้ยินว่าพวกผีพูดผิด
+> แล้วพญานาคตนหนึ่งก็ผ่านมา ได้ยินพวกผีพูดผิด
 
 **T-X06 · คุณ**
 > Suddenly, Phaya Naga shouted: "Wrong!"
@@ -4265,7 +4950,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > ในที่สุด ผีก็เลิกพูดไปสองร้อยปี
 
 **T-X08 · ขุนทอง**
-> ทีนี้ ต่างคนต่างบอกว่าผีรู้สึกยังไง ไม่มีคำตอบที่ผิด บัดดี้จะเลือกสิ่งที่เขาเข้าใจ
+> ทีนี้ แต่ละคนบอกหน่อยว่าผีรู้สึกยังไง ไม่มีคำตอบที่ผิด บัดดี้จะเลือกคำตอบที่ตัวเองฟังเข้าใจ
 
 **T-X09 · คุณ**
 > I think the ghosts felt lonely and scared.
@@ -4279,11 +4964,11 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-X12 · พญานาคา**
 > I'm sorry.
-> *แอม ซอร์รี่*
+> *อาย{ม} ซอร์รี่*
 > = ข้าขอโทษ
 
 **T-X13 · ขุนทอง**
-> ห้าร้อยปี ไม่เคยพูดคำนี้สักครั้ง ตอบเขาพร้อมกัน ต่างคนต่างพูดเป็นภาษาที่กำลังเรียน
+> ห้าร้อยปีมานี้ เขาไม่เคยพูดคำนี้เลยสักครั้ง ตอบเขาพร้อมกันนะ แต่ละคนพูดเป็นภาษาที่ตัวเองกำลังเรียน
 
 **T-X14 · คุณ + เพื่อน** *(พร้อมกัน)*
 > It's OK. + "ไม่เป็นไร"
@@ -4295,8 +4980,690 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **T-X16 · ฉาก** *(สะพานช่วงที่สี่ยกขึ้นจากสระวัด มีใบบัวติดมาด้วย หยดน้ำติ๋งๆ แล้วล็อกเข้าที่ ป้ายทุกป้ายของวัดเก่ากลางป่ากลายเป็นสองภาษา)*
 
 **9. สรุปจากพญานาคา**
-> At first, Then, Suddenly, In the end เรื่องเล่ามีลำดับ คำขอโทษก็มี พูดก่อน แล้วค่อยทำให้เป็นจริง
+> At first, Then, Suddenly, In the end เรื่องเล่ามีลำดับ คำขอโทษก็มีลำดับเหมือนกัน พูดออกมาก่อน แล้วค่อยทำให้เป็นจริง
 > สะพานช่วงสุดท้ายอยู่ที่เกาะสำนวน ที่ไม่มีใครพูดตรงๆ สักคน …ข้าจะพกพจนานุกรมไปด้วย
+
+---
+
+## C5 · ด่าน 4 · เกาะสำนวน (C1–C2)
+
+**T-L4 · พญานาคา** *(กอดอก เท่าที่พญานาคจะกอดอะไรได้)*
+> เกาะนั้นน่ะรึ ก็ได้ บนเกาะนั้นใครๆ ก็จงใจพูดผิด ได้ยินอะไรมา ห้ามพูดตามเด็ดขาด
+
+---
+
+### T-4.1 · Raining Cats and Dogs · ฝนตกหนักเหมือนฟ้ารั่ว
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 4 · เรือข้ามฟากของตาชาละวันกับท่าเรือบนเกาะ · 30 นาที · เปิดหลังบอส 3
+**2. เป้าหมาย:** ถามว่าสำนวนแปลว่าอะไร เข้าใจและใช้สำนวนอังกฤษที่ใช้บ่อยให้ถูกจังหวะ
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| idiom | สำนวน |
+| What does … mean? | … แปลว่าอะไร |
+| It means… | แปลว่า… |
+| It's raining cats and dogs. | ฝนตกหนักมาก |
+| a piece of cake | ง่ายมาก หมูๆ |
+| Keep your hair on! | ใจเย็นๆ (แปลตรงตัว: อย่าให้ผมหลุด) |
+| under the weather | ไม่ค่อยสบาย |
+| once in a blue moon | นานๆ ครั้ง |
+| when pigs fly | ชาติหน้าตอนบ่ายๆ |
+
+**4. ฉาก:** ท่าเรือริมแม่น้ำ จระเข้แก่สวมหมวกฟางกับมงกุฎทองบุบๆ ยืนพิงไม้แจว คือ **ตาชาละวัน** อดีตพญาจระเข้ที่ตอนนี้แจวเรือข้ามฟาก เรือของตาเล็กมาก พญานาคานั่งอยู่ในเรือ กลางแม่น้ำมีเกาะเล็กๆ ที่มีเมฆฝนก้อนเล็กเป็นของตัวเอง ที่ท่าเรือบนเกาะ **กัปตันพัฟฟิน** นกทะเลสวมหมวกกัปตัน เป็นนายท่าฝั่งอังกฤษ
+
+**5. บทพูด**
+
+**T-ID01 · ฉาก** *(เรือข้ามฟากโคลงไปมา พญานาคานั่งอยู่ในเรือ น้ำครึ่งแม่น้ำก็ตามเข้ามาอยู่ในเรือด้วย ตาชาละวันดูไม่กังวลสักนิด)*
+
+**T-ID02 · ขุนทอง**
+> นั่นตาชาละวัน เมื่อก่อนเป็นพญาจระเข้ ตอนนี้แจวเรือข้ามฟาก ส่วนบนเกาะ กัปตันพัฟฟินเป็นนายท่า พูดแต่สำนวนอังกฤษ
+
+**T-ID03 · ฉาก** *(เกาะโผล่ออกมาจากหมอก จากเมฆฝนก้อนเล็กเหนือเกาะ มีแมวกับหมาค่อยๆ ร่วงลงมาเบาๆ)*
+
+**T-ID04 · กัปตันพัฟฟิน**
+> It's raining cats and dogs!
+> *อิท{ส} เรนนิ่ง แค{ท}{ส} แอน{ด} ด็อก{ส}*
+> = ฝนตกหนักมาก!
+
+**T-ID05 · ขุนทอง**
+> 💡 ฝนตกหนักๆ คนอังกฤษพูดว่า "ฝนตกเป็นหมาเป็นแมว" แต่บนเกาะนี้ สำนวนเป็นจริงทุกคำ จะพูดอะไรระวังหน่อย
+
+**T-ID06 · พญานาคา**
+> ฝนไม่ได้ตกเป็นแมว ฝนตกเป็นน้ำ! นี่แหละ ข้าถึงจับสำนวนพวกนี้มาขังไว้บนเกาะ
+
+**T-ID07 · กัปตันพัฟฟิน**
+> Don't worry. Docking is a piece of cake!
+> *ด้อน{ท} วอร์รี่ ด็อกกิ้ง อิ{ซ} อะ พี{ซ} อ็อ{ฟ} เค{ก}*
+> = ไม่ต้องห่วง เทียบท่าง่ายจะตาย!
+
+**T-ID08 · คุณ**
+> What does "a piece of cake" mean?
+> *วอท ดั{ซ} อะ พี{ซ} อ็อ{ฟ} เค{ก} มีน*
+> = "อะ พีซ ออฟ เค้ก" แปลว่าอะไร
+
+**T-ID09 · กัปตันพัฟฟิน**
+> It means "very easy".
+> *อิท มีน{ซ} เวรี่ อีซี่*
+> = แปลว่า ง่ายมาก
+
+**T-ID10 · ฉาก** *(เรือชนท่า พญานาคาปีนขึ้นฝั่งตั้งแต่เรือยังไม่จอดสนิท เรือเกือบคว่ำ)*
+
+**T-ID11 · ขุนทอง**
+> บอกให้พญานาคาใจเย็นๆ แบบอังกฤษ สำนวนนี้แปลตรงตัวว่า "อย่าให้ผมหลุด" พญานาคาไม่มีผมสักเส้น แต่ก็ใช้ได้
+
+**T-ID12 · คุณ**
+> Keep your hair on, Phaya Naga!
+> *คี{พ} ยัวร์ แฮร์ ออน พะยา นาคา*
+> = ใจเย็นๆ พญานาคา!
+
+**T-ID13 · พญานาคา** *(มีแมวเกาะอยู่เต็มหัว)*
+> ข้าใจเย็นที่สุดแล้ว ข้าจะหยุดฝนนี่เอง ข้าจะดื่มเมฆทั้งก้อนเลย
+
+**T-ID14 · ขุนทอง**
+> ดูสิ ตัวสั่น หน้าซีด ถามเขาหน่อยว่าไม่สบายหรือเปล่า สำนวนอังกฤษคือ under the weather
+
+**T-ID15 · คุณ**
+> Are you feeling under the weather?
+> *อาร์ ยู ฟีลลิ่ง อันเดอร์ เดอะ เวเธอร์*
+> = รู้สึกไม่ค่อยสบายหรือเปล่า
+
+**T-ID16 · ฉาก** *(เมฆฝนก้อนเล็กลอยมาหยุดเหนือหัวพญานาคาพอดี แล้วตกใส่เขาคนเดียว)*
+
+**T-ID17 · พญานาคา**
+> ข้าอยู่ใต้ฟ้าฝนจริงๆ ไม่ใช่แค่สำนวนแล้ว ขอบใจมาก
+
+**T-ID18 · ฉาก** *(เมฆปล่อยแมวออกมาจนหมด ฟ้าเปิด ดวงจันทร์โผล่ขึ้นมากลางวันแสกๆ แล้วกลายเป็นสีฟ้า)*
+
+**T-ID19 · กัปตันพัฟฟิน**
+> A blue moon! That only happens once in a blue moon!
+> *อะ บลู มูน แด{ท} โอนลี่ แฮพเพิน{ซ} วัน{ซ} อิน อะ บลู มูน*
+> = พระจันทร์สีฟ้า! นานๆ จะมีสักครั้ง!
+
+**T-ID20 · พญานาคา** *(เดินขึ้นเนินไปครึ่งทาง หอบแฮ่กๆ)*
+> ข้าจะขอโทษสำนวนทุกตัวบนเกาะนี้ ตอนหมูบินได้นั่นแหละ
+
+**T-ID21 · ฉาก** *(หมูตัวหนึ่งบินผ่านไปช้าๆ แล้วหันมามองเขา)*
+
+**T-ID22 · คุณ**
+> When pigs fly? Look up!
+> *เวน พิ{ก}{ซ} ฟลาย ลุ{ค} อั{พ}*
+> = ตอนหมูบินได้เหรอ เงยหน้าดูสิ!
+
+**T-ID23 · พญานาคา** *(หมูค่อยๆ ร่อนลงมานั่งบนหัวเขา)*
+> …ไม่มีใครเห็นนะ แล้วข้าก็ไม่ได้ใช้สำนวนด้วย
+
+**6. กับเพื่อน:** เพื่อนอยู่ฝั่งไทยของท่าเรือ ตาชาละวันพูดสำนวนไทยใส่ไม่หยุด
+- **เพื่อนสอนคุณ:** *ใจเย็นๆ* ภาษาไทยก็มี แปลตรงตัวว่า "หัวใจเย็น"
+- **คุณสอนเพื่อน:** *a piece of cake* ภาษาไทยคือ "หมูๆ" ทั้งสองภาษาเอาของกินมาแปลว่าง่าย
+
+**7. ถ้าพูดผิด**
+- **Keep your hat on! (หมวก) แทน hair:** หมวกใบหนึ่งร่วงลงมาครอบหัวพญานาคาพอดี ✅ *hair* คือผม
+- **What is "a piece of cake" mean?:** กัปตันพัฟฟินยื่นเค้กให้คุณหนึ่งชิ้น ✅ *What does … mean?*
+- **under the water (น้ำ) แทน under the weather:** พญานาคาจมลงไปใต้น้ำทั้งตัว ✅ *weather* คืออากาศ
+- **When pigs fry? (ทอด) แทน fly:** หมูตัวหนึ่งถือกระทะผ่านมา ✅ *fly* ใช้เสียง l คือบิน
+
+**8. รางวัล:** 🪙 100 · ⭐ Teach Stars · ☂️ **ร่มกันหมากันแมว** · 🌉 แผ่นไม้สำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> idiom คือสำนวน raining cats and dogs คือฝนตกหนัก a piece of cake คือหมูๆ keep your hair on คือใจเย็นๆ under the weather คือไม่สบาย when pigs fly คือไม่มีทาง …หมูยังนั่งอยู่บนหัวข้า
+
+---
+
+### T-4.2 · The Headman's Feast · งานเลี้ยงผู้ใหญ่บ้าน
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 4 · ศาลาของผู้ใหญ่บ้านบนเกาะ · 30 นาที · เปิดหลัง 4.1
+**2. เป้าหมาย:** กล่าวสุนทรพจน์สั้นๆ แบบทางการเป็นภาษาอังกฤษ เปิดงาน บอกว่าเป็นเกียรติ ขอบคุณเจ้าภาพในนามของทุกคน ชนแก้วอวยพร รู้ว่าเมื่อไหร่ควรกลับมาพูดแบบธรรมดา และรู้จัก thou ภาษาอังกฤษแบบโบราณ
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| Ladies and gentlemen | ท่านผู้มีเกียรติทุกท่าน |
+| It is a great honour to… | เป็นเกียรติอย่างยิ่งที่ได้… |
+| on behalf of… | ในนามของ… |
+| I would like to thank… | ขอขอบคุณ… |
+| your warm welcome | การต้อนรับอันอบอุ่น |
+| I'd like to propose a toast. | ขอเชิญทุกท่านดื่มอวยพร |
+| Cheers! | ชนแก้ว! |
+| absolutely delicious | อร่อยสุดๆ |
+| thou · thee | เจ้า (ภาษาอังกฤษโบราณ) |
+
+**4. ฉาก:** ศาลาของผู้ใหญ่บ้าน ศาลาไม้โล่งๆ ยกพื้นสูงเหนือนาข้าวผืนเดียวของเกาะ โต๊ะยาวจัดไว้สำหรับแขกร้อยคน หัวโต๊ะคือ **ผีผู้ใหญ่บ้าน** ในเสื้อเชิ้ตขาวรีดเรียบ มีผ้าขาวม้าพาดบ่า แขกทุกคนได้กินเลี้ยง และแขกทุกคนต้องกล่าวอะไรสักหน่อย ปลายโต๊ะ ลอร์ดเพอร์ซี่ก็มาด้วย
+
+**5. บทพูด**
+
+**T-HF01 · ฉาก** *(ผีผู้ใหญ่บ้านตีฆ้องใบเล็ก ผีชาวบ้านร้อยตนนั่งลงพร้อมกันโดยไม่ต้องเลื่อนเก้าอี้)*
+
+**T-HF02 · ขุนทอง**
+> ผีผู้ใหญ่บ้าน แขกทุกคนได้กินเลี้ยง และแขกทุกคนต้องกล่าวสุนทรพจน์ แบบทางการด้วยนะ
+
+**T-HF03 · ผีผู้ใหญ่บ้าน**
+> Welcome to the Island of Idioms.
+> *เวล{ค}คัม ทู ดิ ไอแลน{ด} อ็อ{ฟ} อิดดิเอิม{ซ}*
+> = ยินดีต้อนรับสู่เกาะสำนวน
+
+**T-HF04 · ลอร์ดเพอร์ซี่** *(โบกผ้าเช็ดหน้าลูกไม้)*
+> Thou art most kind, good sir!
+> *เดา อาร์{ท} โม{สท} ไคน{ด} กู{ด} เซอร์*
+> = ท่านช่างใจดียิ่งนัก!
+
+**T-HF05 · ขุนทอง**
+> 💡 thou คือ "เจ้า" ของภาษาอังกฤษสมัยเชกสเปียร์ ลอร์ดเพอร์ซี่ยังใช้อยู่เพราะอายุสามร้อยปีแล้ว คนสมัยนี้ใช้ you อย่างเดียว ถ้าใช้ thou ตอนนี้ จะฟังเหมือนกำลังเล่นละครเวที
+
+**T-HF06 · พญานาคา** *(ตะโกนมาจากปลายโต๊ะ)*
+> ข้าหิวแล้ว เจ้าจะเปิดงานเมื่อไหร่
+
+**T-HF07 · ฉาก** *(ทั้งศาลาเงียบกริบ ผีตนหนึ่งทำช้อนหล่น กว่าจะถึงพื้นก็นานมาก)*
+
+**T-HF08 · พญานาคา** *(กระซิบ)*
+> …ที่ไม่มีใครเชิญข้าไปไหนมาสี่ร้อยปี เพราะแบบนี้หรือเปล่า
+
+**T-HF09 · ผีผู้ใหญ่บ้าน**
+> Would you say a few words?
+> *วู{ด} ยู เซ อะ ฟิว เวิร์{ด}{ซ}*
+> = ช่วยกล่าวอะไรสักหน่อยได้ไหม
+
+**T-HF10 · คุณ** *(ลุกขึ้นยืน)*
+> Ladies and gentlemen,
+> *เลดี้{ซ} แอน{ด} เจนเทิ{ล}เมน*
+> = ท่านผู้มีเกียรติทุกท่าน
+
+**T-HF11 · ฉาก** *(ผีทุกตนนั่งหลังตรง ตนหนึ่งมีเนกไทโผล่ขึ้นมาที่คอเฉยเลย)*
+
+**T-HF12 · คุณ**
+> It is a great honour to be here.
+> *อิท อิ{ซ} อะ เกร{ท} ออนเนอร์ ทู บี เฮียร์*
+> = เป็นเกียรติอย่างยิ่งที่ได้มาที่นี่
+
+**T-HF13 · ขุนทอง**
+> ต่อไป ขอบคุณเจ้าภาพในนามของทุกคนที่มาด้วยกัน on behalf of แปลว่า ในนามของ
+
+**T-HF14 · คุณ**
+> On behalf of my friends, I would like to thank you for your warm welcome.
+> *ออน บิฮา{ฟ} อ็อ{ฟ} มาย เฟรน{ด}{ซ} ไอ วู{ด} ไล{ค} ทู แธง{ค} ยู ฟอร์ ยัวร์ วอร์ม เวล{ค}คัม*
+> = ในนามของเพื่อนๆ ขอขอบคุณท่านสำหรับการต้อนรับอันอบอุ่น
+
+**T-HF15 · ผีผู้ใหญ่บ้าน** *(มือทาบอก)*
+> The honour is mine.
+> *ดิ ออนเนอร์ อิ{ซ} ไมน์*
+> = ผมต่างหากที่เป็นเกียรติ
+
+**T-HF16 · ฉาก** *(ของหวานมาถึง ขนมชั้นเก้าชั้น ทั้งศาลาผ่อนคลาย เนกไทหายไปแล้ว)*
+
+**T-HF17 · ขุนทอง**
+> 💡 กล่าวจบแล้ว กลับมาพูดแบบธรรมดาได้ ถ้ายังพูดทางการอยู่ที่โต๊ะของหวาน ก็เหมือนใส่สูทไปเที่ยวทะเล
+
+**T-HF18 · ผีผู้ใหญ่บ้าน** *(ถือช้อนสองมือ)*
+> Is it good?
+> *อิ{ซ} อิท กู{ด}*
+> = อร่อยไหม
+
+**T-HF19 · คุณ**
+> It's absolutely delicious!
+> *อิท{ส} แอ{บ}โซลู{ท}ลี่ ดิลิเชีย{ซ}*
+> = อร่อยสุดๆ เลย!
+
+**T-HF20 · ขุนทอง**
+> สุดท้าย ชนแก้วแบบอังกฤษ ยกแก้วขึ้น แล้วชวนทุกคนดื่มอวยพรให้ผู้ใหญ่บ้าน
+
+**T-HF21 · คุณ** *(ยกแก้ว)*
+> I'd like to propose a toast… to the Headman! Cheers!
+> *อาย{ด} ไล{ค} ทู โพรโพ{ซ} อะ โทส{ท} ทู เดอะ เฮ{ด}แมน เชียร์{ซ}*
+> = ขอเชิญทุกท่านดื่มอวยพรให้ท่านผู้ใหญ่บ้าน ชนแก้ว!
+
+**T-HF22 · พญานาคา** *(ลุกขึ้นช้าๆ เหมือนกลัวคำจะแตก)*
+> Thank you, sir. …Not thou. You.
+> *แธง{ค} ยู เซอร์ น็อท เดา ยู*
+> = ขอบคุณครับท่าน …ไม่ใช่เจ้า ท่าน
+
+**T-HF23 · ฉาก** *(เขาหน้าแดงไปจนถึงปลายหาง ผีผู้ใหญ่บ้านค้อมตัวให้ ฆ้องดังขึ้นเอง)*
+
+**6. กับเพื่อน:** เพื่อนกำลังกล่าวเปิดงานเป็นภาษาไทย อยู่อีกฝั่งของโต๊ะ
+- **เพื่อนสอนคุณ:** *ไชโย!* คนไทยตะโกนสามครั้ง ครั้งหลังดังกว่าครั้งแรก
+- **คุณสอนเพื่อน:** *Cheers!* ชนแก้วแล้วสบตากันด้วย
+
+**7. ถ้าพูดผิด**
+- **Hey, everybody! (เฮ้ ทุกคน) ตอนเปิดงาน:** ฆ้องดังขึ้นเอง ต้มยำเย็นชืดทั้งหม้อ ✅ *Ladies and gentlemen*
+- **Thou art honoured to be here.:** ลอร์ดเพอร์ซี่ลุกขึ้นปรบมือคนเดียว ที่เหลืองงกันทั้งศาลา ✅ *It is a great honour to be here.*
+- **On behalf of me:** "ในนามของ… ตัวเองเหรอ เราก็เห็นอยู่นี่ไง" ✅ *On behalf of my friends*
+- **I would like to express my gratitude for this dessert. ที่โต๊ะของหวาน:** ผีทั้งศาลาหลับคาขนมชั้น ✅ *It's absolutely delicious!* กล่าวจบไปแล้ว
+
+**8. รางวัล:** 🪙 100 · ⭐ Teach Stars · 🔔 **ฆ้องใบเล็กของผู้ใหญ่บ้าน** · 🌉 แผ่นไม้สำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> Ladies and gentlemen, on behalf of, it is a great honour ใช้ตอนกล่าวบนเวที thou ใช้ในละครเชกสเปียร์ เหมือนข้ากับเจ้าที่ข้าใช้มาจนถึงวันนี้ สุนทรพจน์ก็เหมือนชุดสูท ใส่ตอนพูด ถอดตอนกินขนม …ข้าใส่สูทมาสี่ร้อยปีแล้ว
+
+---
+
+### T-4.3 · The Comedy Boat · เรือตลก
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 4 · เรือตลกของแม่ยิ้ม จอดอยู่ในอ่าวของเกาะ · 30 นาที · เปิดหลัง 4.2
+**2. เป้าหมาย:** พูดประโยคลิ้นพันกันภาษาอังกฤษให้ชัด เข้าใจมุกที่เล่นกับคำที่มีสองความหมาย และอธิบายได้ว่าทำไมมุกถึงขำ
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| a joke · a pun | มุก · มุกเล่นคำ |
+| a tongue twister | ประโยคลิ้นพันกัน |
+| She sells seashells by the seashore. | เธอขายเปลือกหอยที่ชายทะเล |
+| Red lorry, yellow lorry. | รถบรรทุกแดง รถบรรทุกเหลือง |
+| It's funny because… | ขำเพราะว่า… |
+| … sounds like … | … ฟังดูเหมือน … |
+| to get a joke | เข้าใจมุก |
+| a joke falls flat | มุกแป้ก |
+
+**4. ฉาก:** เรือตลกจอดอยู่ในอ่าวของเกาะ มีเวทีเล็กๆ ม่านแดง ไฟประดับ ผู้ชมเป็นชาวเกาะที่ดูเหมือนลืมไปแล้วว่าหัวเราะยังไง หลังม่านคือ **มิสเตอร์พันช์ไลน์** นกนางนวลนักเดี่ยวไมโครโฟน ที่เลิกเล่นมุกมาสี่สิบปี ตั้งแต่วันที่พญานาคาเริ่มให้คะแนนมุกทุกมุก (คะแนนเต็มสิบ) วันนี้พญานาคานั่งแถวหน้า ถือสมุดจดมาด้วย
+
+**5. บทพูด**
+
+**T-CB01 · ฉาก** *(ม่านเปิด มิสเตอร์พันช์ไลน์ก้าวออกมาในโบว์ไทระยิบระยับที่รอวันนี้มาสี่สิบปี)*
+
+**T-CB02 · มิสเตอร์พันช์ไลน์**
+> Good evening, everybody! Who wants a joke?
+> *กู{ด} อีฟนิ่ง เอฟวรีบอดี้ ฮู วอน{ท}{ส} อะ โจ{ค}*
+> = สวัสดีตอนค่ำทุกคน! ใครอยากฟังมุกบ้าง
+
+**T-CB03 · พญานาคา** *(ไม่เงยหน้าจากสมุด)*
+> มุกคือประโยคที่มีสองความหมาย เกินมาหนึ่งความหมาย สี่เต็มสิบ
+
+**T-CB04 · ขุนทอง**
+> 💡 คนอังกฤษชอบประโยคลิ้นพันกัน เสียง s กับ sh สลับกันไปมา พูดช้าๆ ก่อน ถ้าพูดผิดก็ขำกว่าอีก
+
+**T-CB05 · คุณ**
+> She sells seashells by the seashore.
+> *ชี เซล{ซ} ซีเชล{ซ} บาย เดอะ ซีชอร์*
+> = เธอขายเปลือกหอยที่ชายทะเล
+
+**T-CB06 · ฉาก** *(ผู้ชมพูดตามช้าๆ แล้วเร็วขึ้น หอยตัวหนึ่งแถวหลังทำหน้าไม่พอใจ)*
+
+**T-CB07 · คุณ**
+> Red lorry, yellow lorry.
+> *เร{ด} ลอร์รี่ เยลโล่ ลอร์รี่*
+> = รถบรรทุกแดง รถบรรทุกเหลือง
+
+**T-CB08 · มิสเตอร์พันช์ไลน์**
+> Ha! Brilliant!
+> *ฮา บริลเลียน{ท}*
+> = ฮา! สุดยอด!
+
+**T-CB09 · พญานาคา** *(จดลงสมุด)*
+> หกเต็มสิบ ออกเสียงถูกหมด ซึ่งไม่ขำเลยสักนิด
+
+**T-CB10 · มิสเตอร์พันช์ไลน์**
+> Why are fish so clever? Because they live in schools!
+> *วาย อาร์ ฟิ{ช} โซ เคลฟเวอร์ บิคอ{ซ} เด ลิ{ฟ} อิน สกูล{ซ}*
+> = ทำไมปลาฉลาด เพราะอยู่ในโรงเรียนไง!
+
+**T-CB11 · ฉาก** *(ผู้ชมหัวเราะลั่น พญานาคาขมวดคิ้วมองสมุด เขาไม่เข้าใจ)*
+
+**T-CB12 · ขุนทอง**
+> 💡 อธิบายมุกได้คือเก่งระดับผู้ใหญ่แล้ว ภาษาอังกฤษขึ้นต้นว่า It's funny because… คำว่า school แปลว่าโรงเรียน แต่ฝูงปลาก็เรียกว่า school เหมือนกัน
+
+**T-CB13 · คุณ** *(หันไปหาพญานาคา)*
+> It's funny because a group of fish is called a school.
+> *อิท{ส} ฟันนี่ บิคอ{ซ} อะ กรุ{พ} อ็อ{ฟ} ฟิ{ช} อิ{ซ} คอล{ด} อะ สกูล*
+> = ขำเพราะว่าฝูงปลาเรียกว่า school
+
+**T-CB14 · พญานาคา** *(เงียบไปนาน)*
+> ปลา… อยู่ในโรงเรียน แล้วโรงเรียนก็คือ… ฝูงปลา *(มีเสียงหลุดออกมาจากตัวเขา เหมือนท่อที่เพิ่งหายตัน)* …ฮ่า
+
+**T-CB15 · ฉาก** *(พญานาคาหัวเราะ ดังๆ เป็นครั้งแรกในรอบสี่ร้อยปี ทั้งเรือเงียบกริบ แล้วหัวเราะตาม)*
+
+**T-CB16 · พญานาคา** *(ตกใจ)*
+> นั่นไม่ใช่ข้า นั่นเรือหัวเราะ
+
+**T-CB17 · มิสเตอร์พันช์ไลน์**
+> One more! The big finish! Tell him a pun!
+> *วัน มอร์ เดอะ บิ{ก} ฟินนิ{ช} เทล ฮิม อะ พัน*
+> = อีกมุก! มุกปิดท้ายแบบจัดเต็ม! เล่นมุกเล่นคำให้เขาฟังหน่อย!
+
+**T-CB18 · คุณ**
+> I'm reading a book about glue. I can't put it down!
+> *อาย{ม} รีดดิ้ง อะ บุ{ค} อะเบา{ท} กลู ไอ แคน{ท} พุ{ท} อิท ดาวน์*
+> = ฉันอ่านหนังสือเรื่องกาวอยู่ วางไม่ลงเลย!
+
+**T-CB19 · ฉาก** *(ด้านหลัง ยักษ์หินสองตนที่เดินมาจากป่าเพื่อดูโชว์นี้ปรบมือเสียงเหมือนหินถล่ม)*
+
+**T-CB20 · มิสเตอร์พันช์ไลน์** *(ปาดน้ำตา)*
+> You're hilarious!
+> *ยัวร์ ฮิลแลเรีย{ซ}*
+> = ฮาสุดๆ!
+
+**6. กับเพื่อน:** เพื่อนอยู่ฝั่งไทยของเรือ กับแม่ยิ้ม ราชินีตลกคาเฟ่
+- **เพื่อนสอนคุณ:** *ใครขายไข่ไก่* สี่คำ เสียงคล้ายกันจนลิ้นพัน ไข่กับไก่ชอบสลับที่กัน
+- **คุณสอนเพื่อน:** *red lorry, yellow lorry* ลิ้นคนไทยก็พันได้เหมือนกัน
+
+**7. ถ้าพูดผิด**
+- **She sells sea shirts (เสื้อ):** นางนวลตัวหนึ่งตั้งแผงขายเสื้อลายทะเลบนเวที ✅ *seashells* คือเปลือกหอย
+- **Red lolly, yellow lolly (อมยิ้ม):** อมยิ้มสีแดงกับสีเหลืองตกลงมาจากเพดาน ✅ *lorry* ใช้เสียง r
+- **It's funny because it's fish. (ไม่บอกเหตุผล):** พญานาคาเขียนในสมุดว่า "มุกแป้ก" ✅ บอกก่อนว่า school แปลว่าอะไรได้บ้าง
+- **I can't put it up! (up แทน down):** หนังสือลอยขึ้นไปติดเพดาน ✅ *put it down* คือวางลง ประโยค can't put it down เลยแปลได้ทั้ง "วางไม่ลง" และ "สนุกจนหยุดอ่านไม่ได้"
+
+**8. รางวัล:** 🪙 100 · ⭐ Teach Stars · 🎤 **โบว์ไทระยิบระยับของมิสเตอร์พันช์ไลน์** · 🌉 แผ่นไม้สำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> She sells seashells. Red lorry, yellow lorry. It's funny because. ปลาอยู่ในโรงเรียน กาวที่วางไม่ลง มุกคือประโยคที่มีสองความหมาย และนั่นไม่ได้… เกินมาหนึ่งความหมาย ข้าให้ตัวเองสิบเต็มสิบ อย่าบอกใคร
+
+---
+
+### T-4.4 · Saying No Nicely · ปฏิเสธอย่างนุ่มนวล
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 4 · โรงอุปรากรเล็กๆ บนเกาะ ตอนซ้อม · 30 นาที · เปิดหลัง 4.3
+**2. เป้าหมาย:** ไม่เห็นด้วยและปฏิเสธอย่างสุภาพเป็นภาษาอังกฤษ เสนอทางเลือกแบบถาม ไม่ใช่สั่ง และเข้าใจว่าคนอังกฤษพูดอ้อมๆ ว่า "ไม่" ยังไง
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| That's a lovely idea, but… | เป็นความคิดที่ดีมาก แต่ว่า… |
+| I'm not sure that… | ไม่แน่ใจว่า… |
+| Thanks, but I'll pass. | ขอบคุณ แต่ไม่เป็นไร |
+| What if we…? | ถ้าเรา… ล่ะ |
+| How about…? | … ดีไหม |
+| That's an interesting idea. | น่าสนใจนะ (คนอังกฤษมักแปลว่า "ไม่") |
+| It's up to you. | แล้วแต่คุณเลย |
+| I suppose we could try. | ลองดูก็ได้มั้ง |
+
+**4. ฉาก:** โรงอุปรากรบนยอดเกาะ กำมะหยี่แดง ทองลอก โคมระย้าฝุ่นจับหนึ่งดวง บนเวทีคือคณะประสานเสียงแมวกับหมาที่ตกลงมาตอน 4.1 ในหลุมวงดนตรีคือพญานาคา ใส่หมวกเบเร่ต์ ถือไม้บาตอง เขากำลังกำกับอุปรากรของตัวเองเรื่อง *ความถูกต้อง* และไม่มีอะไรถูกต้องสักอย่าง
+
+**5. บทพูด**
+
+**T-SN01 · ฉาก** *(คณะประสานเสียงร้องเพลง หมาตัวหนึ่งหอนโน้ตสูง ไม้บาตองของพญานาคาหักกลาง)*
+
+**T-SN02 · พญานาคา**
+> หยุด! นั่นโน้ตบี ไม่ใช่บีแฟลต ไล่ออกให้หมด ข้าจะร้องทุกบทเอง
+
+**T-SN03 · พญานาคา** *(หันมาหาคุณ)*
+> Good idea?
+> *กู{ด} ไอเดีย*
+> = ดีไหม
+
+**T-SN04 · ขุนทอง**
+> ไม่ดีหรอก แต่คนอังกฤษไม่ค่อยพูด "No" ห้วนๆ ขึ้นต้นด้วยชมก่อน แล้วค่อย but
+
+**T-SN05 · คุณ**
+> That's a lovely idea, but everyone wants to sing too.
+> *แด{ท}{ส} อะ ลัฟลี่ ไอเดีย บั{ท} เอฟวรีวัน วอน{ท}{ส} ทู ซิง ทู*
+> = เป็นความคิดที่ดีมาก แต่ทุกคนก็อยากร้องด้วย
+
+**T-SN06 · พญานาคา**
+> อืม งั้นเจ้าร้อง เจ้าเล่นเป็นต้นไม้เงียบในองก์ที่สอง ไม่มีบทพูดเลย เป็นบทที่ถูกต้องที่สุดในเรื่อง
+
+**T-SN07 · ขุนทอง**
+> 💡 จะปฏิเสธโดยไม่ให้ใครเสียใจ ขอบคุณก่อน แล้วตามด้วย but I'll pass แปลว่า "ขอผ่าน" สั้นๆ สุภาพแบบเป็นกันเอง
+
+**T-SN08 · คุณ**
+> Thank you so much, but I'll pass.
+> *แธง{ค} ยู โซ มั{ช} บั{ท} ไอ{ล} พา{ซ}*
+> = ขอบคุณมากเลย แต่ไม่เป็นไรดีกว่า
+
+**T-SN09 · พญานาคา** *(ลดไม้บาตองที่เหลืออยู่ครึ่งเดียวลง)*
+> …ไม่มีใครเคยปฏิเสธข้าดีๆ แบบนี้ เขาว่ายน้ำหนีกันหมด
+
+**T-SN10 · คุณ**
+> What if everyone sings together?
+> *วอท อิ{ฟ} เอฟวรีวัน ซิง{ซ} ทูเกเธอร์*
+> = ถ้าให้ทุกคนร้องด้วยกันล่ะ
+
+**T-SN11 · พญานาคา**
+> That's an interesting idea.
+> *แด{ท}{ส} แอน อินเทอเรสติ้ง ไอเดีย*
+> = น่าสนใจนะ
+
+**T-SN12 · ขุนทอง**
+> 💡 เวลาคนอังกฤษพูดว่า That's an interesting idea. บ่อยครั้งหมายถึง "ไม่" เขาเกรงใจ ไม่อยากปฏิเสธต่อหน้า อย่าเร่ง ให้เขาเป็นคนเลือกเอง
+
+**T-SN13 · คุณ**
+> It's up to you, Phaya Naga.
+> *อิท{ส} อั{พ} ทู ยู พะยา นาคา*
+> = แล้วแต่พญานาคาเลย
+
+**T-SN14 · ฉาก** *(แมวกับหมามองหน้าเขา ทุกตัว ตาโตมาก)*
+
+**T-SN15 · พญานาคา**
+> I suppose we could try.
+> *ไอ เซอะโพ{ซ} วี คู{ด} ทฺราย*
+> = ลองดูก็ได้มั้ง
+
+**T-SN16 · ฉาก** *(คณะประสานเสียงร้อง เพี้ยนนิดๆ แต่ดังมาก หมาหอนโน้ตสูงอีก ไม้บาตองอันใหม่ของพญานาคาสั่นนิดหนึ่ง แล้วก็ตีจังหวะต่อ)*
+
+**T-SN17 · พญานาคา**
+> ผิดสิบเอ็ดที่ …อีกรอบ! ตั้งแต่ต้น! ทุกคน!
+
+**6. กับเพื่อน:** เพื่อนอยู่ในห้องซ้อมเดียวกัน กำลังปฏิเสธเขาเป็นภาษาไทย
+- **เพื่อนสอนคุณ:** *ขอคิดดูก่อนนะ* คนไทยก็มักใช้แทนคำว่า "ไม่" เหมือนกัน
+- **คุณสอนเพื่อน:** *That's an interesting idea.* คนอังกฤษมักใช้แทนคำว่า "ไม่" อย่างสุภาพ
+
+**7. ถ้าพูดผิด**
+- **That's a bad idea. (ความคิดแย่):** เขาปิดโน้ตดังปัง โคมระย้าแกว่ง ✅ *That's a lovely idea, but…*
+- **No. I don't want. (ไม่ ไม่เอา):** แมวทั้งคณะขู่ฟ่อใส่คุณแทนเขา ✅ *Thank you so much, but I'll pass.*
+- **Everyone must sing! (ต้องร้อง):** เขาขดตัวแน่นขึ้นอีกสามรอบ ✅ *What if…?* เป็นคำถาม ไม่ใช่คำสั่ง
+- **It's up to me. (แล้วแต่ฉัน):** "แล้วแต่เจ้าเหรอ ใครเป็นผู้กำกับที่นี่" ✅ *It's up to you.*
+
+**8. รางวัล:** 🪙 100 · ⭐ Teach Stars · 🎼 **ไม้บาตอง (หักนิดหน่อย)** · 🌉 แผ่นไม้สำหรับสะพาน
+
+**9. สรุปจากพญานาคา**
+> That's a lovely idea, but แปลว่าไม่ That's an interesting idea ก็แปลว่าไม่ It's up to you แปลว่า… เจ้าชนะ คนอังกฤษสุภาพมากเวลาพูดว่าไม่ ข้าพูดว่าไม่มาสี่ร้อยปี ไม่เคยพูดสุภาพสักครั้ง
+
+---
+
+### T-4.★ · The Riddle Door · ประตูปริศนา
+
+**1. ด่าน สถานที่ เวลา:** ด่าน 4 · ประตูหลังเวทีข้างโรงอุปรากร · 25 นาที · เปิดหลัง 4.4
+**2. เป้าหมาย:** เข้าใจและตอบปริศนาภาษาอังกฤษ ขอคำใบ้ ยอมแพ้อย่างมีมารยาท และตั้งปริศนาเองแล้วเฉลย
+**3. คำศัพท์:**
+
+| English | ความหมาย |
+|---|---|
+| a riddle | ปริศนาคำทาย |
+| What has…? | อะไรเอ่ยมี… |
+| Can I have a clue? | ขอคำใบ้หน่อยได้ไหม |
+| I give up. | ยอมแพ้ |
+| The answer is… | เฉลยคือ… |
+| keys | กุญแจ · คีย์เปียโน |
+| a piano | เปียโน |
+| a towel | ผ้าเช็ดตัว |
+| a needle | เข็ม |
+
+**4. ฉาก:** ประตูหลังเวทีข้างโรงอุปรากร บนถังไม้ข้างประตูคือ **เจ้าโจ** ใส่เสื้อกั๊กตัวจิ๋ว บนเกาะที่ทุกคำพูดเป็นจริง ลิงก็พูดได้ เขารอมาสามด่านแล้วที่จะได้พูดอะไรสักอย่าง และเขาตัดสินใจว่าจะพูดเป็นปริศนา
+
+**5. บทพูด**
+
+**T-RD01 · ฉาก** *(เจ้าโจกระแอม เป็นเสียงแรกที่ไม่ใช่เสียงเจี๊ยกๆ)*
+
+**T-RD02 · ขุนทอง**
+> เจ้าโจ… พูดได้! ก็ใช่สิ เกาะนี้มันเป็นแบบนี้นี่นา
+
+**T-RD03 · เจ้าโจ**
+> What has keys but can't open locks?
+> *วอท แฮ{ซ} คีย์{ซ} บั{ท} แคน{ท} โอเพิน ล็อ{ค}{ซ}*
+> = อะไรเอ่ยมีกุญแจ แต่เปิดล็อกไม่ได้
+
+**T-RD04 · ขุนทอง**
+> 💡 keys แปลว่ากุญแจ แต่ปุ่มของเปียโนก็เรียกว่า keys ปริศนาอังกฤษชอบเล่นกับคำที่มีสองความหมายแบบนี้
+
+**T-RD05 · คุณ**
+> A piano!
+> *อะ เพียโน่*
+> = เปียโน!
+
+**T-RD06 · เจ้าโจ** *(ปอกกล้วยอย่างดีใจ)*
+> What has an eye but can't see?
+> *วอท แฮ{ซ} แอน อาย บั{ท} แคน{ท} ซี*
+> = อะไรเอ่ยมีตา แต่มองไม่เห็น
+
+**T-RD07 · คุณ**
+> Can I have a clue?
+> *แคน ไอ แฮ{ฟ} อะ คลู*
+> = ขอคำใบ้หน่อยได้ไหม
+
+**T-RD08 · เจ้าโจ**
+> You sew with it.
+> *ยู โซ วิ{ธ} อิท*
+> = ใช้เย็บผ้า
+
+**T-RD09 · คุณ**
+> A needle!
+> *อะ นีเดิ{ล}*
+> = เข็ม!
+
+**T-RD10 · เจ้าโจ**
+> What gets wetter the more it dries?
+> *วอท เก{ท}{ส} เว็ทเทอร์ เดอะ มอร์ อิท ดราย{ซ}*
+> = อะไรเอ่ยยิ่งเช็ดยิ่งเปียก
+
+**T-RD11 · คุณ**
+> A towel!
+> *อะ ทาวเวิ{ล}*
+> = ผ้าเช็ดตัว!
+
+**T-RD12 · เจ้าโจ** *(ประตูยังล็อกอยู่ เขาก้มมองเท้าตัวเอง)*
+> ก่อนเข้าไป… ถามข้าสักข้อได้ไหม ไม่เคยมีใครตั้งปริศนาให้ข้าทายเลย มีแต่ไล่จับ
+
+**T-RD13 · ขุนทอง**
+> 💡 ถามเรื่องเท้าดีกว่า ไม้บรรทัดยาวหนึ่งฟุต และ foot แปลว่าเท้าด้วย พอเขายอมแพ้ ก็เฉลยว่า The answer is…
+
+**T-RD14 · คุณ**
+> What has one foot but no legs?
+> *วอท แฮ{ซ} วัน ฟุ{ท} บั{ท} โน เล{ก}{ซ}*
+> = อะไรเอ่ยมีเท้าเดียว แต่ไม่มีขา
+
+**T-RD15 · ฉาก** *(เจ้าโจคิดด้วยทั้งหน้า แล้วยกเท้าตัวเองขึ้นมานับอย่างกังวล)*
+
+**T-RD16 · เจ้าโจ**
+> I give up.
+> *ไอ กิ{ฟ} อั{พ}*
+> = ยอมแพ้
+
+**T-RD17 · คุณ**
+> The answer is a ruler!
+> *ดิ แอนเซอร์ อิ{ซ} อะ รูลเลอร์*
+> = เฉลยคือไม้บรรทัด!
+
+**T-RD18 · ฉาก** *(เจ้าโจหัวเราะจนตกถัง ประตูหลังเวทีเปิดออก)*
+
+**T-RD19 · พญานาคา** *(เสียงมาจากข้างใน)*
+> ใครหัวเราะอยู่หน้าประตูข้า …นั่นลิงเหรอ ลิงพูดได้เหรอ
+
+**T-RD20 · เจ้าโจ**
+> เฉพาะบนเกาะนี้ และเฉพาะกับเพื่อน
+
+**6. กับเพื่อน:** เพื่อนอยู่ที่ประตูเดียวกัน เจ้าโจทายปริศนาไทยให้ฟัง
+- **เพื่อนสอนคุณ:** *อะไรเอ่ย สีเหลือง เป็นหวี แต่หวีผมไม่ได้* (กล้วย)
+- **คุณสอนเพื่อน:** *What has keys but can't open locks?* (เปียโน)
+
+**7. ถ้าพูดผิด**
+- **A key! (กุญแจ) แทน a piano:** เจ้าโจยื่นกุญแจให้ช้าๆ เหมือนคุณยังไม่เข้าใจ ✅ *a piano* keys คือคีย์เปียโน
+- **An apple! (มีตา?) แทน a needle:** "แอปเปิลมีตาเหรอ ข้าว่าไม่มีนะ" ✅ *a needle* รูเข็มเรียกว่า eye
+- **The rain! (ฝน) แทน a towel:** ฝนตกเป็นแมวอีกแล้ว นิดหน่อย ✅ *a towel*
+- **The answer is… ก่อนถามปริศนา:** เจ้าโจปิดหู "ห้ามสปอยล์!" ✅ ถามก่อน แล้วค่อยเฉลย
+
+**8. รางวัล:** 🪙 100 · ⭐ Teach Stars · 📏 **ไม้บรรทัดหนึ่งฟุต** · 🗝️ กุญแจประตูหลังเวที
+
+**9. สรุปจากพญานาคา**
+> riddle คือปริศนา Can I have a clue คือขอคำใบ้ I give up คือยอมแพ้ The answer is คือเฉลย keys คือกุญแจ และคีย์เปียโน ซึ่งไม่ยุติธรรม ลิงพูดได้มาตลอด แต่ไม่มีใครถามอะไรเขาเลย …ข้าเข้าใจความรู้สึกนั้น
+
+---
+
+### T-Boss 4 · The Grammar Opera · อุปรากรไวยากรณ์
+
+**1. ด่าน สถานที่ เวลา:** Buddy Trial สุดท้าย · โรงอุปรากรตอนกลางคืน · 20 นาที
+**2. เป้าหมาย:** ใช้ทุกอย่างในด่าน 4 กับเพื่อน ร้องท่อนของอุปรากรเป็นภาษาของอีกฝ่าย แล้วเขียนบรรทัดสุดท้ายด้วยกัน
+**3. คำศัพท์:** ทั้งหมดในด่าน 4 และบรรทัดใหม่หนึ่งบรรทัด: *Wrong is how right begins.* · ผิดคือจุดเริ่มต้นของถูก
+**4. ฉาก:** โรงอุปรากรคนเต็มทุกที่นั่ง ยายบัว ลุงเขียว เหล่าผี ลอร์ดเพอร์ซี่ นางตานี ยักษ์ยืนอยู่ด้านหลัง ข้าวต้มนอนกินที่สองที่ อุปรากรเรื่อง *ความถูกต้อง* ของพญานาคามีสี่องก์ หน้าที่ห้าว่างเปล่า คุณกับเพื่อนยืนคนละฝั่งเวที ถือบทอุปรากรกันคนละครึ่ง
+
+**5. บทพูด**
+
+**T-GO01 · ฉาก** *(ไฟในโรงดับลง ที่ไหนสักแห่ง เจ้าโจจุ๊ๆ ใส่ยักษ์)*
+
+**T-GO02 · พญานาคา** *(สวมผ้าคลุม ยืนหน้าเวที)*
+> ท่านสุภาพบุรุษ สุภาพสตรี และเหล่าผี *ความถูกต้อง* อุปรากรห้าองก์ เสร็จแล้วสี่ องก์ที่ห้า… ข้าหาตอนจบที่ถูกต้องไม่เจอ
+
+**T-GO03 · ขุนทอง**
+> เพื่อนถือบทอีกครึ่ง ร้องด้วยกันนะ คุณร้องภาษาอังกฤษ เพื่อนร้องภาษาไทย
+
+**T-GO04 · เพื่อน** *(องก์ที่หนึ่ง)*
+> ใจเย็นๆ นะ น้ำขึ้นให้รีบตัก
+
+**T-GO05 · คุณ** *(องก์ที่สอง)*
+> Keep your hair on! It's raining cats and dogs!
+> *คี{พ} ยัวร์ แฮร์ ออน อิท{ส} เรนนิ่ง แค{ท}{ส} แอน{ด} ด็อก{ส}*
+> = ใจเย็นๆ ฝนตกหนักมาก!
+
+**T-GO06 · เพื่อน** *(องก์ที่สาม)*
+> ก็ดีนะ แต่ว่าทุกคนอยากร้องเพลงด้วยกัน
+
+**T-GO07 · คุณ** *(องก์ที่สี่)*
+> That's a lovely idea, but everyone wants to sing together.
+> *แด{ท}{ส} อะ ลัฟลี่ ไอเดีย บั{ท} เอฟวรีวัน วอน{ท}{ส} ทู ซิง ทูเกเธอร์*
+> = เป็นความคิดที่ดีมาก แต่ทุกคนอยากร้องด้วยกัน
+
+**T-GO08 · ฉาก** *(วงดนตรีหยุด หน้าที่ห้าว่างเปล่า ทุกคนหันมามองคุณสองคน)*
+
+**T-GO09 · ขุนทอง**
+> บรรทัดสุดท้ายเป็นของพวกคุณ ไม่ต้องถูกต้อง ขอให้จริง พูดพร้อมกัน แต่ละคนพูดภาษาที่กำลังเรียน
+
+**T-GO10 · คุณ + เพื่อน**
+> Wrong is how right begins.
+> *รอง อิ{ซ} ฮาว ไร{ท} บิกิน{ซ}*
+> = ผิดคือจุดเริ่มต้นของถูก
+
+**T-GO11 · ฉาก** *(เงียบ แล้วก็มีเสียงดังมาจากหน้าเวที เหมือนแม่น้ำพังเขื่อน พญานาคากำลังร้องไห้)*
+
+**T-GO12 · พญานาคา**
+> ผิดคือจุดเริ่มต้นของถูก ข้าผ่าเมืองเป็นสองฝั่งเพื่อให้มันถูกต้อง แต่มันไม่เคยผิด มันกำลังเรียนรู้
+
+**T-GO13 · พญานาคา** *(ถอดแว่น ดูตัวเล็กนิดเดียว ทั้งที่ตัวยาวขนาดนั้น)*
+> …ข้าไปด้วยได้ไหม ข้าจะแก้คำพูดคนอื่นเฉพาะตอนเขาขอ ส่วนใหญ่น่ะ
+
+**T-GO14 · ฉาก** *(พื้นเวทียกตัวขึ้น มันคือสะพานช่วงสุดท้าย ลอยทะลุหลังคาบินขึ้นไปตามแม่น้ำ มีกระดาษสีโปรยตามหลัง กับแมวตกใจหนึ่งตัว)*
+
+**6. กับเพื่อน:** Trial นี้ทำกับเพื่อนทั้งหมด
+
+**7. ถ้าพูดผิด:** องก์สุดท้ายไม่มีผิด ท่อนก่อนหน้าเหมือน Trial อื่น ขุนทองช่วย แล้วลองใหม่
+
+**8. รางวัล:** 🪙 300 · ⭐ Teach Stars · 🎭 **หน้ากากอุปรากร** · 🌉 **สะพานช่วงสุดท้าย**
+
+**9. สรุปจากพญานาคา**
+> Keep your hair on, raining cats and dogs, That's a lovely idea, but… แล้วก็องก์ที่ห้า Wrong is how right begins ผิดคือจุดเริ่มต้นของถูก ข้าเขียนสี่องก์คนเดียว องก์ที่ห้าต้องใช้สองคน ที่ยอมพูดผิดกันคนละครั้ง
+
+---
+
+### T-End · One Town · เมืองเดียวกัน
+
+**1. ด่าน สถานที่ เวลา:** ตอนจบ · สะพานที่ซ่อมเสร็จ · 5 นาที · เปิดหลังอุปรากรไวยากรณ์
+
+**5. บทพูด**
+
+**T-EN01 · ฉาก** *(สะพานช่วงสุดท้ายลงล็อกพอดี สะพานต่อกันครบ ป้ายทุกป้ายในสนุกแลนด์กลายเป็นสองภาษา สีไหลกลับเข้าแผนที่เหมือนหมึกซึมลงน้ำ)*
+
+**T-EN02 · ขุนทอง**
+> สองโลก กลับมาเป็นเมืองเดียว แค่มีสองคนยอมผิดไปด้วยกัน
+
+**T-EN03 · ฉาก** *(ยายบัวเดินขึ้นสะพานพร้อมที่คีบปิ้งย่าง พญานาคาซึ่งห้อยแว่นไว้ที่คอยืดตัวตรง)*
+
+**T-EN04 · พญานาคา** *(ระวังเสียงสุดๆ)*
+> You look lovely today, Grandma.
+> *ยู ลุ{ค} ลัฟลี่ ทูเดย์ แกรนด์มา*
+> = วันนี้ยายสวยมาก
+
+**T-EN05 · ฉาก** *(ยายบัวทำที่คีบหล่น แล้วหัวเราะจนสะพานสั่น แล้วก็กอดเขา กอดได้แค่บางส่วน)*
+
+**T-EN06 · พญานาคา**
+> ข้าจะรออยู่ตรงนี้ บนสะพาน ใครข้ามมา ข้าจะทักเป็นภาษาของเขา คงผิดบ้างแหละ
+
+**T-EN07 · ขุนทอง**
+> แล้วฉันล่ะ เลิกแปลได้แล้วสินะ …ไม่เลิกหรอก ชอบ
+
+**T-EN08 · คุณ**
+> Thank you, everyone.
+> *แธง{ค} ยู เอฟวรีวัน*
+> = ขอบคุณทุกคน
+
+**T-EN09 · ผลลัพธ์**
+> 🌉 สะพานต่อกันครบแล้ว สนุกแลนด์กลับมาเป็นเมืองเดียวกัน ทุกภารกิจยังเล่นซ้ำได้ และเพื่อนๆ ยังรออยู่ ผิดคือจุดเริ่มต้นของถูก
+
+**9. สรุปจากพญานาคา**
+> Hello, I'm sorry, Wrong is how right begins เจ้าเริ่มจาก Hello ดูเจ้าตอนนี้สิ …ข้าไม่ได้ร้องไห้ แม่น้ำมันกระเด็นใส่
 
 ---
 
@@ -4423,6 +5790,23 @@ At midnight, at the bell tower in the Old Temple. The temple's picture scroll wa
 Phaya Naga, at the start: *"The bell only rings for the true story. …I tore it."* / *"ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริง …ข้าเป็นคนฉีกเอง"*
 
 The six pictures: ① the ghosts talking and laughing ② a naga arrives at the temple ③ he hears a mistake ④ he shouts "WRONG!" ⑤ the ghosts go silent ⑥ two hundred years of empty temple.
+
+---
+
+## E7 · Level 4 Trial · The Grammar Opera (for two)
+
+At night, in the opera house on the Island of Idioms. Phaya Naga's opera *Correctness* has four acts and a blank fifth page: **each player holds half of the libretto**, in their own language. The script is in B5 and C5 (*E-Boss 4* and *T-Boss 4*). It uses the same four parts as every Trial.
+
+| Round | English Gate player (learning Thai) | Thai Gate player (learning English) |
+|---|---|---|
+| **1 · Half a Message** | Reads three English lines of the libretto. Learns from the buddy: picks the Thai card for each of the buddy's Thai lines | Reads three Thai lines. Learns from the buddy: picks the English card for each English line |
+| **2 · Thunder Relay** | Calls the Level 4 idioms in Thai: ใจเย็นๆ, น้ำขึ้นให้รีบตัก, ก็ดีนะ แต่ว่า…, อะไรเอ่ย | Calls them in English: Keep your hair on!, a piece of cake, That's a lovely idea, but…, What has…? |
+| **3 · Two Halves** | Builds **ผิดคือจุดเริ่มต้นของถูก** from tiles | Builds **Wrong is how right begins.** from tiles |
+| **Finale** | Phaya Naga asks *"May I come with you?"* Answers **ไปด้วยกันครับ/ค่ะ** | Answers **Of course! Come with us.** |
+
+**What's different at Level 4:** it's the last Trial. The fifth act is the sentence the two players build together; when it's passed, Phaya Naga cries, asks to join the party, and the stage floor flies off as the last span of the bridge. Then the ending (*E-End* / *T-End*) plays.
+
+Phaya Naga, at the start: *"Correctness: an opera in five acts. The fifth… I never found an ending that was correct."* / *"ความถูกต้อง อุปรากรห้าองก์ องก์ที่ห้า… ข้าหาตอนจบที่ถูกต้องไม่เจอ"*
 
 ---
 

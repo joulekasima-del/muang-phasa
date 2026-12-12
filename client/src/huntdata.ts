@@ -71,7 +71,7 @@ export const HUNT0: HuntStop[] = [
     tell: {
       en: [
         { learn: 'เพื่อน', rom: 'phûean', mean: 'friend' },
-        { learn: 'พ่อ', rom: 'phâw', mean: 'father', react: { en: 'พ่อ is “father”. Now Ploy thinks your dad has the scale.', th: 'พ่อ แปลว่า father ตอนนี้พลอยคิดว่าเกล็ดอยู่กับพ่อคุณ' } },
+        { learn: 'พ่อ', rom: 'phôr', mean: 'father', react: { en: 'พ่อ is “father”. Now Ploy thinks your dad has the scale.', th: 'พ่อ แปลว่า father ตอนนี้พลอยคิดว่าเกล็ดอยู่กับพ่อคุณ' } },
         { learn: 'ฝน', rom: 'fǒn', mean: 'rain', react: { en: 'ฝน is “rain”. Ploy looks up at the sky, puzzled.', th: 'ฝน แปลว่า rain พลอยเงยหน้ามองฟ้า งงเลย' } },
       ],
       th: [
@@ -94,7 +94,7 @@ export const HUNT0: HuntStop[] = [
     },
     tell: {
       en: [
-        { learn: 'ดอกไม้', rom: 'dàwk-máai', mean: 'flower' },
+        { learn: 'ดอกไม้', rom: 'dòrk-máai', mean: 'flower' },
         { learn: 'ม้า', rom: 'máa', mean: 'horse', react: { en: 'ม้า is a horse. A horse in the garden? Uncle Som will not be happy.', th: 'ม้า แปลว่า horse ม้าในสวนเหรอ ลุงส้มไม่ปลื้มแน่' } },
         { learn: 'หมา', rom: 'mǎa', mean: 'dog', react: { en: 'หมา is a dog. Ploy starts looking for a dog that sings.', th: 'หมา แปลว่า dog พลอยเริ่มหาหมาที่ร้องเพลงได้' } },
       ],
@@ -196,7 +196,7 @@ export const HUNT1: HuntStop[] = [
     tell: {
       en: [
         { learn: 'แพง', rom: 'phaeng', mean: 'expensive' },
-        { learn: 'แพะ', rom: 'phá', mean: 'goat', react: { en: 'แพะ is a goat. Now Ploy is looking for a goat in elephant pants.', th: 'แพะ แปลว่า goat ตอนนี้พลอยหาแพะใส่กางเกงช้าง' } },
+        { learn: 'แพะ', rom: 'pháe', mean: 'goat', react: { en: 'แพะ is a goat. Now Ploy is looking for a goat in elephant pants.', th: 'แพะ แปลว่า goat ตอนนี้พลอยหาแพะใส่กางเกงช้าง' } },
         { learn: 'แมว', rom: 'maew', mean: 'cat', react: { en: 'แมว is a cat. Ploy asks every cat for the price.', th: 'แมว แปลว่า cat พลอยถามราคาแมวทุกตัว' } },
       ],
       th: [
@@ -277,7 +277,7 @@ export const HUNT1: HuntStop[] = [
         { learn: 'Ice cream', rom: 'ไอ{ซ์} ครี{ม}', mean: 'ไอศกรีม', react: { en: 'Ice cream? Khao Tom wakes up at once. So does Sam.', th: 'ไอศกรีมเหรอ ข้าวต้มตื่นทันที แซมก็ด้วย' } },
       ],
     },
-    before: { en: 'Ask Khao Tom nicely to move, then say the dig word:', th: 'ขอให้ข้าวต้มขยับดีๆ ก่อน แล้วพูดคำว่าขุด:' },
+    before: { en: 'Ask Khao Tom nicely to move, then say the dig word:', th: 'ขอข้าวต้มดีๆ ให้ขยับก่อน แล้วพูดคำว่าขุด:' },
   },
 ];
 
@@ -361,7 +361,7 @@ export const HUNT2: HuntStop[] = [
     tile: [24, 10],
     piece: { en: 'camera', th: 'กล้อง' },
     icon: '📷',
-    place: { en: 'by the bench across the stream from the temple', th: 'ข้างม้านั่งฝั่งตรงข้ามลำธารจากวัด' },
+    place: { en: 'by the bench across the stream from the temple', th: 'ข้างม้านั่งริมลำธาร ฝั่งตรงข้ามวัด' },
     half: {
       en: { en: 'The last photo: Barry sat down opposite the temple.', th: 'รูปสุดท้าย: แบร์รี่นั่งลงตรงข้ามวัด' },
       th: { en: 'He said “cheese” on a bench. The camera is under it.', th: 'เขาพูดว่า “ชีส” บนม้านั่ง กล้องอยู่ใต้ม้านั่งนั้น' },
@@ -370,7 +370,7 @@ export const HUNT2: HuntStop[] = [
       en: [
         { learn: 'วัด', rom: 'wát', mean: 'temple' },
         { learn: 'หวัด', rom: 'wàt', mean: 'a cold', react: { en: 'หวัด is “a cold”. Ploy offers Barry a tissue.', th: 'หวัด แปลว่า a cold พลอยยื่นทิชชูให้แบร์รี่' } },
-        { learn: 'วัว', rom: 'wuua', mean: 'cow', react: { en: 'วัว is a cow. Ploy looks for a cow with a camera.', th: 'วัว แปลว่า cow พลอยหาวัวที่ถือกล้อง' } },
+        { learn: 'วัว', rom: 'wua', mean: 'cow', react: { en: 'วัว is a cow. Ploy looks for a cow with a camera.', th: 'วัว แปลว่า cow พลอยหาวัวที่ถือกล้อง' } },
       ],
       th: [
         { learn: 'cheese', rom: 'ชี{ส}', mean: 'ชีส (ตอนถ่ายรูป)' },
@@ -391,18 +391,18 @@ export const HUNT3: HuntStop[] = [
     icon: '🔍',
     place: { en: 'where the stream leaves the jungle', th: 'ตรงที่ลำธารไหลออกจากป่า' },
     half: {
-      en: { en: 'Phaya Naga got scared of a moth and ran, holding his glasses…', th: 'พญานาคากลัวผีเสื้อกลางคืน เลยวิ่งหนีทั้งที่ถือแว่นอยู่…' },
+      en: { en: 'Phaya Naga got scared of a moth and ran, holding his glasses…', th: 'พญานาคากลัวผีเสื้อกลางคืน เลยถือแว่นวิ่งหนีไป…' },
       th: { en: '…The moth wasn’t even scary. A lens fell out where the stream leaves the jungle. Dig there.', th: '…ผีเสื้อตัวนั้นไม่น่ากลัวสักนิด เลนส์หลุดตกตรงที่ลำธารไหลออกจากป่า ขุดตรงนั้น' },
     },
     tell: {
       en: [
         { learn: 'กลัว', rom: 'glua', mean: 'scared' },
         { learn: 'เกลือ', rom: 'gluea', mean: 'salt', react: { en: 'เกลือ is salt. Ploy sprinkles salt on the moth. The moth is offended.', th: 'เกลือ แปลว่า salt พลอยโรยเกลือใส่ผีเสื้อ ผีเสื้องอนเลย' } },
-        { learn: 'กล้วย', rom: 'glûay', mean: 'banana', react: { en: 'กล้วย is a banana. Ploy offers the moth a banana.', th: 'กล้วย แปลว่า banana พลอยยื่นกล้วยให้ผีเสื้อ' } },
+        { learn: 'กล้วย', rom: 'glûai', mean: 'banana', react: { en: 'กล้วย is a banana. Ploy offers the moth a banana.', th: 'กล้วย แปลว่า banana พลอยยื่นกล้วยให้ผีเสื้อ' } },
       ],
       th: [
         { learn: 'scary', rom: 'สแกรี่', mean: 'น่ากลัว' },
-        { learn: 'scared', rom: 'สแกร์{ด}', mean: 'กลัว', react: { en: 'Scared is how Phaya Naga felt. The moth itself was scary.', th: 'scared คือคนที่รู้สึกกลัว ส่วนผีเสื้อต่างหากที่ scary' } },
+        { learn: 'scared', rom: 'สแกร์{ด}', mean: 'กลัว', react: { en: 'Scared is how Phaya Naga felt. The moth itself was scary.', th: 'scared แปลว่ากลัว แบบพญานาคา ส่วนผีเสื้อต่างหากที่ scary' } },
         { learn: 'scarf', rom: 'สกา{ฟ}', mean: 'ผ้าพันคอ', react: { en: 'A scarf? Sam wraps the moth in a scarf. It looks cosy.', th: 'ผ้าพันคอเหรอ แซมเอาผ้าพันคอห่มผีเสื้อ ดูอุ่นดี' } },
       ],
     },
@@ -444,9 +444,9 @@ export const HUNT3: HuntStop[] = [
     },
     tell: {
       en: [
-        { learn: 'อยู่ดีๆ', rom: 'yùu dee-dee', mean: 'suddenly' },
-        { learn: 'หมูดีๆ', rom: 'mǔu dee-dee', mean: 'good pork', react: { en: 'หมูดีๆ is “good pork”. Ploy goes looking for a butcher in the jungle.', th: 'หมูดีๆ แปลว่า good pork พลอยออกไปหาร้านหมูกลางป่า' } },
-        { learn: 'ดูดีๆ', rom: 'duu dee-dee', mean: 'look carefully', react: { en: 'ดูดีๆ is “look carefully”. Good advice! But it’s not your word.', th: 'ดูดีๆ แปลว่า look carefully คำแนะนำดีนะ แต่ไม่ใช่คำของเรา' } },
+        { learn: 'อยู่ดีๆ', rom: 'yùu dii-dii', mean: 'suddenly' },
+        { learn: 'หมูดีๆ', rom: 'mǔu dii-dii', mean: 'good pork', react: { en: 'หมูดีๆ is “good pork”. Ploy goes looking for a butcher in the jungle.', th: 'หมูดีๆ แปลว่า good pork พลอยออกไปหาร้านหมูกลางป่า' } },
+        { learn: 'ดูดีๆ', rom: 'duu dii-dii', mean: 'look carefully', react: { en: 'ดูดีๆ is “look carefully”. Good advice! But it’s not your word.', th: 'ดูดีๆ แปลว่า look carefully คำแนะนำดีนะ แต่ไม่ใช่คำของเรา' } },
       ],
       th: [
         { learn: 'in the end', rom: 'อิน ดิ เอน{ด}', mean: 'ในที่สุด' },
@@ -483,6 +483,108 @@ export const HUNT3: HuntStop[] = [
 ];
 
 /** Every level's hunt, in order. */
+// Level 4 · The Lost Libretto: the four finished acts of Phaya Naga's opera, scattered on the island.
+const IX = 146; // the island (map.ts)
+const IY = 64;
+export const HUNT4: HuntStop[] = [
+  {
+    id: 'hunt.17',
+    m: '4.1',
+    tile: [IX + 25, IY + 31],
+    piece: { en: 'first act', th: 'องก์ที่หนึ่ง' },
+    icon: '📜',
+    place: { en: 'by the island pier', th: 'ข้างท่าเรือบนเกาะ' },
+    half: {
+      en: { en: 'Act One blew off the ferry when the cats started falling…', th: 'องก์ที่หนึ่งปลิวตกจากเรือข้ามฟากตอนแมวเริ่มร่วงลงมา…' },
+      th: { en: '…It landed by the island pier, under a sleeping cat. Dig there.', th: '…ไปตกข้างท่าเรือบนเกาะ ใต้แมวที่นอนหลับอยู่ ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'ใจเย็นๆ', rom: 'jai-yen-yen', mean: 'calm down' },
+        { learn: 'ใจร้อน', rom: 'jai-rórn', mean: 'impatient', react: { en: 'ใจร้อน is a hot heart: impatient. The sleeping cat wakes up, cross.', th: 'ใจร้อน แปลว่า impatient แมวที่หลับอยู่ตื่นขึ้นมาอย่างหงุดหงิด' } },
+        { learn: 'ใจดี', rom: 'jai-dii', mean: 'kind', react: { en: 'ใจดี is kind. Lovely, but the cat still won’t move.', th: 'ใจดี แปลว่า kind น่ารักดี แต่แมวก็ยังไม่ยอมขยับ' } },
+      ],
+      th: [
+        { learn: 'a piece of cake', rom: 'อะ พี{ซ} อ็อ{ฟ} เค{ก}', mean: 'ง่ายมาก หมูๆ' },
+        { learn: 'a cup of tea', rom: 'อะ คั{พ} อ็อ{ฟ} ที', mean: 'ชาหนึ่งถ้วย', react: { en: 'A cup of tea? Sam pours one for the cat. Kind, but not easy.', th: 'ชาหนึ่งถ้วยเหรอ แซมรินชาให้แมว ใจดีนะ แต่ไม่ได้แปลว่าง่าย' } },
+        { learn: 'a slice of bread', rom: 'อะ สไล{ซ} อ็อ{ฟ} เบร{ด}', mean: 'ขนมปังหนึ่งแผ่น', react: { en: 'A slice of bread is just toast. Easy is a piece of CAKE.', th: 'ขนมปังหนึ่งแผ่นก็แค่ขนมปัง ง่ายมากต้องเป็นเค้ก' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.18',
+    m: '4.2',
+    tile: [IX + 17, IY + 22],
+    piece: { en: 'second act', th: 'องก์ที่สอง' },
+    icon: '📜',
+    place: { en: 'under the feast table in the sala', th: 'ใต้โต๊ะงานเลี้ยงในศาลา' },
+    half: {
+      en: { en: 'The Headman Ghost used Act Two as a placemat…', th: 'ผีผู้ใหญ่บ้านเอาองก์ที่สองไปรองจาน…' },
+      th: { en: '…and it slipped under the feast table in the sala. Dig there.', th: '…แล้วมันก็ลื่นหล่นลงไปใต้โต๊ะงานเลี้ยงในศาลา ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'เป็นเกียรติ', rom: 'bpen gìat', mean: 'an honour' },
+        { learn: 'เป็นไข้', rom: 'bpen khâi', mean: 'have a fever', react: { en: 'เป็นไข้ is having a fever. The Headman Ghost feels your forehead.', th: 'เป็นไข้ แปลว่า have a fever ผีผู้ใหญ่บ้านเอามือแตะหน้าผากคุณ' } },
+        { learn: 'เป็นไก่', rom: 'bpen gài', mean: 'is a chicken', react: { en: 'เป็นไก่ is “is a chicken”. A chicken under the table looks up, proud.', th: 'เป็นไก่ แปลว่า is a chicken ไก่ใต้โต๊ะเงยหน้าขึ้นมาอย่างภูมิใจ' } },
+      ],
+      th: [
+        { learn: 'Cheers!', rom: 'เชียร์{ซ}', mean: 'ชนแก้ว!' },
+        { learn: 'Chairs!', rom: 'แชร์{ซ}', mean: 'เก้าอี้!', react: { en: 'Chairs? Every ghost brings Sam a chair. Cheers, with ee, is the toast.', th: 'เก้าอี้เหรอ ผีทุกตนยกเก้าอี้มาให้แซม คำชนแก้วคือ Cheers เสียงอี' } },
+        { learn: 'Cheese!', rom: 'ชี{ซ}', mean: 'ชีส!', react: { en: 'Cheese! Everyone smiles for a photo. Lovely. Wrong, but lovely.', th: 'ชีส! ทุกคนยิ้มถ่ายรูป น่ารักดี ผิดนะ แต่น่ารัก' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.19',
+    m: '4.3',
+    tile: [IX + 42, IY + 29],
+    piece: { en: 'third act', th: 'องก์ที่สาม' },
+    icon: '📜',
+    place: { en: 'on the shore by the comedy boat', th: 'บนฝั่งข้างเรือตลก' },
+    half: {
+      en: { en: 'Mae Yim and Mr Punchline both wanted Act Three for their show…', th: 'แม่ยิ้มกับมิสเตอร์พันช์ไลน์อยากได้องก์ที่สามไปเล่นในโชว์ทั้งคู่…' },
+      th: { en: '…so they buried it on the shore by the comedy boat, to share. Dig there.', th: '…เลยฝังไว้บนฝั่งข้างเรือตลก จะได้แบ่งกัน ขุดตรงนั้น' },
+    },
+    tell: {
+      en: [
+        { learn: 'ขำ', rom: 'khǎm', mean: 'funny' },
+        { learn: 'ขม', rom: 'khǒm', mean: 'bitter', react: { en: 'ขม is bitter. Ploy pulls the face you make at bitter melon.', th: 'ขม แปลว่า bitter พลอยทำหน้าเหมือนกินมะระ' } },
+        { learn: 'คำ', rom: 'kham', mean: 'a word', react: { en: 'คำ is a word. Flat tone. Funny rises: khǎm.', th: 'คำ แปลว่า a word เสียงสามัญ ส่วนขำเสียงจัตวา' } },
+      ],
+      th: [
+        { learn: 'funny', rom: 'ฟันนี่', mean: 'ตลก ขำ' },
+        { learn: 'fun', rom: 'ฟัน', mean: 'สนุก', react: { en: 'Fun is enjoyable. Funny makes you laugh. Close!', th: 'fun แปลว่าสนุก funny แปลว่าตลก ใกล้แล้ว!' } },
+        { learn: 'money', rom: 'มันนี่', mean: 'เงิน', react: { en: 'Money? Mr Punchline checks his pockets. Empty. He’s a seagull.', th: 'เงินเหรอ มิสเตอร์พันช์ไลน์ค้นกระเป๋า ว่างเปล่า เขาเป็นนกนางนวล' } },
+      ],
+    },
+  },
+  {
+    id: 'hunt.20',
+    m: '4.4',
+    tile: [IX + 24, IY + 12],
+    piece: { en: 'fourth act', th: 'องก์ที่สี่' },
+    icon: '📜',
+    place: { en: 'at the foot of the opera house steps', th: 'ที่ตีนบันไดโรงอุปรากร' },
+    half: {
+      en: { en: 'Phaya Naga threw Act Four down the opera house steps: “Not correct enough!”…', th: 'พญานาคาโยนองก์ที่สี่ลงบันไดโรงอุปรากร: “ยังถูกต้องไม่พอ!”…' },
+      th: { en: '…It’s buried at the foot of the steps. Ask him nicely before you dig.', th: '…มันถูกฝังอยู่ที่ตีนบันได ขอเขาดีๆ ก่อนขุดนะ' },
+    },
+    tell: {
+      en: [
+        { learn: 'ตามใจ', rom: 'dtaam jai', mean: 'up to you' },
+        { learn: 'ตามไป', rom: 'dtaam bpai', mean: 'follow', react: { en: 'ตามไป is follow. Phaya Naga follows you round the steps.', th: 'ตามไป แปลว่า follow พญานาคาเดินตามคุณรอบบันได' } },
+        { learn: 'ตามหา', rom: 'dtaam hǎa', mean: 'look for', react: { en: 'ตามหา is look for. You already are!', th: 'ตามหา แปลว่า look for ก็กำลังหาอยู่นี่ไง!' } },
+      ],
+      th: [
+        { learn: 'It’s up to you.', rom: 'อิท{ส} อั{พ} ทู ยู', mean: 'แล้วแต่คุณ' },
+        { learn: 'It’s up to me.', rom: 'อิท{ส} อั{พ} ทู มี', mean: 'แล้วแต่ฉัน', react: { en: 'Up to ME? Phaya Naga folds his whole tail. Give him the choice.', th: 'แล้วแต่ฉันเหรอ พญานาคาขดหางทั้งหาง ให้เขาเป็นคนเลือกสิ' } },
+        { learn: 'It’s under you.', rom: 'อิท{ส} อันเดอร์ ยู', mean: 'อยู่ใต้ตัวคุณ', react: { en: 'Under you? Sam looks under his own feet. Nothing.', th: 'อยู่ใต้ตัวคุณเหรอ แซมก้มดูใต้เท้าตัวเอง ไม่มีอะไร' } },
+      ],
+    },
+  },
+];
+
 export const HUNTS: Hunt[] = [
   {
     level: 0,
@@ -502,7 +604,7 @@ export const HUNTS: Hunt[] = [
     },
     pieces: { en: 'ingredients', th: 'วัตถุดิบ' },
     icon: '🍲',
-    finale: { en: 'All five ingredients! The Reunion Feast can be cooked. Bring a buddy for the Great Lunch Rush.', th: 'ครบห้าอย่างแล้ว! ทำงานเลี้ยงรวมญาติได้แล้ว พาบัดดี้มาศึกมื้อเที่ยงด้วยนะ' },
+    finale: { en: 'All five ingredients! The Reunion Feast can be cooked. Bring a buddy for the Great Lunch Rush.', th: 'ครบห้าอย่างแล้ว! ทำอาหารงานเลี้ยงรวมญาติได้แล้ว พาบัดดี้มาลุยศึกมื้อเที่ยงด้วยนะ' },
     stops: HUNT1,
   },
   {
@@ -514,7 +616,7 @@ export const HUNTS: Hunt[] = [
     },
     pieces: { en: 'clues', th: 'เบาะแส' },
     icon: '📸',
-    finale: { en: 'Barry’s camera is back! Now bring a buddy and get him to the ferry in Rush Hour.', th: 'ได้กล้องแบร์รี่คืนแล้ว! พาบัดดี้มาพาเขาไปขึ้นเรือในชั่วโมงเร่งด่วนกัน' },
+    finale: { en: 'Barry’s camera is back! Now bring a buddy and get him to the ferry in Rush Hour.', th: 'ได้กล้องแบร์รี่คืนแล้ว! ชวนบัดดี้มาช่วยกันพาเขาไปขึ้นเรือในชั่วโมงเร่งด่วนกัน' },
     stops: HUNT2,
   },
   {
@@ -531,6 +633,21 @@ export const HUNTS: Hunt[] = [
       th: 'พญานาคาใส่แว่น มองหน้าคุณ แล้วถอดออกอีกครั้ง “ข้าว่าไม่ต้องใช้แว่นก็ฟังได้” พาบัดดี้ไปที่ระฆังเที่ยงคืนกัน',
     },
     stops: HUNT3,
+  },
+  {
+    level: 4,
+    title: { en: 'The Lost Libretto', th: 'บทอุปรากรที่หายไป' },
+    intro: {
+      en: 'The four finished acts of Phaya Naga’s opera are scattered all over the island. Find them, so the Grammar Opera can go on.',
+      th: 'บทอุปรากรสี่องก์ที่เขียนเสร็จแล้วของพญานาคากระจัดกระจายไปทั่วเกาะ หาให้ครบ อุปรากรไวยากรณ์จะได้เปิดแสดง',
+    },
+    pieces: { en: 'acts of the libretto', th: 'องก์ของบทอุปรากร' },
+    icon: '📜',
+    finale: {
+      en: 'Four acts, back in order. The fifth page is still blank. “It needs two people,” says Khun Thong. Bring a buddy to the Grammar Opera.',
+      th: 'ครบสี่องก์ เรียงกันแล้ว หน้าที่ห้ายังว่างอยู่ “ต้องใช้สองคน” ขุนทองบอก พาบัดดี้ไปที่อุปรากรไวยากรณ์กัน',
+    },
+    stops: HUNT4,
   },
 ];
 /** Every stop of every hunt, in story order. */

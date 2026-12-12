@@ -71,6 +71,23 @@ export const chaptersDone = () => at();
 export const missionDone = (id: string) => st.done.includes(id);
 /** Level 3's jungle opens once Level 2's Buddy Trial (Rush Hour) is done. */
 export const jungleOpen = () => st.done.some((id) => /^[ET]-Boss2$/.test(id));
+/** Level 4's Island of Idioms opens once Level 3's Buddy Trial (the Midnight Bell) is done. */
+export const islandOpen = () => st.done.some((id) => /^[ET]-Boss3$/.test(id));
+/** The placement test is offered until the first Buddy Trial is done. */
+export const placementOpen = () => !st.done.some((id) => /^[ET]-Boss0$/.test(id));
+/** The placement test put you at a level: every mission before it counts as done. */
+export function placeAt(level: number) {
+  const list = MISSIONS[track];
+  const first = list.findIndex((m) => m.id === `${track === 'en' ? 'E' : 'T'}-${level}.1`);
+  if (first <= 0) return;
+  for (const m of list.slice(0, first)) {
+    if (!st.done.includes(m.id)) st.done.push(m.id);
+    for (const z of m.inks ?? []) if (!st.inked.includes(z)) st.inked.push(z);
+  }
+  st.step = 0;
+  save();
+  bus.emit('chapter', { ch: at(), step: st.step });
+}
 /** The missions you've finished, in story order. */
 export const doneMissions = (): Mission[] => MISSIONS[track].filter((m) => st.done.includes(m.id));
 

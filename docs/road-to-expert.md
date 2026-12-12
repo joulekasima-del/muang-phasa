@@ -11,8 +11,9 @@ What it takes to finish Sanuk Lands: both gates, from Level 0 (Pre-A1) to Level 
 | 0 | Pre-A1 | Gate Plaza | ✅ 4 + 4 | ✅ Doorbell | ✅ Naga's Doorbell | built, live |
 | 1 | A1 | Floating Market | ✅ 5 + 5 | ✅ Great Lunch Rush | ✅ Lost Recipe | built, live |
 | 2 | A2 | Tuk-Tuk Town | ✅ 4 + 4 | ✅ Rush Hour | ✅ Barry's Lost Day | built, live |
-| 3 | B1–B2 | The Old Temple in the Jungle | ✅ 5 + 5 | ✅ Midnight Bell | ✅ Lost Glasses | built, not live yet; voices and Thai review to do |
-| 4 | C1–C2 | Island of Idioms | ❌ | ❌ Grammar Opera | ❌ | a title only |
+| 3 | B1–B2 | The Old Temple in the Jungle | ✅ 5 + 5 | ✅ Midnight Bell | ✅ Lost Glasses | built and live (2026-12-11); Thai review applied, new voices queued |
+| 4 | C1–C2 | Island of Idioms | ✅ 6 + 6 | ✅ Grammar Opera | ✅ Lost Libretto | built 2026-12-11, not live yet; voices queued |
+| End | – | the bridge | ✅ One Town + credits | – | – | built 2026-12-11 |
 
 Levels 0–2 have 32 missions and about 490 script lines, which became about 1,300 voice
 lines with both gates and polite forms.
@@ -62,5 +63,8 @@ Each step is about one working session. Steps 2–5 repeat for Level 4.
 3. ✅ Level 3 area: map and art, built 2026-12-10 (`jungle` region in `client/src/map.ts`, art in `client/src/jungleart.ts`).
 4. ✅ Level 3 scripts, plus the Thai review sheet: written 2026-12-11 (B4 and C4 in `docs/two-gates-scripts.md`, Boss 3 in E6; 222 lines; Level 3 rows in `docs/thai-review.md`). ✍️ means written, not built.
 5. 🟡 Level 3 build: missions and Boss 3 built 2026-12-11 (both gates, 7 new story pictures, 4 ghost NPCs, played start to finish). The hunt "Lost Glasses" built the same day (4 stops, both gates, played through). Still to do: the voices and the Thai review.
-6. Level 4: the same as steps 2–5, plus the Grammar Opera and the ending.
-7. Placement test, a full play-through, then release.
+6. ✅ Level 4, built 2026-12-11: the island (`island` region in `client/src/map.ts`, art in `client/src/islandart.ts`), 4 missions + 4.★ + Boss 4 per gate, the Grammar Opera trial, the hunt *The Lost Libretto*, 7 story pictures, and the ending (E/T-End "One Town", then the credits). Scripts in B5, C5 and E7 of `docs/two-gates-scripts.md`.
+7. ✅ Placement test, built 2026-12-11 (`client/src/placement.ts`): 12 questions from the story's own phrases, offered on the Journey map until Boss 0 is done.
+8. ✅ Thai professor review: verdicts in `docs/thai-professor/` (1–4 for Levels 0–3 and the hunts, 5 for Level 4); every must-fix and should-fix applied.
+9. Voices: every new line is on the daily list (`voice-lab/daily_voices.sh`, 15:35 each day). About 620 lines were still to do on 2026-12-11: at least 3–4 days.
+10. Still to do: the owner listens to the new voices, a full play-through of both gates on phone and desktop, then "Yes, make it live".

@@ -25,7 +25,7 @@ import { gendered, type VoiceG } from './audiokey';
 import { earn } from './rewards';
 import { esc } from './util';
 import { enKaraHtml } from './thai';
-import { FINALES, NUMBERS, ORDERS_EN, ORDERS_TH, RUSH_EN, RUSH_TH, STORY_EN, STORY_TH, type Word } from './trialwords';
+import { FINALES, IDIOMS_EN, IDIOMS_TH, NUMBERS, ORDERS_EN, ORDERS_TH, RUSH_EN, RUSH_TH, STORY_EN, STORY_TH, type Word } from './trialwords';
 
 type Bi = { en: string; th: string };
 type Modal = (html: string, onClose?: () => void) => { body: HTMLElement; close: () => void };
@@ -41,7 +41,7 @@ function levelSpan(lv: number): [number, number] {
 
 interface Level {
   title: Bi;
-  pic: 'bridge' | 'boats' | 'tuktuk' | 'bell';
+  pic: 'bridge' | 'boats' | 'tuktuk' | 'bell' | 'opera';
   /** Missions whose phrases the scrolls use (by index in MISSIONS). */
   from: [number, number];
   relay: (actor: Lang) => Word[];
@@ -149,6 +149,25 @@ const LEVELS: Record<number, Level> = {
     finale: FINALES[3],
     finaleAsk: { en: 'Phaya Naga takes off his glasses: “I’m sorry.” Five hundred years, and he has never said it. Answer him at the same moment as {n}, in {lang}:', th: 'พญานาคาถอดแว่น: “ข้าขอโทษ” ห้าร้อยปี ไม่เคยพูดคำนี้สักครั้ง ตอบเขาพร้อมกับ {n} เป็น{lang}:' },
     open: { en: 'The bell only rings for the true story of this temple. The scroll was torn in half. …I tore it.', th: 'ระฆังนี้จะดังก็ต่อเมื่อมีคนเล่าเรื่องจริงของวัดนี้ ม้วนภาพถูกฉีกเป็นสองท่อน …ข้าเป็นคนฉีกเอง' },
+  },
+  4: {
+    title: { en: 'Buddy Trial · The Grammar Opera', th: 'บททดสอบคู่หู · อุปรากรไวยากรณ์' },
+    pic: 'opera',
+    from: levelSpan(4),
+    relay: (actor) => (actor === 'en' ? IDIOMS_TH : IDIOMS_EN),
+    halves: (me) =>
+      me.native === 'en'
+        ? {
+            ask: { en: 'Khun Thong: “The fifth page is blank. Write the opera’s last line together. In THAI.”', th: 'ขุนทอง: “หน้าที่ห้าว่างเปล่า เขียนบรรทัดสุดท้ายของอุปรากรด้วยกัน เป็นภาษาไทย”' },
+            tiles: [{ t: 'ผิด', rom: 'phìt' }, { t: 'คือ', rom: 'khue' }, { t: 'จุดเริ่มต้น', rom: 'jùt-rêrm-dtôn' }, { t: 'ของ', rom: 'khǒng' }, { t: 'ถูก', rom: 'thùuk' }],
+          }
+        : {
+            ask: { en: 'Khun Thong: “The fifth page is blank. Write the opera’s last line together. In ENGLISH.”', th: 'ขุนทอง: “หน้าที่ห้าว่างเปล่า เขียนบรรทัดสุดท้ายของอุปรากรด้วยกัน เป็นภาษาอังกฤษ”' },
+            tiles: [{ t: 'Wrong' }, { t: 'is' }, { t: 'how' }, { t: 'right' }, { t: 'begins.' }],
+          },
+    finale: FINALES[4],
+    finaleAsk: { en: 'Phaya Naga takes off his glasses, very small for someone so long: “May I come with you?” Answer him at the same moment as {n}, in {lang}:', th: 'พญานาคาถอดแว่น ดูตัวเล็กนิดเดียวทั้งที่ตัวยาวขนาดนั้น: “ข้าไปด้วยได้ไหม” ตอบเขาพร้อมกับ {n} เป็น{lang}:' },
+    open: { en: 'Correctness: an opera in five acts. Four are finished. The fifth… I never found an ending that was correct.', th: 'ความถูกต้อง อุปรากรห้าองก์ เสร็จแล้วสี่ องก์ที่ห้า… ข้าหาตอนจบที่ถูกต้องไม่เจอ' },
   },
 };
 export const hasTrial = (lv: number) => lv in LEVELS;
@@ -557,6 +576,11 @@ function render() {
   if (t.round >= 5 && t.L.pic === 'bell' && t.stage && !t.rang) {
     t.rang = true;
     t.stage.play('ring');
+  }
+  // the last span lifts out of the opera house stage when the Grammar Opera is passed
+  if (t.round >= 5 && t.L.pic === 'opera' && t.stage && !t.rang) {
+    t.rang = true;
+    t.stage.play('span');
   }
   const panel = t.body.querySelector<HTMLElement>('.tr-panel')!;
   panel.innerHTML = `<div class="tr-round"><b>${esc(roundName)}</b><span class="tr-planks" title="${planks}/${total}"><i style="width:${Math.round((100 * planks) / total)}%"></i></span></div>${main}`;

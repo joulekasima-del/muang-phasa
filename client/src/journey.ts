@@ -7,7 +7,7 @@ import { TS } from './art';
 import { OUT_W, ZONES, roomAt, type ZoneId } from './map';
 import { ZONE_NAMES } from './content';
 import { drawStatic } from './worldmap';
-import { missions, chapterNow, inked, missionDone } from './chapters';
+import { missions, chapterNow, inked, missionDone, placementOpen } from './chapters';
 import type { Mission } from './gatesdata';
 import { bi, getUiLang } from './i18n';
 import { esc } from './util';
@@ -42,6 +42,7 @@ export function missionCode(m: Mission) {
 export function missionLevel(m: Mission) {
   const id = m.id.slice(2);
   if (id === 'open') return 0;
+  if (id === 'End') return 4;
   return Number(id.startsWith('Boss') ? id.slice(4) : id.split('.')[0]) || 0;
 }
 const LEVELS: Bi[] = [
@@ -49,9 +50,10 @@ const LEVELS: Bi[] = [
   { en: 'Level 1 · The Floating Market', th: 'ด่าน 1 · ตลาดน้ำ' },
   { en: 'Level 2 · Around town', th: 'ด่าน 2 · เที่ยวรอบเมือง' },
   { en: 'Level 3 · The Old Temple in the Jungle', th: 'ด่าน 3 · วัดเก่ากลางป่า' },
+  { en: 'Level 4 · The Island of Idioms', th: 'ด่าน 4 · เกาะสำนวน' },
 ];
 
-export type Spot = { x: number; y: number; where: 'town' | 'room' | 'village' | 'jungle' | 'you' };
+export type Spot = { x: number; y: number; where: 'town' | 'room' | 'village' | 'jungle' | 'island' | 'you' };
 /** Where a mission happens: a person or a thing in town, your room, the village, or wherever you are (Khun Thong comes to you). */
 export function missionSpot(m: Mission, info: MapInfo): Spot {
   const at = m.steps[0]?.at;
@@ -62,7 +64,7 @@ export function missionSpot(m: Mission, info: MapInfo): Spot {
   const x = 'ix' in p ? p.ix : p.x;
   const y = 'iy' in p ? p.iy : p.y;
   const room = roomAt(x, y);
-  return { x, y, where: room ? (room.id === 'inn' ? 'room' : room.id === 'jungle' ? 'jungle' : 'village') : 'town' };
+  return { x, y, where: room ? (room.id === 'inn' ? 'room' : room.id === 'jungle' ? 'jungle' : room.id === 'island' ? 'island' : 'village') : 'town' };
 }
 
 /** The town in brown ink (places not yet joined back together are drawn this way, faint). */
@@ -130,6 +132,8 @@ export interface JourneyActions {
   go: () => void;
   /** Plays a finished mission again. */
   replay: (m: Mission) => void;
+  /** The placement test (only offered near the start). */
+  place?: () => void;
 }
 
 /** Opens the Journey. `reveal`: places that just joined back together, inked in with a short animation. */
@@ -158,10 +162,10 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
 
   // one pin per spot in town; missions at the same person share it
   const pins = new Map<string, { x: number; y: number; ms: Mission[] }>();
-  const elsewhere: Record<'room' | 'village' | 'jungle', Mission[]> = { room: [], village: [], jungle: [] };
+  const elsewhere: Record<'room' | 'village' | 'jungle' | 'island', Mission[]> = { room: [], village: [], jungle: [], island: [] };
   for (const m of list) {
     const sp = missionSpot(m, info);
-    if (sp.where === 'room' || sp.where === 'village' || sp.where === 'jungle') elsewhere[sp.where].push(m);
+    if (sp.where === 'room' || sp.where === 'village' || sp.where === 'jungle' || sp.where === 'island') elsewhere[sp.where].push(m);
     if (sp.where !== 'town') continue;
     const k = `${Math.round(sp.x / 24)},${Math.round(sp.y / 24)}`;
     const pin = pins.get(k) ?? { x: sp.x, y: sp.y, ms: [] };
@@ -199,8 +203,8 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
   const nextCard = now
     ? `<div class="jn-next"><div><small>${esc(bi({ en: 'Next', th: 'ต่อไป' }))} · ${esc(bi(LEVELS[missionLevel(now.chapter)] ?? LEVELS[0]))}</small>
         <b>${esc(bi(now.chapter.title))}</b><span>${esc(bi(go!))}</span></div>
-        <button class="primary" data-go>${now.step.at === 'thong' ? '▶ ' + esc(bi({ en: 'Start', th: 'เริ่ม' })) : '🌀 ' + esc(bi({ en: 'Go', th: 'ไปเลย' }))}</button></div>`
-    : `<div class="jn-next done"><b>🎉 ${esc(bi({ en: 'You’ve finished every mission so far!', th: 'คุณเล่นจบทุกภารกิจที่มีแล้ว!' }))}</b><span>${esc(bi({ en: 'More of the story is on its way.', th: 'เรื่องต่อไปกำลังมานะ' }))}</span></div>`;
+        <button class="primary" data-go>${now.step.at === 'thong' ? '▶ ' + esc(bi({ en: 'Start', th: 'เริ่ม' })) : '🌀 ' + esc(bi({ en: 'Go', th: 'ไปเลย' }))}</button></div>${act.place && placementOpen() ? `<p class="jn-place">${esc(bi({ en: 'Already know some?', th: 'รู้มาบ้างแล้วเหรอ' }))} <button class="ghost small" data-place>🎯 ${esc(bi({ en: 'Placement test', th: 'แบบทดสอบวัดระดับ' }))}</button></p>` : ''}`
+    : `<div class="jn-next done"><b>🌉 ${esc(bi({ en: 'You’ve finished the whole story. Sanuk Lands is one town again!', th: 'คุณเล่นจบทั้งเรื่องแล้ว สนุกแลนด์กลับมาเป็นเมืองเดียวกันแล้ว!' }))}</b><span>${esc(bi({ en: 'Every mission stays open to play again, and new buddies need a teacher like you.', th: 'ทุกภารกิจยังเล่นซ้ำได้ และบัดดี้ใหม่ๆ ยังต้องการครูอย่างคุณ' }))}</span></div>`;
 
   // ---- the trail, level by level
   const levels = [...new Set(list.map(missionLevel))];
@@ -229,7 +233,7 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
       <div class="jn-frame" style="width:${W}px;aspect-ratio:${OUT_W}/${TOWN_H}">
         <canvas class="jn-canvas"></canvas>${labels}${huntHtml}${pinHtml}${me ?? ''}
       </div>
-      <div class="jn-badges">${badge('☁️', { en: 'Cloud Room', th: 'ห้องบนเมฆ' }, elsewhere.room)}${badge('🥊', ZONE_NAMES.muaythai, elsewhere.village)}${badge('🌿', ZONE_NAMES.jungle, elsewhere.jungle)}</div>
+      <div class="jn-badges">${badge('☁️', { en: 'Cloud Room', th: 'ห้องบนเมฆ' }, elsewhere.room)}${badge('🥊', ZONE_NAMES.muaythai, elsewhere.village)}${badge('🌿', ZONE_NAMES.jungle, elsewhere.jungle)}${badge('🏝️', ZONE_NAMES.island, elsewhere.island)}</div>
       <p class="jn-note">${esc(bi({ en: 'Phaya Naga split the land in two. A place joins back together, in full colour, when two people from different gates finish a level together.', th: 'พญานาคาแบ่งแผ่นดินเป็นสองฝั่ง แต่ละที่จะกลับมามีสีสันเมื่อคนสองคนจากคนละประตูผ่านด่านไปด้วยกัน' }))}</p>
       ${trail}
     </div>`);
@@ -240,6 +244,10 @@ export function openJourney(app: App, openModal: Modal, act: JourneyActions, rev
     if (b.dataset.go !== undefined) {
       close();
       act.go();
+    }
+    if (b.dataset.place !== undefined) {
+      close();
+      act.place?.();
     }
     if (b.dataset.replay !== undefined) {
       const m = list[Number(b.dataset.replay)];

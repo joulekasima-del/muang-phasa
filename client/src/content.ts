@@ -39,6 +39,7 @@ export const ZONE_NAMES: Record<ZoneId | 'town', Bi> = {
   mountain: { en: 'Misty Mountain', th: 'ดอยหมอก' },
   muaythai: { en: 'Muay Thai Village', th: 'หมู่บ้านมวยไทย' },
   jungle: { en: 'The Old Temple in the Jungle', th: 'วัดเก่ากลางป่า' },
+  island: { en: 'The Island of Idioms', th: 'เกาะสำนวน' },
   maphouse: { en: "Khun Thong's Map House", th: 'บ้านแผนที่ของขุนทอง' },
   festival: { en: 'Festival Field', th: 'ลานเทศกาล' },
   boathouse: { en: 'The Floating Hub', th: 'ท่าน้ำกลาง' },

@@ -5,7 +5,7 @@ import { cloud } from './pixelkit';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
-import { chapterAt, myTrack, jungleOpen } from './chapters';
+import { chapterAt, myTrack, jungleOpen, islandOpen } from './chapters';
 import { huntTogetherSpot } from './hunt';
 import * as review from './review';
 import { VISITOR_SPOTS } from './visitors';
@@ -898,6 +898,10 @@ export class WorldScene extends Phaser.Scene {
       bus.emit('jungleLocked');
       return;
     }
+    if (room.id === 'island' && !islandOpen()) {
+      bus.emit('islandLocked');
+      return;
+    }
     if (!isOpen(room.id)) {
       bus.emit('districtLocked', room.id);
       return;
@@ -970,7 +974,7 @@ export class WorldScene extends Phaser.Scene {
     const cam = this.cameras.main;
     if (room && isRegion(room)) {
       cam.setBounds(room.rx * TS, room.ry * TS, room.w * TS, room.h * TS);
-      cam.setBackgroundColor(room.id === 'jungle' ? '#1f3324' : '#4b873c');
+      cam.setBackgroundColor(room.id === 'jungle' ? '#1f3324' : room.id === 'island' ? '#3a6ea8' : '#4b873c');
     } else if (room) {
       // Centre the room on screen (rooms are smaller than most screens).
       const vw = cam.width / cam.zoom,

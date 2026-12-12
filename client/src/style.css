@@ -4661,6 +4661,21 @@ body.camera-flash::after {
 @keyframes jn-xbob { 50% { transform: translate(-50%, -75%); } }
 .jn-hunt { margin: .1rem 0 .4rem; font-size: .9em; color: #8a5a00; }
 
+/* the placement test */
+.jn-place { margin: .3rem 0 0; text-align: right; font-size: .9em; }
+.placement .pl-q { text-align: center; font-size: 1.2em; margin: .6rem 0; display: flex; flex-direction: column; gap: .2rem; }
+.placement .pl-opts { display: grid; gap: .4rem; margin: .6rem 0; }
+.placement .pl-step { opacity: .7; font-size: .9em; }
+.placement .pl-result { text-align: center; font-size: 1.2em; }
+
+/* the end credits (after One Town) */
+.credits .cr-line { text-align: center; font-size: 1.15em; margin: .6rem 0 .8rem; }
+.credits h3 { text-align: center; margin: .6rem 0 .3rem; }
+.cr-cast { list-style: none; padding: 0; margin: 0 auto; columns: 2; column-gap: 1.2rem; max-width: 30rem; }
+.cr-cast li { break-inside: avoid; margin: 0 0 .35rem; }
+.cr-cast small { display: block; opacity: .7; }
+.cr-you { text-align: center; }
+
 /* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
    Thai stacks up to three layers (vowel + tone mark above, vowel below). In Chakra
    Petch, ที่นี่ reaches 1.15 em above the baseline and ปู่ 0.35 em below, so Thai lines need

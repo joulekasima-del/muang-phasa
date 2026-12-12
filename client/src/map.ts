@@ -12,7 +12,7 @@ export const MAP_H = 106; // the town is 44 tall; the regions sit below the room
 /** How much of the map the town views show (the town, its river and the empty edge below). */
 export const TOWN_H = 64;
 
-export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai' | 'jungle';
+export type RegionId = 'thaigarden' | 'beach' | 'mountain' | 'muaythai' | 'jungle' | 'island';
 export type StudyRoom = 'studylobby' | 'classA' | 'classB' | 'priv1' | 'priv2' | 'priv3' | 'priv4';
 export type RoomId = 'karaoke' | 'lounge' | 'arcade' | 'cinema' | 'boardgames' | 'inn' | StudyRoom | RegionId;
 /** 'chess' is the Board Game Sala's courtyard, 'houses' is Fun Lane, 'study' the Study Center site. */
@@ -104,21 +104,28 @@ const REGION_RECTS: Record<RegionId, { rx: number; ry: number; w: number; h: num
   // Level 3: the Old Temple in the Jungle. Below the other regions, because the game server
   // keeps positions within 5000 px across.
   jungle: { rx: 80, ry: 64, w: 60, h: 40 },
+  // Level 4: the Island of Idioms, out in the river (a ferry from the canal pier). Next to the
+  // jungle, for the same reason.
+  island: { rx: 146, ry: 64, w: 56, h: 40 },
 };
+/** Grandpa Chalawan's ferry pier on the canal bank, west of the dock: the way to the island. */
+export const ISLAND_PIER = { x: 17 * 16 + 8, y: 37 * 16 + 8 };
+/** Where the ferry lands on the island, and the way back. */
+const ISLAND_LANDING = { x: (146 + 28) * 16 + 8, y: (64 + 35) * 16 + 8 };
 /** The path into the jungle: a vine gate at the town's north edge, just east of where the
  *  stream comes out of the forest. */
 export const JUNGLE_GATE = { x: 23 * 16 + 8, y: 2 * 16 + 12 };
 /** The east gate, where the road to the beach and the mountain starts. */
 export const EAST_GATE = { x: 68 * 16 + 8, y: 19 * 16 };
 for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_RECTS)[RegionId]][]) {
-  const walk = id === 'thaigarden' || id === 'jungle';
-  const arrive = walk ? { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 } : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
+  const walk = id === 'thaigarden' || id === 'jungle' || id === 'island';
+  const arrive = id === 'island' ? ISLAND_LANDING : walk ? { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 } : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
   ROOMS.push({
     id,
     ...r,
-    door: id === 'jungle' ? JUNGLE_GATE : walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
+    door: id === 'jungle' ? JUNGLE_GATE : id === 'island' ? ISLAND_PIER : walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
     inside: arrive,
-    exit: { x: arrive.x, y: arrive.y + (walk || id === 'mountain' || id === 'muaythai' ? 18 : -18) },
+    exit: { x: arrive.x, y: arrive.y + (id === 'island' ? 18 : walk || id === 'mountain' || id === 'muaythai' ? 18 : -18) },
     house: '',
     mode: 'region',
     travel: walk ? 'walk' : 'drive',
@@ -592,6 +599,12 @@ export function buildWorld(): World {
   decos.push({ key: 'fruitbasket', x: cx(44) + 2, y: bottom(bank[43] - 1) - 1 });
   block(43, bank[43] - 1, 2, 1);
   sign('canal', 22, bank[22] - 2);
+  // Grandpa Chalawan's ferry pier (Level 4): a short jetty, two posts and his little boat
+  fill(16, 37, 3, 1, TILE.WOOD);
+  fill(17, 38, 1, 2, TILE.WOOD);
+  decos.push({ key: 'pierpost', x: cx(16), y: bottom(39) });
+  decos.push({ key: 'pierpost', x: cx(18), y: bottom(39) });
+  decos.push({ key: 'boat', x: 19 * TS + 4, y: 40 * TS + 6, bob: true, flip: true });
   // Nok's noodle boat, tied up by the boathouse
   decos.push({ key: 'noodleboat', x: cx(50), y: 40 * TS, bob: true });
   npcs.push({ id: 'nok', x: cx(48), y: bottom(bank[48] - 1) - 2, ix: cx(48), iy: bottom(bank[48] - 2) - 4, dir: 0, look: VENDORS.nok.look });
@@ -1282,6 +1295,60 @@ export function buildWorld(): World {
       if (i % 4 === 3) decos.push({ key: 'fern', x: cx(tx), y: bottom(ty) - 1 });
       else put(i % 3 ? 'jungletree' : 'tree2', tx, ty);
     }
+  }
+
+  // --- Level 4: the Island of Idioms (Grandpa Chalawan's ferry from the canal pier). A round
+  // island in the river: the landing pier at the bottom, the Headman's sala and its rice field
+  // on the west, the comedy boat in a cove on the east, the opera house at the top with its
+  // stage door, palms all round. Its own little rain cloud hangs over the pier.
+  {
+    const r = R('island');
+    const X = (t: number) => r.rx + t;
+    const Y = (t: number) => r.ry + t;
+    fill(r.rx, r.ry, r.w, r.h, TILE.WATER);
+    for (let y = r.ry; y < r.ry + r.h; y++) for (let x = r.rx; x < r.rx + r.w; x++) blocked[y][x] = true;
+    const inIsland = (tx: number, ty: number, pad = 0) => ((tx - 28) / (24 + pad)) ** 2 + ((ty - 18) / (15 + pad)) ** 2 <= 1;
+    for (let ty = 1; ty < r.h - 1; ty++)
+      for (let tx = 1; tx < r.w - 1; tx++) {
+        if (inIsland(tx, ty, 1) && !inIsland(tx, ty)) ground[Y(ty)][X(tx)] = TILE.SAND;
+        if (inIsland(tx, ty)) {
+          ground[Y(ty)][X(tx)] = inIsland(tx, ty, -2) ? (hash(X(tx), Y(ty)) < 8 ? TILE.GRASS2 : TILE.GRASS) : TILE.SAND;
+          blocked[Y(ty)][X(tx)] = false;
+        }
+      }
+    // the cove on the east side, where the comedy boat is moored
+    fill(X(46), Y(22), 8, 9, TILE.WATER);
+    block(X(46), Y(22), 8, 9);
+    // the landing pier, from the beach down into the river (the ferry ties up at its end)
+    fill(X(27), Y(32), 3, 6, TILE.WOOD);
+    for (let y = Y(32); y < Y(38); y++) for (let x = X(27); x < X(30); x++) blocked[y][x] = false;
+    put('pierpost', X(26), Y(37), 1, 1);
+    put('pierpost', X(30), Y(37), 1, 1);
+    decos.push({ key: 'boat', x: cx(X(31)) + 4, y: bottom(Y(37)) + 4, bob: true });
+    decos.push({ key: 'raincloud', x: cx(X(24)), y: bottom(Y(30)) - 40, depth: bottom(Y(40)) });
+    // paths: up from the pier to the opera house, and across to the sala and the cove
+    fill(X(27), Y(12), 3, 20, TILE.PATH);
+    fill(X(14), Y(24), 13, 2, TILE.PATH);
+    fill(X(30), Y(24), 14, 2, TILE.PATH);
+    // the opera house at the top, its steps down to the path, the stage door on its east side
+    put('operahouse', X(28), Y(10), 7, 5);
+    put('ibarrel', X(35), Y(9), 1, 1);
+    // the Headman's sala and the island's one rice field
+    put('sala', X(13), Y(21), 5, 3);
+    for (let y = 13; y <= 16; y++) for (let x = 6; x <= 14; x++) if (inIsland(x, y)) ground[Y(y)][X(x)] = TILE.DIRT;
+    for (let y = 13; y <= 16; y++) for (let x = 6; x <= 14; x++) if (inIsland(x, y)) decos.push({ key: 'ricepaddy', x: cx(X(x)), y: bottom(Y(y)) });
+    // the comedy boat in the cove
+    decos.push({ key: 'comedyboat', x: cx(X(50)), y: bottom(Y(29)), bob: true });
+    // palms and rocks round the shore
+    for (const [tx, ty] of [[8, 22], [6, 18], [12, 28], [19, 31], [37, 31], [44, 18], [42, 12], [14, 8], [40, 7], [21, 5], [7, 24]] as [number, number][]) put('palm', X(tx), Y(ty));
+    for (const [tx, ty] of [[23, 32], [33, 32], [49, 15], [7, 12]] as [number, number][]) put('rock', X(tx), Y(ty));
+    // where Level 4's story happens
+    things.push({ id: 'island.pier', x: cx(X(28)), y: bottom(Y(31)), act: 'story', word: '' }); // 4.1
+    things.push({ id: 'island.feast', x: cx(X(13)), y: bottom(Y(23)), act: 'story', word: '' }); // 4.2
+    things.push({ id: 'island.comedy', x: cx(X(44)), y: bottom(Y(26)), act: 'story', word: '' }); // 4.3
+    things.push({ id: 'island.opera', x: cx(X(28)) - 10, y: bottom(Y(13)), act: 'story', word: '' }); // 4.4
+    things.push({ id: 'island.door', x: cx(X(35)), y: bottom(Y(11)), act: 'story', word: '' }); // 4.★
+    things.push({ id: 'island.stage', x: cx(X(28)) + 10, y: bottom(Y(13)), act: 'story', word: '' }); // Boss 4
   }
 
   const lights: World['lights'] = [];

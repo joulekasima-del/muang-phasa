@@ -10,6 +10,7 @@ import type { Look } from '../../shared/protocol';
 import { drawChar, birdDataUrl, petCanvas } from './art';
 import { boat, lantern, stallCounter, house, cloud, temple, bananaPlant, R } from './pixelkit';
 import { JUNGLE_SPRITES } from './jungleart';
+import { ISLAND_SPRITES } from './islandart';
 import { REGION_SPRITES } from './regionart';
 import { TOWN_SPRITES } from './townart';
 import { LOOKS } from './people';
@@ -43,7 +44,14 @@ export type Pic =
   | 'banana'
   | 'banyan'
   | 'giants'
-  | 'bell';
+  | 'bell'
+  | 'ferry'
+  | 'feast'
+  | 'comedy'
+  | 'rehearsal'
+  | 'stagedoor'
+  | 'opera'
+  | 'mended';
 
 const W = 320;
 const H = 180;
@@ -652,7 +660,577 @@ export class GateStage {
 
 type Scene = (c: C, t: number, since: number, fx: string | null, fs: number, st: GateStage) => void;
 
+// ---------- the Island of Idioms (Level 4) ----------
+
+function islandSprite(key: string) {
+  return once(`island:${key}`, () => {
+    const [w, h, paint] = ISLAND_SPRITES[key];
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    paint(cv.getContext('2d')!);
+    return cv;
+  });
+}
+const isp = (c: C, key: string, x: number, y: number, k = 1) => {
+  const cv = islandSprite(key);
+  c.drawImage(cv, Math.round(x), Math.round(y), Math.round(cv.width * k), Math.round(cv.height * k));
+};
+/** Phaya Naga coiled round (x, y); returns where his head is, for hats, cats and tears. */
+function nagaAt(c: C, t: number, x: number, y: number, amp = 18, wl = H + 10, s = 0.7, opts: { blink?: boolean; rise?: number } = {}) {
+  const path = (tt: number): [number, number] => [x + Math.sin(tt / 1700) * amp, y + Math.sin(tt / 900) * 3];
+  naga(c, t, path, wl, s, opts);
+  const [hx, hy] = path(t);
+  return [hx, hy + (1 - ease(opts.rise ?? 1)) * 70 * s] as [number, number];
+}
+function kitty(c: C, x: number, y: number, col = '#e8964a') {
+  oval(c, x, y, 4, 3, col);
+  disc(c, x + 4, y - 2, 3, col);
+  rect(c, x + 2, y - 6, 1, 2, col);
+  rect(c, x + 5, y - 6, 1, 2, col);
+  rect(c, x - 6, y - 3, 1, 3, col);
+  rect(c, x + 4, y - 3, 1, 1, '#2b1d14');
+}
+function puppy(c: C, x: number, y: number, col = '#9a6b3f') {
+  oval(c, x, y, 5, 3, col);
+  disc(c, x + 5, y - 2, 3, col);
+  rect(c, x + 3, y - 4, 2, 4, '#5a3a20');
+  rect(c, x - 6, y - 2, 2, 1, col);
+  rect(c, x + 6, y - 2, 1, 1, '#2b1d14');
+}
+function piggy(c: C, x: number, y: number, t: number, wings = true) {
+  if (wings) {
+    const f = Math.floor(t / 120) % 2 ? 4 : 1;
+    oval(c, x - 2, y - 5 - f, 5, 2, '#fbf3e0');
+  }
+  oval(c, x, y, 8, 5, '#f0a0b0');
+  disc(c, x + 7, y - 2, 4, '#f0a0b0');
+  rect(c, x + 10, y - 2, 2, 2, '#d87890');
+  rect(c, x + 7, y - 4, 1, 1, '#2b1d14');
+  for (const lx of [-5, -1, 3]) rect(c, x + lx, y + 4, 2, 2, '#d87890');
+}
+/** Grandpa Chalawan: an old crocodile king who rows the ferry, in a straw hat and a dented crown. */
+function croc(c: C, x: number, y: number, t: number) {
+  const g = ['#3e5a2a', '#5a7a3a', '#7a9a4e'];
+  oval(c, x, y, 10, 13, g[1]); // body, sitting up
+  oval(c, x - 2, y + 2, 5, 9, '#c8c890'); // pale belly
+  oval(c, x + 2, y - 15, 7, 6, g[1]); // head
+  rect(c, x + 4, y - 16, 16, 5, g[1]); // the long snout
+  rect(c, x + 4, y - 12, 16, 2, g[0]);
+  for (let i = 0; i < 5; i++) rect(c, x + 6 + i * 3, y - 12, 1, 2, '#fff6d8'); // teeth
+  disc(c, x + 3, y - 18, 2, g[2]);
+  rect(c, x + 3, y - 19, 1, 1, '#1c1c1c');
+  // the straw hat, and a dented gold crown on top of it
+  rect(c, x - 9, y - 21, 20, 2, '#d8b860');
+  rect(c, x - 4, y - 25, 10, 4, '#e8c870');
+  for (let i = 0; i < 4; i++) rect(c, x - 3 + i * 3, y - 29 + (i === 2 ? 1 : 0), 2, 4, R.gold[2]);
+  // the oar, rowing
+  const a = Math.sin(t / 600) * 0.4;
+  c.strokeStyle = '#8a5a35';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(x - 6, y - 4);
+  c.lineTo(x - 22 + a * 10, y + 22);
+  c.stroke();
+  c.lineWidth = 1;
+}
+/** Captain Puffin, harbour master of the English side: a puffin in a captain's hat. */
+function puffin(c: C, x: number, y: number, t: number) {
+  const bob = Math.sin(t / 500) * 1;
+  oval(c, x, y + bob, 7, 10, '#1f2228');
+  oval(c, x + 1, y + 3 + bob, 4, 7, '#f2ece0');
+  disc(c, x + 1, y - 9 + bob, 5, '#f2ece0');
+  rect(c, x + 5, y - 10 + bob, 5, 2, '#e8642a');
+  rect(c, x + 5, y - 8 + bob, 4, 2, '#f2b23a');
+  rect(c, x + 2, y - 10 + bob, 1, 1, '#1c1c1c');
+  rect(c, x - 5, y - 16 + bob, 12, 2, '#1f2228');
+  rect(c, x - 3, y - 19 + bob, 9, 3, '#f2ece0');
+  rect(c, x - 3, y + 10, 3, 2, '#e8642a');
+  rect(c, x + 2, y + 10, 3, 2, '#e8642a');
+}
+/** Mr Punchline, a stand-up seagull, in a sparkly bow tie. */
+function gull(c: C, x: number, y: number, t: number, flap = 0) {
+  oval(c, x, y, 7, 9, '#f2f2ee');
+  oval(c, x - 3 - flap * 4, y - flap * 4, 5, 6, '#9aa0a6');
+  disc(c, x + 1, y - 11, 5, '#f2f2ee');
+  rect(c, x + 5, y - 12, 6, 2, '#f2c23a');
+  rect(c, x + 2, y - 13, 1, 1, '#1c1c1c');
+  rect(c, x - 2, y - 6, 3, 3, '#d23c3c');
+  rect(c, x + 2, y - 6, 3, 3, '#d23c3c');
+  if (Math.floor(t / 250) % 3 === 0) rect(c, x + 3, y - 6, 1, 1, '#fff6d8');
+  rect(c, x - 3, y + 9, 2, 3, '#f2c23a');
+  rect(c, x + 2, y + 9, 2, 3, '#f2c23a');
+}
+/** Music notes floating up from (x, y). */
+function notes(c: C, x: number, y: number, t: number, n = 4) {
+  for (let i = 0; i < n; i++) {
+    const k = wrap(t / 1600 + i / n, 1);
+    const nx = x + Math.sin(k * 6 + i) * 10 + i * 12;
+    const ny = y - k * 50;
+    c.globalAlpha = 1 - k;
+    rect(c, nx, ny, 3, 2, '#fff3b0');
+    rect(c, nx + 2, ny - 6, 1, 7, '#fff3b0');
+    c.globalAlpha = 1;
+  }
+}
+const HEADMAN: Look = { skin: 2, hair: 0, hairColor: 7, outfit: 1, style: 0, brows: 1 };
+const MAE_YIM: Look = { skin: 1, hair: 2, hairColor: 0, outfit: 3, style: 2, acc: 1 };
+const VILLAGER = (i: number): Look => ({ skin: i % 4, hair: i % 3, hairColor: i % 2 ? 0 : 7, outfit: (i * 3) % 8, style: i % 3 });
+/** A tie (or a sash of a pha khao ma) on a person at (x, y) = their top-left, drawn twice size. */
+const tie = (c: C, x: number, y: number) => {
+  rect(c, x + 15, y + 24, 2, 2, '#c42a2a');
+  rect(c, x + 14, y + 26, 4, 8, '#c42a2a');
+};
+
+const ISLAND_SCENES: Record<'ferry' | 'feast' | 'comedy' | 'rehearsal' | 'stagedoor' | 'opera' | 'mended', Scene> = {
+  /** Grandpa Chalawan's ferry crossing to the Island of Idioms, under its own small rain cloud. */
+  ferry(c, t, since, fx, fs, st) {
+    const clear = Math.max(st.done('sun', fx, fs, 1400), st.done('bluemoon', fx, fs, 1400));
+    sky(c, '#7fb6e6', '#d8ecf6', 100);
+    if (st.seen.has('sun')) disc(c, 60, 30, 12 * clear, '#fbe38a');
+    if (st.seen.has('bluemoon')) disc(c, 60, 30, 11 * clear, '#8ab8ff');
+    c.drawImage(art.cloud(1), 120, 14);
+    water(c, 96, t);
+    // the island: green, palms, the opera house's red dome peeking over the top
+    oval(c, 250, 100, 90, 22, '#e8d49a');
+    oval(c, 250, 96, 80, 20, R.leaf[1]);
+    rect(c, 250, 70, 24, 12, '#e8d8b4'); // the little opera house, its red dome over the trees
+    for (let y = 0; y < 7; y++) rect(c, 262 - Math.round(Math.sqrt(49 - (7 - y) ** 2)), 63 + y, Math.round(Math.sqrt(49 - (7 - y) ** 2)) * 2, 1, '#a8283e');
+    rect(c, 261, 59, 2, 4, R.gold[2]);
+    palm(c, 196, 62, 30, t);
+    palm(c, 300, 60, 30, t);
+    // the island pier and Captain Puffin on it
+    rect(c, 182, 104, 36, 4, '#a86e42');
+    for (const x of [184, 214]) rect(c, x, 104, 3, 14, '#5e3820');
+    puffin(c, 200, 92, t);
+    // the little rain cloud, raining cats and dogs (until it runs out)
+    const onNaga = st.done('cloud', fx, fs, 1200);
+    const docked = st.done('dock', fx, fs, 900);
+    const bx = docked ? 80 + docked * 60 : 20 + Math.min(1, since / 9000) * 60;
+    const head = (): [number, number] => (docked ? [236, 100] : [bx + 52, 98]);
+    if (clear < 1) {
+      const [nx] = head();
+      const cx0 = 236 + (nx - 236) * onNaga;
+      c.globalAlpha = 1 - clear;
+      // a small grey storm cloud of its own
+      oval(c, cx0, 40, 26, 9, '#7a8490');
+      oval(c, cx0 - 12, 35, 13, 8, '#8a94a0');
+      oval(c, cx0 + 10, 33, 15, 9, '#9aa4b0');
+      for (let i = 0; i < 8; i++) {
+        const k = wrap(t / 1800 + i / 8, 1);
+        const px = cx0 - 18 + ((i * 13) % 40);
+        const py = 50 + k * 50;
+        if (i % 2) kitty(c, px, py, ['#e8964a', '#3a3a3a', '#f2ece0'][i % 3]);
+        else puppy(c, px, py);
+      }
+      c.globalAlpha = 1;
+    }
+    // the ferry: Grandpa Chalawan rowing at the back, Phaya Naga in the front (until he climbs out)
+    const bump = fx === 'dock' && fs < 600 ? Math.sin(fs / 40) * 2 : 0;
+    const by = 112 + Math.sin(t / 700) * 1.5 + bump;
+    croc(c, bx + 14, by - 12, t);
+    let nh: [number, number];
+    const sink = fx === 'sink' ? (fs < 2400 ? ease(fs / 400) : 1 - ease((fs - 2400) / 500)) : 0;
+    if (!docked) nh = nagaAt(c, t, bx + 52, 100, 10, 108, 0.6, { rise: 1 - sink });
+    c.fillStyle = '#6b4226';
+    c.beginPath();
+    c.moveTo(bx - 6, by);
+    c.lineTo(bx + 80, by);
+    c.lineTo(bx + 72, by + 10);
+    c.lineTo(bx + 2, by + 10);
+    c.fill();
+    rect(c, bx - 6, by, 86, 2, '#a86e42');
+    if (docked) nh = nagaAt(c, t, 236, 100, 14, 112, 0.6, { rise: 1 - sink });
+    const [hx, hy] = nh!;
+    // what lands on his head
+    if (st.seen.has('cats') || fx === 'cats') {
+      kitty(c, hx - 6, hy - 10);
+      kitty(c, hx + 6, hy - 12, '#3a3a3a');
+    }
+    if (fx === 'hat') rect(c, hx - 8, hy - 14 + Math.min(0, fs / 10 - 40), 16, 5, '#2a3a6a');
+    if (fx === 'steam') for (let i = 0; i < 3; i++) oval(c, hx - 4 + i * 6, hy - 14 - ((fs / 30 + i * 8) % 24), 3, 2, 'rgba(255,255,255,0.8)');
+    const pig = st.done('pig', fx, fs, 3200);
+    if (fx === 'pig' || (st.seen.has('pig') && !st.seen.has('piglands'))) piggy(c, -20 + pig * 200, 40 + Math.sin(t / 300) * 4, t);
+    const lands = st.done('piglands', fx, fs, 1500);
+    if (lands > 0) piggy(c, 180 + (hx - 180) * lands, 40 + (hy - 18 - 40) * lands, t, lands < 1);
+    // the elephant tiptoeing after a grasshopper, up on the island
+    if (st.seen.has('elephant') && clear < 1) {
+      c.save();
+      c.translate(268 + Math.sin(t / 900) * 8, 60);
+      c.scale(0.4, 0.4);
+      elephant(c, 0, 0, 0);
+      c.restore();
+      rect(c, 258 + Math.sin(t / 900) * 8, 72 - Math.abs(Math.sin(t / 200)) * 6, 3, 2, '#7cb85a');
+    }
+    // the wrong answers
+    if (fx === 'melon') {
+      const x = -60 + ease(fs / 2200) * 420;
+      c.save();
+      c.translate(x, 116);
+      c.scale(0.5, 0.5);
+      elephant(c, 0, 0, 1);
+      c.restore();
+      oval(c, x + 2, 116, 6, 5, '#3f8a3a');
+    }
+    if (fx === 'sunbathe') for (let i = 0; i < 3; i++) {
+      rect(c, 186 + i * 10, 100, 8, 3, ['#e86a6a', '#6ab8e8', '#f2c23a'][i]);
+      oval(c, 190 + i * 10, 99, 3, 2, '#e8b99a');
+    }
+    if (fx === 'cake') {
+      const k = ease(fs / 500);
+      c.fillStyle = '#f6e0b0';
+      c.beginPath();
+      c.moveTo(150, 180 - 30 * k);
+      c.lineTo(190, 180 - 30 * k);
+      c.lineTo(190, 180 - 10 * k);
+      c.fill();
+      rect(c, 150, 180 - 32 * k, 40, 3, '#f0a0b0');
+      disc(c, 186, 176 - 34 * k, 3, '#d23c3c');
+    }
+    if (fx === 'pan') {
+      const x = -30 + ease(fs / 2600) * 360;
+      piggy(c, x, 150, t, false);
+      rect(c, x + 10, 146, 10, 2, '#3a3a3a');
+      oval(c, x + 24, 147, 6, 2, '#3a3a3a');
+    }
+  },
+
+  /** The Headman's sala: a long feast table, a hundred ghosts, a gong, and Phaya Naga at the far end. */
+  feast(c, t, since, fx, fs, st) {
+    rect(c, 0, 0, W, H, '#3e2414');
+    for (let y = 0; y < 40; y += 8) rect(c, 0, y, W, 4, y % 16 ? '#5e3820' : '#80502e');
+    rect(c, 0, 40, W, 60, '#9bc47a'); // the rice field outside, between the posts
+    for (let i = 0; i < 40; i++) rect(c, (i * 37) % W, 50 + ((i * 23) % 44), 1, 4, '#5a8a3a');
+    for (const x of [0, 104, 208, 308]) rect(c, x, 30, 12, 110, '#5e3820');
+    rect(c, 0, 130, W, 50, '#80502e');
+    for (let x = 0; x < W; x += 14) rect(c, x, 130, 1, 50, '#5e3820');
+    const ties = st.done('tie', fx, fs, 400) && !st.seen.has('dessert');
+    const bowed = fx === 'bow' ? 1 : 0;
+    // the guests behind the table: ghosts, sitting very straight (or bowing, or asleep)
+    for (let i = 0; i < 6; i++) {
+      const x = 70 + i * 34;
+      ghost(c, VILLAGER(i), x, 70 + bowed * 14, t, 0, 0.72);
+      if (ties || fx === 'tie') tie(c, x, 70 + bowed * 14);
+      if (fx === 'sleep') zz(c, x + 26, 62 - ((fs / 40 + i * 6) % 12), 3);
+    }
+    // Lord Percy among them (the Thai Gate's speech-maker), clapping on his own
+    ghost(c, LOOKS.percy, 36, 74, t, 0, 0.72);
+    if (fx === 'clap') {
+      const k = Math.floor(fs / 150) % 2;
+      rect(c, 46 + k * 4, 96, 4, 4, '#f2e6d0');
+      rect(c, 58 - k * 4, 96, 4, 4, '#f2e6d0');
+    }
+    // the table, the khanom chan (once dessert comes), the spoon falling very slowly
+    rect(c, 20, 112, 290, 6, '#f2ece0');
+    rect(c, 20, 118, 290, 12, '#5e3820');
+    for (let i = 0; i < 8; i++) {
+      const x = 40 + i * 34;
+      if (st.done('dessert', fx, fs, 500) > 0.5) for (let l = 0; l < 4; l++) rect(c, x, 106 - l * 2, 10, 2, ['#7ab85a', '#f2ece0', '#e86a9a', '#f2ece0'][l]);
+      else oval(c, x + 5, 110, 6, 2, i % 2 ? '#e7a43a' : '#c8e0d0');
+    }
+    if (fx === 'spoon' && fs < 3000) {
+      const y = 92 + (fs / 3000) * 20;
+      c.save();
+      c.translate(120, y);
+      c.rotate(fs / 600);
+      rect(c, -1, -5, 2, 8, '#c8ccd0');
+      oval(c, 0, -6, 2, 2, '#c8ccd0');
+      c.restore();
+    }
+    // the Headman Ghost at the head of the table, by his gong
+    ghost(c, HEADMAN, 8, 64, t, 3, 0.8);
+    for (let i = 0; i < 4; i++) rect(c, 12 + i * 6, 88, 3, 3, i % 2 ? '#e86a6a' : '#f2ece0'); // pha khao ma
+    rect(c, 50, 40, 1, 24, '#3e2414');
+    disc(c, 50, 70, 8, R.gold[1]);
+    disc(c, 50, 70, 5, R.gold[2]);
+    const gong = fx === 'gong' || st.done('blush', fx, fs, 300) === 1 && fx === 'blush';
+    if (gong) {
+      const k = (fs % 900) / 900;
+      c.strokeStyle = `rgba(255,226,150,${1 - k})`;
+      c.beginPath();
+      c.arc(50, 70, 8 + k * 40, 0, Math.PI * 2);
+      c.stroke();
+    }
+    // Phaya Naga at the far end, as far from everyone as a naga can sit
+    const [hx, hy] = nagaAt(c, t, 290, 108, 6, H + 10, 0.6);
+    const blush = st.done('blush', fx, fs, 900);
+    if (blush > 0) {
+      c.globalAlpha = 0.5 * blush;
+      oval(c, hx, hy, 9, 6, '#ff7a9a');
+      c.globalAlpha = 1;
+    }
+    void since;
+  },
+
+  /** The comedy boat in the cove at dusk: a little stage, Mae Yim and Mr Punchline, and Phaya Naga in the front row. */
+  comedy(c, t, since, fx, fs, st) {
+    sky(c, '#3a2a5a', '#e88a6a', 110);
+    for (let i = 0; i < 20; i++) rect(c, (i * 61) % W, 10 + ((i * 17) % 50), 1, 1, '#fff6d8');
+    water(c, 110, t, true);
+    // the stone giants at the back (who walked from the jungle to be here), standing in the shallows
+    const giants = st.seen.has('giants') || fx === 'giants' || fx === 'bow';
+    if (giants) {
+      const nod = fx === 'bow' ? Math.abs(Math.sin(fs / 300)) * 10 : fx === 'giants' ? Math.abs(Math.sin(fs / 150)) * 3 : 0;
+      jsp(c, 'giant_big', 0, 52 + nod, 1.2);
+      jsp(c, 'giant_small', 282, 76 + nod, 1.2);
+    }
+    // the boat and its stage
+    rect(c, 30, 120, 260, 14, '#35507a');
+    rect(c, 30, 120, 260, 2, '#f2ece0');
+    rect(c, 50, 104, 220, 16, '#80502e');
+    rect(c, 70, 36, 180, 68, '#2a1a2a');
+    for (let x = 52; x < 270; x += 8) disc(c, x, 30 + Math.abs(x - 160) / 12, 1.5, ['#ffd85a', '#ff8a7a', '#8ad8ff'][(x / 8) % 3 | 0]);
+    // the curtain opens (once)
+    const open = st.done('curtain', fx, fs, 1400);
+    const cw = 90 - open * 70;
+    for (const [x0, dir] of [[70, 1], [250, -1]] as const) {
+      const x = dir > 0 ? x0 : x0 - cw;
+      rect(c, x, 36, cw, 68, '#7a1a2c');
+      for (let i = 2; i < cw; i += 5) rect(c, x + i, 36, 1, 68, '#a8283e');
+    }
+    rect(c, 66, 30, 188, 8, '#4a0f1c');
+    rect(c, 66, 30, 188, 1, R.gold[2]);
+    if (open > 0.3) {
+      // Mae Yim in her sequined jacket, and Mr Punchline at the microphone
+      person(c, MAE_YIM, 96, 56);
+      for (let i = 0; i < 5; i++) if ((Math.floor(t / 200) + i) % 3 === 0) rect(c, 104 + i * 4, 82 + (i % 2) * 6, 1, 1, '#fff6d8');
+      rect(c, 196, 72, 1, 32, '#9aa0a6');
+      rect(c, 194, 70, 4, 3, '#4a4a52');
+      gull(c, 210, 88, t, fx === 'roar' ? Math.abs(Math.sin(fs / 120)) : 0);
+    }
+    // the wrong answers, on stage
+    if (fx === 'chicken') {
+      oval(c, 150, 96, 6, 5, '#f2ece0');
+      disc(c, 155, 89, 3, '#f2ece0');
+      rect(c, 154, 85, 2, 2, '#d23c3c');
+      rect(c, 158, 89, 2, 1, '#f2c23a');
+      rect(c, 147, 95, 6, 5, '#e86a9a');
+      for (let i = 0; i < 3; i++) oval(c, 166 + i * 6, 101, 2, 3, '#f6ead0');
+    }
+    if (fx === 'shirts') for (let i = 0; i < 3; i++) {
+      rect(c, 140 + i * 14, 88, 10, 10, ['#6ab8e8', '#f2c23a', '#e86a6a'][i]);
+      rect(c, 138 + i * 14, 88, 14, 3, ['#6ab8e8', '#f2c23a', '#e86a6a'][i]);
+    }
+    if (fx === 'fire') flame(c, 248, 104, 14, t);
+    if (fx === 'lollies') for (let i = 0; i < 6; i++) {
+      const y = 30 + ((fs / 6 + i * 23) % 80);
+      disc(c, 90 + i * 28, y, 4, i % 2 ? '#f2c23a' : '#d23c3c');
+      rect(c, 90 + i * 28, y + 4, 1, 6, '#fff6d8');
+    }
+    if (fx === 'book') rect(c, 150, Math.max(38, 90 - fs / 8), 16, 10, '#3a6ea8');
+    // the audience, from behind, and Phaya Naga in the front row with his notebook
+    const roar = fx === 'roar' || st.seen.has('laugh') ? Math.abs(Math.sin(t / 140)) * 3 : 0;
+    for (let i = 0; i < 9; i++) disc(c, 20 + i * 34, 166 - (i % 2 ? roar : 0), 9, '#1a1426');
+    const laughing = st.done('laugh', fx, fs, 300) > 0;
+    const shake = laughing ? Math.sin(t / 70) * 2 : 0;
+    const [hx, hy] = nagaAt(c, t, 230 + shake, 160, 6, H + 10, 0.6);
+    if (!laughing) rect(c, hx - 18, hy - 2, 10, 12, '#f2ece0');
+    else board(c, st.signs, hx - 10, hy - 30, 22, 12, 'HA!');
+    void since;
+  },
+
+  /** The opera house at rehearsal: a chorus of cats and dogs, a chandelier, and the director in a beret. */
+  rehearsal(c, t, since, fx, fs, st) {
+    rect(c, 0, 0, W, H, '#4a0f1c');
+    for (let x = 0; x < W; x += 10) rect(c, x, 0, 4, 110, '#5a1424');
+    rect(c, 0, 0, W, 6, R.gold[1]);
+    // the chandelier (it swings when he slams the score)
+    const sw = fx === 'swing' ? Math.sin(fs / 160) * Math.max(0, 1 - fs / 2600) * 0.5 : Math.sin(t / 2000) * 0.03;
+    c.save();
+    c.translate(160, 0);
+    c.rotate(sw);
+    rect(c, 0, 0, 1, 18, R.gold[0]);
+    oval(c, 0, 22, 18, 5, R.gold[2]);
+    for (let i = -3; i <= 3; i++) {
+      rect(c, i * 5, 24, 1, 5, '#fff6d8');
+      glow(c, i * 5, 22, 6, 'rgba(255,226,150,0.35)');
+    }
+    c.restore();
+    // the stage and the chorus
+    rect(c, 0, 110, W, 26, '#80502e');
+    rect(c, 0, 110, W, 2, '#a86e42');
+    const eyes = st.done('eyes', fx, fs, 400);
+    const sing = st.seen.has('sing') || fx === 'sing';
+    for (let i = 0; i < 8; i++) {
+      const x = 40 + i * 32;
+      const y = 104 - (sing ? Math.abs(Math.sin(t / 200 + i)) * 2 : 0);
+      if (i % 2) kitty(c, x, y, ['#e8964a', '#3a3a3a', '#f2ece0', '#c0a080'][i % 4]);
+      else puppy(c, x, y, ['#9a6b3f', '#f2ece0', '#5a3a20', '#c8a070'][i % 4]);
+      if (eyes) disc(c, x + 4, y - 3, 2 * eyes, '#fff6d8'), rect(c, x + 4, y - 3, 1, 1, '#1c1c1c');
+      if (fx === 'hiss' && i % 2) rect(c, x + 4, y - 14, 1, 4, '#ff6a5a');
+    }
+    // the howl: a dog points its nose to the ceiling
+    if (fx === 'howl') for (let k = 0; k < 3; k++) {
+      c.strokeStyle = `rgba(255,243,176,${1 - k / 3})`;
+      c.beginPath();
+      c.arc(44, 98, 6 + k * 6 + (fs / 60) % 6, -2.2, -1);
+      c.stroke();
+    }
+    if (sing) notes(c, 80, 96, t, 6);
+    // the orchestra pit, and the director
+    rect(c, 0, 136, W, 44, '#1a0a10');
+    const [hx, hy] = nagaAt(c, t, 160, 156, 14, H + 10, 0.7);
+    // his beret, and the baton (snapped since the howl, until the chorus sings)
+    oval(c, hx - 1, hy - 9, 8, 3, '#1f2228');
+    rect(c, hx - 1, hy - 13, 2, 2, '#1f2228');
+    const broken = st.seen.has('howl') && !sing;
+    const wave = sing ? Math.sin(t / 220) * 6 : 0;
+    rect(c, hx + 14, hy - 14 + wave, 1, broken ? 6 : 14, '#fbf3e0');
+    if (fx === 'coil') for (let k = 0; k < 3; k++) {
+      c.strokeStyle = '#2f8f4e';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(160, 166, 26 - k * 6, 8 - k * 2, 0, 0, Math.PI * 2);
+      c.stroke();
+      c.lineWidth = 1;
+    }
+    if (fx === 'swing' && fs < 400) rect(c, 120, 140, 30, 4, '#f2ece0'); // the score, slammed shut
+    void since;
+  },
+
+  /** The stage door at the side of the opera house: Mr Jo on a barrel, in a tiny waistcoat. */
+  stagedoor(c, t, since, fx, fs, st) {
+    sky(c, '#5a6aa8', '#f0b090', 90);
+    palm(c, 30, 40, 60, t);
+    rect(c, 80, 20, 240, 130, '#cdb894');
+    rect(c, 80, 20, 240, 4, '#fbf0d6');
+    for (let y = 30; y < 150; y += 12) rect(c, 80, y, 240, 1, '#b8a07c');
+    rect(c, 0, 140, W, 40, '#e8d49a');
+    for (let i = 0; i < 30; i++) rect(c, (i * 43) % W, 144 + ((i * 17) % 34), 2, 1, '#c8b47a');
+    // the door: swings open (light spills out) when he laughs
+    const open = st.done('open', fx, fs, 900);
+    rect(c, 190, 66, 46, 76, '#2a1a10');
+    if (open > 0) {
+      glow(c, 213, 104, 50 * open, 'rgba(255,220,150,0.5)');
+      rect(c, 190, 66, 46, 76, '#f6d08a');
+    }
+    rect(c, 190 + (open > 0 ? 0 : 0), 66, 46 - open * 34, 76, '#5e3820');
+    rect(c, 190, 66, 46 - open * 34, 2, '#a86e42');
+    if (open < 0.5) disc(c, 228, 106, 2, R.gold[3]);
+    rect(c, 206, 52, 12, 8, '#ffd85a');
+    glow(c, 212, 56, 18, 'rgba(255,220,120,0.35)');
+    // the barrel, and Mr Jo on it (falls off laughing at the end)
+    rect(c, 130, 112, 30, 30, '#80502e');
+    for (const y of [116, 136]) rect(c, 128, y, 34, 2, '#5a5a62');
+    const fall = st.done('open', fx, fs, 600);
+    c.save();
+    c.translate(145, 96 + fall * 30);
+    c.rotate(fall * 1.3);
+    monkey(c, -2, -6, t);
+    rect(c, -6, 2, 10, 6, '#3a6ea8'); // the tiny waistcoat
+    c.restore();
+    // a hand of bananas beside him
+    for (let i = 0; i < 4; i++) oval(c, 168 + i * 4, 134, 2, 6, '#f2c23a');
+    // thinking hard, talking, and the wrong answers
+    if (fx === 'ahem' && fs < 1600) board(c, st.signs, 150, 66, 20, 12, '…');
+    if (fx === 'think') for (let i = 0; i < 3; i++) board(c, st.signs, 116 + i * 16, 60 - ((fs / 30 + i * 10) % 20), 10, 10, '?');
+    if (fx === 'comb') rect(c, 156, 98, 12, 4, '#e86a9a');
+    if (fx === 'key') {
+      rect(c, 156, 98, 10, 2, R.gold[2]);
+      disc(c, 156, 99, 3, R.gold[2]);
+    }
+    if (fx === 'cats') for (let i = 0; i < 3; i++) kitty(c, 120 + i * 30, 20 + ((fs / 8 + i * 30) % 120));
+    void since;
+  },
+
+  /** The Grammar Opera: the full house, Phaya Naga in a cape, the two of you either side of the stage. */
+  opera(c, t, since, fx, fs, st) {
+    rect(c, 0, 0, W, H, '#2a0a14');
+    // the stage, the footlights and the curtains
+    rect(c, 30, 30, 260, 90, '#3a1a2a');
+    const span = st.done('span', fx, fs, 2200);
+    rect(c, 30, 104 - span * 110, 260, 16, span > 0 ? R.gold[2] : '#80502e');
+    if (span > 0) {
+      // confetti, and one surprised cat riding the span up through the roof
+      for (let i = 0; i < 30; i++) rect(c, (i * 47 + fs / 10) % W, (i * 31 + fs / 6) % H, 2, 2, ['#ffd85a', '#ff8a7a', '#8ad8ff', '#b8ff8a'][i % 4]);
+      kitty(c, 200, 98 - span * 110);
+    }
+    for (let i = 0; i < 10; i++) glow(c, 40 + i * 27, 120, 10, 'rgba(255,226,150,0.35)');
+    for (const [x, w] of [[0, 40], [280, 40]] as const) {
+      rect(c, x, 0, w, 140, '#7a1a2c');
+      for (let i = 3; i < w; i += 6) rect(c, x + i, 0, 1, 140, '#a8283e');
+    }
+    rect(c, 0, 0, W, 14, '#4a0f1c');
+    rect(c, 0, 14, W, 2, R.gold[2]);
+    // the two of you, either side, each with half of the libretto
+    person(c, VILLAGER(5), 54, 64, 0);
+    person(c, VILLAGER(2), 234, 64, 0);
+    rect(c, 80, 84, 8, 10, '#fbf3e0');
+    rect(c, 232, 84, 8, 10, '#fbf3e0');
+    // Phaya Naga in his cape, centre stage; then the tears, like a river through a dam
+    const [hx, hy] = nagaAt(c, t, 160, 100, 16, H + 10, 0.75);
+    rect(c, hx - 10, hy + 4, 20, 10, '#7a1a2c');
+    const cry = st.done('cry', fx, fs, 400);
+    if (cry > 0) for (let i = 0; i < 6; i++) {
+      const k = wrap(t / 700 + i / 6, 1);
+      rect(c, hx - 4 + (i % 2) * 8, hy + k * 26, 2, 3, '#8ad8ff');
+    }
+    // the blank fifth page
+    if (st.seen.has('blank') && !st.seen.has('cry')) {
+      rect(c, 140, 34, 40, 28, '#fbf3e0');
+      board(c, st.signs, 142, 36, 36, 10, 'V');
+    }
+    // the full house, from behind: ghosts, giants at the back, Khao Tom asleep across two seats
+    jsp(c, 'giant_big', 270, 120, 1);
+    for (let i = 0; i < 10; i++) disc(c, 14 + i * 30, 168, 10, i % 3 ? '#1a0a14' : 'rgba(232,238,248,0.5)');
+    const dog = art.dog(0);
+    if (dog) c.drawImage(dog, 0, 0, dog.width, dog.height, 124, 150, 24, 24);
+    zz(c, 146, 146, 3);
+    const dark = fx === 'dark' ? ease(fs / 800) : st.seen.has('dark') && !st.seen.has('span') ? 1 : 0;
+    if (dark) rect(c, 0, 130, W, 50, `rgba(0,0,0,${0.5 * dark})`);
+    void since;
+  },
+
+  /** The mended bridge, the town in colour again: Yai Bua, and Phaya Naga with his glasses on a string. */
+  mended(c, t, since, fx, fs, st) {
+    sky(c, '#7fb6e6', '#f6e0c0', 110);
+    c.drawImage(art.cloud(1), 30, 16);
+    c.drawImage(art.cloud(2), 220, 26);
+    thaiGate(c, 18, 58, 50);
+    englishGate(c, 262, 58, 50);
+    water(c, 112, t);
+    // the whole bridge, every span in place
+    c.fillStyle = '#a86e42';
+    c.beginPath();
+    c.moveTo(0, 116);
+    c.quadraticCurveTo(160, 74, W, 116);
+    c.lineTo(W, 124);
+    c.quadraticCurveTo(160, 84, 0, 124);
+    c.fill();
+    for (let x = 10; x < W; x += 22) {
+      const y = 116 - Math.sin((x / W) * Math.PI) * 21;
+      rect(c, x, y - 12, 2, 12, R.gold[2]);
+    }
+    for (let x = 40; x < W; x += 60) rect(c, x, 122 - Math.sin((x / W) * Math.PI) * 21, 4, 40, '#5e3820');
+    // Yai Bua with her grill tongs; then she drops them and hugs him
+    const hug = st.done('hug', fx, fs, 900);
+    person(c, LOOKS.grandma, 110 + hug * 20, 48);
+    if (hug < 0.5) rect(c, 142, 74, 10, 2, '#9aa0a6');
+    else rect(c, 128, 94, 10, 2, '#9aa0a6');
+    const [hx, hy] = nagaAt(c, t, 188, 84, 10, H + 10, 0.7);
+    // his reading glasses, hanging on a string round his neck now
+    c.strokeStyle = '#3a2618';
+    c.beginPath();
+    c.arc(hx, hy + 8, 6, 0, Math.PI);
+    c.stroke();
+    disc(c, hx, hy + 14, 2, '#c8e0f0');
+    if (hug > 0) for (let i = 0; i < 3; i++) board(c, st.signs, 150 + i * 14, 40 - ((t / 40 + i * 12) % 20), 9, 9, '♥');
+    bird(c, 60 + Math.sin(t / 900) * 30, 30 + Math.sin(t / 400) * 4, 16);
+    // the colour runs back into the map, like ink into water
+    const colour = st.done('colour', fx, fs, 2600);
+    if (colour < 1) {
+      c.globalCompositeOperation = 'saturation';
+      c.fillStyle = `rgba(128,128,128,${1 - colour})`;
+      c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'source-over';
+    }
+    void since;
+  },
+};
+
+
 const SCENES: Record<Pic, Scene> = {
+  ...ISLAND_SCENES,
   /** Your room at the Lantern Inn: Khun Thong taps on the window. */
   window(c, t) {
     // teak wall
