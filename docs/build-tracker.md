@@ -22,7 +22,7 @@ living town → the Muay Thai Village → apps.
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
-| B-001 | Commit the work that isn't saved in git yet (the My Journey town, wayfinding, the boards, sign-in, lesson notes, the vision docs) | ⬜ | 👤 | — | About 70 changed files. Needs your "commit". Audio, `voice-lab/` and `.claude/launch.json` stay out. |
+| B-001 | Commit the work that isn't saved in git yet (the My Journey town, wayfinding, the boards, sign-in, lesson notes, the vision docs) | ✅ | | — | Committed 2026-12-16 (`183621f`). Still uncommitted on purpose: the voice audio, `voice-lab/`, `sound.ts`, the audio and call lists, `.claude/launch.json`. |
 | B-002 | Decide what the public website shows until Chapter 1 of the new story is ready | 🔒 | 👤 | — | Choices: leave the site as it is now, or push the improved town without the old Levels 3–4 story. Suggested: don't release old-story content that's being replaced. |
 | B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | 🔒 | 👤 | — | The lesson notes carry over to the new story |
 | B-004 | Fix a game error seen in the browser: the story camera's pan stops with "this.ease is not a function" (`scene.ts`, `cam.pan`) | ⬜ | | — | Found 2026-12-16 while testing the tracker page |
