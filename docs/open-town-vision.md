@@ -1141,7 +1141,9 @@ to teens, and the game only lists it.
 ## 58. The community: Sanuk Lands and Discord
 
 > **Set aside (owner, 2026-12-16): no Discord for now.** The game itself is the community. Kept
-> here only as a record of the idea.
+> here only as a record of the idea. *(Asked again before launch: the promotion plan suggests a small
+> Discord for testers and Founder's Pass holders only, with the Facebook Group and LINE OpenChat for
+> Thai players. Owner to decide, tracker B-463.)*
 
 Lots of Thais and expats already use Discord. Don't fight it: **pair with it.**
 
@@ -3837,7 +3839,11 @@ other way round. Saves already follow your account (`client/src/account.ts`).
 
 (Store rules and fees change. Check each one at the time.)
 
-**Suggested order:** the website first, then phones, then Steam.
+**itch.io** (owner, 2026-12-16): the home of indie web games. The free part plays right on the
+itch.io page, with devlogs and a link to buy the pass on our website; later the pass can be sold there
+too. itch.io lets the creator set its share (10% by default). See `docs/promotion-plan.md` §4.
+
+**Suggested order:** the website **and itch.io** at launch, then phones, then Steam.
 
 ## 163. What has to change in how it's built
 
@@ -3899,7 +3905,11 @@ The world grows one chapter at a time (§11), so it can be sold **while it's bei
 
 ### 166.1 Decided (owner, 2026-12-16)
 
-- **Our website first.** The phone apps come after launch, then Steam.
+- **Our website first, with an itch.io page at launch.** The phone apps come after launch, then Steam.
+- **The whole game is ready before launch** (owner, 2026-12-16): every chapter (1–5), the full
+  living town and the Muay Thai Village (its own game, still apart from the story). The Prologue and Chapter 1 are still the free part; the pass opens Chapters 2–5.
+- **Promotion comes before launch:** TikTok, Instagram, Facebook, LINE, YouTube and itch.io
+  (`docs/promotion-plan.md`; tracker Phase 4b).
 - **Sign-up starts in the free part.** A new player can make an account while playing the free
   Prologue and Chapter 1, so their progress, words and friends are already saved when they buy the
   pass. (Trying without an account still works; the game offers sign-up at good moments, such as after
