@@ -467,6 +467,7 @@ function next(m: Mission, i: number) {
   if (iTeach(m, i)) {
     m.stars += 1;
     addTeachStar();
+    bus.emit('helped');
   }
   m.round = i + 1;
   app.sound.chime();
@@ -593,7 +594,7 @@ export function initBuddy(a: App, modal: Modal, t: Toast, say: SayIt) {
   initHuntNet({
     send: (to, a, i, j = 0) => app.net.send({ t: 'bud', to, data: { k: 'hu', a, i, j } }),
     player: (id) => app.player(id),
-    teachStar: () => addTeachStar(),
+    teachStar: () => (addTeachStar(), bus.emit('helped')),
     toast: (h, ms) => toast(h, ms),
     found: (id) => bus.emit('huntFound', id),
   });

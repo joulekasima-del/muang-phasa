@@ -52,7 +52,7 @@ export const WORDS: Partial<Record<ZoneId, Word[]>> = {
   ],
   plaza: [
     w('plaza', 'tree', 'ต้นไม้', 'dtôn-máai', 'tree', '🌳', { on: 'spirit' }),
-    w('plaza', 'lamp', 'โคมไฟ', 'kohm-fai', 'lamp', '🏮', { on: 'lantern' }),
+    w('plaza', 'lamp', 'โคมไฟ', 'kohm-fai', 'lamp', '🏮', { on: 'lampstand' }),
     w('plaza', 'shop', 'ร้านค้า', 'ráan-káa', 'shop', '🛍️', { on: 'shopstall' }),
     w('plaza', 'sign', 'ป้าย', 'bpâai', 'sign', '🪧', { on: 'sign' }),
     w('plaza', 'seller', 'แม่ค้า', 'mâe-káa', 'seller (woman)', '👩', { npc: 'fah' }),

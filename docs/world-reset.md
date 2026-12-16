@@ -15,7 +15,7 @@ do next**. It's fun even when nobody else is online.
 | Phrases, sentences, lessons, tips everywhere | **Vocabulary only.** Every thing in the world is a word: tap it, hear it, collect it |
 | Whole town open at once | **Arrive, then unlock** one district at a time, each with its own stamp |
 | Reading cards and guides | **Story you play through**: you walk, tap, answer by voice or a button |
-| Night and day | **Day only**, with warm, natural light |
+| Night and day | ~~**Day only**, with warm, natural light~~ **Changed (owner, 2026-12-16): the real Thai clock with lantern nights** (vision §110, §152) |
 | Small town | **Bigger world**: town + garden + road to the mountain and the beach |
 
 ## Arrival, version 2 (December 2026)

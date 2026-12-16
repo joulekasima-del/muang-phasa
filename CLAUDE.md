@@ -17,10 +17,32 @@ Details and measurements: `docs/thai-text.md`.
 ## 2. Thai learners: karaoke first
 
 For English speakers learning Thai, show the karaoke (romanised) line first and the
-Thai alphabet second (`thaiHtml()` in `client/src/thai.ts`).
+Thai alphabet second (`thaiHtml()` in `client/src/thai.ts`). This is the default.
+Players can choose other script modes: ears only, or (opt-in, reading level 2+) Thai first
+with karaoke on tap, or Thai only (`docs/open-town-vision.md` §144).
 
-## 3. Free of charge
+## 3. Free to run
 
-Everything must run on free tiers: GitHub Pages, the Cloudflare Workers free plan
-(Durable Objects, Workers AI allowance), and the Gemini TTS free tier.
+Everything must run on free tiers: GitHub Pages and the Cloudflare Workers free plan
+(Durable Objects, Workers AI allowance). Before building anything real-time and busy (fight
+nights, big events), estimate its messages against the free daily limits.
+Voices are made with the owner's ElevenLabs credits: spend them sparingly, and only on new
+lines. The Gemini TTS free tier is the fallback.
+In-game coins are only ever earned, never sold for real money (`docs/coin-table.md`).
 Never commit `.env.local` or print keys.
+
+## 4. The direction (decided 2026-12-16)
+
+- **The game is *Sanuk Lands · สนุกแลนด์*.** Subtitle: *Learn Thai. Make Thai friends. ·
+  เรียนอังกฤษ ได้เพื่อนต่างชาติ* (`docs/name-candidates.md`).
+- **The story is *Two Worlds, One Song* (สองโลก หนึ่งเพลง).** It replaces Phaya Naga, Ada and
+  the Two Gates. Don't write new content for the old story. Reuse its art and places as
+  `docs/open-town-vision.md` §151 says.
+- **Chapters are numbered from 1** (old Level 0 = Chapter 1). Code ids like `E-0.1` stay.
+- **The world follows the real Thai clock** (UTC+7) with lantern nights, the real sun, moon,
+  seasons and festivals. "Day only" is gone.
+- **Adults first (18+).** No teen modes until the legal side is ready.
+- **The Muay Thai Village is its own game** inside the world, separate from the story and
+  lessons. The 3D Muay Thai game stays a separate project.
+- **The owner is Thai and reviews every Thai line.** Mark new Thai text as a draft.
+- Read Part 18 of `docs/open-town-vision.md` first. Log changes in `docs/storyboard/changes.md`.

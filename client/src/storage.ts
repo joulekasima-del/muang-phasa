@@ -13,6 +13,8 @@ export interface Profile {
   goal: string;
   /** Man's voice + ครับ, or woman's voice + ค่ะ. Missing on profiles made before this was asked. */
   voice?: VoiceG;
+  /** The Sky Ferry ticket you filled in on arrival (kept in your passport). */
+  ticket?: { seat: string; date: string };
   /** Said they are 18 or older (asked with the house rules). Only adults meet other players for now. */
   adult?: boolean;
   /** Which version of the house rules they agreed to (RULES_V in onboarding.ts). */

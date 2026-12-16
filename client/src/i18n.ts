@@ -26,6 +26,7 @@ const S = {
   sayIt: { en: 'Say it', th: 'พูดเลย' },
   actClasses: { en: 'Classes', th: 'คลาสเรียน' },
   actPick: { en: 'Pick', th: 'เก็บ' },
+  actJar: { en: '💧 Water Jar', th: '💧 โอ่งน้ำ' },
   actFish: { en: 'Fish', th: 'ตกปลา' },
   actPop: { en: 'Word Pop', th: 'เล่น Word Pop' },
   actDash: { en: 'Tuk-tuk Dash', th: 'เล่น Tuk-tuk Dash' },

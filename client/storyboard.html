@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanuk Lands · Story & Gamify Boards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #fff4dc;
+        --cream2: #f7e6c2;
+        --paper: #fffaf0;
+        --brown: #5b3a29;
+        --brown2: #8a5a35;
+        --ink: #3a2618;
+        --orange: #e8834a;
+        --green: #5d9a45;
+        --red: #c9483b;
+        --gold: #f2c14e;
+        --blue: #3f7fb5;
+        --lh-th: 1.8;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Chakra Petch', system-ui, sans-serif; color: var(--ink); background: var(--cream2); line-height: 1.5; }
+      [lang='th'], .th { line-height: var(--lh-th); }
+      header.top { position: sticky; top: 0; z-index: 10; background: var(--brown); color: var(--cream); padding: 10px 16px 0; box-shadow: 0 3px 0 rgba(58, 38, 24, 0.35); }
+      .top-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .top h1 { font-size: 18px; margin: 0 12px 0 0; }
+      .gate { display: inline-flex; border: 2px solid var(--cream); border-radius: 8px; overflow: hidden; }
+      .gate button { background: none; border: 0; color: var(--cream); font: inherit; padding: 3px 10px; cursor: pointer; }
+      .gate button.on { background: var(--cream); color: var(--brown); font-weight: 700; }
+      .help-btn { margin-left: auto; background: var(--gold); color: var(--ink); border: 0; border-radius: 8px; font: inherit; font-weight: 600; padding: 4px 10px; cursor: pointer; }
+      nav.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 8px; }
+      nav.tabs button { flex: none; background: var(--brown2); color: var(--cream); border: 0; border-radius: 8px 8px 0 0; font: inherit; font-size: 14px; padding: 6px 12px; cursor: pointer; }
+      nav.tabs button.on { background: var(--cream2); color: var(--ink); font-weight: 700; }
+      nav.tabs button .n { font-size: 11px; background: var(--gold); color: var(--ink); border-radius: 9px; padding: 0 6px; margin-left: 4px; }
+      main { padding: 16px; max-width: 1500px; margin: 0 auto 90px; }
+      .boards { display: flex; gap: 6px; margin-bottom: 14px; }
+      .boards button { font: inherit; font-weight: 700; font-size: 15px; border: 2px solid var(--brown); background: var(--paper); color: var(--brown); border-radius: 10px; padding: 6px 16px; cursor: pointer; }
+      .boards button.on { background: var(--brown); color: var(--cream); }
+      .sec-head { background: var(--paper); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 3px 0 rgba(58, 38, 24, 0.2); }
+      .sec-head h2 { margin: 0 0 4px; }
+      .sec-head p { margin: 4px 0; }
+      .strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+      .strip a { text-decoration: none; color: var(--ink); background: var(--cream); border: 1px solid var(--brown2); border-radius: 16px; padding: 2px 10px; font-size: 13px; }
+      .mission { margin: 22px 0 8px; }
+      .m-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; border-bottom: 3px solid var(--brown); padding-bottom: 4px; margin-bottom: 10px; }
+      .m-head h3 { margin: 0; font-size: 19px; }
+      .m-head .where { font-size: 13px; color: var(--brown2); }
+      .id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; background: var(--ink); color: var(--gold); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+      .panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+      .panel { background: var(--paper); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 0 rgba(58, 38, 24, 0.25); display: flex; flex-direction: column; border: 3px solid transparent; }
+      .panel.noted { border-color: var(--orange); }
+      .panel .pic { position: relative; aspect-ratio: 16 / 9; background: #2b1d14; }
+      .panel .pic canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+      .panel .pic .tag { position: absolute; left: 6px; top: 6px; }
+      .panel .pic .kind { position: absolute; right: 6px; top: 6px; background: rgba(255, 250, 240, 0.92); border-radius: 6px; font-size: 12px; font-weight: 700; padding: 1px 7px; }
+      .panel .pic .fx { position: absolute; right: 6px; bottom: 6px; background: rgba(43, 29, 20, 0.75); color: var(--cream); border-radius: 6px; font-size: 11px; padding: 0 6px; }
+      .card-pic { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 10px; background: linear-gradient(160deg, #f3d9a4, #e5b871); }
+      .card-pic.trial { background: linear-gradient(160deg, #cfe3f5, #8fb5d8); }
+      .card-pic big { font-size: 46px; line-height: 1.1; display: block; }
+      .card-pic b { display: block; font-size: 15px; }
+      .body { padding: 8px 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+      .who { font-size: 12px; font-weight: 700; color: var(--brown2); text-transform: uppercase; letter-spacing: 0.04em; }
+      .lines { margin: 0; padding: 0; list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 5px; }
+      .lines li { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; }
+      .lines .lid { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #a08060; padding-top: 3px; }
+      .lines .sp { font-weight: 700; }
+      .lines .st { font-style: italic; color: #7a5a40; }
+      .phrase { display: inline-block; background: #fff0c8; border: 1px solid var(--gold); border-radius: 6px; padding: 0 6px; margin: 2px 0; }
+      .kara { color: var(--blue); }
+      .you { background: #eaf4e0; border-radius: 6px; padding: 2px 4px; }
+      details { font-size: 13px; }
+      details summary { cursor: pointer; color: var(--red); font-weight: 600; }
+      details ul { margin: 4px 0 0; padding-left: 18px; }
+      .unplayed { background: repeating-linear-gradient(45deg, #fff6e6, #fff6e6 8px, #f6e2c4 8px, #f6e2c4 16px); }
+      .warn { font-size: 12px; background: #fde2dc; color: #8a2a1e; border-radius: 6px; padding: 3px 8px; }
+      .note-row { margin-top: auto; padding-top: 6px; }
+      .note-btn { font: inherit; font-size: 13px; background: none; border: 1px dashed var(--brown2); border-radius: 8px; color: var(--brown2); padding: 2px 10px; cursor: pointer; }
+      .note-btn.has { background: #ffe3cc; border: 1px solid var(--orange); color: var(--ink); }
+      textarea.note { width: 100%; min-height: 64px; font: inherit; font-size: 14px; line-height: var(--lh-th); border: 2px solid var(--orange); border-radius: 8px; padding: 6px 8px; margin-top: 6px; background: #fffdf8; }
+      .m-note { margin: 0 0 10px; }
+      /* gamify */
+      .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+      .g-card { background: var(--paper); border-radius: 12px; padding: 12px 14px; box-shadow: 0 3px 0 rgba(58, 38, 24, 0.25); border: 3px solid transparent; display: flex; flex-direction: column; gap: 6px; }
+      .g-card.noted { border-color: var(--orange); }
+      .g-card h4 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .g-card table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+      .g-card td { vertical-align: top; padding: 3px 4px; border-top: 1px solid #efdcbc; }
+      .g-card td:first-child { white-space: nowrap; font-weight: 700; color: var(--brown2); width: 1%; }
+      .flow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; }
+      .flow span { background: var(--cream); border: 1px solid #d9bf94; border-radius: 6px; padding: 1px 6px; }
+      .flow i { color: var(--brown2); font-style: normal; }
+      .totals { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .totals div { background: var(--cream); border-radius: 10px; padding: 6px 12px; text-align: center; }
+      .totals b { display: block; font-size: 22px; }
+      .pill { font-size: 11px; font-weight: 700; border-radius: 9px; padding: 0 7px; }
+      .pill.yes { background: #d8efc8; color: #2f6a1e; }
+      .pill.part { background: #fbe8b0; color: #7a5a10; }
+      .pill.no { background: #f8d5ce; color: #8a2a1e; }
+      /* bottom bar */
+      .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--ink); color: var(--cream); padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .bar button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+      .bar .copy { background: var(--gold); color: var(--ink); }
+      .bar .ghost { background: none; border: 1px solid var(--cream); color: var(--cream); }
+      .bar .msg { color: var(--gold); }
+      .help { background: var(--paper); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; border: 3px solid var(--gold); }
+      .help h3 { margin-top: 0; }
+      .help pre { background: var(--cream); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; font-size: 13px; }
+      .only-notes .panel:not(.noted), .only-notes .g-card:not(.noted) { display: none; }
+    </style>
+  </head>
+  <body>
+    <!-- Dev only (not in the production build): the story board and gamify board of every section. -->
+    <div id="root"></div>
+    <script type="module" src="/src/storyboard.ts"></script>
+  </body>
+</html>

@@ -313,12 +313,6 @@ export const REGION_SPRITES: Record<string, [number, number, Painter]> = {
         const y = 2 + Math.floor(hash(k, 2, 32) * 12);
         s.r(x, y, 2, 2, k % 3 ? R.pink[2] : R.pink[3]);
       }
-      // the garden sign
-      s.r(9, 16, 14, 9, R.cream[3]);
-      s.r(9, 24, 14, 1, R.cream[1]);
-      s.r(11, 18, 3, 5, '#d6402a');
-      s.r(16, 18, 5, 5, R.grass[2]);
-      s.p(16, 18, R.grass[3]);
     }),
   ],
   scarecrow: [

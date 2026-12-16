@@ -451,23 +451,208 @@ export function bush(seed: number) {
   return s.outline();
 }
 
+/** The colours of Lanna paper lanterns (khom), as sold in Chiang Mai: red-orange, leaf green,
+ *  pink, yellow, orange and white. */
+export const LANNA: Ramp[] = [
+  ['#7e2a1a', '#b9472f', '#e06a4c', '#f59a7c'],
+  ['#4b7424', '#78a83a', '#a3d264', '#cdeb98'],
+  ['#9a3f63', '#cf6b8c', '#ee9cb4', '#f9cbd8'],
+  ['#9a6a10', '#d29a1e', '#f2c33e', '#fbe07c'],
+  ['#8a3f12', '#c8641e', '#f0923a', '#ffc27a'],
+  R.cream,
+];
+const SILVER = ['#8d877a', '#b7b0a1', '#dcd6c8', '#f4f1ea'];
+const lannaCache = new Map<string, HTMLCanvasElement>();
+
+/** A Chiang Mai (Lanna) hanging lantern, drawn from real ones: a pointed crown with a tall
+ *  centre spire, a silvery faceted shoulder, an eight-sided paper body edged in gold with a
+ *  white flower diamond, a gold collar, and long cut-paper tails in strips with little V
+ *  notches. 14 x 34 with its outline; `short` gives stubby tails (14 x 26) for posts.
+ *  `k` picks the colour from LANNA. */
+export function lannaLantern(k = 0, short = false) {
+  const key = `${k}:${short}`;
+  const hit = lannaCache.get(key);
+  if (hit) return hit;
+  const s = new Pix(14, short ? 26 : 34);
+  const col = LANNA[k % LANNA.length];
+  const tr = k % LANNA.length === 3 ? SILVER : R.gold; // gold edging (silver on yellow paper)
+  const W = '#fffaf0';
+  const P = (x: number, y: number, c: string) => s.p(1 + x, 1 + y, c);
+  const row = (y: number, x0: number, x1: number, f: (x: number) => string) => {
+    for (let x = x0; x <= x1; x++) P(x, y, f(x));
+  };
+  const shade = (x: number, mid = col[2]) => (x <= 2 ? col[3] : x >= 9 ? col[1] : mid);
+  // the crown: a tall spire in the middle, a smaller point each side
+  row(0, 5, 6, (x) => (x === 5 ? tr[3] : tr[2]));
+  row(1, 5, 6, (x) => (x === 5 ? col[3] : col[2]));
+  row(2, 4, 7, (x) => (x < 6 ? col[3] : col[2]));
+  P(1, 2, tr[3]);
+  P(10, 2, tr[2]);
+  row(3, 4, 7, (x) => (x < 6 ? col[3] : col[2]));
+  row(3, 1, 2, (x) => (x === 1 ? col[3] : col[2]));
+  row(3, 9, 10, (x) => (x === 9 ? col[2] : col[1]));
+  row(4, 1, 10, (x) => shade(x));
+  // gold rim, the silvery shoulder, gold rim
+  row(5, 0, 11, (x) => (x % 2 ? tr[2] : tr[3]));
+  row(6, 0, 11, (x) => (x === 3 || x === 8 ? tr[2] : x < 3 ? SILVER[3] : x > 8 ? SILVER[1] : SILVER[2]));
+  row(7, 0, 11, (x) => (x === 3 || x === 8 ? tr[2] : x < 3 ? SILVER[2] : x > 8 ? SILVER[0] : SILVER[1]));
+  row(8, 0, 11, (x) => (x % 2 ? tr[3] : tr[2]));
+  // the body: flat paper facets with gold edges between them
+  for (let y = 9; y <= 14; y++) row(y, 0, 11, (x) => (x === 3 || x === 8 ? tr[2] : shade(x)));
+  // a white flower diamond on the front facet, a little one on each side facet
+  P(5, 10, W);
+  P(6, 10, W);
+  P(4, 11, W);
+  P(7, 11, W);
+  P(5, 11, tr[3]);
+  P(6, 11, tr[3]);
+  P(4, 12, W);
+  P(7, 12, W);
+  P(5, 12, tr[3]);
+  P(6, 12, tr[3]);
+  P(5, 13, W);
+  P(6, 13, W);
+  P(1, 11, W);
+  P(1, 12, W);
+  P(10, 11, col[3]);
+  P(10, 12, col[3]);
+  row(15, 0, 11, (x) => (x % 2 ? tr[3] : tr[2]));
+  // the lower facets narrowing to the gold collar
+  row(16, 1, 10, (x) => (x === 3 || x === 8 ? tr[2] : x < 3 ? col[2] : x > 8 ? col[0] : col[1]));
+  row(17, 3, 8, (x) => (x === 3 ? col[2] : col[1]));
+  row(18, 4, 7, () => tr[2]);
+  // the cut-paper tails: strips with a little V cut every few rows, pointed at the end
+  const top = 19;
+  const strips: [number, number][] = short
+    ? [
+        [1, 4],
+        [4, 6],
+        [6, 6],
+        [9, 4],
+      ]
+    : [
+        [1, 11],
+        [4, 14],
+        [6, 13],
+        [9, 10],
+      ];
+  for (const [x0, len] of strips)
+    for (let i = 0; i < len; i++) {
+      const y = top + i;
+      // the outer strips tuck in under the collar, then fan out
+      const x = i < 2 && (x0 === 1 || x0 === 9) ? x0 + (x0 === 1 ? 1 : -1) : x0;
+      if (i === len - 1) {
+        P(x + (x < 6 ? 1 : 0), y, col[2]); // the pointed tip
+        continue;
+      }
+      P(x, y, x < 6 ? col[3] : col[2]);
+      P(x + 1, y, x < 6 ? col[2] : col[1]);
+      if (i % 3 === 2) P(x + ((i / 3) % 2 ? 1 : 0), y, col[0]); // a V cut in the paper
+    }
+  const cv = s.outline();
+  lannaCache.set(key, cv);
+  return cv;
+}
+
+/** A little Lanna lantern for pictures and walls, where the big one won't fit (9 x 16). */
+export function lannaLanternSmall(k = 0) {
+  const key = `s${k}`;
+  const hit = lannaCache.get(key);
+  if (hit) return hit;
+  const s = new Pix(9, 16);
+  const col = LANNA[k % LANNA.length];
+  const tr = k % LANNA.length === 3 ? SILVER : R.gold;
+  const P = (x: number, y: number, c: string) => s.p(1 + x, 1 + y, c);
+  P(3, 0, tr[3]); // the crown: a spire and two points
+  P(1, 1, tr[2]);
+  P(3, 1, col[3]);
+  P(5, 1, tr[2]);
+  for (let x = 1; x <= 5; x++) P(x, 2, SILVER[x < 3 ? 3 : 2]);
+  for (let x = 0; x <= 6; x++) P(x, 3, tr[2]);
+  for (let y = 4; y <= 6; y++) for (let x = 0; x <= 6; x++) P(x, y, x === 0 ? col[3] : x === 6 ? col[1] : col[2]);
+  P(3, 5, '#fffaf0'); // the flower on the front
+  P(2, 5, col[1]);
+  P(4, 5, col[1]);
+  for (let x = 0; x <= 6; x++) P(x, 7, tr[3]);
+  for (let x = 1; x <= 5; x++) P(x, 8, col[1]);
+  for (let x = 2; x <= 4; x++) P(x, 9, tr[2]);
+  for (const [x, len] of [
+    [1, 3],
+    [3, 4],
+    [5, 3],
+  ])
+    for (let i = 0; i < len; i++) P(x, 10 + i, i % 2 ? col[1] : col[3]);
+  const cv = s.outline();
+  lannaCache.set(key, cv);
+  return cv;
+}
+
+/** A street torch: a bamboo pole bound with rope, a teak cup on top and a live flame
+ *  (14 x 40). Lights the streets, the dock and the festival field at dusk. */
 export function lantern() {
-  const s = new Pix(14, 32);
-  const o = 1;
-  const { teak, roof, gold } = R;
-  s.r(o + 5, o + 9, 2, 19, teak[1]);
-  s.r(o + 5, o + 9, 1, 19, teak[2]);
-  s.r(o + 3, o + 27, 6, 2, teak[0]);
-  s.r(o + 4, o, 4, 1, gold[2]);
-  const widths = [6, 8, 8, 8, 8, 6];
-  widths.forEach((w, i) => {
-    const x0 = 6 - w / 2;
-    for (let x = 0; x < w; x++) s.p(o + x0 + x, o + 1 + i, x < 2 ? roof[3] : x >= w - 2 ? roof[1] : x % 3 === 0 ? roof[1] : roof[2]);
-  });
-  s.p(o + 3, o + 2, '#ffd0a8');
-  s.r(o + 4, o + 7, 4, 1, gold[2]);
-  s.r(o + 5, o + 8, 2, 1, gold[1]);
+  const s = new Pix(14, 40);
+  const { teak, bamboo } = R;
+  // the bamboo pole, with a node every few rows
+  for (let y = 15; y <= 36; y++) {
+    const node = (y - 15) % 7 === 6;
+    s.p(6, y, node ? bamboo[1] : bamboo[3]);
+    s.p(7, y, node ? bamboo[0] : bamboo[2]);
+  }
+  s.r(4, 36, 6, 2, '#8a8478'); // a stone at its foot
+  s.r(4, 36, 6, 1, '#b5ae9e');
+  // rope bindings
+  for (const y of [15, 17, 24]) s.r(5, y, 4, 1, y === 24 ? '#c9a46a' : '#a7803e');
+  // the teak cup that holds the fire
+  s.r(3, 11, 8, 1, R.gold[2]);
+  s.r(3, 12, 8, 1, teak[2]);
+  s.r(4, 13, 6, 1, teak[1]);
+  s.r(5, 14, 4, 1, teak[0]);
+  s.p(3, 12, teak[3]);
+  // the flame: dark red outside, orange, yellow, a white-hot heart
+  const flame: [number, number, number][] = [
+    // [row, from, to]
+    [0, 7, 7],
+    [1, 6, 7],
+    [2, 6, 8],
+    [3, 5, 8],
+    [4, 5, 9],
+    [5, 4, 9],
+    [6, 4, 9],
+    [7, 3, 10],
+    [8, 3, 10],
+    [9, 3, 10],
+    [10, 4, 9],
+  ];
+  for (const [y, x0, x1] of flame)
+    for (let x = x0; x <= x1; x++) {
+      const edge = x === x0 || x === x1 || y === 0;
+      const ring2 = x === x0 + 1 || x === x1 - 1 || y <= 2;
+      const heart = y >= 6 && y <= 9 && x >= 6 && x <= 7;
+      s.p(x, y, heart ? '#fff6c8' : edge ? '#d8432a' : ring2 ? '#f5862c' : '#ffd24a');
+    }
+  s.p(4, 2, '#f5862c'); // a lick of flame breaking away
+  s.p(10, 4, '#ffd24a');
   return s.outline();
+}
+
+/** A Lanna lantern hanging from a little teak stand: in the Spirit Tree Plaza and indoors
+ *  (22 x 40). */
+export function lanternStand(k = 0) {
+  const post = new Pix(22, 40);
+  const { teak } = R;
+  post.r(3, 2, 2, 35, teak[1]); // the post
+  post.r(3, 2, 1, 35, teak[2]);
+  post.r(3, 2, 14, 2, teak[1]); // the arm
+  post.r(3, 2, 14, 1, teak[3]);
+  post.r(16, 1, 2, 2, R.gold[2]); // a carved tip
+  post.r(5, 4, 3, 1, teak[1]); // the brace
+  post.r(4, 5, 2, 1, teak[1]);
+  post.r(1, 36, 6, 2, teak[0]); // the foot
+  post.r(14, 4, 1, 2, '#3a2618'); // the string
+  const out = new Pix(22, 40);
+  out.c.drawImage(post.outline(), 0, 0);
+  out.c.drawImage(lannaLantern(k, true), 7, 5);
+  return out.cv;
 }
 
 export function fence() {
@@ -901,16 +1086,9 @@ function windowSky(s: Pix, x: number, y: number, w: number, h: number) {
   for (let i = 0; i < h; i++) s.r(x, y + i, w, 1, bands[Math.min(bands.length - 1, Math.floor((i / h) * bands.length))]);
 }
 
-function hangingLantern(s: Pix, x: number, y: number) {
-  const { roof, gold } = R;
+function hangingLantern(s: Pix, x: number, y: number, k = 0) {
   s.r(x, 0, 1, y, R.teak[0]);
-  s.r(x - 2, y, 5, 1, gold[2]);
-  [5, 7, 7, 7, 5].forEach((w, i) => {
-    const x0 = x - Math.floor(w / 2);
-    for (let k = 0; k < w; k++) s.p(x0 + k, y + 1 + i, k < 2 ? roof[3] : k >= w - 1 ? roof[1] : roof[2]);
-  });
-  s.r(x - 1, y + 6, 3, 1, gold[2]);
-  s.r(x, y + 7, 1, 2, gold[1]);
+  s.c.drawImage(lannaLanternSmall(k), x - 4, y - 1);
 }
 
 function counter(s: Pix, x: number, y: number, w: number, h: number) {
@@ -1013,7 +1191,7 @@ export function hallPicture(ferry: HTMLCanvasElement) {
     s.r(px + 7, 8, 1, 92, teak[0]);
     s.r(px - 1, 8, 10, 3, gold[2]);
   }
-  for (const lx of [56, 160, 264]) hangingLantern(s, lx, 9);
+  [56, 160, 264].forEach((lx, i) => hangingLantern(s, lx, 9, [1, 0, 2][i]));
   // floor: terracotta and cream tiles
   for (let y = 100; y < 180; y++)
     for (let x = 0; x < 320; x++) {
@@ -1067,7 +1245,7 @@ export function deskPicture(kind: PersonKind, island: HTMLCanvasElement) {
   s.c.clip();
   s.c.drawImage(island, 0, 0, 120, 96, 113, 17, 34, 27);
   s.c.restore();
-  hangingLantern(s, 80, 6);
+  hangingLantern(s, 80, 6, 0);
   // the officer and the counter
   s.c.drawImage(person(kind), 71, 38); // behind the counter: head and uniform show
   counter(s, 0, 60, 160, 30);
@@ -1155,7 +1333,7 @@ export function innFront() {
   sign.r(5, 11, 15, 1, teak[1]);
   sign.r(3, 3, 20, 1, gold[2]);
   s.c.drawImage(sign.outline(), 0, 50);
-  s.c.drawImage(lantern(), 80, 58);
+  s.c.drawImage(lantern(), 82, 52);
   return s.cv;
 }
 
@@ -1561,10 +1739,7 @@ export function buddyBoard() {
   card(11, 19, blue[2]);
   card(19, 20, blue[2]);
   // the little lantern hanging on top
-  s.r(16, 0, 2, 2, teak[0]);
-  s.r(14, 2, 6, 4, roof[2]);
-  s.r(15, 2, 2, 3, roof[3]);
-  s.r(15, 6, 4, 1, gold[2]);
+  s.c.drawImage(lannaLanternSmall(0), 12, -2);
   return s.outline();
 }
 
@@ -1661,9 +1836,7 @@ export function festivalStage() {
   // paper lanterns hanging from the string
   for (const x of [20, 44, 68]) {
     const y = 8 + Math.round(Math.sin(((x - 7) / 74) * Math.PI) * 6) + 1;
-    s.r(x - 3, y + 4, 7, 7, roof[2]);
-    s.r(x - 2, y + 4, 2, 7, roof[3]);
-    s.r(x - 1, y + 11, 3, 2, gold[2]);
+    s.c.drawImage(lannaLanternSmall([0, 1, 2][(x - 20) / 24]), x - 4, y + 2);
   }
   // the stage
   s.r(2, 40, 84, 12, teak[2]);

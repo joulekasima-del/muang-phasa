@@ -19,13 +19,15 @@ import { runOnboarding } from './onboarding';
 import { mountBoard } from './chessui';
 import { openWorldMap } from './worldmap';
 import { openJourney } from './journey';
-import { STORY_ONLY } from './map';
+import { STORY_ONLY, OUTER_PEOPLE } from './map';
+import { initWayUI, guideHtml, openHowToPlay, seenHowTo } from './wayui';
 import { isHuntSpot, huntTold, huntFound, showClue, digStop, initHunt, huntTogetherSpot, digTogether } from './hunt';
 import { huntStop } from './huntdata';
 import { chapterNow, chapterAt, chapterHint, chapterAdvance, chaptersDone, doneMissions, hasMap, missionDone, missions, myTrack, setTrack } from './chapters';
 import { LOOKS } from './people';
 import { openPlacement } from './placement';
-import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, type Mission } from './gatesdata';
+import { SCRIPT_DATA, gateLine, FAILS, HINT, SPEAKERS, VOICES, personal, MISSION_PIC, LINE_PIC, LINE_FX, FAIL_FX, TOWN_FX, MISSIONS, type Mission, type GateLine } from './gatesdata';
+import { LESSON_NOTES } from './lessonnotes';
 import { GateStage, type Pic } from './gatescenes';
 import { storyScene, type SceneLine } from './arrival';
 import { mountCheckers, mountMemory, mountCharades, mountSpy, mountLadders, mountBingo, pickPairs, GAME_INFO, LEVEL_TAG, LANG_TAG, tableTitle, gameName } from './hallui';
@@ -417,7 +419,7 @@ function openNpc(id: NpcId) {
   const hi = HI[id];
   if (hi) return void toast(esc(tl(hi)), 4000);
   // story only: the shop, word games and the Muay Thai game are put away; people just say hello
-  if (STORY_ONLY) return void toast(`👋 ${esc(tl({ en: `${NPC_NAMES[id].en} waves hello.`, th: `${NPC_NAMES[id].th}โบกมือทักทาย` }))}`, 3000);
+  if (STORY_ONLY && !OUTER_PEOPLE.has(id)) return void toast(`👋 ${esc(tl({ en: `${NPC_NAMES[id].en} waves hello.`, th: `${NPC_NAMES[id].th}โบกมือทักทาย` }))}`, 3000);
   if (id === 'fah') {
     progress('shop'); // first, so the coins shown include the quest reward
     const { body } = openModal('');
@@ -1118,7 +1120,15 @@ const recapLines = (recap: string[], m: Mission): SceneLine[] =>
 /** The picture a line shows: its own, or its mission's. */
 const picOf = (id: string, m: Mission) => (LINE_PIC[id] ?? MISSION_PIC[m.id]) as Pic | undefined;
 /** Plays story lines over the picture box (with your own look, for the mirror). */
-const tell = (lines: SceneLine[]) => storyScene(app.sound, lines, undefined, app.profile.look);
+/** The story is told in town (docs/my-journey.md): the camera turns to whoever speaks, and a
+ *  picture shows only for magic moments and memories, in a small window. */
+const tell = async (lines: SceneLine[]) => {
+  try {
+    return await storyScene(app.sound, lines, undefined, app.profile.look, { town: true, onLine: (l) => (bus.emit('storyFocus', l.speaker ?? null, !!(l.vision && l.pic)), l.townFx && bus.emit('storyFx', l.townFx)) });
+  } finally {
+    bus.emit('storyFocus', null);
+  }
+};
 
 /** One script line for the story box. */
 /** A story line as one or more boxes: a long speech is cut at sentence ends (about 25 words a box). */
@@ -1146,6 +1156,9 @@ function gateScene(id: string, pic?: Pic): SceneLine[] {
       listen: last && l.learn ? () => sayPhrase(l, l.who) : undefined,
       pic,
       fx: first ? LINE_FX[id] : undefined,
+      vision: !!(LINE_FX[id] || LINE_PIC[id]),
+      speaker: l.who,
+      townFx: first ? TOWN_FX[id] : undefined,
     };
   });
 }
@@ -1153,7 +1166,7 @@ const thongLine = (b: { en: string; th: string }): SceneLine => ({ who: nameTag(
 const reactLine = (r: { who: string; say: string; mean?: string }): SceneLine => {
   const th = gateLang() === 'th' ? ' lang="th"' : '';
   const mean = r.mean ? `<small class="gt-mean" lang="th">= ${esc(r.mean)}</small>` : '';
-  return r.who === 'stage' ? { who: '', html: `<i class="gt-stage"${th}>(${esc(fill(r.say, gateLang()))})</i>` } : { who: nameTag(r.who), face: r.who in LOOKS ? r.who : undefined, html: `<span${r.mean ? ' lang="en"' : th}>${esc(fill(r.say, gateLang()))}</span>${mean}` };
+  return r.who === 'stage' ? { who: '', speaker: undefined, html: `<i class="gt-stage"${th}>(${esc(fill(r.say, gateLang()))})</i>` } : { who: nameTag(r.who), speaker: r.who, face: r.who in LOOKS ? r.who : undefined, html: `<span${r.mean ? ' lang="en"' : th}>${esc(fill(r.say, gateLang()))}</span>${mean}` };
 };
 
 /** The phrases you say in a mission (for wrong choices and the word card). */
@@ -1162,6 +1175,142 @@ function missionPhrases(m: Mission) {
   return (SCRIPT_DATA.missions[m.id]?.lines ?? [])
     .map((id) => gateLine(id)!)
     .filter((l) => l?.learn && (l.who === 'you' || l.who === 'thong') && !seen.has(l.learn) && seen.add(l.learn));
+}
+
+// ---------- Teach before test: the lesson card and "How it works" (lessonnotes.ts) ----------
+
+/** What people say to you in a mission (💬 you might hear), up to four. */
+function heardPhrases(m: Mission) {
+  const seen = new Set<string>();
+  return (SCRIPT_DATA.missions[m.id]?.lines ?? [])
+    .map((id) => gateLine(id)!)
+    .filter((l) => l?.learn && l.who !== 'you' && l.who !== 'thong' && !seen.has(l.learn) && seen.add(l.learn))
+    .slice(0, 4);
+}
+
+/** A phrase without its meaning, for the quick check. */
+const phraseOnlyHtml = (l: GateLine) =>
+  myTrack() === 'en'
+    ? `<span class="gt-phrase"><b class="kara">${esc(fill(l.rom ?? '', 'rom'))}</b><span class="gt-learn" lang="th">${esc(fill(l.learn ?? '', 'th'))}</span></span>`
+    : `<span class="gt-phrase"><b class="gt-learn" lang="en">${esc(fill(l.learn ?? '', 'en'))}</b>${l.rom ? `<span class="gt-kara-th" lang="th">${enKaraHtml(fill(l.rom, 'th'))}</span>` : ''}</span>`;
+const meanOf = (l: GateLine) => fill(l.mean ?? '', gateLang()).replace(/[.!?]+$/, '');
+
+/** Missions whose "How it works" you've read (for the notebook). */
+const HOW_KEY = 'mp.howSeen';
+export function howSeen(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(HOW_KEY) ?? '[]') ?? [];
+  } catch {
+    return [];
+  }
+}
+
+/** Before the story: the phrases you're about to use, taught first (Thai Talk Breaks' lesson
+ *  card), then a quick check of two of them. Closing it early just starts the story. */
+function lessonCard(m: Mission): Promise<void> {
+  const say = missionPhrases(m);
+  if (!say.length) return Promise.resolve();
+  const note = LESSON_NOTES[m.id];
+  const hear = heardPhrases(m).filter((h) => !say.some((s) => s.learn === h.learn)).slice(0, 3);
+  const all = [...say, ...hear];
+  const th = gateLang() === 'th' ? ' lang="th"' : '';
+  const row = (p: GateLine, i: number) => `<div class="story-word">${phraseHtml(p)}<div class="gt-word-btns"><button class="ghost small" data-hear="${i}" aria-label="${esc(tl({ en: 'Listen', th: 'ฟัง' }))}">🔊</button></div></div>`;
+  const pieceAttr = learnLang() === 'th' ? ' class="kara"' : ' lang="en"';
+  const legend = all.some((p) => p.rom?.includes('{')) && myTrack() === 'th' ? `<p class="end-legend" lang="th">${enKaraHtml('{ค}')} = ${esc(tl({ en: 'say this ending sound, don’t swallow it', th: 'ออกเสียงท้ายนี้ด้วย อย่ากลืนเสียง' }))}</p>` : '';
+  const html = `<div class="npc story gt-words lesson-card">
+      <div class="story-head">📖 ${esc(tl(m.title))}</div>
+      ${note ? `<p class="lc-goal"${th}>🎯 ${esc(note.goal)}</p>` : ''}
+      <h3${th}>🗣️ ${esc(tl({ en: 'What you’ll say', th: 'สิ่งที่คุณจะพูด' }))}</h3>
+      ${legend}
+      ${say.map((p, i) => row(p, i)).join('')}
+      ${hear.length ? `<h3${th}>💬 ${esc(tl({ en: 'What you might hear', th: 'สิ่งที่อาจได้ยิน' }))}</h3>${hear.map((p, i) => row(p, say.length + i)).join('')}` : ''}
+      ${note?.words.length ? `<h3${th}>🧩 ${esc(tl({ en: 'Word by word', th: 'ทีละคำ' }))}</h3><ul class="lc-words">${note.words.map(([a, b]) => `<li><b${pieceAttr}>${esc(a)}</b> <span${th}>${esc(b)}</span></li>`).join('')}</ul>` : ''}
+      ${note?.tip ? `<p class="lc-tip"${th}>💡 ${esc(note.tip)}</p>` : ''}
+      <div class="ob-nav"><button class="primary" data-go>${esc(tl({ en: 'Ready ▶', th: 'พร้อมแล้ว ▶' }))}</button></div>
+    </div>`;
+  return new Promise((resolve) => {
+    const { body, close } = openModal(html, () => resolve());
+    $('#modal').onclick = null;
+    // the quick check: two of the phrases you'll say, "what does it mean?"
+    // wrong answers: this mission's own phrases first, then only ones from missions before it (never later levels)
+    const list = MISSIONS[myTrack()];
+    const pool = [...new Set(list.slice(0, list.indexOf(m) + 1).flatMap((x) => missionPhrases(x)).map(meanOf))];
+    const plain = say.filter((p) => !p.learn!.includes(' · ') && p.mean);
+    const qs = [...(plain.length ? plain : say)].sort(() => Math.random() - 0.5).slice(0, 2);
+    let qi = -1;
+    const next = () => {
+      qi += 1;
+      if (qi >= qs.length) return close();
+      const q = qs[qi];
+      const right = meanOf(q);
+      const near = (a: string, b: string) => a.toLowerCase().includes(b.toLowerCase()) || b.toLowerCase().includes(a.toLowerCase());
+      const shuffled = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
+      const others = [...new Set([...shuffled(all.map(meanOf)), ...shuffled(pool)])].filter((x) => x && !near(x, right));
+      const opts = shuffled([right, ...others.slice(0, 2)]);
+      body.innerHTML = `<div class="npc story gt-words lesson-card">
+          <div class="story-head">🤔 ${esc(tl({ en: 'Quick check', th: 'เช็กความเข้าใจ' }))} <em>${qi + 1}/${qs.length}</em></div>
+          <div class="story-word">${phraseOnlyHtml(q)}<div class="gt-word-btns"><button class="ghost small" data-hear="q" aria-label="${esc(tl({ en: 'Listen', th: 'ฟัง' }))}">🔊</button></div></div>
+          <p${th}>${esc(tl({ en: 'What does it mean?', th: 'แปลว่าอะไร' }))}</p>
+          <div class="lc-opts">${opts.map((o, i) => `<button class="ghost" data-opt="${i}"${th}>${esc(o)}</button>`).join('')}</div>
+          <p class="lc-fb" aria-live="polite"${th}></p>
+        </div>`;
+      sayPhrase(q, 'you');
+      let done = false;
+      body.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+        if (!b) return;
+        if (b.dataset.hear === 'q') return void sayPhrase(q, 'you');
+        if (b.dataset.next !== undefined) return next();
+        if (b.dataset.opt === undefined || done) return;
+        done = true;
+        const fb = body.querySelector<HTMLElement>('.lc-fb')!;
+        for (const o of body.querySelectorAll<HTMLButtonElement>('[data-opt]')) if (opts[Number(o.dataset.opt)] === right) o.classList.add('lc-right');
+        if (opts[Number(b.dataset.opt)] === right) {
+          app.sound.chime();
+          fb.textContent = tl({ en: '✅ Right!', th: '✅ ถูกต้อง!' });
+          setTimeout(next, 900);
+        } else {
+          b.classList.add('lc-wrong');
+          fb.innerHTML = `${esc(tl({ en: `Not quite: it means “${right}”. You’ll use it in the story, so it will stick.`, th: `ยังไม่ใช่ แปลว่า “${right}” เดี๋ยวได้ใช้ในเรื่อง แล้วจะจำได้เอง` }))}<br/><button class="primary small" data-next>${esc(tl({ en: 'Next ▶', th: 'ต่อไป ▶' }))}</button>`;
+        }
+      };
+    };
+    body.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!b || qi >= 0) return;
+      if (b.dataset.hear !== undefined) {
+        const i = Number(b.dataset.hear);
+        return void sayPhrase(all[i], i < say.length ? 'you' : all[i].who);
+      }
+      if (b.dataset.go !== undefined) next();
+    });
+  });
+}
+
+/** After the story: one pattern of the language, with the words you just used. */
+function howItWorks(m: Mission): Promise<void> {
+  const note = LESSON_NOTES[m.id];
+  if (!note) return Promise.resolve();
+  const th = gateLang() === 'th' ? ' lang="th"' : '';
+  try {
+    localStorage.setItem(HOW_KEY, JSON.stringify([...new Set([...howSeen(), m.id])]));
+  } catch {
+    /* blocked storage */
+  }
+  return new Promise((resolve) => {
+    const { body, close } = openModal(
+      `<div class="npc story gt-words lesson-card">
+        <div class="story-head">📒 ${esc(tl({ en: 'How it works', th: 'ภาษานี้ทำงานยังไง' }))} <em>${esc(tl(m.title))}</em></div>
+        <p class="lc-how"${th}>${esc(note.how)}</p>
+        <div class="ob-nav"><button class="primary" data-go>${esc(tl({ en: 'Got it ✓', th: 'เข้าใจแล้ว ✓' }))}</button></div>
+      </div>`,
+      () => resolve(),
+    );
+    $('#modal').onclick = null;
+    body.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-go]')) close();
+    });
+  });
 }
 
 /** Phrases you picked wrong in a story (line id → when), for spaced review to bring back first. */
@@ -1250,6 +1399,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
       // hear each answer in your own voice before you choose
       hear: opts.map((o) => () => speak(fill(o.learn, learnLang()), learnLang(), me().g)),
       pic,
+      speaker: 'you',
     };
     const [pick] = await tell([...queue, prompt]);
     const chosen = opts[pick ?? 0];
@@ -1265,7 +1415,7 @@ async function askPhrase(id: string, m: Mission, before: SceneLine[]): Promise<n
     noteMissed(id);
     // the gag, then your pick and the right one side by side, so the joke ends on the right answer
     const yours = `<span class="gt-yours"><span${th}>❌ ${esc(tl({ en: 'You said:', th: 'คุณพูดว่า:' }))}</span> ${optHtml(chosen)}</span>`;
-    queue = [...chosen.react.map((r, i) => ({ ...reactLine(r), pic, fx: i === 0 ? chosen.fx : undefined })), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${yours}<span${th}>${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}</span><br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you'), pic }];
+    queue = [...chosen.react.map((r, i) => ({ ...reactLine(r), pic, fx: i === 0 ? chosen.fx : undefined, vision: i === 0 && !!chosen.fx })), { ...thongLine({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }), html: `${yours}<span${th}>${esc(tl({ en: '✅ The right way:', th: '✅ ที่ถูกคือ:' }))}</span><br/>${phraseHtml(l)}`, listen: () => sayPhrase(l, 'you'), pic }];
   }
 }
 
@@ -1277,6 +1427,9 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
   let queue: SceneLine[] = [];
   const first = ids[0] ? picOf(ids[0], m) : (MISSION_PIC[m.id] as Pic);
   if (stepIndex === 0) {
+    // teach before test: the lesson card comes before the story
+    await lessonCard(m);
+    app.modalOpen = true;
     GateStage.forget(); // a new mission: every picture starts as the story begins
     queue.push({ who: '', html: `<b class="gt-title">📖 ${esc(tl(m.title))}</b>`, pic: m.intro ? picOf(m.intro, m) : first });
     if (m.intro) queue.push(...gateScene(m.intro, picOf(m.intro, m)));
@@ -1293,12 +1446,17 @@ async function playMission(m: Mission, stepIndex: number, replay = false): Promi
     }
     queue.push(...gateScene(id, picOf(id, m)));
   }
-  // the recap from Phaya Naga, after the last step
-  if (stepIndex === m.steps.length - 1) {
+  // the recap from Phaya Naga, after the last part of the story (a treasure-hunt dig may come after it)
+  const lastStory = m.steps.slice(stepIndex + 1).every((s) => isHuntSpot(s.at));
+  if (lastStory) {
     const recap = SCRIPT_DATA.missions[m.id]?.recap ?? [];
     queue.push(...recapLines(recap, m));
   }
   if (queue.length) await tell(queue);
+  if (lastStory) {
+    await howItWorks(m);
+    app.modalOpen = true;
+  }
   if (mistakes && !replay)
     toast(`🙏 <b>${esc(tl({ en: 'Mai pen rai!', th: 'ไม่เป็นไร!' }))}</b><br/><small>${esc(tl({ en: 'The ones you missed will come back on another day. Get them right then for the Mai Pen Rai Badge.', th: 'ประโยคที่พลาดจะกลับมาถามอีกในวันอื่น ตอบถูกตอนนั้นจะได้เหรียญไม่เป็นไร' }))}</small>`, 6000);
   return mistakes;
@@ -1539,6 +1697,7 @@ function showCredits(then: () => void) {
       <ul class="cr-cast">${cast.map((k) => `<li><b${th}>${esc(tl(SPEAKERS[k]))}</b> <small lang="${other}">${esc(SPEAKERS[k][other])}</small></li>`).join('')}<li><b${th}>${esc(tl({ en: 'Khao Tom, asleep', th: 'ข้าวต้ม (หลับอยู่)' }))}</b></li></ul>
       <h3${th}>${esc(tl({ en: 'And', th: 'และ' }))}</h3>
       <p class="cr-you"${th}>${esc(tl({ en: 'You, and every buddy who taught you and learned from you.', th: 'คุณ และบัดดี้ทุกคนที่สอนคุณและเรียนจากคุณ' }))}</p>
+      <p class="tr-sub"${th}>${esc(tl({ en: 'Voices made with ElevenLabs.', th: 'เสียงพากย์สร้างด้วย ElevenLabs' }))}</p>
       <p class="tr-sub"${th}>${esc(tl({ en: 'Every mission stays open to play again. New players at the Buddy Board need a teacher like you.', th: 'ทุกภารกิจยังเล่นซ้ำได้ ผู้เล่นใหม่ที่บอร์ดหาบัดดี้ยังต้องการครูอย่างคุณ' }))}</p>
       <div class="ob-nav"><button class="ghost" data-partner>🤝 ${esc(tl({ en: 'Buddy Board', th: 'บอร์ดหาบัดดี้' }))}</button><button class="primary" data-go>${esc(tl({ en: 'Back to town', th: 'กลับเข้าเมือง' }))}</button></div>
     </div>`,
@@ -1579,13 +1738,13 @@ function storyDestination(): { name: { en: string; th: string }; go: () => void 
   if (!info || !now || now.step.at === 'thong') return null;
   const at = now.step.at;
   const w = info.world;
-  const to = (x: number, y: number) => () => app.travel(x, y);
+  const to = (x: number, y: number) => () => bus.emit('walkTo', { x, y, act: true, run: true });
   if (at.includes('.')) {
     const th = w.things.find((x) => x.id === at);
-    return th ? { name: now.step.go, go: to(th.x, th.y + 14) } : null;
+    return th ? { name: now.step.go, go: to(th.x, th.y) } : null;
   }
   const npc = w.npcs.find((n) => n.id === at);
-  return npc ? { name: NPC_NAMES[at as NpcId], go: to(npc.ix, npc.iy + 10) } : null;
+  return npc ? { name: NPC_NAMES[at as NpcId], go: to(npc.ix, npc.iy) } : null;
 }
 
 /** Back in town: Khun Thong says hello and tells you where the story is. */
@@ -1879,7 +2038,8 @@ function refreshNext() {
   chip.hidden = !now || chapterBusy;
   if (!now) return;
   const here = now.step.at === 'thong';
-  chip.innerHTML = `<span class="nx-txt"><b>${esc(tl(now.chapter.title))}</b><small>${esc(tl(now.step.go))}</small></span><span class="nx-go">${here ? '▶' : '🌀'} ${esc(tl(here ? { en: 'Start', th: 'เริ่ม' } : { en: 'Go', th: 'ไป' }))}</span>`;
+  const cloud = now.step.at === 'inn.mirror';
+  chip.innerHTML = `<span class="nx-txt"><i class="nx-kind">🧭 ${esc(tl({ en: 'Your mission', th: 'ภารกิจของคุณ' }))}</i><b>${esc(tl(now.chapter.title))}</b><small>${esc(tl(now.step.go))}</small>${here || cloud ? '' : `<small class="nx-way">${guideHtml()}</small>`}</span><span class="nx-go">${here ? '▶' : cloud ? '☁️' : '🚶'} ${esc(tl(here ? { en: 'Start', th: 'เริ่ม' } : cloud ? { en: 'Go', th: 'ไป' } : { en: 'Walk there', th: 'เดินไป' }))}</span>`;
 }
 
 /** Takes you to the next mission and starts it. */
@@ -1894,9 +2054,7 @@ function goNext() {
   }
   const dest = storyDestination();
   if (!dest) return;
-  dest.go();
-  app.sound.door();
-  start();
+  dest.go(); // you walk there (and the story starts when you arrive)
 }
 
 /** Plays a finished mission again (from the Journey). */
@@ -1987,6 +2145,7 @@ export function initUI(a: App) {
         <button class="round" id="btnRoom" title="Cloud Room (R)">☁️</button>
         <button class="round" id="btnMap" title="Journey (Tab)">🗺️</button>
         <button class="round guide" id="btnGuide" title="Khun Thong (G)"><img src="${bird}" alt="Khun Thong" /></button>
+        <button class="round" id="btnHelp" title="How to play (H)">❓</button>
         <button class="round" id="btnSettings" title="Settings">⚙️</button>
       </div>
     </div>
@@ -2004,6 +2163,19 @@ export function initUI(a: App) {
     </div>`;
 
   $('#btnGuide').addEventListener('click', () => openPassport());
+  $('#btnHelp').addEventListener('click', () => !app.modalOpen && openHowToPlay());
+  initWayUI({
+    app,
+    openModal,
+    toast: (h, ms, b, k) => toast(h, ms, b, k),
+    onGuide: () => {
+      const el = document.querySelector('#nextChip .nx-way');
+      if (el) el.innerHTML = guideHtml();
+    },
+  });
+  // How to play, the first time you're free in town
+  const howTo = () => (seenHowTo() ? undefined : app.modalOpen || chapterBusy || !app.mapInfo() ? void setTimeout(howTo, 2000) : openHowToPlay());
+  setTimeout(howTo, 2500);
   let closeMap: (() => void) | null = null;
   const toggleMap = () => {
     if (closeMap && !$('#modal').hidden) {
@@ -2207,6 +2379,8 @@ export function initUI(a: App) {
                 ? openPortal()
                 : t.act === 'buddy'
                   ? bus.emit('buddyBoard')
+                : t.act === 'jar'
+                  ? bus.emit('openJar')
                 : onThing(t),
   );
   initStudy(app, openModal, (h, ms, b) => toast(h, ms, b));

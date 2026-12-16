@@ -3,10 +3,13 @@
 // player positions, seats, voice handshakes (voice audio itself goes peer-to-peer).
 
 import { Chess } from 'chess.js';
+import { account, Saves, type AccountEnv } from './account';
+
+export { Saves };
 import type { BudData, ChessState, CineState, ClientMsg, KaraState, Look, PlayerInfo, PlayState, ServerMsg, StudyClass, StudyRoomId, StudyState, Teacher } from '../../shared/protocol';
 import { ckNew, ckApply, ckMoves, bgNew, bgCall, bgMark, BOT_GAMES, type BingoView, memNew, memFlip, memView, chNew, chAction, chView, spyNew, spyAction, spyView, ladNew, ladRoll, type TableMeta, type CkState, type MemState, type GameId, type ChState, type SpyState, type LadView } from '../../shared/games';
 
-export interface Env {
+export interface Env extends AccountEnv {
   WORLD: DurableObjectNamespace;
   AI: Ai;
   /** YouTube Data API key (free), set with `npx wrangler secret put YT_KEY`. Optional. */
@@ -75,6 +78,7 @@ export default {
     }
     if (url.pathname === '/stt') return stt(req, env, url);
     if (url.pathname === '/yt') return yt(req, env, url);
+    if (url.pathname === '/auth/google' || url.pathname === '/save') return account(req, env, url.pathname);
     return new Response('Sanuk Lands server is running 🐦', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
@@ -99,6 +103,9 @@ const DAY_MS = 86_400_000;
 const REPORTS_TO_PAUSE = 3;
 const PAUSE_MS = DAY_MS;
 const KEEP_REPORTS_DAYS = 30;
+
+/** A story mission id (gatesdata.ts), or '' (nothing else gets through). */
+const cleanMs = (v: unknown) => (typeof v === 'string' && /^[ET]-[0-9A-Za-z.★]{1,8}$/.test(v) ? v : '');
 
 /** Not a dating app: phone numbers, LINE / social ids, @handles and links are taken out of names. */
 function scrub(s: string) {
@@ -400,6 +407,7 @@ export class World implements DurableObject {
       a.native = m.native === 'th' ? 'th' : 'en';
       a.country = String(m.country || '').slice(0, 24);
       a.lvl = int(m.lvl ?? 1, 1, 99);
+      a.ms = cleanMs(m.ms);
       a.x = num(m.x);
       a.y = num(m.y);
       a.dir = int(m.dir, 0, 3);
@@ -538,6 +546,28 @@ export class World implements DurableObject {
         a.lvl = lvl;
         ws.serializeAttachment(a);
         this.broadcast({ t: 'lvl', id: a.id, lvl }, a.id);
+        return;
+      }
+      case 'ms': {
+        // the story mission I'm on: others from the other gate read it in their own language
+        const ms = cleanMs(m.ms);
+        if (ms === a.ms) return;
+        a.ms = ms;
+        ws.serializeAttachment(a);
+        this.broadcast({ t: 'ms', id: a.id, ms }, a.id);
+        return;
+      }
+      case 'jar': {
+        // the Water Jar of Sanuk Lands: one drop each time someone helps someone (at most one a minute each)
+        let n = (await this.ctx.storage.get<number>('jar')) ?? 0;
+        if (m.pour) {
+          const now = Date.now();
+          if (now - (this.lastEmote.get('jar:' + a.id) ?? 0) < 60_000) return void this.send(ws, { t: 'jar', n });
+          this.lastEmote.set('jar:' + a.id, now);
+          n += 1;
+          await this.ctx.storage.put('jar', n);
+          this.broadcast({ t: 'jar', n });
+        } else this.send(ws, { t: 'jar', n });
         return;
       }
       case 'buddy': {

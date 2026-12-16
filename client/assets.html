@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanuk Lands · Asset Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #fff4dc;
+        --cream2: #f7e6c2;
+        --paper: #fffaf0;
+        --brown: #5b3a29;
+        --brown2: #8a5a35;
+        --ink: #3a2618;
+        --orange: #e8834a;
+        --green: #5d9a45;
+        --gold: #f2c14e;
+        --lh-th: 1.8;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Chakra Petch', system-ui, sans-serif; color: var(--ink); background: var(--cream2); line-height: 1.5; }
+      [lang='th'], .th { line-height: var(--lh-th); }
+      header.top { position: sticky; top: 0; z-index: 10; background: var(--brown); color: var(--cream); padding: 10px 16px 0; box-shadow: 0 3px 0 rgba(58, 38, 24, 0.35); }
+      .top-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .top h1 { font-size: 18px; margin: 0 12px 0 0; }
+      .top a { color: var(--gold); font-weight: 600; }
+      .zoom { display: inline-flex; border: 2px solid var(--cream); border-radius: 8px; overflow: hidden; }
+      .zoom button { background: none; border: 0; color: var(--cream); font: inherit; padding: 3px 10px; cursor: pointer; }
+      .zoom button.on { background: var(--cream); color: var(--brown); font-weight: 700; }
+      nav.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 8px; }
+      nav.tabs button { flex: none; background: var(--brown2); color: var(--cream); border: 0; border-radius: 8px 8px 0 0; font: inherit; font-size: 14px; padding: 6px 12px; cursor: pointer; }
+      nav.tabs button.on { background: var(--cream2); color: var(--ink); font-weight: 700; }
+      nav.tabs .n { font-size: 11px; background: var(--gold); color: var(--ink); border-radius: 9px; padding: 0 6px; margin-left: 4px; }
+      main { padding: 16px; max-width: 1500px; margin: 0 auto 90px; }
+      .help { background: var(--paper); border: 2px solid var(--gold); border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; }
+      .help h2 { margin: 0 0 6px; font-size: 17px; }
+      .help ol { margin: 0; padding-left: 20px; }
+      .help code, .id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--ink); color: var(--gold); border-radius: 5px; padding: 1px 6px; }
+      .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+      .steps span { background: var(--cream2); border-radius: 8px; padding: 2px 10px; font-size: 13px; }
+      h3.group { margin: 22px 0 10px; font-size: 16px; color: var(--brown); }
+      .asset { background: var(--paper); border: 2px solid #e3cfa6; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+      .asset.noted, .old.noted { border-color: var(--orange); }
+      .a-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+      .a-head b { font-size: 16px; }
+      .a-head small { color: var(--brown2); }
+      .stages { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+      .stage { background: #a9a9a9; border-radius: 8px; padding: 10px; display: grid; justify-items: center; gap: 6px; min-width: 120px; }
+      .stage.game { background: #5b8a3c; }
+      .stage.before { background: #8d8d8d; opacity: 0.9; }
+      .stage .lbl { font-size: 13px; font-weight: 700; color: #1f3a17; background: rgba(255, 255, 255, 0.75); border-radius: 6px; padding: 0 8px; }
+      .stage canvas, .old canvas { image-rendering: pixelated; display: block; }
+      .stage .note-row { width: 100%; }
+      .olds { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+      .old { background: var(--paper); border: 2px solid #e3cfa6; border-radius: 10px; padding: 8px; display: grid; gap: 6px; }
+      .old .pic { background: #a9a9a9; border-radius: 6px; min-height: 90px; display: grid; place-items: center; padding: 6px; overflow: hidden; }
+      .old .pic.dark { background: #5b8a3c; }
+      .old .k { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--brown2); }
+      .note-row { margin-top: 2px; }
+      .note-btn { font: inherit; font-size: 12px; background: rgba(255, 255, 255, 0.85); border: 1px dashed var(--brown2); border-radius: 8px; color: var(--brown2); padding: 1px 8px; cursor: pointer; }
+      .note-btn.has { background: #ffe3cc; border: 1px solid var(--orange); color: var(--ink); }
+      textarea.note { width: 100%; min-height: 56px; font: inherit; font-size: 14px; line-height: var(--lh-th); border: 2px solid var(--orange); border-radius: 8px; padding: 6px 8px; margin-top: 6px; background: #fffdf8; color: var(--ink); }
+      .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--ink); color: var(--cream); padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .bar button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+      .bar .copy { background: var(--gold); color: var(--ink); }
+      .bar .ghost { background: none; border: 1px solid var(--cream); color: var(--cream); }
+      .bar .msg { color: var(--gold); }
+      .only-notes .asset:not(.noted), .only-notes .old:not(.noted) { display: none; }
+    </style>
+  </head>
+  <body>
+    <!-- Dev only (not in the production build): every object in the game, and the four steps
+         of each one that has been redrawn. Notes are kept in this browser. -->
+    <div id="root"></div>
+    <script type="module" src="/src/assets.ts"></script>
+  </body>
+</html>

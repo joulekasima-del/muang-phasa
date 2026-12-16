@@ -5,12 +5,12 @@ import { cloud } from './pixelkit';
 import { thaiMetrics } from './thai';
 import { WORDS, DISTRICTS, LATER, hasWord, isOpen, collectWord, districtOf, type Word } from './words';
 import { stats } from './rewards';
-import { chapterAt, myTrack, jungleOpen, islandOpen } from './chapters';
+import { chapterAt, chapterNow, myTrack, jungleOpen, islandOpen } from './chapters';
 import { huntTogetherSpot } from './hunt';
 import * as review from './review';
 import { VISITOR_SPOTS } from './visitors';
 import { bus, type App } from './app';
-import { isRegion, roomShown, EAST_GATE, STORY_ONLY, GHOSTS, type Thing } from './map';
+import { isRegion, roomShown, STORY_ONLY, GHOSTS, GATES, gateTo, DOCK, type Thing, type RegionId } from './map';
 import { thingLabel } from './solo';
 import { setKara, karaSinger } from './karaoke';
 import { setCine } from './cinema';
@@ -98,7 +98,7 @@ class Avatar {
   label: Phaser.GameObjects.Text;
   icon: Phaser.GameObjects.Text;
   /** The Buddy Lantern over the head, while looking for a language buddy. */
-  lantern: Phaser.GameObjects.Text;
+  lantern: Phaser.GameObjects.Image;
   /** My own native language: lanterns of people who speak the language I learn glow. */
   static myNative: 'th' | 'en' = 'en';
   key: string;
@@ -118,7 +118,8 @@ class Avatar {
   /** Riding right now? (has a vehicle and is somewhere you drive) */
   riding() {
     const r = this.info.look.ride ?? 0;
-    return r > 0 && !this.info.table && roomAt(this.info.x, this.info.y)?.travel === 'drive' ? r : 0;
+    const id = roomAt(this.info.x, this.info.y)?.id;
+    return r > 0 && !this.info.table && (id === 'beach' || id === 'mountain' || id === 'muaythai') ? r : 0;
   }
   private trail: { x: number; y: number }[] = [];
 
@@ -142,7 +143,7 @@ class Avatar {
       })
       .setOrigin(0.5, 1);
     this.icon = scene.add.text(info.x, info.y, '', { fontSize: '8px', resolution: 6 }).setOrigin(0.5, 1);
-    this.lantern = scene.add.text(info.x, info.y, '🏮', { fontSize: '11px', resolution: 6 }).setOrigin(0.5, 1).setVisible(false);
+    this.lantern = scene.add.image(info.x, info.y, 'khom').setOrigin(0.5, 1).setScale(0.75).setVisible(false);
     if (!isMe) {
       // Tap / click a player to see who they are (and mute or block them).
       this.sprite.setInteractive({ useHandCursor: true, pixelPerfect: false });
@@ -315,6 +316,14 @@ export class WorldScene extends Phaser.Scene {
   private visitor: { sprite: Phaser.GameObjects.Sprite; bubble: Phaser.GameObjects.Text; x: number; y: number; until: number; g: 'm' | 'f' } | null = null;
   private visitorAt = 0; // when the next traveller may appear
   private cloudBack: { x: number; y: number } | null = null; // where ☁️ took you from
+  /** "Walk me there": the tiles still to walk, where it ends, and what to do on arrival. */
+  private walk: { path: { x: number; y: number }[]; goal: { x: number; y: number }; act: boolean; run: boolean; from: { x: number; y: number }; last: number } | null = null;
+  private gateArmed = true;
+  private postAt = '';
+  private guide!: Phaser.GameObjects.Graphics;
+  private guideTimer = 0;
+  private talkMark: Phaser.GameObjects.Text | null = null;
+  private storyCam = false;
   private storyTimer = 0;
   private lastTargetKey = '';
   private lastSent = 0;
@@ -322,6 +331,7 @@ export class WorldScene extends Phaser.Scene {
   private zone: ZoneId | null = null;
   private area: string | null = null; // room id I'm in, or null outdoors
   private houseLabels = new Map<string, Phaser.GameObjects.Text>();
+  private houseLamps = new Map<string, Phaser.GameObjects.Image>();
   atmo!: Atmosphere;
   private stepTimer = 0;
   private ambTimer = 0;
@@ -371,8 +381,13 @@ export class WorldScene extends Phaser.Scene {
       if (d.flip) img.setFlipX(true);
       if (d.key === 'lotus') img.setDepth(-5);
       if (d.bob) this.tweens.add({ targets: img, y: d.y + 1.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      if (d.glow && this.atmo.duskAt(d.x, d.y)) this.atmo.addGlow(d.x, d.y - (d.key === 'candle' ? 8 : 26), d.key === 'candle' ? 0.55 : 0.9, 1).setAlpha(d.key === 'candle' ? 0.7 : 0.6);
-      else if (d.glow) this.atmo.addGlow(d.x, d.y - 24, 1, 0.35);
+      // where the light is: the candle's flame, a torch's flame, a hanging lantern's paper body
+      const lightY = d.y - (d.key === 'candle' ? 8 : d.key === 'lantern' ? 33 : 22);
+      const lightX = d.x + (d.key === 'lampstand' ? 4 : 0);
+      if (d.glow && this.atmo.duskAt(d.x, d.y)) this.atmo.addGlow(lightX, lightY, d.key === 'candle' ? 0.55 : 0.9, 1).setAlpha(d.key === 'candle' ? 0.7 : 0.6);
+      else if (d.glow) this.atmo.addGlow(lightX, lightY + 2, 1, 0.35);
+      // a torch flickers
+      if (d.key === 'lantern') this.tweens.add({ targets: img, scaleY: 1.015, alpha: 0.94, duration: 140 + (d.x % 7) * 20, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       if (d.when === 'day') img.setVisible(false); // day only now: the market stalls are always open
     }
     // Tables and their seats
@@ -392,7 +407,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // Lantern House name tags (with how many people are inside)
     for (const r of ROOMS) {
-      if (r.travel === 'drive' || !roomShown(r)) continue;
+      if (!roomShown(r)) continue;
       const label = this.add
         .text(r.door.x, r.door.y - (r.id === 'studylobby' ? 100 : r.mode === 'hall' ? 92 : r.mode === 'region' ? 30 : r.house ? 74 : 40), '', {
           fontFamily: '"Chakra Petch", sans-serif',
@@ -407,6 +422,7 @@ export class WorldScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setDepth(100000);
       this.houseLabels.set(r.id, label);
+      if (r.house) this.houseLamps.set(r.id, this.add.image(r.door.x, r.door.y, 'khom').setOrigin(0.5, 1).setScale(0.6).setDepth(100000));
     }
     // Shopkeepers
     for (const n of w.npcs) {
@@ -497,7 +513,9 @@ export class WorldScene extends Phaser.Scene {
 
     // Keyboard
     const kb = this.input.keyboard!;
-    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,M,G,V,TAB') as Record<string, Phaser.Input.Keyboard.Key>;
+    this.keys = kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,ENTER,M,G,V,TAB,SHIFT') as Record<string, Phaser.Input.Keyboard.Key>;
+    kb.on('keydown-H', () => !this.app.modalOpen && bus.emit('howToPlay'));
+    this.setupWayfinding();
     kb.on('keydown-E', () => this.action());
     kb.on('keydown-SPACE', () => this.action());
     kb.on('keydown-ENTER', () => this.action());
@@ -644,6 +662,11 @@ export class WorldScene extends Phaser.Scene {
       this.afterSeatsChanged();
     });
     net.on('lvl', (m) => this.others.get(m.id)?.setLevel(m.lvl));
+    net.on('ms', (m) => {
+      const a = this.others.get(m.id);
+      if (a) a.info.ms = m.ms;
+    });
+    net.on('jar', (m) => bus.emit('jar', m.n));
     net.on('buddy', (m) => {
       const a = this.others.get(m.id);
       if (a) a.info.buddy = m.buddy;
@@ -710,6 +733,7 @@ export class WorldScene extends Phaser.Scene {
       dir: this.me.info.dir,
       lvl: stats().level,
       adult: true,
+      ms: chapterNow()?.chapter.id ?? '',
     }));
   }
 
@@ -768,7 +792,8 @@ export class WorldScene extends Phaser.Scene {
     for (const th of this.world.things) if (roomAt(th.x, th.y) === here) consider({ kind: 'thing', thing: th, x: th.x, y: th.y }, 26);
     for (const room of ROOMS) {
       if (!roomShown(room)) continue; // a hangout place that isn't in the world right now
-      if (room.travel !== 'drive') consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
+      if (room.private) continue; // your room is in the clouds: ☁️, not a door in town
+      if (!(isRegion(room) && gateTo(room.id as RegionId).walk)) consider({ kind: 'door', room, x: room.door.x, y: room.door.y }, 22);
       consider({ kind: 'exit', room, x: room.exit.x, y: room.exit.y }, 20);
     }
     for (const b of this.world.boards) consider({ kind: 'lobby', x: b.x, y: b.y }, 26);
@@ -807,9 +832,9 @@ export class WorldScene extends Phaser.Scene {
     else if (t.kind === 'door') this.enterRoom(t.room);
     else if (t.kind === 'lobby') bus.emit('lobby');
     else if (t.kind === 'exit') {
-      // regions you drive to: back to the east gate (inside town)
-      if (t.room.travel === 'drive') this.teleport(EAST_GATE.x - 24, EAST_GATE.y, 1);
-      else if (t.room.id === 'inn') return this.leaveCloudRoom();
+      // out of a place outside town: back through its gate
+      if (t.room.id === 'inn') return this.leaveCloudRoom();
+      if (isRegion(t.room)) this.leaveRegion(t.room);
       else this.teleport(t.room.door.x, t.room.door.y + 6, 0);
       this.app.sound.door();
     }
@@ -886,10 +911,7 @@ export class WorldScene extends Phaser.Scene {
     const back = this.cloudBack;
     this.cloudBack = null;
     if (back && roomAt(back.x, back.y)?.id !== 'inn') this.teleport(back.x, back.y, 0);
-    else {
-      const inn = ROOMS.find((r) => r.id === 'inn')!;
-      this.teleport(inn.door.x, inn.door.y + 6, 0);
-    }
+    else this.teleport(DOCK.x, DOCK.y, 0); // no inn in town any more: the Sky Ferry dock
     this.app.sound.door();
   }
 
@@ -941,6 +963,334 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.centerOn(x, y);
     this.cameras.main.fadeIn(280, 24, 16, 8); // a quick fade through a door, as in most RPGs
     this.app.net.send({ t: 'move', x: Math.round(x), y: Math.round(y), dir, moving: false });
+  }
+
+
+  // ---------- Finding your way (docs/my-journey.md) ----------
+
+  private setupWayfinding() {
+    this.guide = this.add.graphics().setDepth(99990);
+    // a little green coconut, for Count the Coconuts
+    if (!this.textures.exists('coco')) {
+      const g = this.make.graphics({}, false);
+      // a ripe brown coconut with a soft shadow, easy to see on grass, stone or boards
+      g.fillStyle(0x000000, 0.25).fillEllipse(5.5, 10, 10, 3);
+      g.fillStyle(0x3b2410).fillCircle(5.5, 5.5, 5);
+      g.fillStyle(0x7a4f26).fillCircle(5.5, 5.5, 4);
+      g.fillStyle(0xa8743e).fillRect(3, 3, 2, 2);
+      g.fillStyle(0x2a180a).fillRect(5, 7, 1, 1).fillRect(7, 7, 1, 1).fillRect(6, 8, 1, 1);
+      g.generateTexture('coco', 11, 12);
+      g.destroy();
+    }
+    // click or tap the ground to walk there; on a person or a thing, walk up and talk / use it
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer, over: unknown[]) => {
+      if (this.app.modalOpen || over.length || p.rightButtonDown()) return;
+      const x = p.worldX;
+      const y = p.worldY;
+      const near = this.pointAt(x, y);
+      this.walkTo(near?.x ?? x, near?.y ?? y, !!near);
+    });
+    bus.on('walkTo', (t: { x: number; y: number; act?: boolean; run?: boolean }) => this.walkTo(t.x, t.y, !!t.act, t.run));
+    bus.on('storyFocus', (who: string | null, vision?: boolean) => this.storyFocus(who, !!vision));
+    bus.on('storyFx', (fx: { kind: string; n?: number }) => this.storyFx(fx));
+  }
+
+  /** Something you can talk to or use near a point you clicked: where to stand for it. */
+  private pointAt(x: number, y: number): { x: number; y: number } | null {
+    let best: { x: number; y: number } | null = null;
+    let bd = 18;
+    const here = roomAt(this.me.info.x, this.me.info.y);
+    const look = (px: number, py: number, sx: number, sy: number) => {
+      const d = Math.hypot(px - x, py - y);
+      if (d < bd) {
+        bd = d;
+        best = { x: sx, y: sy };
+      }
+    };
+    for (const n of this.npcSprites) if (n.sprite.visible) look(n.npc.x, n.npc.y - 8, n.npc.ix, n.npc.iy);
+    for (const t of this.world.things) if (roomAt(t.x, t.y) === here) look(t.x, t.y - 8, t.x, t.y);
+    for (const sg of this.world.signs) look(sg.x, sg.y - 8, sg.x, sg.y + 12);
+    return best;
+  }
+
+  /** Walks you to a point along the paths (and through gates, if it's out of town). */
+  walkTo(x: number, y: number, act = false, run = false) {
+    if (this.me.info.table) this.standUp(true);
+    const goal = { x, y };
+    const path = this.findPath(this.waypoint(goal));
+    if (!path) {
+      this.walk = null;
+      return;
+    }
+    this.walk = { path, goal, act, run, from: { x: this.me.info.x, y: this.me.info.y }, last: Date.now() };
+    this.clickMark(path.length ? path[path.length - 1] : goal);
+  }
+
+  /** The next place to head for on the way to `goal`: the goal itself, or the gate on the way. */
+  private waypoint(goal: { x: number; y: number }) {
+    const mine = roomAt(this.me.info.x, this.me.info.y);
+    const theirs = roomAt(goal.x, goal.y);
+    if (mine?.id === theirs?.id) return goal;
+    if (mine && isRegion(mine)) return mine.exit; // out of this place first
+    if (theirs && isRegion(theirs)) return { x: gateTo(theirs.id as RegionId).x, y: gateTo(theirs.id as RegionId).y };
+    return goal;
+  }
+
+  /** The tiles to walk from here to `to` (8 ways, never cutting a corner), or null if there's no way. */
+  private findPath(to: { x: number; y: number }): { x: number; y: number }[] | null {
+    const W = MAP_W;
+    const H = MAP_H;
+    const b = this.world.blocked;
+    const sx = Math.floor(this.me.info.x / TS);
+    const sy = Math.floor((this.me.info.y - 2) / TS);
+    let tx = Math.floor(to.x / TS);
+    let ty = Math.floor((to.y - 2) / TS);
+    // a blocked goal (a wall, a stall): the nearest open tile to it
+    if (b[ty]?.[tx] !== false) {
+      let found = false;
+      for (let r = 1; r < 4 && !found; r++)
+        for (let dy = -r; dy <= r && !found; dy++)
+          for (let dx = -r; dx <= r && !found; dx++)
+            if (b[ty + dy]?.[tx + dx] === false) {
+              tx += dx;
+              ty += dy;
+              found = true;
+            }
+      if (!found) return null;
+    }
+    const prev = new Int32Array(W * H).fill(-1);
+    const start = sy * W + sx;
+    const goal = ty * W + tx;
+    prev[start] = start;
+    const q = new Int32Array(W * H);
+    let qh = 0;
+    let qt = 0;
+    q[qt++] = start;
+    const free = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && !b[y][x];
+    while (qh < qt) {
+      const c = q[qh++];
+      if (c === goal) break;
+      const cx = c % W;
+      const cy = (c - cx) / W;
+      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const nx = cx + dx;
+        const ny = cy + dy;
+        if (!free(nx, ny)) continue;
+        if (dx && dy && (!free(cx + dx, cy) || !free(cx, cy + dy))) continue;
+        const n = ny * W + nx;
+        if (prev[n] !== -1) continue;
+        prev[n] = c;
+        q[qt++] = n;
+      }
+    }
+    if (prev[goal] === -1) return null;
+    const out: { x: number; y: number }[] = [];
+    for (let c = goal; c !== start; c = prev[c]) out.push({ x: (c % W) * TS + 8, y: Math.floor(c / W) * TS + 10 });
+    out.reverse();
+    // the last step goes to the exact point (a person's spot), when it's open ground
+    if (out.length && !this.collides(to.x, to.y) && Math.hypot(out[out.length - 1].x - to.x, out[out.length - 1].y - to.y) < 16) out[out.length - 1] = { x: to.x, y: to.y };
+    return out;
+  }
+
+  /** Which way to go this frame along "walk me there" (a direction, like the joystick). */
+  private walkStep(x: number, y: number): [number, number] {
+    const w = this.walk!;
+    while (w.path.length && Math.hypot(w.path[0].x - x, w.path[0].y - y) < 3) w.path.shift();
+    if (!w.path.length) {
+      const g = w.goal;
+      const there = Math.hypot(g.x - x, g.y - y) < 20;
+      this.walk = null;
+      if (!there) {
+        // through a gate on the way: plan again from the other side
+        this.time.delayedCall(450, () => this.walkTo(g.x, g.y, w.act, w.run));
+      } else if (w.act) this.time.delayedCall(120, () => this.action());
+      return [0, 0];
+    }
+    const n = w.path[0];
+    // stuck on something (another player, a corner): give up after a second
+    const now = Date.now();
+    if (now - w.last > 1000) {
+      // moved less than a few pixels in the last second: stuck
+      if (Math.hypot(x - w.from.x, y - w.from.y) < 4) {
+        this.walk = null;
+        return [0, 0];
+      }
+      w.from = { x, y };
+      w.last = now;
+    }
+    const dx = n.x - x;
+    const dy = n.y - y;
+    const d = Math.hypot(dx, dy);
+    return [dx / d, dy / d];
+  }
+
+  /** A little ring where you're walking to. */
+  private clickMark(p: { x: number; y: number }) {
+    const g = this.add.graphics().setDepth(5);
+    g.lineStyle(1, 0xfff3b0, 0.9).strokeEllipse(p.x, p.y, 12, 6);
+    this.tweens.add({ targets: g, alpha: 0, duration: 700, onComplete: () => g.destroy() });
+  }
+
+  /** Walk into a gate and you're through; walk out of a place and you're home. */
+  private checkGates() {
+    const i = this.me.info;
+    if (this.app.modalOpen || i.table) return;
+    const here = roomAt(i.x, i.y);
+    let near = false;
+    if (!here) {
+      for (const g of GATES) {
+        if (!g.walk) continue;
+        const d = Math.hypot(g.x - i.x, g.y - i.y);
+        if (d < 24) near = true;
+        if (d < 14 && this.gateArmed) {
+          this.gateArmed = false;
+          const room = ROOMS.find((r) => r.id === g.to)!;
+          this.walk = null; // the walk ends at the gate (its path is in town)
+          this.enterRoom(room);
+          if (roomAt(this.me.info.x, this.me.info.y)?.id === g.to) bus.emit('arrived', g.to);
+          else this.teleportSoft(g.back.x, g.back.y); // a closed gate: step back
+          return;
+        }
+      }
+    } else if (isRegion(here) && gateTo(here.id as RegionId).walk) {
+      const d = Math.hypot(here.exit.x - i.x, here.exit.y - i.y);
+      // (you arrive 18 px from the way out, so it is ready again as soon as you are past 14)
+      if (d < 14) near = true;
+      if (d < 10 && this.gateArmed) {
+        this.gateArmed = false;
+        this.leaveRegion(here);
+        return;
+      }
+    }
+    if (!near) this.gateArmed = true;
+  }
+
+  /** Back home from a place out of town: through its gate. */
+  private leaveRegion(room: Room) {
+    const g = gateTo(room.id as RegionId);
+    this.walk = null;
+    this.teleport(g.back.x, g.back.y, g.dir.includes('N') ? 0 : g.dir.includes('S') ? 3 : g.dir === 'E' ? 1 : 2);
+    this.gateArmed = false;
+    this.app.sound.door();
+    bus.emit('arrived', zoneAt(g.back.x, g.back.y) ?? 'town');
+  }
+
+  /** A few steps back, no fade (a closed gate). */
+  private teleportSoft(x: number, y: number) {
+    const i = this.me.info;
+    i.x = x;
+    i.y = y;
+    i.moving = false;
+    this.me.sprite.setPosition(x, y);
+  }
+
+  /** Where the story wants you now (the step's person or thing), as a point in the world. */
+  private storyPoint(): { x: number; y: number } | null {
+    const at = chapterAt();
+    if (!at || at === 'thong' || at === 'inn.mirror') return null;
+    const th = this.world.things.find((t) => t.id === at);
+    if (th) return { x: th.x, y: th.y };
+    const n = this.world.npcs.find((x) => x.id === at);
+    return n ? { x: n.ix, y: n.iy } : null;
+  }
+
+  /** The guide arrow round your feet, pointing the way to your mission (and the words for it). */
+  private updateGuide(time: number) {
+    this.guide.clear();
+    const i = this.me.info;
+    const goal = this.app.modalOpen && !this.storyCam ? null : this.storyPoint();
+    const way = goal ? this.waypoint(goal) : null;
+    const d = way ? Math.hypot(way.x - i.x, way.y - i.y) : 0;
+    if (way && d > 40 && !this.storyCam) {
+      const a = Math.atan2(way.y - i.y, way.x - i.x);
+      const r = 17 + Math.sin(time / 220) * 1.5;
+      const cx = i.x + Math.cos(a) * r;
+      const cy = i.y - 5 + Math.sin(a) * r * 0.75;
+      const tip = (k: number, s: number) => [cx + Math.cos(a + k) * s, cy + Math.sin(a + k) * s * 0.75] as const;
+      const [x1, y1] = tip(0, 5);
+      const [x2, y2] = tip(2.5, 4);
+      const [x3, y3] = tip(-2.5, 4);
+      this.guide.fillStyle(0x3a2618, 0.6).fillTriangle(x1 + 1, y1 + 1, x2 + 1, y2 + 1, x3 + 1, y3 + 1);
+      this.guide.fillStyle(0xffd84a, 0.95).fillTriangle(x1, y1, x2, y2, x3, y3);
+    }
+    // the mission card's "which way" line, twice a second
+    this.guideTimer -= 1;
+    if (this.guideTimer <= 0) {
+      this.guideTimer = 30;
+      const here = roomAt(i.x, i.y);
+      const via = way && goal && (way.x !== goal.x || way.y !== goal.y) ? (here && isRegion(here) ? 'back' : (roomAt(goal.x, goal.y)?.id ?? null)) : null;
+      bus.emit('guide', way && d > 24 ? { dx: way.x - i.x, dy: way.y - i.y, far: Math.round(d / 16), via } : null);
+      // players from the other gate near you, and the mission each is on (you can help)
+      const near = [...this.others.values()]
+        .filter((a) => !a.hidden && a.info.native !== i.native && a.info.ms && Math.hypot(a.info.x - i.x, a.info.y - i.y) < 160)
+        .map((a) => ({ id: a.info.id, name: a.info.name, ms: a.info.ms!, x: a.info.x, y: a.info.y }));
+      bus.emit('nearPlayers', near);
+      // a signpost next to you: what it says
+      let post = '';
+      for (const p of this.world.posts) if (Math.hypot(p.x - i.x, p.y + 8 - i.y) < 30) post = `${p.x},${p.y}`;
+      if (post !== this.postAt) {
+        this.postAt = post;
+        bus.emit('signpost', post ? { x: Number(post.split(',')[0]), y: Number(post.split(',')[1]) } : null);
+      }
+    }
+  }
+
+  // ---------- The story, told in town ----------
+
+  /** The camera turns to whoever is speaking, and a 💬 bobs over them. null: back to you. */
+  private storyFocus(who: string | null, vision = false) {
+    const cam = this.cameras.main;
+    const i = this.me.info;
+    this.talkMark?.destroy();
+    this.talkMark = null;
+    if (!who) {
+      if (this.storyCam) {
+        this.storyCam = false;
+        cam.pan(i.x, i.y, 400, 'Sine.easeInOut', false, (_c: unknown, p: number) => p === 1 && cam.startFollow(this.me.sprite, true, 0.09, 0.09));
+      }
+      return;
+    }
+    const npc = this.npcSprites.find((n) => n.npc.id === who && n.sprite.visible);
+    const at = npc ? { x: npc.sprite.x, y: npc.sprite.y - 26 } : who === 'you' ? { x: i.x, y: i.y - 26 } : who === 'thong' ? { x: this.bird.x, y: this.bird.y - 10 } : null;
+    // the camera sits between you and whoever you're talking to, a little above the story box
+    const mid = npc ? { x: (npc.sprite.x + i.x) / 2, y: (npc.sprite.y + i.y) / 2 } : { x: i.x, y: i.y };
+    cam.stopFollow();
+    this.storyCam = true;
+    // the speaker sits in the open part of the screen: above the story box, or (when a picture
+    // is up top) between the picture and the box
+    const viewH = cam.height / cam.zoom;
+    cam.pan(mid.x, mid.y + (vision ? -0.12 : 0.1) * viewH, 450, 'Sine.easeInOut', true);
+    if (at) {
+      this.talkMark = this.add.text(at.x, at.y, '💬', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
+      this.tweens.add({ targets: this.talkMark, y: at.y - 3, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+  }
+
+  /** Story moments that happen in the town itself. */
+  private storyFx(fx: { kind: string; n?: number }) {
+    if (fx.kind !== 'coconuts') return;
+    // n coconuts drop from the palms, one by one, and land in a row in front of you; each
+    // one shows its number as it lands (the counting is done by the story box)
+    const i = this.me.info;
+    const n = fx.n ?? 0;
+    const drops: Phaser.GameObjects.Image[] = [];
+    for (let k = 0; k < n; k++) {
+      const x = i.x - ((n - 1) * 12) / 2 + k * 12;
+      const y = i.y + 14;
+      const c = this.add.image(x, y - 70, 'coco').setDepth(y + 100).setAlpha(0);
+      drops.push(c);
+      this.tweens.add({
+        targets: c,
+        alpha: 1,
+        y,
+        delay: k * 260,
+        duration: 420,
+        ease: 'Bounce.easeOut',
+        onStart: () => this.app.sound.pop(),
+      });
+    }
+    // they roll away after a while
+    this.time.delayedCall(n * 260 + 5200, () => this.tweens.add({ targets: drops, alpha: 0, duration: 500, onComplete: () => drops.forEach((c) => c.destroy()) }));
   }
 
   private skyDone = false;
@@ -998,10 +1348,14 @@ export class WorldScene extends Phaser.Scene {
     for (const r of ROOMS) {
       let n = this.peopleIn(r);
       if (roomAt(this.me.info.x, this.me.info.y)?.id === r.id && !r.private) n++;
-      const text = `${r.id === 'studylobby' ? '🎓' : r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : r.house ? '🏮' : '📚'} ${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
+      const text = `${r.id === 'studylobby' ? '🎓' : r.mode === 'hall' ? '🎲' : r.mode === 'region' ? '🌱' : r.house ? '' : '📚'}${r.house ? '' : ' '}${bi(ZONE_NAMES[r.id])}${n ? `\n👥 ${n}/${r.capacity}` : ''}`;
       const label = this.houseLabels.get(r.id);
       if (label && label.text !== text) label.setText(text);
-      label?.setVisible(!LATER.includes(districtOf(r.id) ?? r.id) || isOpen(r.id)); // places outside the story stay unnamed until they open
+      const shown = !LATER.includes(districtOf(r.id) ?? r.id) || isOpen(r.id); // places outside the story stay unnamed until they open
+      label?.setVisible(shown);
+      // a Lantern House's name hangs under a little Lanna lantern
+      const lamp = this.houseLamps.get(r.id);
+      if (lamp && label) lamp.setPosition(label.x, label.y - label.height - 1).setVisible(shown);
     }
   }
 
@@ -1174,13 +1528,16 @@ export class WorldScene extends Phaser.Scene {
         vx = this.app.joy.x;
         vy = this.app.joy.y;
       }
-    }
+      if (vx || vy) this.walk = null; // your own steps always win over "walk me there"
+      else if (this.walk) [vx, vy] = this.walkStep(i.x, i.y);
+    } else this.walk = null;
     const mag = Math.hypot(vx, vy);
     if (mag > 0.15) {
       if (i.table) this.standUp(true);
       const n = Math.min(1, mag);
       const ride = this.me.riding();
-      const sp = SPEED * (ride ? RIDES[ride]!.speed : 1);
+      const run = !ride && (this.keys.SHIFT.isDown || (this.walk?.run ?? false)) ? 1.7 : 1; // Shift: run
+      const sp = SPEED * (ride ? RIDES[ride]!.speed : run);
       vx = (vx / mag) * n * sp * dt;
       vy = (vy / mag) * n * sp * dt;
       // landed inside something solid (an old door spot, a moved building)? walk out freely
@@ -1217,6 +1574,8 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.updateLife(Date.now());
+    this.checkGates();
+    this.updateGuide(time);
 
     // What can I interact with?
     this.target = i.table ? null : this.findTarget();
@@ -1227,7 +1586,7 @@ export class WorldScene extends Phaser.Scene {
       const labels: Record<string, string> = { seat: 'sit', sign: 'read', npc: 'talk', stand: 'stand', watch: 'watch', door: 'enter', exit: 'leave', lobby: 'tables', visitor: 'helpVisitor', pier: 'floatIt', word: 'lookAt', player: 'actHi5' };
       const t = this.target;
       const room = t && t.kind === 'exit' ? t.room : null;
-      bus.emit('interact', t?.kind === 'thing' ? thingLabel(t.thing) : room && isRegion(room) ? (room.travel === 'drive' ? 'driveBack' : 'walkBack') : (labels[tk] ?? null));
+      bus.emit('interact', t?.kind === 'thing' ? thingLabel(t.thing) : room && isRegion(room) ? (room.id === 'island' ? 'driveBack' : 'walkBack') : (labels[tk] ?? null));
     }
 
     this.applyArea();

@@ -7,9 +7,18 @@ compatibility_date = "2025-09-01"
 name = "WORLD"
 class_name = "World"
 
+# One small Durable Object per signed-in player: their saved game (src/account.ts).
+[[durable_objects.bindings]]
+name = "SAVES"
+class_name = "Saves"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["World"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Saves"]
 
 # Workers AI (free daily allowance): speech-to-text for the 🎤 speaking challenges in
 # browsers without working speech recognition (Brave, Firefox).
@@ -20,3 +29,7 @@ binding = "AI"
 # (find yours in the Study Center → How it works). Comma separated.
 [vars]
 ADMINS = "7d8b34c1c77b2bf1"
+# Sign in with Google: the game's public Google sign-in ID (Google Cloud → APIs & Services →
+# Credentials → OAuth client ID, type "Web application"). Empty = sign-in is off.
+# The session secret is not here: `npx wrangler secret put SESSION_SECRET`.
+GOOGLE_CLIENT_ID = ""

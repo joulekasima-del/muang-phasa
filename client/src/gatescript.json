@@ -73,11 +73,12 @@
     "E-C05",
     "E-C06",
     "E-C07",
+    "E-C10",
     "E-C08",
     "E-C09"
    ],
    "recap": [
-    "nùeng, sǒong, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp. Five is hâa — ha ha ha. Mr Jo: give back my coconut."
+    "nùeng, sǒong, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp. Five is hâa — ha ha ha. Count what you see."
    ]
   },
   "E-0.4": {
@@ -786,10 +787,11 @@
     "T-C06",
     "T-C07",
     "T-C08",
+    "T-C10",
     "T-C09"
    ],
    "recap": [
-    "one, two, three, four, five, six, seven, eight, nine, ten three ไม่ใช่ tree, six ไม่ใช่ sick เจ้าโจ: เอามะพร้าวข้าคืนมา"
+    "one, two, three, four, five, six, seven, eight, nine, ten three ไม่ใช่ tree, six ไม่ใช่ sick นับสิ่งที่ตาเห็น"
    ]
   },
   "T-0.4": {
@@ -1698,39 +1700,43 @@
   },
   "E-C01": {
    "who": "thong",
-   "say": "Coconuts fall all day here. Your partner calls a number in English; you catch that many and say it in Thai."
+   "say": "These palms drop coconuts all day. Let's count them in Thai, the way the aunties at the market do."
   },
   "E-C02": {
    "who": "thong",
-   "stage": "looking up",
-   "say": "And watch out for Mr Jo. He steals exactly the number you just said."
+   "stage": "looking up at the palm",
+   "say": "Watch the tree, and count what lands."
   },
   "E-C03": {
-   "who": "jo",
-   "stage": "chatters, and rubs his hands together"
+   "who": "stage",
+   "stage": "Thud. Thud. Thud. Three coconuts land on the boards in front of you."
   },
   "E-C04": {
-   "who": "partner",
-   "say": "Three!"
+   "who": "thong",
+   "say": "How many? Say it in Thai."
   },
   "E-C05": {
    "who": "you",
-   "stage": "catching three coconuts",
+   "stage": "pointing at the coconuts",
    "mean": "three",
    "rom": "sǎam!",
    "learn": "สาม!"
   },
   "E-C06": {
    "who": "stage",
-   "stage": "Mr Jo swings down and takes exactly three coconuts. He looks very pleased with himself."
+   "stage": "Khun Thong taps each one with his beak: nùeng, sǒong, sǎam."
   },
   "E-C07": {
    "who": "thong",
-   "say": "I told you. Say small numbers."
+   "say": "Right! Now hold on. The big palm is shaking."
+  },
+  "E-C10": {
+   "who": "stage",
+   "stage": "Thud, thud, thud, thud, thud. Five coconuts roll to your feet."
   },
   "E-C08": {
    "who": "you",
-   "stage": "at five",
+   "stage": "counting them, one by one",
    "mean": "five",
    "rom": "hâa!",
    "learn": "ห้า!"
@@ -4148,43 +4154,47 @@
   },
   "T-C01": {
    "who": "thong",
-   "say": "มะพร้าวหล่นทั้งวัน เพื่อนจะบอกตัวเลขเป็นภาษาไทย คุณรับให้ครบ แล้วนับเป็นภาษาอังกฤษ"
+   "say": "มะพร้าวแถวนี้หล่นทั้งวันเลย มานับกันเป็นภาษาอังกฤษดีกว่า"
   },
   "T-C02": {
    "who": "thong",
-   "stage": "เงยหน้ามอง",
-   "say": "ระวังเจ้าโจด้วยนะ มันขโมยตามจำนวนที่คุณพูดเป๊ะเลย"
+   "stage": "เงยหน้ามองต้นมะพร้าว",
+   "say": "ดูที่ต้นนะ ตกลงมากี่ลูก นับให้ดี"
   },
   "T-C03": {
-   "who": "jo",
-   "stage": "ส่งเสียงจ๊อกแจ๊ก ถูมือรอ"
+   "who": "stage",
+   "stage": "ตุ้บ ตุ้บ ตุ้บ มะพร้าวสามลูกหล่นลงบนพื้นไม้ตรงหน้าคุณ"
   },
   "T-C04": {
-   "who": "partner",
-   "say": "สาม!"
+   "who": "thong",
+   "say": "กี่ลูก พูดเป็นภาษาอังกฤษนะ"
   },
   "T-C05": {
    "who": "you",
-   "stage": "รับมะพร้าวสามลูก",
+   "stage": "ชี้ที่มะพร้าว",
    "mean": "สาม",
    "rom": "ธรี",
    "learn": "three!"
   },
   "T-C06": {
    "who": "stage",
-   "stage": "เจ้าโจโหนลงมาหยิบมะพร้าวไปสามลูกพอดี ทำหน้าภูมิใจมาก"
+   "stage": "ขุนทองเอาจะงอยปากเคาะทีละลูก: one, two, three"
   },
   "T-C07": {
    "who": "thong",
-   "say": "บอกแล้ว พูดเลขน้อยๆ ไว้ก่อน"
+   "say": "ถูกต้อง! เกาะไว้นะ ต้นใหญ่กำลังสั่น"
   },
   "T-C08": {
    "who": "thong",
    "say": "💡 three ต้องเอาลิ้นแตะฟันหน้าเบาๆ แล้วเป่าลม ถ้าไม่แตะ จะกลายเป็น tree ที่แปลว่าต้นไม้"
   },
+  "T-C10": {
+   "who": "stage",
+   "stage": "ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ มะพร้าวเจ็ดลูกกลิ้งมาที่เท้าคุณ"
+  },
   "T-C09": {
    "who": "you",
-   "stage": "ตอนเลขเจ็ด",
+   "stage": "นับทีละลูก",
    "mean": "เจ็ด",
    "rom": "เซเวิน",
    "learn": "seven!"

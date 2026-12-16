@@ -139,6 +139,7 @@ export function drawStatic(info: MapInfo, s: number, dpr: number) {
         c.fillRect(x - s * 2, y - s * 1.4, s * 4, s * 1.2);
         break;
       case 'lantern':
+      case 'lampstand':
         dot(x, y - s * 0.6, Math.max(1, s * 0.22), '#ffb35c');
         break;
       case 'boat':

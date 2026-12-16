@@ -1,0 +1,584 @@
+/* The fresh town: cream storybook panels over the town, the same family as Sanuk Lands. */
+:root {
+  --cream: #fff4dc;
+  --cream2: #f7e6c2;
+  --brown: #5b3a29;
+  --brown2: #8a5a35;
+  --ink: #3a2618;
+  --gold: #f2c14e;
+  --red: #e0533f;
+  --green: #4f9a3c;
+  --shadow: 0 4px 0 rgba(58, 38, 24, 0.35);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #7fc1d6;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+#game {
+  position: fixed;
+  inset: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- the journey card ---------- */
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: min(300px, calc(100vw - 80px));
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#hud .ring {
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  color: var(--brown);
+}
+#hud .ring span {
+  background: var(--brown);
+  color: var(--cream);
+  border-radius: 8px;
+  padding: 0 7px;
+}
+#hud .lan {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--cream2);
+  border-radius: 9px;
+  padding: 4px 7px;
+}
+#hud .lan i {
+  font-style: normal;
+  font-size: 16px;
+}
+#hud .lan span {
+  display: flex;
+  flex-direction: column;
+}
+#hud .lan small {
+  color: var(--brown2);
+}
+#hud .lan.new {
+  border-color: var(--red);
+  animation: glowRed 1.8s ease-in-out infinite;
+}
+#hud .lan.again:not(.off) {
+  border-color: var(--gold);
+}
+#hud .lan.off {
+  opacity: 0.6;
+  background: transparent;
+}
+#hud .or {
+  font-size: 12px;
+  color: var(--brown2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+#hud .or button {
+  background: #fff;
+  border: 2px dashed #f0a090;
+  border-radius: 8px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+@keyframes glowRed {
+  50% {
+    box-shadow: 0 0 0 3px rgba(224, 83, 63, 0.25);
+  }
+}
+
+/* ---------- the top buttons ---------- */
+#topbtns {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#topbtns button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  border-radius: 12px;
+  border: 3px solid var(--brown);
+  background: var(--cream);
+  box-shadow: var(--shadow);
+}
+#topbtns button:active {
+  transform: translateY(2px);
+}
+
+/* ---------- Khun Thong's tips ---------- */
+#thong {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: min(560px, calc(100vw - 24px));
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #fffbe9;
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 7px 12px 7px 7px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  z-index: 5;
+}
+#thong[hidden] {
+  display: none;
+}
+#thong img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+#thong.pop {
+  animation: pop 0.3s ease-out;
+}
+#panel:not([hidden]) ~ #thong,
+#thong:has(~ #panel:not([hidden])) {
+  bottom: auto;
+  top: 10px;
+}
+@keyframes pop {
+  from {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ---------- the story / lesson panel (the town stays on screen) ---------- */
+#panel {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 20px));
+  max-height: 58vh;
+  overflow-y: auto;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 10px 14px 12px;
+  font-size: 15px;
+  z-index: 4;
+}
+#panel .ph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--brown);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+#panel .ph .x {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  font-size: 18px;
+}
+#panel .tag {
+  font-size: 13px;
+  background: var(--cream2);
+  border-radius: 8px;
+  padding: 0 7px;
+}
+#panel .goal {
+  width: 100%;
+  font-size: 13px;
+  color: var(--brown2);
+}
+#panel .thongpic {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+#panel .scene {
+  margin: 4px 0 6px;
+  color: #5a4030;
+}
+#panel .line {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  border: 2px solid var(--cream2);
+  padding: 6px 44px 6px 10px;
+  margin: 5px 0;
+}
+#panel .line.them {
+  border-color: #b7d7ea;
+  background: #f4fbff;
+}
+#panel .line.big {
+  font-size: 18px;
+}
+#panel .line .say {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: var(--cream2);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+#panel .line .due {
+  position: absolute;
+  right: 44px;
+  top: 6px;
+  font-size: 11px;
+  color: var(--brown2);
+}
+.kara {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #b0452e;
+}
+.th-script {
+  display: block;
+  color: var(--ink);
+}
+.en-big {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #2c5f8a;
+}
+.kth {
+  display: block;
+  font-size: 0.9em;
+  color: #6a5548;
+}
+.kth .end-snd {
+  color: #c2410c;
+  text-decoration: underline dotted;
+}
+.mean {
+  font-size: 13px;
+  color: #7a6250;
+}
+#panel .card {
+  display: flex;
+  flex-direction: column;
+}
+#panel .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 5px;
+  margin: 6px 0;
+}
+#panel .grid.nums {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+}
+#panel .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--cream2);
+  border-radius: 10px;
+  padding: 4px;
+}
+#panel .tile em {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
+}
+#panel .tile small {
+  color: #7a6250;
+}
+#panel .parts {
+  background: #fff8e6;
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin: 5px 0;
+  font-size: 14px;
+}
+#panel .parts code {
+  font-family: inherit;
+  font-weight: 700;
+  color: #b0452e;
+}
+#panel .tip {
+  background: #fff3c4;
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-top: 5px;
+  font-size: 14px;
+}
+#panel .how {
+  background: #fff;
+  border-left: 4px solid var(--gold);
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+#panel .q {
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+#panel .opts,
+#panel .wheel,
+#wheel .wheel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#panel .opts button,
+#panel .wheel button,
+#wheel .wheel button {
+  background: #fff;
+  border: 2px solid var(--brown2);
+  border-radius: 10px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 0 rgba(58, 38, 24, 0.25);
+}
+#panel .opts.nums button {
+  min-width: 70px;
+  font-weight: 700;
+}
+#panel .opts button em {
+  font-style: normal;
+}
+#panel button.right {
+  background: #dff3d6;
+  border-color: var(--green);
+}
+#panel .wheel button.glow {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.6);
+}
+#panel button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+#panel .fb {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+#panel .btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+#panel .btns button {
+  border: 3px solid var(--brown);
+  background: #fff;
+  border-radius: 12px;
+  padding: 7px 14px;
+  font-weight: 700;
+}
+#panel .btns .main {
+  background: var(--gold);
+}
+#panel .btns .ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--brown2);
+}
+#panel .book h4 {
+  margin: 10px 0 2px;
+  color: var(--brown);
+}
+#panel .none {
+  color: #9a8270;
+  margin: 2px 0;
+}
+#panel details summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 4px 0;
+}
+#panel .help {
+  padding-left: 4px;
+  list-style: none;
+}
+#panel .help li {
+  margin: 5px 0;
+}
+
+/* ---------- the phrase wheel ---------- */
+#wheel {
+  position: fixed;
+  right: 64px;
+  top: 10px;
+  width: min(380px, calc(100vw - 84px));
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  z-index: 6;
+}
+#wheel .wh {
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+#wheel .wheel button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-weight: 700;
+}
+#wheel .wheel small {
+  font-weight: 400;
+  color: #7a6250;
+  font-size: 12px;
+}
+
+/* ---------- the setup screen ---------- */
+#setup {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#bfe3f0, #7fc1d6);
+  z-index: 10;
+  overflow-y: auto;
+  padding: 16px;
+}
+#setup[hidden] {
+  display: none;
+}
+.setup-card {
+  width: min(520px, 100%);
+  background: var(--cream);
+  border: 4px solid var(--brown);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  text-align: center;
+}
+.setup-card h1 {
+  margin: 0;
+  color: var(--brown);
+}
+.setup-card h1 small {
+  display: block;
+  font-size: 0.6em;
+}
+.setup-card .sub {
+  color: var(--brown2);
+}
+.setup-card .pick {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0;
+}
+.setup-card .pick.two {
+  grid-template-columns: 1fr 1fr;
+}
+.setup-card .pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 3px solid var(--cream2);
+  border-radius: 14px;
+  padding: 12px 8px;
+}
+.setup-card .pick.small button {
+  padding: 7px;
+}
+.setup-card .pick button em {
+  font-style: normal;
+  font-size: 26px;
+}
+.setup-card .pick button.on {
+  border-color: var(--brown);
+  background: #fff3c4;
+}
+.setup-card .who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.setup-card canvas {
+  width: 64px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+.setup-card #reroll {
+  border: 3px solid var(--brown);
+  background: #fff;
+  border-radius: 12px;
+  font-size: 20px;
+  padding: 4px 8px;
+}
+.setup-card input {
+  font: inherit;
+  font-size: 18px;
+  padding: 8px 12px;
+  border: 3px solid var(--brown2);
+  border-radius: 12px;
+  width: 190px;
+}
+.setup-card .q {
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+.setup-card .go {
+  margin-top: 14px;
+  border: 4px solid var(--brown);
+  background: var(--gold);
+  border-radius: 14px;
+  padding: 10px 22px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.setup-card .go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- Thai spacing rule (keep this last; see docs/thai-text.md) ----------
+   Thai stacks up to three layers (vowel + tone mark above, vowel below), so Thai lines need
+   about 1.8 line height or the marks touch the line above. thai.ts marks every element
+   showing Thai with [data-th]; text tagged lang="th" counts too. */
+:root {
+  --lh-th: 1.8;
+}
+[data-th],
+[lang='th'],
+.th-script {
+  line-height: var(--lh-th);
+}

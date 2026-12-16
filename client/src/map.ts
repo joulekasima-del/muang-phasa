@@ -33,9 +33,11 @@ export const STORY_NPCS = new Set<string>(['jit', 'som', 'mo', 'fah', 'barry', '
 /** The ghosts and spirits: drawn a little see-through. */
 export const GHOSTS = new Set<string>(['jum', 'taew', 'mak', 'phlu', 'tani', 'percy']);
 /** The things in town the story uses (and your room's mirror and chest). */
-const STORY_THINGS = new Set<Thing['act']>(['story', 'mirror', 'chest', 'buddy']);
-const OLD_REGIONS = new Set<string>(['thaigarden', 'beach', 'mountain']);
-export const roomShown = (r: { id: string }) => (SHOW_HANGOUTS || !HANGOUT_ROOMS.has(r.id)) && !(STORY_ONLY && OLD_REGIONS.has(r.id));
+const STORY_THINGS = new Set<Thing['act']>(['story', 'mirror', 'chest', 'buddy', 'jar']);
+/** Out of town: the people with a game to play (the garden, the beach, the mountain, the ring). */
+export const OUTER_PEOPLE = new Set<string>(['mon', 'pong', 'jaeng', 'kru', 'nam']);
+const OUTER_THINGS = new Set<Thing['act']>(['pick', 'photo', 'fish', 'muay']);
+export const roomShown = (r: { id: string }) => SHOW_HANGOUTS || !HANGOUT_ROOMS.has(r.id);
 
 /** A Lantern House interior: a walled room. Everyone inside hears everyone inside. */
 export interface Room {
@@ -112,23 +114,45 @@ const REGION_RECTS: Record<RegionId, { rx: number; ry: number; w: number; h: num
 export const ISLAND_PIER = { x: 17 * 16 + 8, y: 37 * 16 + 8 };
 /** Where the ferry lands on the island, and the way back. */
 const ISLAND_LANDING = { x: (146 + 28) * 16 + 8, y: (64 + 35) * 16 + 8 };
-/** The path into the jungle: a vine gate at the town's north edge, just east of where the
- *  stream comes out of the forest. */
-export const JUNGLE_GATE = { x: 23 * 16 + 8, y: 2 * 16 + 12 };
-/** The east gate, where the road to the beach and the mountain starts. */
-export const EAST_GATE = { x: 68 * 16 + 8, y: 19 * 16 };
+/** The path into the jungle: a vine gate at the town's north edge, at the top of the jungle path. */
+export const JUNGLE_GATE = { x: 25 * 16, y: 2 * 16 + 6 };
+/** The east gate at the end of Market Street: the road to the Muay Thai Village. */
+export const EAST_GATE = { x: 71 * 16 + 4, y: 19 * 16 };
+
+/** The ways out of town, one for each point of the compass. You walk into a gate and you're
+ *  there; walk back out of the place and you're home. (The island is a ferry: press to go.) */
+export interface Gate {
+  to: RegionId;
+  /** Where you walk in (town side). */
+  x: number;
+  y: number;
+  /** Where you stand when you come back. */
+  back: { x: number; y: number };
+  /** Which way it is from the middle of town. */
+  dir: 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+  /** Walk in (true) or press (the ferry). */
+  walk: boolean;
+}
+export const GATES: Gate[] = [
+  { to: 'thaigarden', x: 16 * 16, y: 2 * 16 + 6, back: { x: 16 * 16, y: 4 * 16 + 8 }, dir: 'NW', walk: true },
+  { to: 'jungle', x: JUNGLE_GATE.x, y: JUNGLE_GATE.y, back: { x: JUNGLE_GATE.x, y: 4 * 16 + 8 }, dir: 'N', walk: true },
+  { to: 'mountain', x: 65 * 16, y: 2 * 16 + 6, back: { x: 65 * 16, y: 4 * 16 + 8 }, dir: 'NE', walk: true },
+  { to: 'muaythai', x: EAST_GATE.x, y: EAST_GATE.y, back: { x: 68 * 16, y: 19 * 16 }, dir: 'E', walk: true },
+  { to: 'beach', x: 71 * 16 + 4, y: 34 * 16, back: { x: 68 * 16, y: 34 * 16 }, dir: 'SE', walk: true },
+  { to: 'island', x: ISLAND_PIER.x, y: ISLAND_PIER.y, back: { x: ISLAND_PIER.x, y: ISLAND_PIER.y - 6 }, dir: 'SW', walk: false },
+];
+export const gateTo = (id: RegionId) => GATES.find((g) => g.to === id)!;
 for (const [id, r] of Object.entries(REGION_RECTS) as [RegionId, (typeof REGION_RECTS)[RegionId]][]) {
-  const walk = id === 'thaigarden' || id === 'jungle' || id === 'island';
-  const arrive = id === 'island' ? ISLAND_LANDING : walk ? { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 } : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
+  const arrive = id === 'island' ? ISLAND_LANDING : id === 'beach' ? { x: (r.rx + 6) * 16, y: (r.ry + 4) * 16 + 8 } : { x: (r.rx + r.w / 2) * 16, y: (r.ry + r.h - 3) * 16 + 8 };
   ROOMS.push({
     id,
     ...r,
-    door: id === 'jungle' ? JUNGLE_GATE : id === 'island' ? ISLAND_PIER : walk ? { x: 14 * 16 + 8, y: 2 * 16 + 12 } : EAST_GATE,
+    door: gateTo(id),
     inside: arrive,
-    exit: { x: arrive.x, y: arrive.y + (id === 'island' ? 18 : walk || id === 'mountain' || id === 'muaythai' ? 18 : -18) },
+    exit: { x: arrive.x, y: arrive.y + (id === 'beach' ? -18 : 18) },
     house: '',
     mode: 'region',
-    travel: walk ? 'walk' : 'drive',
+    travel: 'walk',
     capacity: 60,
   });
 }
@@ -236,6 +260,8 @@ export interface World {
   signs: Sign[];
   npcs: Npc[];
   boards: { x: number; y: number }[]; // Board Game Sala lobby boards
+  /** Signposts: stand by one to see the way to every place (wayfinding.ts). */
+  posts: { x: number; y: number }[];
   /** Warm pools of light that switch on at night (outdoor tables and stalls). */
   lights: { x: number; y: number; scale: number }[];
   spawn: { x: number; y: number };
@@ -246,7 +272,7 @@ export interface Thing {
   id: string;
   x: number;
   y: number;
-  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal' | 'buddy' | 'muay' | 'story';
+  act: 'pick' | 'photo' | 'fish' | 'classes' | 'arcade' | 'cinema' | 'mirror' | 'chest' | 'portal' | 'buddy' | 'muay' | 'story' | 'jar';
   /** The word this thing is (words.ts id), e.g. "thaigarden.chilli". */
   word: string;
 }
@@ -319,13 +345,15 @@ export function buildWorld(): World {
   const signs: Sign[] = [];
   const npcs: Npc[] = [];
   const boards: { x: number; y: number }[] = [];
+  const posts: { x: number; y: number }[] = [];
 
   const tree = (tx: number, ty: number, kind: 'tree' | 'tree2' = 'tree') => {
     decos.push({ key: kind, x: cx(tx), y: bottom(ty) - 2 });
     block(tx, ty);
   };
-  const lantern = (tx: number, ty: number) => {
-    decos.push({ key: 'lantern', x: cx(tx), y: bottom(ty) - 1, glow: true });
+  /** A street torch (or, with `hanging`, a Lanna lantern hanging from a teak stand). */
+  const lantern = (tx: number, ty: number, hanging = false) => {
+    decos.push({ key: hanging ? 'lampstand' : 'lantern', x: cx(tx), y: bottom(ty) - 1, glow: true });
     block(tx, ty);
   };
   const pillar = (tx: number, ty: number) => {
@@ -619,6 +647,14 @@ export function buildWorld(): World {
   fill(34, 24, 36, 2, TILE.PATH); // Market Lane, behind the carts
   fill(50, 26, 2, SHOW_HANGOUTS ? 3 : 5, TILE.PATH); // down to the ramen corner / the boathouse
   if (SHOW_HANGOUTS) fill(57, 26, 2, 4, TILE.PATH); // down to the Study Center site
+  // The ways out of town (docs/my-journey.md): a path you can see to every gate
+  fill(11, 11, 6, 2, TILE.PATH); // north-west: from the Lotus Garden…
+  fill(15, 2, 2, 10, TILE.PATH); // …up to the flower gate (the Thai Garden)
+  fill(24, 2, 2, 16, TILE.PATH); // north: the jungle path, up to the vine gate
+  fill(52, 10, 14, 2, TILE.PATH); // north-east: the mountain trail, past the tea sala…
+  fill(64, 2, 2, 9, TILE.PATH); // …and up into the hills (Misty Mountain)
+  fill(70, 18, 2, 2, TILE.PATH); // east: through the town gate (the Muay Thai Village)
+  fill(62, 33, 10, 2, TILE.DIRT); // south-east: the riverside path (Coconut Beach)
 
   // --- The Sky Ferry dock (where everyone arrives)
   fill(26, 29, 14, 8, TILE.WOOD);
@@ -646,8 +682,8 @@ export function buildWorld(): World {
   }
   // (every level's dig spots: Level 1's spoon is out in the Muay Thai Village, in the same world)
   // Barry's Lost Day: the bench he sat on, across the stream from the temple (Level 2's camera)
-  decos.push({ key: 'bench', x: cx(24), y: bottom(9) - 1 });
-  block(24, 9);
+  decos.push({ key: 'bench', x: cx(23), y: bottom(9) - 1 });
+  block(23, 9);
   for (const h of ALL_STOPS) things.push({ id: h.id, x: cx(h.tile[0]), y: bottom(h.tile[1]) - 4, act: 'story', word: '' });
   // dock life: cargo from the ferry, barrels and rope by the mooring posts
   const prop = (key: string, tx: number, ty: number, dx = 0) => (decos.push({ key, x: cx(tx) + dx, y: bottom(ty) - 1 }), block(tx, ty));
@@ -667,7 +703,7 @@ export function buildWorld(): World {
     [39, 12],
     [26, 23],
     [39, 23],
-  ].forEach(([x, y]) => lantern(x, y));
+  ].forEach(([x, y]) => lantern(x, y, true)); // the plaza keeps hanging Lanna lanterns
   sign('plaza', 37, 22);
   // benches to sit and watch the Spirit Tree, and flower boxes along the sides
   prop('bench', 30, 19, -8);
@@ -736,9 +772,7 @@ export function buildWorld(): World {
   roundTable('garden', 2, 14, 9);
   [
     [3, 7],
-    [16, 3],
     [11, 10],
-    [16, 11],
     [7, 11],
   ].forEach(([x, y]) => decos.push({ key: 'bush', x: cx(x), y: bottom(y) - 2 }));
   sign('garden', 11, 14);
@@ -856,10 +890,8 @@ export function buildWorld(): World {
   sign('ramen', 45, 27);
   }
 
-  // --- The Lantern Inn (across from the dock): your own room, with a wardrobe mirror and a chest
-  decos.push({ key: 'inn', x: cx(22), y: bottom(27) });
-  block(20, 23, 6, 5);
-  fill(21, 28, 3, 1, TILE.STONE);
+  // --- Your room, the Cloud Room: it floats above the clouds (☁️), not in town. Its inside is
+  // still built here, far off the map, like the other rooms.
   buildRoom(ROOMS.find((r) => r.id === 'inn')!);
 
   // --- The Study Center (south-east, by the dock): teachers rent its classrooms
@@ -883,12 +915,12 @@ export function buildWorld(): World {
   ].forEach(([x, y]) => lantern(x, y));
 
   // --- Trees: a border, plus small groups that frame each place
-  for (let x = 0; x < OUT_W; x += 2) if (x !== 14 && x !== 22 && x !== 24) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
-  decos.push({ key: 'gardengate', x: 14 * TS + 8, y: bottom(1) + 2, depth: bottom(2) });
+  for (let x = 0; x < OUT_W; x += 2) if (![14, 16, 24, 26, 64, 66].includes(x)) tree(x, 1, x % 6 === 0 ? 'tree2' : 'tree');
+  decos.push({ key: 'gardengate', x: 16 * TS, y: bottom(1) + 2, depth: bottom(2) });
   decos.push({ key: 'junglegate', x: JUNGLE_GATE.x, y: bottom(1) + 2, depth: bottom(2) });
   for (let y = 3; y < 37; y += 2) {
     tree(0, y);
-    if (y < 16 || y > 21) tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
+    if ((y < 16 || y > 21) && y !== 33 && y !== 35) tree(OUT_W - 1, y, y % 4 === 1 ? 'tree2' : 'tree');
   }
   block(0, 0, OUT_W, 2);
   block(0, 0, 1, 38);
@@ -955,6 +987,27 @@ export function buildWorld(): World {
     }
   }
 
+  // --- Signposts at the crossroads: each points the way to every place (wayfinding.ts)
+  for (const [tx, ty] of [
+    [30, 27], // the Sky Ferry dock, at the foot of the main street
+    [34, 21], // Spirit Tree Plaza
+    [11, 16], // the west crossroads: the garden path, the bridge, Festival Field
+    [23, 16], // the foot of the jungle path
+    [52, 17], // Market Street, at the tea sala path
+    [63, 9], // the mountain trail
+    [69, 17], // the east gate
+    [63, 32], // the riverside path
+    [20, 36], // Grandpa Chalawan's ferry pier
+  ] as const) {
+    posts.push({ x: cx(tx), y: bottom(ty) - 1 });
+    decos.push({ key: 'roadsign', x: cx(tx), y: bottom(ty) - 1 });
+    block(tx, ty);
+  }
+  // --- The Water Jar of Sanuk Lands (docs/my-journey.md, the water bearer): everyone pours in
+  decos.push({ key: 'waterjar', x: cx(29), y: bottom(22) - 1 });
+  block(29, 22);
+  things.push({ id: 'plaza.jar', x: cx(29), y: bottom(22) + 8, act: 'jar', word: '' });
+
   // --- A natural edge: the forest grows a few trees deep in places, so the town's edge is
   // no straight line. Trees only grow on open grass and never near a seat, a door, a sign
   // or someone you talk to.
@@ -965,7 +1018,9 @@ export function buildWorld(): World {
     for (const t of things) keep.push([t.x, t.y]);
     for (const sg of signs) keep.push([sg.x, sg.y]);
     for (const r of ROOMS) if (roomShown(r)) keep.push([r.door.x, r.door.y]);
-    keep.push([PIER.x, PIER.y], [DOCK.x, DOCK.y], [EAST_GATE.x, EAST_GATE.y]);
+    keep.push([PIER.x, PIER.y], [DOCK.x, DOCK.y]);
+    for (const p of posts) keep.push([p.x, p.y]);
+    for (const g of GATES) keep.push([g.x, g.y], [g.back.x, g.back.y]);
     const clear = (tx: number, ty: number) => keep.every(([x, y]) => Math.hypot(x - cx(tx), y - cx(ty)) > 40);
     const open = (tx: number, ty: number) => {
       const g = ground[ty]?.[tx];
@@ -982,6 +1037,9 @@ export function buildWorld(): World {
         for (let x = OUT_W - deep(y, 7); x < OUT_W - 1; x++) if ((x + y) % 2 === 0 && open(x, y) && open(x, y + 1) && clear(x, y)) tree(x, y, ++k % 3 ? 'tree' : 'tree2');
     }
   }
+
+  // the gates themselves stay open (the town gate and the edge trees would close them)
+  for (const [x, y] of [[70, 18], [70, 19], [71, 18], [71, 19], [71, 33], [71, 34]]) blocked[y][x] = false;
 
   // ---------- Regions outside town ----------
   const R = (id: RegionId) => ROOMS.find((r) => r.id === id)!;
@@ -1017,6 +1075,7 @@ export function buildWorld(): World {
     fill(X(3), Y(13), r.w - 6, 2, TILE.PATH); // the cross path
     // the gate home (bottom) and the gardener's shed and well (top)
     put('gardengate', X(20), Y(r.h - 1), 1, 1, false);
+    put('roadsign', X(23), Y(r.h - 3));
     put('shed', X(20), Y(5), 3, 2);
     put('well', X(24), Y(6));
     npcs.push({ id: 'mon', x: cx(X(17)), y: bottom(Y(6)) - 2, ix: cx(X(17)), iy: bottom(Y(7)) + 2, dir: 0, look: { skin: 2, hair: 2, hairColor: 0, outfit: 2, extra: 'farmer', hat: 4 } });
@@ -1201,6 +1260,7 @@ export function buildWorld(): World {
     for (let y = Y(1); y < Y(r.h - 1); y++) for (let x = X(1); x < X(r.w - 1); x++) if (hash(x, y) < 7) ground[y][x] = TILE.GRASS;
     // the main path, from the gate home up to the temple's front gate, and side paths
     fill(X(29), Y(17), 3, r.h - 18, TILE.DIRT);
+    put('roadsign', X(33), Y(r.h - 4));
     fill(X(12), Y(27), 17, 2, TILE.DIRT); // west, to the banana grove
     fill(X(32), Y(26), 14, 2, TILE.DIRT); // east, to the durian tree
     fill(X(44), Y(28), 2, 4, TILE.DIRT); // and down to the clearing
@@ -1351,9 +1411,11 @@ export function buildWorld(): World {
     things.push({ id: 'island.stage', x: cx(X(28)) + 10, y: bottom(Y(13)), act: 'story', word: '' }); // Boss 4
   }
 
+  // every signpost out of town too (the car parks, the garden gate, the jungle path)
+  for (const d of decos) if (d.key === 'roadsign' && !posts.some((p) => p.x === d.x && p.y === d.y)) posts.push({ x: d.x, y: d.y });
   const lights: World['lights'] = [];
-  const keepNpcs = STORY_ONLY ? npcs.filter((n) => STORY_NPCS.has(n.id)) : npcs;
-  const keepThings = STORY_ONLY ? things.filter((t) => STORY_THINGS.has(t.act) || t.id === 'inn.portal') : things;
+  const keepNpcs = STORY_ONLY ? npcs.filter((n) => STORY_NPCS.has(n.id) || OUTER_PEOPLE.has(n.id)) : npcs;
+  const keepThings = STORY_ONLY ? things.filter((t) => STORY_THINGS.has(t.act) || OUTER_THINGS.has(t.act) || t.id === 'inn.portal') : things;
 
   return {
     lights,
@@ -1365,6 +1427,7 @@ export function buildWorld(): World {
     signs,
     npcs: keepNpcs,
     boards,
+    posts,
     spawn: { ...DOCK },
     things: keepThings,
   };

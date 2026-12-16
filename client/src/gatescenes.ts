@@ -7,12 +7,8 @@
 // up crisply by CSS (.arr-canvas).
 
 import type { Look } from '../../shared/protocol';
-import { drawChar, birdDataUrl, petCanvas } from './art';
-import { boat, lantern, stallCounter, house, cloud, temple, bananaPlant, R } from './pixelkit';
-import { JUNGLE_SPRITES } from './jungleart';
-import { ISLAND_SPRITES } from './islandart';
-import { REGION_SPRITES } from './regionart';
-import { TOWN_SPRITES } from './townart';
+import { drawChar, birdDataUrl, petCanvas, gameSprite } from './art';
+import { boat, lantern, stallCounter, house, cloud, temple, R } from './pixelkit';
 import { LOOKS } from './people';
 
 export type Pic =
@@ -104,26 +100,10 @@ function once(key: string, make: () => HTMLCanvasElement) {
   if (!cv) cache.set(key, (cv = make()));
   return cv;
 }
-function townSprite(key: string) {
-  return once(`town:${key}`, () => {
-    const [w, h, paint] = TOWN_SPRITES[key];
-    const cv = document.createElement('canvas');
-    cv.width = w;
-    cv.height = h;
-    paint(cv.getContext('2d')!);
-    return cv;
-  });
-}
-function regionSprite(key: string) {
-  return once(`region:${key}`, () => {
-    const [w, h, paint] = REGION_SPRITES[key];
-    const cv = document.createElement('canvas');
-    cv.width = w;
-    cv.height = h;
-    paint(cv.getContext('2d')!);
-    return cv;
-  });
-}
+/** The object as the game shows it (see gameSprite in art.ts). */
+const townSprite = (key: string) => gameSprite(key);
+/** The object as the game shows it (see gameSprite in art.ts). */
+const regionSprite = (key: string) => gameSprite(key);
 const art = {
   boat: () => once('boat', boat),
   temple: () => once('temple', temple),
@@ -132,7 +112,7 @@ const art = {
   house: () => once('house', house),
   cloud: (n: number) => once(`cloud${n}`, () => cloud(n)),
   dog: (f: number) => petCanvas(2, f),
-  banana: () => once('banana', bananaPlant),
+  banana: () => gameSprite('tree_banana'),
 };
 
 /** A sky from top to horizon. */
@@ -524,16 +504,8 @@ export class SignLayer {
 
 // ---------- the jungle (Level 3) ----------
 
-function jungleSprite(key: string) {
-  return once(`jungle:${key}`, () => {
-    const [w, h, paint] = JUNGLE_SPRITES[key];
-    const cv = document.createElement('canvas');
-    cv.width = w;
-    cv.height = h;
-    paint(cv.getContext('2d')!);
-    return cv;
-  });
-}
+/** The object as the game shows it (see gameSprite in art.ts). */
+const jungleSprite = (key: string) => gameSprite(key);
 /** A jungle sprite at (x, y), scaled by k. */
 const jsp = (c: C, key: string, x: number, y: number, k = 1) => {
   const cv = jungleSprite(key);
@@ -642,6 +614,18 @@ export class GateStage {
     cancelAnimationFrame(this.raf);
     GateStage.last = { pic: this.pic, at: performance.now() };
   }
+  /** One still frame, for the storyboard page (storyboard.ts): `pic` settled, the `done`
+   *  moments finished, and `fx` (if any) `fxMs` into playing. */
+  still(pic: Pic, done: string[] = [], fx: string | null = null, fxMs = 900) {
+    cancelAnimationFrame(this.raf);
+    const now = performance.now();
+    this.pic = pic;
+    this.picAt = now - 60_000;
+    this.seen = new Set(fx ? [...done, fx] : done);
+    this.fx = fx;
+    this.fxAt = now - fxMs;
+    this.draw(now);
+  }
 
   private draw(now: number) {
     const t = now - this.t0;
@@ -662,16 +646,8 @@ type Scene = (c: C, t: number, since: number, fx: string | null, fs: number, st:
 
 // ---------- the Island of Idioms (Level 4) ----------
 
-function islandSprite(key: string) {
-  return once(`island:${key}`, () => {
-    const [w, h, paint] = ISLAND_SPRITES[key];
-    const cv = document.createElement('canvas');
-    cv.width = w;
-    cv.height = h;
-    paint(cv.getContext('2d')!);
-    return cv;
-  });
-}
+/** The object as the game shows it (see gameSprite in art.ts). */
+const islandSprite = (key: string) => gameSprite(key);
 const isp = (c: C, key: string, x: number, y: number, k = 1) => {
   const cv = islandSprite(key);
   c.drawImage(cv, Math.round(x), Math.round(y), Math.round(cv.width * k), Math.round(cv.height * k));
@@ -1481,7 +1457,7 @@ const SCENES: Record<Pic, Scene> = {
     void since;
   },
 
-  /** The palms by the Sky Ferry Dock: coconuts falling, Mr Jo up top. */
+  /** The palms by the Sky Ferry Dock: coconuts falling (no monkey: Count the Coconuts is told in town now). */
   palms(c, t, since, fx, fs) {
     sky(c, '#86cdef', '#fdf0c8', 90);
     water(c, 90, t, false, 30);
@@ -1490,9 +1466,7 @@ const SCENES: Record<Pic, Scene> = {
     palm(c, 60, 30, 92, t);
     palm(c, 150, 16, 106, t + 400);
     palm(c, 250, 36, 86, t + 900);
-    // Mr Jo: at the top, or swinging down to steal
-    const steal = fx === 'steal' ? Math.sin(Math.min(1, fs / 1400) * Math.PI) : 0;
-    monkey(c, 156, 24 + steal * 90, t);
+    void fs;
     // baskets and falling coconuts
     for (let i = 0; i < 4; i++) {
       rect(c, 40 + i * 70, 122, 26, 12, '#b88544');

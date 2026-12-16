@@ -1,6 +1,9 @@
 // Placeholder pixel art, drawn in code so the prototype needs no image files.
 // Everything here can later be swapped for real art (asset packs or commissioned).
 
+import { ASSETS } from './assetdefs';
+import { drawSprite, type Asset } from './assetkit';
+import { autoAsset } from './autoasset';
 import Phaser from 'phaser';
 import type { Look } from '../../shared/protocol';
 
@@ -28,7 +31,7 @@ export const TILE = {
 const TILE_COUNT = 18;
 
 import { TOWN_SPRITES } from './townart';
-import { innBed, wardrobe, storageChest, storyPortal, buddyBoard, mapHouse, boathouse, festivalStage, woodFence, pottedPlant, lantern, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
+import { innBed, wardrobe, storageChest, storyPortal, buddyBoard, mapHouse, boathouse, festivalStage, woodFence, pottedPlant, lantern, lanternStand, lannaLanternSmall, R, THAI_GREEN, OUT, hash, mangoTree, bananaPlant, bush as kitBush, boat as kitBoat, skyFerry, frangipani } from './pixelkit';
 import { REGION_SPRITES } from './regionart';
 import { JUNGLE_SPRITES } from './jungleart';
 import { ISLAND_SPRITES } from './islandart';
@@ -345,21 +348,7 @@ const SPRITES: Record<string, [number, number, Painter]> = {
       }
     },
   ],
-  lantern: [
-    12,
-    30,
-    (c) => {
-      oval(c, 6, 28, 4, 1, 'rgba(40,25,10,0.25)');
-      rect(c, 5, 8, 2, 20, '#5b3a29');
-      rect(c, 3, 27, 6, 2, '#4a2f20');
-      rect(c, 1, 0, 10, 2, '#5b3a29');
-      rect(c, 2, 2, 8, 8, '#e8553e');
-      rect(c, 2, 2, 8, 1, '#f2c14e');
-      rect(c, 2, 9, 8, 1, '#f2c14e');
-      rect(c, 4, 4, 4, 4, '#ffb35c');
-      rect(c, 5, 5, 2, 2, '#fff1b0');
-    },
-  ],
+  lantern: [14, 40, (c) => c.drawImage(lantern(), 0, 0)],
   glow: [
     32,
     32,
@@ -1028,16 +1017,22 @@ function drawWear(P: Px, look: Look, dir: number, s: number) {
         P(7, 15 + s, 2, 2, '#f2c14e');
       }
       break;
-    case 6: // a red paper lantern held in the hand (Loy Krathong story reward)
+    case 6: // a little Lanna paper lantern held in the hand (Loy Krathong story reward)
       if (back) break;
       if (side) {
         P(6, 15 + s, 1, 2, '#3a2618');
-        P(5, 17 + s, 3, 3, '#e8553e');
-        P(6, 18 + s, 1, 1, '#ffd45c');
+        P(5, 17 + s, 3, 1, '#dcae3a');
+        P(5, 18 + s, 3, 2, '#e06a4c');
+        P(6, 18 + s, 1, 1, '#fffaf0');
+        P(5, 20 + s, 1, 1, '#e06a4c');
+        P(7, 20 + s, 1, 1, '#e06a4c');
       } else {
         P(13, 13 + s, 1, 3, '#3a2618');
-        P(12, 16 + s, 3, 3, '#e8553e');
-        P(13, 17 + s, 1, 1, '#ffd45c');
+        P(12, 16 + s, 3, 1, '#dcae3a');
+        P(12, 17 + s, 3, 2, '#e06a4c');
+        P(13, 17 + s, 1, 1, '#fffaf0');
+        P(12, 19 + s, 1, 1, '#e06a4c');
+        P(14, 19 + s, 1, 1, '#e06a4c');
       }
       break;
     case 5: // backpack
@@ -1296,12 +1291,9 @@ function house(roof: string): Painter {
     rect(c, 1, 23, 2, 1, G[3]);
     rect(c, 54, 24, 2, 6, G[2]);
     rect(c, 53, 23, 2, 1, G[3]);
-    // a paper lantern by the door
-    rect(c, 41, 31, 1, 13, T[0]);
-    rect(c, 39, 44, 5, 6, R.roof[2]);
-    rect(c, 39, 44, 2, 6, R.roof[3]);
-    rect(c, 39, 44, 5, 1, G[2]);
-    rect(c, 39, 49, 5, 1, G[2]);
+    // a Lanna paper lantern by the door
+    rect(c, 41, 31, 1, 11, T[0]);
+    c.drawImage(lannaLanternSmall(2), 37, 41);
   };
 }
 
@@ -1439,7 +1431,7 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
   festivalstage: [88, 58, (c) => c.drawImage(festivalStage(), 0, 0)],
   fence: [16, 14, (c) => c.drawImage(woodFence(), 0, 0)],
   innplant: [24, 32, (c) => c.drawImage(pottedPlant(), 0, 0)],
-  innlamp: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
+  innlamp: [22, 40, (c) => c.drawImage(lanternStand(1), 0, 0)],
   arcadecab: [
     18,
     32,
@@ -1497,17 +1489,7 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       for (let y = 0; y < 9; y++) rect(c, 7 - 2 - y / 2, y, 5 + y, 1, y < 2 ? '#f2c14e' : '#ffd98a');
     },
   ],
-  hanglantern: [
-    12,
-    16,
-    (c) => {
-      rect(c, 5, 0, 1, 4, '#3a2618');
-      oval(c, 6, 9, 5, 6, '#e8553e');
-      rect(c, 2, 4, 8, 1, '#f2c14e');
-      rect(c, 2, 14, 8, 1, '#f2c14e');
-      rect(c, 5, 7, 2, 5, '#ffb35c');
-    },
-  ],
+  hanglantern: [12, 16, (c) => c.drawImage(lannaLanternSmall(1), 1, 0)],
   window: [
     24,
     22,
@@ -1586,8 +1568,9 @@ const ROOM_SPRITES: Record<string, [number, number, Painter]> = {
       const r = rand(23);
       for (const sy of [2, 12, 22]) {
         rect(c, 2, sy + 8, 28, 2, '#8a5634');
-        for (let x = 3; x < 28; ) {
-          const w = 5 + Math.floor(r() * 4);
+        // games and boxes stand on the shelf and stay inside the frame (x 3 to 28)
+        for (let x = 3; x <= 25; ) {
+          const w = Math.min(5 + Math.floor(r() * 4), 29 - x);
           const h = 3 + Math.floor(r() * 3);
           const col = cols[Math.floor(r() * cols.length)];
           rect(c, x, sy + 8 - h, w, h, col);
@@ -1665,7 +1648,9 @@ const NEW_STYLE: Record<string, [number, number, Painter]> = {
   tree_mango: [48, 58, (c) => (soft(c, 24, 55, 12), c.drawImage(mangoTree(), 0, 0))],
   tree_banana: [36, 48, (c) => (soft(c, 18, 45, 8), c.drawImage(bananaPlant(), 0, 0))],
   bush: [24, 18, (c) => (soft(c, 12, 15, 9), c.drawImage(kitBush(7), 0, 0))],
-  lantern: [14, 32, (c) => c.drawImage(lantern(), 0, 0)],
+  lantern: [14, 40, (c) => c.drawImage(lantern(), 0, 0)],
+  lampstand: [22, 40, (c) => c.drawImage(lanternStand(0), 0, 0)],
+  khom: [9, 16, (c) => c.drawImage(lannaLanternSmall(0), 0, 0)],
   boat: [46, 20, (c) => c.drawImage(kitBoat(), 0, 0)],
   skyship: [96, 68, (c) => c.drawImage(skyFerry(0), 0, 4)],
   // the cozy-town props that fill the dock and the plaza (drawn here, outlined automatically)
@@ -1747,7 +1732,7 @@ function bench(c: C) {
 
 /** Sprites that stay without the dark outline: lights, floor pieces, overlays, and the
  *  new-style pictures that are already outlined. */
-const NO_OUTLINE = new Set(['glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'storyportal', 'buddyboard', 'maphouse', 'boathouse', 'festivalstage', 'fence', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
+const NO_OUTLINE = new Set(['khom', 'lampstand', 'glow', 'stringlights', 'rug', 'window', 'hanglantern', 'bird', 'innbed', 'wardrobe', 'innchest', 'storyportal', 'buddyboard', 'maphouse', 'boathouse', 'festivalstage', 'fence', 'innplant', 'innlamp', 'inn', 'tree', 'tree2', 'tree_mango', 'tree_banana', 'bush', 'lantern', 'boat', 'skyship', 'awning', 'cinescreen', 'whiteboard', 'tvscreen', 'gameposter', 'lobbyboard']);
 
 /** The new style's 1 px warm dark outline around the solid parts of a sprite. Soft
  *  shadows (see-through pixels) are left alone, except right next to the sprite. */
@@ -1764,22 +1749,94 @@ function outlineCanvas(cv: HTMLCanvasElement, c: C) {
       }
 }
 
+/** Sprites kept exactly as they are: see-through light, fine strings of lights, and the Lanna
+ *  lanterns and torch, which were just redrawn from photos. */
+const KEEP_AS_IS = new Set(['glow', 'stringlights', 'khom', 'lantern', 'lampstand', 'innlamp', 'hanglantern']);
+/** Objects where the user chose the Before picture over the four-step one (Asset Library notes). */
+const KEEP_BEFORE = new Set(['bird', 'ride_bike']);
+
+type Entry = { key: string; group: string; w: number; h: number; paint: Painter };
+/** Every sprite, the one the game uses for each key (rooms win; among the rest the later). */
+function entries(): Entry[] {
+  const groups: [string, Record<string, [number, number, Painter]>][] = [
+    ['Rooms and furniture', ROOM_SPRITES],
+    ['Town', SPRITES],
+    ['Town buildings', TOWN_SPRITES],
+    ['Regions', REGION_SPRITES],
+    ['The jungle', JUNGLE_SPRITES],
+    ['The island', ISLAND_SPRITES],
+    ['Town', NEW_STYLE],
+  ];
+  const win = new Map<string, Entry>();
+  for (const [group, reg] of groups)
+    for (const [key, [w, h, paint]] of Object.entries(reg)) if (win.get(key)?.group !== 'Rooms and furniture') win.set(key, { key, group, w, h, paint });
+  // new objects drawn only with the four steps (no old picture): their Before is blank
+  for (const as of ASSETS) if (!win.has(as.key)) win.set(as.key, { key: as.key, group: 'New', w: as.size[0], h: as.size[1], paint: () => {} });
+  return [...win.values()];
+}
+const HAND = new Map(ASSETS.map((a) => [a.key, a]));
+const rawOf = (e: Entry) => {
+  const { cv, c } = makeCanvas(e.w, e.h);
+  e.paint(c);
+  return cv;
+};
+/** The old picture as the game used to show it. */
+const oldOf = (e: Entry) => {
+  const cv = rawOf(e);
+  if (!NO_OUTLINE.has(e.key)) outlineCanvas(cv, cv.getContext('2d')!);
+  return cv;
+};
+const autoCache = new Map<string, Asset>();
+const assetOf = (e: Entry): Asset | null => {
+  if (HAND.has(e.key)) return HAND.get(e.key)!;
+  if (KEEP_AS_IS.has(e.key) || KEEP_BEFORE.has(e.key)) return null;
+  if (!autoCache.has(e.key)) autoCache.set(e.key, autoAsset(e.key, e.key, e.group, rawOf(e)));
+  return autoCache.get(e.key)!;
+};
+
+/** Every sprite the game draws, for the Asset Library: hand-drawn with the four steps
+ *  (assetdefs.ts), put through the four steps from its old picture (autoasset.ts), or kept. */
+export function spriteCatalog(): { key: string; group: string; w: number; h: number; kind: 'hand' | 'auto' | 'kept'; before: boolean; asset: () => Asset | null; old: () => HTMLCanvasElement; draw: () => HTMLCanvasElement }[] {
+  return entries().map((e) => {
+    const kind = HAND.has(e.key) ? 'hand' : KEEP_AS_IS.has(e.key) || KEEP_BEFORE.has(e.key) ? 'kept' : 'auto';
+    const hand = HAND.get(e.key);
+    return {
+      key: e.key,
+      group: e.group,
+      w: hand ? hand.size[0] : e.w,
+      h: hand ? hand.size[1] : e.h,
+      kind,
+      before: KEEP_BEFORE.has(e.key),
+      asset: () => assetOf(e),
+      old: () => oldOf(e),
+      draw: () => {
+        const a = assetOf(e);
+        return a ? drawSprite(a) : oldOf(e);
+      },
+    };
+  });
+}
+
+let byKey: Map<string, Entry> | null = null;
+const finished = new Map<string, HTMLCanvasElement>();
+/** The finished picture of an object, exactly as the game shows it (the polish step, or the
+ *  Before picture where the user chose that). Story pictures and the road trip use this too, so
+ *  an object looks the same everywhere. */
+export function gameSprite(key: string): HTMLCanvasElement {
+  let cv = finished.get(key);
+  if (cv) return cv;
+  byKey ??= new Map(entries().map((e) => [e.key, e]));
+  const e = byKey.get(key);
+  if (!e) throw new Error(`no sprite "${key}"`);
+  const a = assetOf(e);
+  cv = a ? drawSprite(a) : oldOf(e);
+  finished.set(key, cv);
+  return cv;
+}
+
 export function generateArt(scene: Phaser.Scene) {
-  for (const [key, [w, h, paint]] of Object.entries(ROOM_SPRITES)) {
-    if (scene.textures.exists(key)) continue;
-    const { cv, c } = makeCanvas(w, h);
-    paint(c);
-    if (!NO_OUTLINE.has(key)) outlineCanvas(cv, c);
-    scene.textures.addCanvas(key, cv);
-  }
+  for (const e of entries()) if (!scene.textures.exists(e.key)) scene.textures.addCanvas(e.key, gameSprite(e.key));
   if (!scene.textures.exists('tiles')) scene.textures.addCanvas('tiles', tilesCanvas());
-  for (const [key, [w, h, paint]] of Object.entries({ ...SPRITES, ...TOWN_SPRITES, ...REGION_SPRITES, ...JUNGLE_SPRITES, ...ISLAND_SPRITES, ...NEW_STYLE })) {
-    if (scene.textures.exists(key)) continue;
-    const { cv, c } = makeCanvas(w, h);
-    paint(c);
-    if (!NO_OUTLINE.has(key)) outlineCanvas(cv, c);
-    scene.textures.addCanvas(key, cv);
-  }
 }
 
 // ---------- Chess pieces (pixel art, outlined automatically) ----------

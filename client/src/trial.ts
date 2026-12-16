@@ -60,7 +60,7 @@ interface Me {
 const polite = (g?: VoiceG) => (g === 'm' ? { t: 'ครับ', rom: 'khráp' } : g === 'f' ? { t: 'ค่ะ', rom: 'khâ' } : { t: 'ครับ / ค่ะ', rom: 'khráp / khâ' });
 const pronoun = (g?: VoiceG) => (g === 'm' ? { t: 'ผม', rom: 'phǒm' } : g === 'f' ? { t: 'ฉัน', rom: 'chǎn' } : { t: 'ผม / ฉัน', rom: 'phǒm / chǎn' });
 
-const LEVELS: Record<number, Level> = {
+export const LEVELS: Record<number, Level> = {
   0: {
     title: { en: "Buddy Trial · Phaya Naga's Doorbell", th: 'บททดสอบคู่หู · กริ่งประตูพญานาคา' },
     pic: 'bridge',
@@ -387,6 +387,7 @@ function apply(a: number, i: number, j: number, mine: boolean) {
       if (!iAmActor(t) && t.buddy) {
         t.stars += 1;
         addTeachStar();
+        bus.emit('helped');
       }
       app.sound.chime();
       t.at += 1;

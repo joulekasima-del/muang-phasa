@@ -12,7 +12,9 @@ import { Net } from './net';
 import { Voice } from './voice';
 import { Sound } from './sound';
 import { watchThaiSpacing } from './thai';
+import { watchKhom } from './khom';
 import { installKeys } from './keys';
+import { syncDown, startAutoSave } from './account';
 
 /**
  * A fresh start for everyone: the first time a browser opens this version, its save is
@@ -35,10 +37,12 @@ function freshStart() {
 async function start() {
   freshStart();
   watchThaiSpacing(); // Thai text always gets room for its stacked marks
+  watchKhom(); // 🏮 shows as our own Lanna lantern
   installKeys(); // arrows + Enter for choices and windows
   // Wait (briefly) for the Thai-friendly font so names render nicely.
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
 
+  await syncDown(); // signed in: a newer save from another device comes down first
   let profile = loadProfile();
   const settings = loadSettings();
   // the music starts on the title screen, so the sound is made first
@@ -64,6 +68,7 @@ async function start() {
   }
   setMyVoice(profile.voice);
   setUiLang(settings.uiLang);
+  startAutoSave(); // signed in: your game is saved to your account as you play
 
   const net = new Net(SERVER_URL);
   const app: App = {

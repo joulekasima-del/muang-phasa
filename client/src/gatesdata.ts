@@ -209,12 +209,12 @@ export const FAILS: Record<string, Fail[]> = {
   ],
   'E-G08': [{ learn: 'ป่า', rom: 'bpàa', react: [r('stage', 'A small tree pops up where Pa Jit was standing. She’s behind it, unimpressed.'), r('thong', 'That’s “forest”. Auntie rises, then falls: bpâa.')] }],
   'E-C05': [
-    { learn: 'สี', rom: 'sǐi', react: [r('stage', 'Three coconuts turn rainbow colours.'), r('thong', 'Pretty. Wrong. But pretty. sǐi means colour.')] },
-    { learn: 'สิบ', rom: 'sìp', react: [r('stage', 'Mr Jo swings down and steals ten coconuts. All of them. He waves.'), r('thong', 'That was ten! Small numbers first.')] },
+    { learn: 'สี', rom: 'sǐi', react: [r('stage', 'For a second, the three coconuts look rainbow coloured. Then green again.'), r('thong', 'Pretty. Wrong. But pretty. sǐi means colour.')] },
+    { learn: 'สิบ', rom: 'sìp', react: [r('stage', 'Khun Thong looks at the coconuts, then at you.'), r('thong', 'Ten? I see three. Point at each one and count.')] },
   ],
   'E-C08': [
-    { learn: 'หก', rom: 'hòk', react: [r('thong', 'hòk is six. Count the baskets again.')] },
-    { learn: 'สิบ', rom: 'sìp', react: [r('stage', 'Mr Jo steals ten. All of them. He waves.'), r('thong', 'Ten again! Five is hâa, like laughing.')] },
+    { learn: 'หก', rom: 'hòk', react: [r('thong', 'hòk is six. Point and count them again.')] },
+    { learn: 'สิบ', rom: 'sìp', react: [r('stage', 'Khun Thong counts on his feathers. He runs out at five.'), r('thong', 'Ten again! There are five. Five is hâa, like laughing.')] },
   ],
   'E-M03': [
     { learn: 'ผม/ฉันชื่อ [ชื่อ]', rom: 'phǒm/chǎn chûe [your name]', react: [r('krajok', 'Polite mirrors only answer polite people.'), r('stage', 'It fogs up and draws a sad face in the mist.'), r('thong', 'Add khráp or khâ at the end.')] },
@@ -247,12 +247,12 @@ export const FAILS: Record<string, Fail[]> = {
   'T-G07': [{ learn: 'buy', react: [r('stage', 'ป้าผีแต๋วยื่นใบไม้ให้หนึ่งใบ'), r('taew', 'Bai? Here’s a bai, darling. A leaf.', 'ใบเหรอ นี่ไงจ๊ะ ใบไม้หนึ่งใบ'), r('thong', 'bike ต้องปิดท้ายด้วยเสียง k')] }],
   'T-G08': [{ learn: 'rye', react: [r('stage', 'ขนมปังไรย์ก้อนใหญ่ลอยมาวางตรงหน้า'), r('taew', 'Rye? How continental.', 'ขนมปังไรย์เหรอ หรูแบบฝรั่งเลยนะ'), r('thong', 'rice ลากเสียง s ท้ายยาวๆ')] }],
   'T-C05': [
-    { learn: 'tree', react: [r('stage', 'มะพร้าวทั้งต้นหล่นลงมาในตะกร้า เจ้าโจปรบมือ'), r('thong', 'three ต้องเอาลิ้นแตะฟันหน้า')] },
-    { learn: 'ten', react: [r('stage', 'เจ้าโจขโมยไปสิบลูก ทั้งหมดเลย แล้วโบกมือบ๊ายบาย'), r('thong', 'นั่นสิบ! พูดเลขน้อยๆ ก่อน')] },
+    { learn: 'tree', react: [r('stage', 'ขุนทองชี้ที่ต้นมะพร้าว'), r('thong', 'นั่น tree ต้นไม้ ฉันถามว่ากี่ลูก three ต้องเอาลิ้นแตะฟันหน้า')] },
+    { learn: 'ten', react: [r('stage', 'ขุนทองมองมะพร้าวสามลูก แล้วหันมามองคุณ'), r('thong', 'สิบเหรอ ฉันเห็นแค่สามลูกนะ ชี้ทีละลูกแล้วนับ')] },
   ],
   'T-C09': [
-    { learn: 'six', react: [r('thong', 'six คือหก นับตะกร้าใหม่นะ')] },
-    { learn: 'ten', react: [r('stage', 'เจ้าโจขโมยไปสิบลูก แล้วโบกมือ'), r('thong', 'สิบอีกแล้ว! ตอนนี้เจ็ด: seven')] },
+    { learn: 'six', react: [r('thong', 'six คือหก ชี้แล้วนับใหม่อีกทีนะ')] },
+    { learn: 'ten', react: [r('stage', 'ขุนทองนับนิ้วปีก นับได้แค่เจ็ด'), r('thong', 'สิบอีกแล้ว! มีเจ็ดลูก: seven')] },
   ],
   'T-M03': [{ learn: 'My name [ชื่อ].', react: [r('krajok', 'My name… IS… [ชื่อ] คำว่า is ตัวจิ๋วนั่นแหละที่ค้ำประโยคไว้ทั้งประโยค'), r('stage', 'ประโยคบนจอล้มลงไปกองกับพื้น')] }],
   'T-M07': [{ learn: 'I’m come from Thailand.', react: [r('naga', 'I’M COME งั้นรึ! จะ I’m from หรือ I come from ก็เลือกมาอย่างเดียว! ไม่ใช่ทั้งสองอย่าง!'), r('stage', 'เสียงตะโกนดังมาจากท่อในห้องน้ำ')] }],
@@ -587,9 +587,17 @@ export const LINE_PIC: Record<string, string> = both({
   L0: 'naga', D01: 'ring', L2: 'naga', Z08: 'bridge', L4: 'naga',
 });
 Object.assign(LINE_PIC, { 'E-T16': 'tuktuk', 'T-T09': 'tuktuk' });
+/** Moments that happen in the town itself (scene.ts storyFx), not in a picture: Count the
+ *  Coconuts drops real coconuts on the dock in front of you. */
+export const TOWN_FX: Record<string, { kind: 'coconuts'; n: number }> = {
+  'E-C03': { kind: 'coconuts', n: 3 },
+  'E-C10': { kind: 'coconuts', n: 5 },
+  'T-C03': { kind: 'coconuts', n: 3 },
+  'T-C10': { kind: 'coconuts', n: 7 },
+};
 /** Moments that start with a line. */
 export const LINE_FX: Record<string, string> = both({
-  G05: 'bloom', C06: 'steal', M06: 'hat',
+  G05: 'bloom', M06: 'hat',
   B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', D12: 'dogup', D20: 'mat',
   A14: 'duel', K01: 'two', Z01: 'rush', Z02: 'naga', Z08: 'span',
   // Level 3
@@ -617,10 +625,10 @@ Object.assign(LINE_FX, {
 });
 /** The moment each funny wrong answer plays (in the order of FAILS). */
 export const FAIL_FX: Record<string, string[]> = {
-  'E-W17': ['cloud'], 'E-G04': ['horse'], 'E-C05': ['rainbow', 'steal'], 'E-C08': ['', 'steal'], 'E-M03': ['fog'],
+  'E-W17': ['cloud'], 'E-G04': ['horse'], 'E-M03': ['fog'],
   'E-S08': ['duck'], 'E-D08': ['', 'offended'], 'E-D16': ['bags'], 'E-D18': ['buns'],
   'T-W05': ['sleep'], 'T-W08': ['robot'], 'T-W18': ['sleep'], 'T-G04': ['sheep'], 'T-G07': ['leaf'], 'T-G08': ['rye'],
-  'T-C05': ['tree', 'steal'], 'T-C09': ['', 'steal'], 'T-S06': ['rye'], 'T-D11': ['offended'], 'T-D16': ['bags'], 'T-D18': ['buns'],
+  'T-S06': ['rye'], 'T-D11': ['offended'], 'T-D16': ['bags'], 'T-D18': ['buns'],
   'E-U12': ['mangoes'], 'E-K08': ['clock'], 'E-K13': ['clock'], 'E-Y10': ['skewers'], 'E-Y15': ['thunder'],
   'T-A16': ['leg'], 'T-F10': ['big'], 'T-F16': ['roses'], 'T-K08': ['leaf'], 'T-Y04': ['thunder'],
   'E-N10': ['coil'], 'T-N10': ['coil'], 'E-R12': ['dark'], 'T-R12': ['dark'], 'E-V06': ['rhino'], 'E-V08': ['light'],

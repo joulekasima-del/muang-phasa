@@ -44,6 +44,8 @@ export interface PlayerInfo {
   muted: boolean;
   voice: boolean; // has turned voice on
   lvl?: number; // game level (XP), shown on the name tag
+  /** The story mission they're on (gatesdata.ts id, e.g. "T-0.1"): a buddy from the other gate sees it in their own language. */
+  ms?: string;
   /** Looking for a language buddy (the Buddy Lantern): their story stage and the topics they like. */
   buddy?: Buddy | null;
 }
@@ -69,7 +71,7 @@ export type ChessAction =
   | { action: 'new' };
 
 export type ClientMsg =
-  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number; lvl?: number; adult?: boolean }
+  | { t: 'join'; name: string; look: Look; native: Lang; country: string; x: number; y: number; dir: number; key?: string; v?: number; lvl?: number; adult?: boolean; ms?: string }
   | { t: 'move'; x: number; y: number; dir: number; moving: boolean }
   | { t: 'sit'; table: string; seat: number }
   | { t: 'stand' }
@@ -81,6 +83,8 @@ export type ClientMsg =
   | { t: 'buddy'; buddy: Buddy | null } // light or put out my Buddy Lantern
   | { t: 'bud'; to: string; data: BudData } // a buddy message to one player (wave, high five, mission)
   | { t: 'lvl'; lvl: number } // my level went up
+  | { t: 'ms'; ms: string } // my story mission changed
+  | { t: 'jar'; pour?: boolean } // the Water Jar: how full is it? (pour: I helped someone, add a drop)
   | { t: 'block'; to: string } // block a player (kept on the server, so a new save can't undo it)
   | { t: 'unblock'; pid: string }
   | { t: 'report'; to: string; r: number } // report a player (REPORT_REASONS index); also blocks them
@@ -197,6 +201,8 @@ export type ServerMsg =
   | { t: 'buddy'; id: string; buddy: Buddy | null }
   | { t: 'bud'; from: string; name: string; data: BudData }
   | { t: 'lvl'; id: string; lvl: number }
+  | { t: 'ms'; id: string; ms: string }
+  | { t: 'jar'; n: number }
   | { t: 'look'; id: string; look: Look }
   | { t: 'thanks'; from: string; name: string }
   | { t: 'kara'; s: KaraState; now: number }

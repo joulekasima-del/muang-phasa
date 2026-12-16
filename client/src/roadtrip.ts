@@ -4,7 +4,8 @@
 // Pick the road that matches where you're going. A wrong turn is a little silly, and
 // you try again. A solo game in itself (and the way to get there).
 
-import { REGION_SPRITES, RIDES } from './regionart';
+import { RIDES } from './regionart';
+import { gameSprite } from './art';
 import { thaiHtml as thaiPair } from './thai';
 import { speak } from './speech';
 import { esc } from './util';
@@ -54,11 +55,8 @@ export function runRoadTrip(dest: TripDest, ride: number, learnTh: boolean, nati
     const signs = root.querySelector<HTMLElement>('.rt-signs')!;
     // the vehicle, drawn once
     const def = RIDES[ride] ?? RIDES[1]!;
-    const [vw, vh, paint] = REGION_SPRITES[def.key];
-    const car = document.createElement('canvas');
-    car.width = vw;
-    car.height = vh;
-    paint(car.getContext('2d')!);
+    const car = gameSprite(def.key);
+    const [vw, vh] = [car.width, car.height];
 
     let speed = 1;
     let dist = 0;

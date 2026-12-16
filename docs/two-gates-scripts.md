@@ -500,52 +500,53 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | 9 | gâo | เก้า |
 | 10 | sìp | สิบ |
 
-**4. Scene:** the palms by the dock. Coconuts drop now and then. **Mr Jo**, a cheeky wild macaque "visiting from Lopburi", sits at the top of the tallest palm. Baskets stand in a row on the sand.
+**4. Scene:** the palms by the Sky Ferry Dock, right there in town (no picture: the coconuts fall in front of you, on the dock's boards). Khun Thong sits on a flower pot and counts with you. *(New in December 2026: Mr Jo the monkey is gone, at the owner's request. Lines E-C01 to E-C07 and E-C10 need the Thai review and their voices.)*
 
 **5. Dialogue**
 
 **E-C01 · Khun Thong**
-> Coconuts fall all day here. Your partner calls a number in English; you catch that many and say it in Thai.
+> These palms drop coconuts all day. Let's count them in Thai, the way the aunties at the market do.
 
-**E-C02 · Khun Thong** *(looking up)*
-> And watch out for Mr Jo. He steals exactly the number you just said.
+**E-C02 · Khun Thong** *(looking up at the palm)*
+> Watch the tree, and count what lands.
 
-**E-C03 · Mr Jo** *(chatters, and rubs his hands together)*
+**E-C03 · Stage** *(Thud. Thud. Thud. Three coconuts land on the boards in front of you.)*
 
-**E-C04 · Your partner**
-> Three!
+**E-C04 · Khun Thong**
+> How many? Say it in Thai.
 
-**E-C05 · You** *(catching three coconuts)*
+**E-C05 · You** *(pointing at the coconuts)*
 > *sǎam!*
 > สาม!
 > = three
 
-**E-C06 · Stage** *(Mr Jo swings down and takes exactly three coconuts. He looks very pleased with himself.)*
+**E-C06 · Stage** *(Khun Thong taps each one with his beak: nùeng, sǒong, sǎam.)*
 
 **E-C07 · Khun Thong**
-> I told you. Say small numbers.
+> Right! Now hold on. The big palm is shaking.
 
-**E-C08 · You** *(at five)*
+**E-C10 · Stage** *(Thud, thud, thud, thud, thud. Five coconuts roll to your feet.)*
+
+**E-C08 · You** *(counting them, one by one)*
 > *hâa!*
 > ห้า!
 > = five
 
 **E-C09 · Khun Thong**
-> 💡 Five is *hâa*, which sounds like laughing. So when Thai friends type 555, they mean "hahaha".
+> 💡 Five is hâa, which sounds like laughing. So when Thai friends type 555, they mean "hahaha".
 
 **6. With your partner:** you swap after five rounds.
 - **They teach you:** *sìi* (four, low and short) vs *sǐi* (colour, rising).
 - **You teach them:** *three* (tongue between the teeth) vs *tree*.
 
 **7. If it goes wrong**
-- **sǐi (colour) instead of sìi (four):** four coconuts turn rainbow colours. "Pretty. Wrong. But pretty." ✅ *sìi*, low and short.
-- **A number skipped:** Mr Jo puts one coconut back, very slowly, to make the point. ✅ count on from the last one.
-- **sìp (ten) shouted too early:** Mr Jo steals ten. All of them. He waves. ✅ small numbers first.
+- **sǐi (colour) instead of sǎam (three):** for a second the three coconuts look rainbow coloured. "Pretty. Wrong. But pretty." ✅ *sǎam*, rising.
+- **sìp (ten) too early:** Khun Thong looks at the coconuts, then at you. "Ten? I see three. Point at each one and count." ✅ count what you see.
 
-**8. Reward:** all ten baskets are full. Mr Jo eats one coconut and gives you back the shell as a present. 🪙 30 · ⭐ Teach Stars · 🥥 **Ten Coconuts** sticker.
+**8. Reward:** Khun Thong rolls one coconut over for you to keep. 🪙 30 · ⭐ Teach Stars · 🥥 **Ten Coconuts** sticker.
 
 **9. Phaya Naga's recap**
-> nùeng, sǒong, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp. Five is hâa — ha ha ha. Mr Jo: give back my coconut.
+> nùeng, sǒong, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp. Five is hâa — ha ha ha. Count what you see.
 
 ---
 
@@ -3215,35 +3216,37 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | 9 | nine |
 | 10 | ten |
 
-**4. ฉาก:** ต้นมะพร้าวริมท่าเรือ มะพร้าวหล่นลงมาเป็นระยะ **เจ้าโจ** ลิงจอมแสบ "มาเที่ยวจากลพบุรี" นั่งอยู่บนยอดมะพร้าวต้นที่สูงที่สุด ตะกร้าวางเรียงบนทราย ลิงไม่สนเส้นแบ่งโลก เลยข้ามไปมาได้ทั้งสองฝั่ง
+**4. ฉาก:** ต้นมะพร้าวริมท่าเรือฟ้า ในเมืองนี่เอง (ไม่มีภาพแยก มะพร้าวหล่นลงบนพื้นไม้ของท่าเรือตรงหน้าคุณ) ขุนทองเกาะอยู่บนกระถางต้นไม้ นับไปพร้อมกับคุณ *(ใหม่ ธันวาคม 2026: เอาเจ้าโจลิงออกตามที่เจ้าของเกมขอ บท T-C01 ถึง T-C07 และ T-C10 ต้องตรวจภาษาไทยและอัดเสียงใหม่)*
 
 **5. บทพูด**
 
 **T-C01 · ขุนทอง**
-> มะพร้าวหล่นทั้งวัน เพื่อนจะบอกตัวเลขเป็นภาษาไทย คุณรับให้ครบ แล้วนับเป็นภาษาอังกฤษ
+> มะพร้าวแถวนี้หล่นทั้งวันเลย มานับกันเป็นภาษาอังกฤษดีกว่า
 
-**T-C02 · ขุนทอง** *(เงยหน้ามอง)*
-> ระวังเจ้าโจด้วยนะ มันขโมยตามจำนวนที่คุณพูดเป๊ะเลย
+**T-C02 · ขุนทอง** *(เงยหน้ามองต้นมะพร้าว)*
+> ดูที่ต้นนะ ตกลงมากี่ลูก นับให้ดี
 
-**T-C03 · เจ้าโจ** *(ส่งเสียงจ๊อกแจ๊ก ถูมือรอ)*
+**T-C03 · ฉาก** *(ตุ้บ ตุ้บ ตุ้บ มะพร้าวสามลูกหล่นลงบนพื้นไม้ตรงหน้าคุณ)*
 
-**T-C04 · เพื่อน**
-> สาม!
+**T-C04 · ขุนทอง**
+> กี่ลูก พูดเป็นภาษาอังกฤษนะ
 
-**T-C05 · คุณ** *(รับมะพร้าวสามลูก)*
+**T-C05 · คุณ** *(ชี้ที่มะพร้าว)*
 > three!
 > *ธรี*
 > = สาม
 
-**T-C06 · ฉาก** *(เจ้าโจโหนลงมาหยิบมะพร้าวไปสามลูกพอดี ทำหน้าภูมิใจมาก)*
+**T-C06 · ฉาก** *(ขุนทองเอาจะงอยปากเคาะทีละลูก: one, two, three)*
 
 **T-C07 · ขุนทอง**
-> บอกแล้ว พูดเลขน้อยๆ ไว้ก่อน
+> ถูกต้อง! เกาะไว้นะ ต้นใหญ่กำลังสั่น
 
 **T-C08 · ขุนทอง**
 > 💡 three ต้องเอาลิ้นแตะฟันหน้าเบาๆ แล้วเป่าลม ถ้าไม่แตะ จะกลายเป็น tree ที่แปลว่าต้นไม้
 
-**T-C09 · คุณ** *(ตอนเลขเจ็ด)*
+**T-C10 · ฉาก** *(ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ ตุ้บ มะพร้าวเจ็ดลูกกลิ้งมาที่เท้าคุณ)*
+
+**T-C09 · คุณ** *(นับทีละลูก)*
 > seven!
 > *เซเวิน*
 > = เจ็ด
@@ -3253,14 +3256,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 - **เพื่อนสอนคุณ:** three กับ tree และ six ต้องจบด้วยเสียง ks
 
 **7. ถ้าพูดผิด**
-- **พูด tree แทน three:** มะพร้าวทั้งต้นหล่นลงมาในตะกร้า เจ้าโจปรบมือ ✅ three ลิ้นแตะฟัน
+- **พูด tree แทน three:** ขุนทองชี้ที่ต้นมะพร้าว "นั่น tree ต้นไม้ ฉันถามว่ากี่ลูก" ✅ three ลิ้นแตะฟัน
 - **พูด six เป็น sick:** มะพร้าวหกลูกมีปรอทวัดไข้กับผ้าห่มผืนเล็กๆ ขุนทอง: "เดี๋ยวก็หาย" ✅ six จบด้วยเสียง ks
-- **ตะโกน ten เร็วเกินไป:** เจ้าโจขโมยไปสิบลูก ทั้งหมดเลย แล้วโบกมือบ๊ายบาย ✅ เริ่มจากเลขน้อยก่อน
+- **พูด ten เร็วเกินไป:** ขุนทองมองมะพร้าวสามลูก แล้วหันมามองคุณ "สิบเหรอ ฉันเห็นแค่สามลูกนะ" ✅ นับสิ่งที่ตาเห็น
 
-**8. รางวัล:** ตะกร้าเต็มครบสิบใบ เจ้าโจกินไปหนึ่งลูก แล้วเอากะลาคืนมาให้เป็นของขวัญ 🪙 30 · ⭐ ดาวครู · 🥥 สติกเกอร์ **Ten Coconuts**
+**8. รางวัล:** ขุนทองกลิ้งมะพร้าวมาให้คุณเก็บไว้หนึ่งลูก 🪙 30 · ⭐ ดาวครู · 🥥 สติกเกอร์ **Ten Coconuts**
 
 **9. สรุปจากพญานาคา**
-> one, two, three, four, five, six, seven, eight, nine, ten three ไม่ใช่ tree, six ไม่ใช่ sick เจ้าโจ: เอามะพร้าวข้าคืนมา
+> one, two, three, four, five, six, seven, eight, nine, ten three ไม่ใช่ tree, six ไม่ใช่ sick นับสิ่งที่ตาเห็น
 
 ---
 
