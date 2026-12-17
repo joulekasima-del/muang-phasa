@@ -98,7 +98,7 @@ Only **Khun Thong**, an old myna bird who sat on the bridge for years listening 
 - **English side:**
   - Postie Mo and Barry the backpacker
   - Auntie Ghost Taew's tea boat and rose garden
-  - the Seven's other till (Other Mint)
+  - the Seven's other till (Fern)
 - **Both sides:**
   - **Khun Thong**, the only one who speaks both
   - **Mr Jo** the monkey, because monkeys ignore borders
@@ -151,7 +151,7 @@ Each level has twin missions: one on each gate, teaching the same kind of thing 
 | **Postie Mo · โม** | The English side's cheerful postwoman | English |
 | **Barry · แบร์รี่** | A friendly backpacker from Bristol in elephant pants. "Same same, but different!" | English |
 | **Auntie Ghost Taew · ป้าผีแต๋ว** | Haunted Oxford for 80 years. Posh English, a rose garden, a tea boat. "Darling!" | English |
-| **Other Mint · มิ้นท์อีกคน** | Nong Mint's cousin, on the English till of the same Seven | English |
+| **Fern · เฟิร์น** | Nong Mint's cousin, on the English till of the same Seven | English |
 | **Khun Krajok · คุณกระจก** | The vain talking mirror in your room. It speaks your language and gets your name wrong until you say it clearly. | Both (one in each room) |
 | **Mr Jo · เจ้าโจ** | A cheeky wild macaque "visiting from Lopburi". Steals exactly the number of coconuts you say. | Both |
 | **Khao Tom · ข้าวต้ม** | The Seven dog, as round as a sticky-rice basket. Sleeps across the shop door, right on the line between the worlds. Seven owners, seven breakfasts. | Both |
@@ -3729,14 +3729,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | ten baht each | ลูกละสิบบาท |
 | One for free. | แถมให้หนึ่งลูก |
 
-**4. ฉาก:** มิ้นท์อีกคนเปิดชั้นผลไม้ใหม่ที่เคาน์เตอร์ฝั่งอังกฤษของเซเว่น ป้ายราคาเขียนเป็นภาษาอังกฤษล้วน ข้าวต้มนอนอยู่หน้าประตูเหมือนเดิม ติ๊งต่อง
+**4. ฉาก:** เฟิร์นเปิดชั้นผลไม้ใหม่ที่เคาน์เตอร์ฝั่งอังกฤษของเซเว่น ป้ายราคาเขียนเป็นภาษาอังกฤษล้วน ข้าวต้มนอนอยู่หน้าประตูเหมือนเดิม ติ๊งต่อง
 
 **5. บทพูด**
 
 **T-U01 · ขุนทอง**
-> มิ้นท์อีกคนเปิดชั้นผลไม้ใหม่ ป้ายราคาเป็นภาษาอังกฤษล้วนเลย
+> เฟิร์นเปิดชั้นผลไม้ใหม่ ป้ายราคาเป็นภาษาอังกฤษล้วนเลย
 
-**T-U02 · มิ้นท์อีกคน**
+**T-U02 · เฟิร์น**
 > Fresh fruit today! What would you like?
 > *เฟร{ช} ฟรู{ท} ทูเดย์ วอท วูด ยู ไล{ค}*
 > = วันนี้มีผลไม้สด รับอะไรดี
@@ -3752,7 +3752,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *อาย{ด} ไล{ค} แอน แอปเปิ้ล พลี{ส}*
 > = ขอแอปเปิ้ลหนึ่งลูก
 
-**T-U06 · มิ้นท์อีกคน** *(เช็ดแอปเปิ้ลกับผ้ากันเปื้อนจนเงา)*
+**T-U06 · เฟิร์น** *(เช็ดแอปเปิ้ลกับผ้ากันเปื้อนจนเงา)*
 > ได้เลย ลูกที่แดงที่สุด
 
 **T-U07 · คุณ**
@@ -3767,7 +3767,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *ฮาว มัช อาร์ เดอะ บะนานา{ซ}*
 > = กล้วยเท่าไหร่
 
-**T-U10 · มิ้นท์อีกคน**
+**T-U10 · เฟิร์น**
 > They're ten baht each.
 > *แดร์ เท็น บาท อี{ช}*
 > = ลูกละสิบบาท
@@ -3780,7 +3780,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *ธรี บะนานา{ซ} พลี{ส}*
 > = ขอกล้วยสามลูก
 
-**T-U13 · มิ้นท์อีกคน**
+**T-U13 · เฟิร์น**
 > Do you need a bag?
 > *ดู ยู นีด อะ แบ็ก*
 > = รับถุงไหม
@@ -3790,9 +3790,9 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *โน แธง{ค} ยู อาย แฮ{ฟ} วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
-**T-U15 · ฉาก** *(เจ้าโจหยิบกล้วยไปหนึ่งลูก ลูกเดียวเท่านั้น แล้วโบกมือ มิ้นท์อีกคนถอนหายใจ)*
+**T-U15 · ฉาก** *(เจ้าโจหยิบกล้วยไปหนึ่งลูก ลูกเดียวเท่านั้น แล้วโบกมือ เฟิร์นถอนหายใจ)*
 
-**T-U16 · มิ้นท์อีกคน** *(ใส่กล้วยเพิ่มให้หนึ่งลูก)*
+**T-U16 · เฟิร์น** *(ใส่กล้วยเพิ่มให้หนึ่งลูก)*
 > One for free.
 > *วัน ฟอร์ ฟรี*
 > = แถมให้หนึ่งลูก
@@ -3802,8 +3802,8 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 - **เพื่อนสอนคุณ:** an apple กับ two mangoes ภาษาอังกฤษไม่มีลักษณนาม แต่ต้องดูว่ามีกี่ชิ้น
 
 **7. ถ้าพูดผิด**
-- **พูด "a apple":** แอปเปิ้ลงอน กลิ้งหนีไปตามทางเดิน มิ้นท์อีกคน: "No an, no apple." ✅ an apple
-- **พูด "two mango":** มิ้นท์อีกคนยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้ ✅ two mangoes
+- **พูด "a apple":** แอปเปิ้ลงอน กลิ้งหนีไปตามทางเดิน เฟิร์น: "No an, no apple." ✅ an apple
+- **พูด "two mango":** เฟิร์นยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้ ✅ two mangoes
 - **พูด "How much is the bananas?":** พญานาคาตะโกนจากตู้แช่: "IS the bananas? ARE! กล้วยมีหลายลูก!" ✅ are
 - **พูด "Three banana, please.":** ได้กล้วยหนึ่งลูก มีรูปกล้วยอีกสองลูกวาดด้วยปากกาเมจิก ✅ three bananas
 
@@ -3842,7 +3842,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D02 · ฉาก** *(ติ๊งต่อง ประตูเลื่อนเปิด… ปิด… เปิด ไม่มีใครเข้าไปได้)*
 
-**T-D03 · มิ้นท์อีกคน** *(พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก)*
+**T-D03 · เฟิร์น** *(พนักงานเคาน์เตอร์ฝั่งอังกฤษ พูดผ่านกระจก)*
 > Welcome! …Oh. He's there again.
 > *เวลคัม …โอ ฮี{ส} แดร์ อะเกน*
 > = ยินดีต้อนรับ …อ้าว นอนอยู่อีกแล้ว
@@ -3878,7 +3878,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 
 **T-D12 · ฉาก** *(ข้าวต้มเด้งตัวขึ้นเหมือนจุกขวด หมุนสามรอบ แล้ววิ่งเหยาะๆ ไปที่มอเตอร์ไซค์ของเล็ก ติ๊งต่อง)*
 
-**T-D13 · มิ้นท์อีกคน** *(ที่เคาน์เตอร์ ชูโทสต์ขึ้น)*
+**T-D13 · เฟิร์น** *(ที่เคาน์เตอร์ ชูโทสต์ขึ้น)*
 > Would you like it heated?
 > *วูด ยู ไล{ค} อิท ฮีทเท็ด*
 > = อุ่นไหม
@@ -3888,7 +3888,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *เยส พลี{ส}*
 > = อุ่นด้วย
 
-**T-D15 · มิ้นท์อีกคน**
+**T-D15 · เฟิร์น**
 > Do you need a bag?
 > *ดู ยู นีด อะ แบ็ก*
 > = รับถุงไหม
@@ -3898,7 +3898,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *โน แธง{ค} ยู อาย แฮ{ฟ} วัน*
 > = ไม่รับ ขอบคุณ มีถุงแล้ว
 
-**T-D17 · มิ้นท์อีกคน**
+**T-D17 · เฟิร์น**
 > Would you like a steamed bun with that?
 > *วูด ยู ไล{ค} อะ สตีม{ด} บัน วิธ แดท*
 > = รับซาลาเปาเพิ่มไหม
@@ -3908,14 +3908,14 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 > *โน แธง{ค} ยู*
 > = ไม่เป็นไร ขอบคุณ
 
-**T-D19 · มิ้นท์อีกคน**
+**T-D19 · เฟิร์น**
 > That's 135 baht.
 > *แดท{ส} วัน ฮันเดร็ด แอน{ด} เธอร์ตี้ไฟ{ฟ} บาท*
 > = ทั้งหมด 135 บาท
 
 **T-D20 · ฉาก** *(คุณเดินออกมา ข้าวต้มกลับมานอนบนพรมแล้ว หลับปุ๋ย ติ๊งต่อง)*
 
-**T-D21 · มิ้นท์อีกคน**
+**T-D21 · เฟิร์น**
 > Same time tomorrow?
 > *เซม ไท{ม} ทูมอร์โรว์*
 > = พรุ่งนี้เวลาเดิมนะ
@@ -5828,7 +5828,7 @@ Phaya Naga, at the start: *"Correctness: an opera in five acts. The fifth… I n
 - **Two-world view:** before a zone merges, signs and people show the world you're in.
 - **Twin missions with a partner,** or Khun Thong as a stand-in.
 - **Failure reactions,** ⭐ Teach Stars, the 🙏 Mai Pen Rai Badge, and bridge spans.
-- **New characters:** Phaya Naga, the ghost aunties, Uncle Khiao, Nong Mint and Other Mint, Khun Krajok, Postie Mo, Barry and Mr Jo, plus the dogs and Som-O using the pet sprites we have.
+- **New characters:** Phaya Naga, the ghost aunties, Uncle Khiao, Nong Mint and her cousin Fern, Khun Krajok, Postie Mo, Barry and Mr Jo, plus the dogs and Som-O using the pet sprites we have.
 - **Tuk-tuk fast travel.**
 
 **Stays free:** recorded audio (Gemini TTS free tier), scoring in the browser, progress on the device, and the game server we already have for buddies.

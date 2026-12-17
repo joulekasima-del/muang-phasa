@@ -65,7 +65,7 @@ export const VENDORS: Record<VendorId, Vendor> = {
   },
   yai: {
     id: 'yai',
-    name: { en: 'Uncle Yai', th: 'ลุงใหญ่' },
+    name: { en: 'Uncle Thep', th: 'ลุงเทพ' },
     shop: { en: 'Fruit Wagon', th: 'รถผลไม้' },
     g: 'm',
     look: { skin: 2, hair: 0, hairColor: 1, outfit: 1, extra: 'farmer' },

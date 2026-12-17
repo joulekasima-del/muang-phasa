@@ -261,7 +261,7 @@ The townspeople aren't quest machines. **They remember what you told them.**
 - On day 2 you told Auntie Jit *"I have one older sister."* In week 3 she asks:
   *"phîi-sǎao sà-baai-dii mǎi?"* (Is your older sister well?). You answer with words you learned
   weeks ago, about **your own life**.
-- Grandpa Mon remembers you like spicy food, and keeps a chilli on the side for you.
+- Grandpa Chuen remembers you like spicy food, and keeps a chilli on the side for you.
 - The postie knows your name and calls it across the square.
 
 Why it matters:
@@ -1214,11 +1214,11 @@ festival weekends. Real players among them, with their status badges (§29).
 ## 61. A Saturday in the wider world
 
 - **10:00 (London) / 17:00 (Bangkok).** Maya logs in. The departures board says *"Floating
-  Market · cooking class with Khun Daeng · 17:30"*. She hops into a songthaew. Three others get
+  Market · cooking class with Khun Pang · 17:30"*. She hops into a songthaew. Three others get
   in, one of them Ton. Each pays 10 coins instead of 40.
 - On the ride, rice fields scroll past and a card pops up: *"Ask: What are you cooking
   tonight?"*
-- At the market, the real Khun Daeng, streaming from a real kitchen, teaches *tom kha gai*. Maya
+- At the market, the real Khun Pang, streaming from a real kitchen, teaches *tom kha gai*. Maya
   cooks it in London. Ton cooks it in Chiang Mai and laughs at his own coconut milk spill.
 - **19:00 (London) / 02:00 (Bangkok).** Ton has gone to sleep. Maya takes a win to the beach,
   where players from America are at the bonfire. She sits in the "just listen" seat, then joins
@@ -1377,7 +1377,7 @@ running rides there.
 | Who | What they are | Their part |
 |---|---|---|
 | **Tukkae · ตุ๊กแก** | A small, round gecko. The only creature that lives in **both verses at once**, because his call *"tuk-kae!"* sounds exactly the same in both. | Your guide. Cheeky, superstitious (he counts his own calls for luck, as Thai people do), always hungry. He speaks your language, badly translates the other, and is very proud of himself. |
-| **Your duet partner** | Someone from the **other** verse, learning your language. A **real player** when one is around, or a townsperson when not (Nam for English-Verse players, Lily for Thai-Verse players). | Every act ends with a **duet**: something you can only do together. |
+| **Your duet partner** | Someone from the **other** verse, learning your language. A **real player** when one is around, or a townsperson when not (Kwan for English-Verse players, Lily for Thai-Verse players: §155.1). | Every act ends with a **duet**: something you can only do together. |
 | **Grandma Fon · ยายฝน** | An old singer who runs a noodle boat at the Floating Market, from the Thai Verse. She hums the song from your wall. | Half of the song's mystery. |
 | **Old Tom** | An old English sailor who keeps the lighthouse at the Beach, from the English Verse. He whistles the same tune. | The other half. |
 | **Maestro Mono** | A grand, glittering conductor with a silver baton, from neither verse and both. His posters are everywhere: *ONE VOICE. ONE WAY.* | The antagonist. Not evil: he's afraid of the noise of many voices, and he wants everyone to sing **one note**, in **one language**, his. Where his baton points, everything turns grey and hums one flat note: **the Hush**. |
@@ -1969,7 +1969,7 @@ their own language, a walk around town together and a table to sit at. And proba
   always join as a **helper only**.
 - **What if my partner is slow?** The arrow waits, and there's no timer. Duets are about together,
   not fast.
-- **What if nobody's online?** A townsperson plays the other part (Nam or Lily, §70). You play the
+- **What if nobody's online?** A townsperson plays the other part (Kwan or Lily, §70, §155.1). You play the
   same route.
 - **Can we talk freely?** Beginners use the phrase wheel (safe and easy). Typing and voice open
   later, for adults.
@@ -2705,9 +2705,9 @@ everyone; **the words and situations change.**
 | **Travel** | เที่ยวต่างประเทศ | A2 | Airport, hotel, directions, food, shopping, problems | A whole trip through the English half: check in, get lost, order, fix a problem |
 | **Foreign friends** | คุยกับเพื่อนต่างชาติ | B1 | Small talk, hobbies, feelings, stories, jokes | A 10-minute chat with an English-Verse player, no phrase wheel |
 | **Customers and tourists** | บริการลูกค้าต่างชาติ | B1 | Welcome, explain, recommend, prices, complaints | Run your stall, café, hotel desk or massage shop for a rush hour |
-| **Muay Thai teaching** | สอนมวยไทยให้ชาวต่างชาติ | B1 | Body parts, commands, counting, correcting, encouraging, safety | Teach a pad round to English-Verse players at the camp (Part 14) |
 | **Work and interviews** | ทำงาน / สัมภาษณ์งาน | B2 | Emails, meetings, describing experience, polite disagreement | A job interview with an English-Verse manager |
 | **Study abroad and exams** | เรียนต่อ / สอบ | B2 | Academic words, opinions, writing, listening to lectures | A mock interview plus a practice test in the real format |
+| **Muay Thai teaching** | สอนมวยไทยให้ชาวต่างชาติ | B1 | Body parts, commands, counting, correcting, encouraging, safety | Teach a pad round in English to English-Verse players in the Muay Thai Village, as an English lesson (the fight game stays separate, §155) |
 | **A partner or family** | แฟน / ครอบครัวต่างชาติ | B1 | Feelings, plans, family, meeting parents | Dinner with your partner's family (an English-Verse family in town) |
 | **Films, songs and games** | ดูหนัง ฟังเพลง เล่นเกม | B1 | Slang, fast speech, song lyrics | Watch a film scene with English subtitles only, then talk about it |
 
@@ -2816,8 +2816,8 @@ Song Map, B-311):
 | After the story | | Verbs beyond the 50 | The last four cells: future continuous, future perfect, past perfect continuous, future perfect continuous | Your goal (§113) |
 
 The exact verbs on each page are chosen when each chapter is written (B-105 and on), from the
-owner's list, by what the scenes need. Goals still choose the examples (§113): a Muay Thai player
-gets *"He kicks."*, a traveller *"I went to the airport."*. The table stays the same for everyone.
+owner's list, by what the scenes need. Goals still choose the examples (§113): someone who picked work
+gets *"I work at a hotel."*, a traveller *"I went to the airport."*. The table stays the same for everyone.
 
 ### 118.3 One lesson, the main way
 
@@ -3089,7 +3089,7 @@ Real Muay Thai has famous fighting styles. Each camp teaches all the moves, but 
 | Camp | Kru | Style | Feels like |
 |---|---|---|---|
 | **Sit Kru Chat** · ศิษย์ครูชาติ | Kru Chat (already in the village) | **Muay Femur**: the clever technician, timing and balance | Hard to master, beautiful when it works |
-| **Por. Nam Khao** · ป.น้ำขาว | Kru Daeng, an old Isan champion | **Muay Khao**: the knee fighter, clinch and pressure | Get close, don't let go |
+| **Por. Nam Khao** · ป.น้ำขาว | Kru Khem, an old Isan champion | **Muay Khao**: the knee fighter, clinch and pressure | Get close, don't let go |
 | **Kiat Lom Talay** · เกียรติลมทะเล | Kru Sai, from the south | **Muay Tae**: the kicker, long range and power | Keep them on the end of your kicks |
 
 (Camp names are drafts for the owner.)
@@ -3731,11 +3731,13 @@ The story's acts and the course's levels become **one thing: chapters**, numbere
   are, so saves and recordings don't break.
 - Every doc that says "Level 0" or "lesson 1.3" will be read as the old numbering until it's updated.
 
-**The Thai word for "chapter"** (the owner chooses):
+**The Thai word for "chapter": ตอน** (decided by the owner, 2026-12-17). It reads ตอนที่ 1 · โน้ตแรก,
+like a web novel or a drama episode: casual, and a story that keeps going. The options looked at:
 
 | Option | Reads | Feels like |
 |---|---|---|
-| **บท** (recommended) | บทที่ 1 · โน้ตแรก | A chapter of a book or a story. The clearest for everyone. |
+| **ตอน** ✅ | ตอนที่ 1 · โน้ตแรก | A web-novel chapter (Dek-D, ReadAWrite) or a drama episode. Casual and friendly. |
+| **บท** | บทที่ 1 · โน้ตแรก | A chapter of a printed book. A bit formal. |
 | **ท่อน** | ท่อนที่ 1 · โน้ตแรก | A part of a song. Fits the song theme, and since the name is now สองโลก, ท่อน is free to use. But it can also sound like "a verse of the lyrics". |
 | **ด่าน** | ด่าน 1 | Today's game word ("stage"). Game-like, not story-like. |
 
@@ -3788,14 +3790,41 @@ own evening, the town still says *"The town is going to sleep. You can too."*
 
 ## 155. Small fixes still to choose
 
-From the check (`docs/vision-check-2026-12-16.md` section B), these need a quick yes or no:
+From the check (`docs/vision-check-2026-12-16.md` section B). **Answered by the owner on 2026-12-17
+(B-102):**
 
-1. **Muay Thai teaching goal (§113):** move its Goal Day to the boxing gym in the English half of the
-   village (§123), as an English lesson. The fight game stays separate.
+1. **Muay Thai teaching goal (§113):** its Goal Day is in the Muay Thai Village, as an English
+   lesson: teach a pad round to English-Verse players. The fight game stays separate. **Answered:
+   keep the goal** (owner, 2026-12-17, after first saying to drop it).
 2. **The Muay Thai Village** is open **from the start** (it's its own game, not a story reward).
+   **Answered: yes, but not in the free part.** Paying players can go there from day one.
 3. **The duet partner** when nobody is online: Nong Nam is the young fighter, so give the song game
-   its own townsperson for this.
-4. **"After the first game"** (§144.3) means after **lesson 1.1**, the first win.
+   its own townsperson for this. **Answered: yes, and every character gets their own name: no
+   two characters share a name** (new names: §155.1).
+4. **"After the first game"** (§144.3) means after **lesson 1.1**, the first win. **Answered: yes.**
+
+### 155.1 One name, one character (owner, 2026-12-17)
+
+**The rule:** no two characters share a name. Titles (Auntie, Uncle, Kru, Nong, Yai…) don't make a
+name different: *Auntie Mon* and *Grandpa Mon* still clash.
+
+A check of the game and the plans found five repeats. New names (**agreed by the owner,
+2026-12-17**; all checked unused):
+
+| Name | Keeps it | Gets a new name | New name |
+|---|---|---|---|
+| **Nam** | Nong Nam, the young fighter at the camp (voiced) | The duet partner for players learning Thai, when nobody is online (only in the plans) | **Kwan · ขวัญ** |
+| **Mint** | Nong Mint, the Seven clerk | "Other Mint", the fruit seller on the Thai side | **Fern · เฟิร์น** |
+| **Daeng** | Uncle Daeng, the brother in Uncle Khiao's colour joke (voiced) | Khun Daeng, the cooking-class chef (plans) · Kru Daeng, the Isan camp trainer (plans) | **Khun Pang · คุณแป้ง** · **Kru Khem · ครูเข้ม** |
+| **Mon** | Auntie Mon, the solo-game host | Grandpa Mon, who remembers you like chilli (plans) | **Grandpa Chuen · ตาชื่น** |
+| **Yai** | Yai Bua (ยาย, grandma) | Uncle Yai, the fruit wagon (ใหญ่, "big") | **Uncle Thep · ลุงเทพ** |
+
+Not repeats: Lek is one person (the motorbike-taxi driver, in the story and at his stand); Pa Jit
+and Auntie Jit are the same aunt; "Auntie Bua" is Yai Bua teased by a player. The duet partner for
+players learning English stays **Lily**.
+
+**Cost:** none. The only line that says a changed name (T-U01) is narration in the player's own
+language, which the game doesn't voice.
 
 ---
 
@@ -4017,5 +4046,6 @@ The world grows one chapter at a time (§11), so it can be sold **while it's bei
 3. **Prices:** US$14.99 and ฿299 as a start?
 4. ~~**First place to sell:** the website, then phones, then Steam?~~ Answered: the website first (§166.1).
 5. **A Founder's Pass** (early access) soon?
-6. **The Muay Thai Village:** included in the pass, or its own add-on (it's its own game)?
+6. **The Muay Thai Village:** included in the pass, or its own add-on (it's its own game)? (Not in
+   the free part: owner, 2026-12-17.)
 7. **Make the repository private?** (Needed before paid chapters exist.)

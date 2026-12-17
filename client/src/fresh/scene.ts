@@ -339,7 +339,7 @@ export class FreshScene extends Phaser.Scene {
     f.sprite.setFrame(`${d}_0`);
   }
 
-  /** Coconuts fall from the nearest palm and land in a row in front of Grandpa Mon. */
+  /** Coconuts fall from the nearest palm and land in a row in front of Grandpa Chuen. */
   dropCoconuts(n: number) {
     this.clearProps();
     const mon = this.personPos('mon');

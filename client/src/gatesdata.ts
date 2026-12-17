@@ -168,7 +168,7 @@ export const SPEAKERS: Record<string, Bi> = {
   taew: { en: 'Auntie Ghost Taew', th: 'ป้าผีแต๋ว' },
   jum: { en: 'Auntie Ghost Jum', th: 'ป้าผีจุ๋ม' },
   mint: { en: 'Nong Mint', th: 'น้องมิ้นท์' },
-  mint2: { en: 'Other Mint', th: 'มิ้นท์อีกคน' },
+  mint2: { en: 'Fern', th: 'เฟิร์น' },
   kru: { en: 'Kru Chat', th: 'ครูชาติ' },
   lek: { en: 'Lek', th: 'เล็ก' },
   khiao: { en: 'Uncle Khiao', th: 'ลุงเขียว' },
@@ -264,7 +264,7 @@ export const FAILS: Record<string, Fail[]> = {
   'T-S09': [{ learn: 'I’d like a orange juice, please.', react: [r('stage', 'น้ำส้มมาแบบไม่มีแก้ว ลอยเป็นก้อนกลมๆ กลางอากาศ'), r('taew', 'No “an”, no glass, darling.', 'ไม่มี “an” ก็ไม่มีแก้วจ้ะ'), r('thong', 'orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an')] }],
   'T-D08': [{ learn: 'You move!', react: [r('stage', 'ข้าวต้มพลิกตัว แล้วนอนทับเท้าคุณ'), r('thong', 'หมาก็ชอบคำว่า please นะ')] }],
   'T-D11': [{ learn: 'Let’s go outside!', react: [r('stage', 'ข้าวต้มคิดว่าโดนไล่ งอน หันก้นให้'), r('thong', 'Let’s go outside แค่แปลว่าออกไปข้างนอกเฉยๆ แต่ Let’s go out! แปลว่าไปเที่ยวกัน ข้าวต้มรอคำนี้อยู่')] }],
-  'T-D16': [{ learn: 'Yes, please.', react: [r('stage', 'มิ้นท์อีกคนใส่โทสต์ชิ้นเดียวลงถุงสามใบ'), r('thong', 'คุณมีถุงแล้ว! No, thank you. I have one.')] }],
+  'T-D16': [{ learn: 'Yes, please.', react: [r('stage', 'เฟิร์นใส่โทสต์ชิ้นเดียวลงถุงสามใบ'), r('thong', 'คุณมีถุงแล้ว! No, thank you. I have one.')] }],
   'T-D18': [{ learn: 'Yes, please!', react: [r('stage', 'ซาลาเปาสิบสองลูก บัตรสมาชิก เติมเงินมือถือ แล้วก็ปฏิทินหนึ่งเล่มกองอยู่บนเคาน์เตอร์ ข้าวต้มตื่นเต็มตาทันที'), r('thong', 'ปฏิเสธอย่างสุภาพก็เป็นทักษะนะ No, thank you.')] }],
   'T-B11': [{ learn: 'You’re welcome!', react: [r('naga', 'You’re welcome? ข้ายังไม่ได้ขอบคุณเจ้าเลยนะ …กลับหัวกลับหาง'), r('thong', 'เราเป็นคนขอบคุณเขา ใช้ Thank you')] }],
 
@@ -310,7 +310,7 @@ export const FAILS: Record<string, Fail[]> = {
   'T-F13': [{ learn: 'This is my father.', react: [r('taew', 'พ่อเธอผมยาวสวยจังเลย'), r('thong', 'แม่คือ mother')] }],
   'T-F16': [{ learn: 'Is she your grandfather?', react: [r('stage', 'คิ้วคุณยายในภาพพุ่งขึ้น มงกุฎกุหลาบหล่นลงพื้น'), r('thong', 'ผู้หญิงใช้ grandmother')] }],
   'T-U05': [{ learn: 'I’d like a apple, please.', react: [r('stage', 'แอปเปิ้ลงอน กลิ้งหนีไปตามทางเดิน'), r('mint2', 'No an, no apple.')] }],
-  'T-U07': [{ learn: 'And two mango.', react: [r('stage', 'มิ้นท์อีกคนยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้'), r('thong', 'mango หลายลูกเติม es: mangoes')] }],
+  'T-U07': [{ learn: 'And two mango.', react: [r('stage', 'เฟิร์นยื่นมะม่วงยักษ์ลูกเดียวที่ใหญ่เท่าสองลูกให้'), r('thong', 'mango หลายลูกเติม es: mangoes')] }],
   'T-U09': [{ learn: 'How much is the bananas?', react: [r('naga', 'IS the bananas? ARE! กล้วยมีหลายลูก!')] }],
   'T-U12': [{ learn: 'Three banana, please.', react: [r('stage', 'ได้กล้วยหนึ่งลูก กับรูปกล้วยอีกสองลูกที่วาดด้วยปากกาเมจิก'), r('thong', 'สามลูกต้องเติม s: three bananas')] }],
 

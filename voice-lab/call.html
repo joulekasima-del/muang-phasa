@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>📞 โทรคุย · Voice Studio</title>
+<style>
+  :root { --bg: #fdf6e3; --ink: #3b2f22; --muted: #8a7a66; --accent: #c0563a; --ok: #2f8f5b; --lh-th: 1.8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 18px 16px 80px; }
+  h1 { margin: 0; font-size: 24px; }
+  h2 { margin: 0 0 6px; font-size: 18px; }
+  [lang=th] { line-height: var(--lh-th); }
+  .sub, small, .muted { color: var(--muted); }
+  .card { background: #fff; border-radius: 14px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 1px 3px #0001; }
+  button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid transparent; background: var(--accent); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--ink); border-color: #0002; }
+  button[disabled] { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; }
+  .missions { display: grid; gap: 8px; }
+  .mission { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 10px 14px; box-shadow: 0 1px 2px #0001; }
+  .bar { height: 6px; background: #0001; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--ok); }
+  .seg button { padding: 4px 10px; font-size: 14px; }
+  .seg button.on { background: var(--ink); color: #fff; }
+
+  /* the call */
+  #call { position: fixed; inset: 0; background: linear-gradient(#2a2118, #18120c); color: #f6ecd9; display: none; flex-direction: column; }
+  #call.on { display: flex; }
+  .ctop { padding: 18px 18px 8px; text-align: center; }
+  .ctop small { color: #cbb894; }
+  .cbody { flex: 1; overflow: auto; padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; max-width: 720px; width: 100%; margin: 0 auto; }
+  .bub { max-width: 86%; padding: 10px 14px; border-radius: 16px; background: #3a2d20; align-self: flex-start; }
+  .bub.me { align-self: flex-end; background: #2f5f43; }
+  .bub.ctx { align-self: center; background: transparent; color: #cbb894; font-style: italic; font-size: 14px; text-align: center; }
+  .bub .who { font-size: 12px; color: #e9c98a; }
+  .bub .rom { color: #9fd0ff; font-weight: 700; }
+  .bub .en { font-size: 13px; color: #cbb894; }
+  .turn { margin: 0 auto; max-width: 720px; width: 100%; padding: 14px 18px; background: #f6ecd9; color: var(--ink); border-radius: 18px 18px 0 0; text-align: center; }
+  .turn .th { font-size: 30px; font-weight: 700; }
+  .turn .rom { color: #3a72c0; font-weight: 700; }
+  .turn .en { color: var(--muted); font-size: 14px; }
+  .state { font-weight: 700; margin-top: 6px; }
+  .meter { height: 10px; border-radius: 6px; background: #0001; overflow: hidden; margin: 8px auto 0; max-width: 320px; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .05s; }
+  .cbtns { display: flex; justify-content: center; gap: 14px; padding: 12px 0 22px; background: #f6ecd9; max-width: 720px; width: 100%; margin: 0 auto; border-radius: 0 0 18px 18px; }
+  .cbtns button { width: 64px; height: 64px; border-radius: 50%; font-size: 24px; padding: 0; background: #fff; color: var(--ink); border-color: #0002; }
+  .cbtns button.end { background: #c62828; color: #fff; }
+  .cbtns small { display: block; text-align: center; font-size: 12px; margin-top: 4px; }
+  .listening .state { color: var(--ok); }
+
+  /* listening back */
+  .take { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid #0001; }
+  .take:first-child { border-top: 0; }
+  .take audio { width: 100%; height: 34px; }
+  .take label { white-space: nowrap; }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #0001; }
+  .tag.me { background: #2f8f5b22; color: var(--ok); }
+</style>
+</head>
+<body>
+<main>
+  <div class="row"><h1>📞 โทรคุย</h1><div class="grow"></div><a href="/">← Voice Studio</a></div>
+  <p class="sub">เรื่องในเกมแบบโทรคุยกับเพื่อน: อีกฝ่ายพูดก่อน แล้วคุณตอบเหมือนคุยจริงๆ ไมค์จะเริ่มอัดเองตอนคุณพูด และหยุดเองตอนคุณเงียบ จบสายแล้วค่อยฟังทวนและเลือกเก็บ<br />
+    <small>The story as a phone call: they speak, you answer as you'd really say it. Headphones help, so the mic doesn't hear the other side.</small></p>
+
+  <div class="card">
+    <div class="row">
+      <span>ตอนพูด:</span>
+      <span class="seg" id="whoSeg"><button data-w="mine" class="on">แค่ประโยคของฉัน</button> <button data-w="yours">เล่นเป็นตัวละครผู้หญิงด้วย</button></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span>เงียบนานแค่ไหนถึงจบประโยค:</span>
+      <span class="seg" id="pauseSeg"><button data-p="800">สั้น</button> <button data-p="1200" class="on">กลาง</button> <button data-p="1700">ยาว</button></span>
+      <span>เสียงรบกวน:</span>
+      <span class="seg" id="cleanSeg"><button data-c="0">ไม่ลด</button> <button data-c="1" class="on">ลดนิดหน่อย</button> <button data-c="2">ลดมาก</button></span>
+    </div>
+    <label class="row" style="margin-top:8px"><input type="checkbox" id="optRedo" /> อัดใหม่ทับประโยคที่มีเสียงของฉันแล้วด้วย</label>
+  </div>
+
+  <h2>เลือกสายที่จะโทร</h2>
+  <div class="missions" id="missions">กำลังโหลด…</div>
+  <div id="review"></div>
+</main>
+
+<div id="call">
+  <div class="ctop"><div id="cTitle" style="font-weight:700"></div><small id="cTime">00:00</small></div>
+  <div class="cbody" id="cBody"></div>
+  <div class="turn" id="cTurn"></div>
+  <div class="cbtns">
+    <div><button id="bAgain" title="พูดใหม่">↩︎</button><small>พูดใหม่</small></div>
+    <div><button id="bPause" title="พัก">⏸</button><small>พัก</small></div>
+    <div><button id="bSkip" title="ข้าม">⏭</button><small>ข้าม</small></div>
+    <div><button id="bEnd" class="end" title="วางสาย">📞</button><small>วางสาย</small></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const opt = Object.assign({ who: 'mine', pause: 1200, clean: 1, redo: false }, JSON.parse(localStorage.getItem('studio.call') || '{}'));
+const saveOpt = () => localStorage.setItem('studio.call', JSON.stringify(opt));
+let calls = [];
+
+function seg(id, key, attr, num) {
+  const el = $(id);
+  el.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('on', String(opt[key]) === b.dataset[attr]);
+    b.onclick = () => { opt[key] = num ? Number(b.dataset[attr]) : b.dataset[attr]; saveOpt(); seg(id, key, attr, num); renderMissions(); };
+  });
+}
+seg('whoSeg', 'who', 'w'); seg('pauseSeg', 'pause', 'p', true); seg('cleanSeg', 'clean', 'c', true);
+$('optRedo').checked = opt.redo;
+$('optRedo').onchange = () => { opt.redo = $('optRedo').checked; saveOpt(); renderMissions(); };
+
+/** Is this a line you voice on this call? */
+const mineNow = (t) => t.key && (opt.who === 'mine' ? t.mine : t.yours);
+const toDo = (t) => mineNow(t) && (opt.redo || t.status !== 'me');
+
+async function load() {
+  calls = (await (await fetch('/api/calls')).json()).calls;
+  renderMissions();
+  renderReview();
+}
+function renderMissions() {
+  $('missions').innerHTML = calls.map((c, i) => {
+    const mine = c.turns.filter(mineNow);
+    const done = mine.filter((t) => t.status === 'me').length;
+    const left = c.turns.filter(toDo).length;
+    if (!mine.length) return '';
+    return `<div class="mission"><div class="grow"><b>${esc(c.title)}</b> <span lang="th" class="muted">${esc(c.th || '')}</span>
+      <div class="muted">เสียงของคุณแล้ว ${done}/${mine.length} ประโยค</div><div class="bar"><i style="width:${(100 * done) / mine.length}%"></i></div></div>
+      <button data-call="${i}" ${left ? '' : 'disabled'}>📞 โทร${left ? ` (${left})` : ''}</button></div>`;
+  }).join('') || 'ไม่มีประโยคให้อัด';
+  document.querySelectorAll('[data-call]').forEach((b) => (b.onclick = () => startCall(calls[Number(b.dataset.call)])));
+}
+
+// ---------- the mic, listening by itself ----------
+
+let stream = null, actx = null, an = null, floor = 0.004;
+async function micOn() {
+  if (stream) return;
+  const m = JSON.parse(localStorage.getItem('studio.mic') || '{}'); // the same mic as the Studio page
+  stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    deviceId: m.device ? { exact: m.device } : undefined,
+    noiseSuppression: m.ns ?? true, echoCancellation: true, autoGainControl: true, channelCount: 1,
+  } });
+  actx = new AudioContext();
+  an = actx.createAnalyser();
+  an.fftSize = 1024;
+  actx.createMediaStreamSource(stream).connect(an);
+}
+function micOff() {
+  stream?.getTracks().forEach((t) => t.stop());
+  actx?.close();
+  stream = actx = an = null;
+}
+const buf = new Float32Array(1024);
+function level() {
+  an.getFloatTimeDomainData(buf);
+  let s = 0;
+  for (const v of buf) s += v * v;
+  return Math.sqrt(s / buf.length);
+}
+/** A second of the room's own sound, so speech can be told from it. */
+async function measureRoom() {
+  const vals = [];
+  const t0 = performance.now();
+  while (performance.now() - t0 < 900) {
+    vals.push(level());
+    await new Promise((r) => setTimeout(r, 30));
+  }
+  vals.sort((a, b) => a - b);
+  floor = vals[Math.floor(vals.length * 0.6)] || 0.004;
+}
+
+/** Records one answer: starts at once, notices when you start talking, stops after you go quiet.
+ *  Resolves with the recording, or null (nothing said, or cancelled). */
+function listen(onLevel) {
+  return new Promise((resolve) => {
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    const thr = Math.max(floor * 3.2, 0.012);
+    let started = 0, loudMs = 0, lastLoud = 0, done = false;
+    const t0 = performance.now();
+    let last = t0;
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = () => resolve(done === 'ok' ? new Blob(chunks, { type: rec.mimeType }) : null);
+    rec.start();
+    const tick = () => {
+      if (done) return;
+      const now = performance.now();
+      const l = level();
+      onLevel(Math.min(1, l / (thr * 4)), !!started);
+      if (l > thr) {
+        loudMs += now - last;
+        lastLoud = now;
+        if (!started && loudMs > 120) started = now;
+      } else if (!started) loudMs = Math.max(0, loudMs - (now - last));
+      last = now;
+      if (started && now - lastLoud > opt.pause) return finish('ok');
+      if (!started && now - t0 > 12000) return finish('none');
+      if (started && now - started > 20000) return finish('ok');
+      setTimeout(tick, 30);
+    };
+    const finish = (how) => {
+      if (done) return;
+      done = how;
+      rec.stop();
+    };
+    listen.cancel = () => finish('cancel');
+    tick();
+  });
+}
+
+// ---------- the call ----------
+
+let call = null; // { c, i, timer, start, paused, takes: Map<key, turn> }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const playing = new Audio();
+
+function bubble(t, me = false) {
+  const el = document.createElement('div');
+  if (!t.th) {
+    el.className = 'bub ctx';
+    el.textContent = t.context;
+  } else {
+    el.className = `bub${me ? ' me' : ''}`;
+    el.innerHTML = `<div class="who">${esc(t.name)}</div><div lang="th">${esc(t.th)}</div><div class="rom">${esc(t.rom)}</div><div class="en">${esc(t.en)}</div>`;
+  }
+  $('cBody').appendChild(el);
+  el.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  return el;
+}
+function say(file) {
+  return new Promise((r) => {
+    if (!file) return setTimeout(r, 900);
+    playing.src = '/audio/' + file;
+    playing.onended = () => setTimeout(r, 350);
+    playing.onerror = () => r();
+    playing.play().catch(() => r());
+  });
+}
+function turnCard(t, state) {
+  $('cTurn').innerHTML = t
+    ? `<div class="muted">ตาคุณ · ${esc(t.mine ? 'คุณพูด' : `คุณเล่นเป็น ${t.name}`)}</div><div class="th" lang="th">${esc(t.th)}</div>
+       <div class="rom">${esc(t.rom)}</div><div class="en">${esc(t.en)}</div><div class="state" id="cState">${state}</div><div class="meter"><i id="cMeter"></i></div>`
+    : `<div class="state">${state}</div>`;
+}
+async function waitWhilePaused() {
+  while (call?.paused) await sleep(200);
+}
+
+async function startCall(c) {
+  try {
+    await micOn();
+  } catch (e) {
+    alert('เปิดไมค์ไม่ได้: ' + e.message);
+    return;
+  }
+  call = { c, i: 0, start: Date.now(), paused: false, takes: new Map(), stop: false };
+  $('cTitle').textContent = `📞 ${c.title}`;
+  $('cBody').innerHTML = '';
+  $('call').classList.add('on');
+  call.timer = setInterval(() => {
+    const s = Math.floor((Date.now() - call.start) / 1000);
+    $('cTime').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }, 500);
+  turnCard(null, 'ขอเงียบสักครู่ กำลังฟังเสียงห้อง…');
+  await measureRoom();
+  await run();
+}
+
+async function run() {
+  const c = call.c;
+  while (call && !call.stop && call.i < c.turns.length) {
+    await waitWhilePaused();
+    const t = c.turns[call.i];
+    if (!toDo(t)) {
+      // the other side: the story's words, and their line said out loud
+      const shown = bubble(t, t.mine);
+      turnCard(null, t.th ? `${esc(t.name)} กำลังพูด…` : '…');
+      if (t.th) await say(t.file);
+      else await sleep(Math.min(2600, 900 + t.context.length * 18));
+      call && call.i++;
+      continue;
+    }
+    const ok = await answer(t);
+    if (!call || call.stop) break;
+    if (ok) call.i++;
+  }
+  if (call && !call.stop) hangUp();
+}
+
+/** Your turn: listen until you've said it. True when there's a take. */
+async function answer(t) {
+  call.skip = false;
+  call.skipped = false;
+  turnCard(t, '🎙 พูดได้เลย…');
+  $('cTurn').classList.add('listening');
+  const blob = await listen((v, talking) => {
+    const m = $('cMeter');
+    if (m) m.style.width = `${Math.round(v * 100)}%`;
+    const s = $('cState');
+    if (s && talking) s.textContent = '👂 กำลังฟัง…';
+  });
+  $('cTurn').classList.remove('listening');
+  if (!call || call.stop) return false;
+  if (call.skip) return call.skipped; // ↩︎ say it again, or ⏭ skip it
+  if (!blob) {
+    turnCard(t, '🤔 ไม่ได้ยินเสียงเลย แตะ ↩︎ เพื่อพูดใหม่ หรือ ⏭ เพื่อข้าม');
+    call.paused = true;
+    await waitWhilePaused();
+    return !!call && call.skipped;
+  }
+  $('cState').textContent = '✓ ได้แล้ว';
+  const r = await (await fetch(`/api/calltake?key=${encodeURIComponent(t.key)}&clean=${opt.clean}`, { method: 'POST', body: blob })).json();
+  if (r.ok) {
+    t.take = r.take;
+    call.takes.set(t.key, t);
+    bubble(t, true);
+  }
+  await sleep(250);
+  return true;
+}
+
+$('bAgain').onclick = () => {
+  if (!call) return;
+  call.paused = false;
+  listen.cancel?.(); // throw away this try, and listen again
+  call.skip = true;
+  call.skipped = false;
+};
+$('bSkip').onclick = () => {
+  if (!call) return;
+  call.paused = false;
+  call.skip = true;
+  call.skipped = true;
+  listen.cancel?.();
+};
+$('bPause').onclick = () => {
+  if (!call) return;
+  call.paused = !call.paused;
+  $('bPause').textContent = call.paused ? '▶' : '⏸';
+  if (call.paused) playing.pause();
+  else if (playing.src && playing.currentTime > 0 && !playing.ended) playing.play().catch(() => {});
+};
+$('bEnd').onclick = () => hangUp();
+
+function hangUp() {
+  if (!call) return;
+  call.stop = true;
+  listen.cancel?.();
+  playing.pause();
+  clearInterval(call.timer);
+  $('call').classList.remove('on');
+  micOff();
+  call = null;
+  load();
+}
+
+// ---------- listening back ----------
+
+function renderReview() {
+  const takes = calls.flatMap((c) => c.turns.filter((t) => t.take).map((t) => ({ ...t, call: c.title })));
+  if (!takes.length) return void ($('review').innerHTML = '');
+  $('review').innerHTML = `<div class="card"><h2>🎧 ฟังทวนก่อนเก็บ (${takes.length})</h2>
+    <p class="muted">ที่ติ๊กไว้จะเป็นเสียงของคุณในเกม ไม่ติ๊กก็ทิ้งไป</p>
+    ${takes.map((t) => `<div class="take" data-key="${esc(t.key)}">
+      <div><span lang="th" style="font-size:19px">${esc(t.th)}</span> <span class="muted">${esc(t.call)}</span>
+        ${t.status === 'me' ? '<span class="tag me">มีเสียงคุณอยู่แล้ว (จะแทนที่)</span>' : ''}
+        <audio controls preload="none" src="/drafts/${esc(t.take)}?v=${Date.now()}"></audio>
+        ${t.file ? `<small>ตอนนี้ในเกม: </small><audio controls preload="none" src="/audio/${esc(t.file)}"></audio>` : ''}</div>
+      <label><input type="checkbox" checked /> เก็บ</label></div>`).join('')}
+    <div class="row" style="margin-top:10px"><button id="bKeep">✅ ใส่ที่ติ๊กไว้ลงในเกม</button><span class="muted" id="keepMsg"></span></div></div>`;
+  $('bKeep').onclick = async () => {
+    const rows = [...document.querySelectorAll('.take')];
+    $('bKeep').disabled = true;
+    let kept = 0;
+    for (const r of rows) {
+      const key = r.dataset.key;
+      const keep = r.querySelector('input').checked;
+      await fetch(`/api/${keep ? 'callkeep' : 'calldrop'}?key=${encodeURIComponent(key)}&clean=${opt.clean}`, { method: 'POST' });
+      if (keep) kept++;
+    }
+    $('keepMsg').textContent = `เก็บแล้ว ${kept} ประโยค`;
+    load();
+  };
+}
+
+load();
+</script>
+</body>
+</html>

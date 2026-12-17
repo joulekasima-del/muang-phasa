@@ -35,8 +35,8 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
-| B-101 | The Thai word for "chapter": บท, ท่อน or ด่าน | 🔒 | 👤 | — | §150. Suggested: บท |
-| B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | 🔒 | 👤 | — | Suggested answers are in §155 |
+| B-101 | The Thai word for "chapter": บท, ท่อน or ด่าน | ✅ | 👤 | — | §150. Decided 2026-12-17: **ตอน** (ตอนที่ 1), like a web novel or drama episode |
+| B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | ✅ | 👤 | — | Decided 2026-12-17: keep the Muay Thai teaching goal (its Goal Day in the village, as an English lesson); the village is open from the start but not in the free part; every character has their own name (§155.1: Kwan, Fern, Khun Pang, Kru Khem, Grandpa Chuen, Uncle Thep, agreed); the Letter House invitation comes after lesson 1.1 |
 | B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | 🔒 | 👤 | — | §151. Suggested: the island |
 | B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | 🔒 | 👤 | — | `docs/coin-table.md` §4 |
 | B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2) |
@@ -45,7 +45,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
 | B-109 | New characters through the Asset Library: Tukkae, Grandma Fon, Old Tom, Maestro Mono | ⬜ | 👤 | — | The 4-step pixel process, reviewed at `assets.html` |
 | B-110 | Server budget: estimate messages per day for the town, events and fight nights against the free limits | ⬜ | | — | CLAUDE.md rule 3. Measured from the code: one 30-minute visit ≈ 300 requests; the free day lasts about 330 visits, and only one busy room. Trims while building: send position 5× a second (not 10×), save every 2 minutes and on leaving, save in one row (plugin review) |
-| B-111 | A story checker that runs on every change: every line has a speaker, both languages, the length limits; no dead ends; every scene can be reached and finished | ⬜ | | — | From the skills review (`docs/plan-review-skills-2026-12-16.md` §2). Before B-105 |
+| B-111 | A story checker that runs on every change: every line has a speaker, both languages, the length limits; no dead ends; every scene can be reached and finished | ⬜ | | — | From the skills review (`docs/plan-review-skills-2026-12-16.md` §2). Before B-105. Also flags two characters with the same name (§155.1) |
 | B-112 | An asset record: where each picture came from (hand-drawn, from an old picture, AI), and a check for "fake pixel art" in the automatic ones | ⬜ | | — | From the game review §5. Needed for itch.io and Steam AI questions |
 | B-113 | Server privacy and allowance fixes: speech-to-text only for players in the game, with a limit; a secret in the connection code; voice through a relay so players never see each other's address | ⬜ | | — | From the plugin review (`docs/plan-review-plugins-2026-12-16.md`) |
 
@@ -148,7 +148,7 @@ Ready before launch too (owner, 2026-12-16). Built alongside the chapters; it do
 | B-1005 | Real-time bouts: 5 × 1 minute, skill divisions, any gender | ⬜ | | B-110 | §131, §137 |
 | B-1006 | Fight nights on a schedule, tickets, purses | ⬜ | | B-1005 | §131–133. Cap a stadium at about 300 live watchers; overflow rooms get the same events (plugin review) |
 | B-1007 | Cheers from real taps | ⬜ | | B-110 | §139. Each device bundles its taps: at most one message every 2 seconds (plugin review) |
-| B-1009 | The village at launch: in the free part, in the Full Journey Pass, or its own add-on? | 🔒 | 👤 | — | §167 |
+| B-1009 | The village at launch: in the free part, in the Full Journey Pass, or its own add-on? | 🔒 | 👤 | — | §167. 2026-12-17: not in the free part. Still open: in the pass, or its own add-on |
 | B-1010 | Sparring partners from the camp when no real fighter is online, so bouts work on a quiet launch day | ⬜ | | B-1005 | |
 | B-1008 | Uncle MC Lung Sak: the line library, worked through together | ⬜ | 👤 | B-1005 | §140 |
 

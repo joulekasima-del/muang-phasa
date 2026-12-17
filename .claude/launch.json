@@ -36,6 +36,14 @@
         "voice-lab/judge"
       ],
       "port": 8791
+    },
+    {
+      "name": "voice-studio",
+      "runtimeExecutable": "voice-lab/.venv/bin/python",
+      "runtimeArgs": [
+        "voice-lab/server.py"
+      ],
+      "port": 8790
     }
   ]
 }

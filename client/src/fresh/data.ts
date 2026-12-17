@@ -106,7 +106,7 @@ export interface Person {
 export const PEOPLE: Person[] = [
   { id: 'ploy', name: { en: 'Ploy', th: 'พลอย' }, look: { skin: 1, hair: 3, hairColor: 0, outfit: 1, style: 1, hat: 1 }, g: 'f', x: 26.6, y: 27.4, dir: 2, idle: 'hello' },
   { id: 'jit', name: { en: 'Auntie Jit', th: 'ป้าจิต' }, look: { skin: 1, hair: 2, hairColor: 1, outfit: 0, extra: 'apron', acc: 2 }, g: 'f', x: 35, y: 16, dir: 3, idle: 'hot' },
-  { id: 'mon', name: { en: 'Grandpa Mon', th: 'ตามน' }, look: { skin: 2, hair: 2, hairColor: 7, outfit: 2, extra: 'farmer', hat: 4, brows: 1, beard: 1 }, g: 'm', x: 9, y: 24, dir: 1, idle: 'hello' },
+  { id: 'mon', name: { en: 'Grandpa Chuen', th: 'ตาชื่น' }, look: { skin: 2, hair: 2, hairColor: 7, outfit: 2, extra: 'farmer', hat: 4, brows: 1, beard: 1 }, g: 'm', x: 9, y: 24, dir: 1, idle: 'hello' },
   { id: 'kru', name: { en: 'Kru Somchai', th: 'ครูสมชาย' }, look: { skin: 3, hair: 0, hairColor: 0, outfit: 7, style: 0, brows: 2, beard: 1 }, g: 'm', x: 21, y: 15, dir: 3, idle: 'hello' },
   { id: 'lek', name: { en: 'Lek the tuk-tuk driver', th: 'เล็ก คนขับตุ๊กตุ๊ก' }, look: { skin: 2, hair: 0, hairColor: 0, outfit: 2, hat: 1 }, g: 'm', x: 27, y: 6, dir: 3, idle: 'hello' },
   { id: 'fah', name: { en: 'Little Fah', th: 'น้องฟ้า' }, look: { skin: 0, hair: 1, hairColor: 2, outfit: 4, hat: 2, acc: 3 }, g: 'f', x: 40, y: 16, dir: 3, idle: 'hello' },
@@ -259,8 +259,8 @@ export const LESSONS: Lesson[] = [
     phrases: [],
     words: ['n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'coconut', 'tree'],
     scene: {
-      en: 'Grandpa Mon picks coconuts under the palms. He shakes a tree and asks you to count what falls.',
-      th: 'ตามนเก็บมะพร้าวอยู่ใต้ต้นมะพร้าว ตาเขย่าต้นแล้วให้คุณนับลูกที่หล่นลงมา',
+      en: 'Grandpa Chuen picks coconuts under the palms. He shakes a tree and asks you to count what falls.',
+      th: 'ตาชื่นเก็บมะพร้าวอยู่ใต้ต้นมะพร้าว ตาเขย่าต้นแล้วให้คุณนับลูกที่หล่นลงมา',
     },
     parts: { th: [], en: [] },
     tip: {

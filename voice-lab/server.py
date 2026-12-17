@@ -8,6 +8,11 @@ Two ways to voice a line:
                from a short article you read (8-12 seconds of it are used). You listen to each draft and keep it or not.
                Kept clones are saved as client/public/audio/<key>.clone.m4a
 
+  📞 Call  - http://localhost:8790/call.html: the story as a phone call. The person you're
+               talking to says their line, then you answer the way you'd really say it; the mic
+               starts and stops by itself. Listen back after the call and keep the takes you like
+               (saved as client/public/audio/<key>.me.m4a, like a recording).
+
 The game plays your recording first, then a kept clone, then the AI voice (speech.ts).
 Drafts and your voice sample stay in voice-lab/ (git-ignored). Nothing leaves this computer.
 """
@@ -175,11 +180,23 @@ def load_lines():
     """Every Thai line the game says in this voice (scripts/audio-list.ts)."""
     out = subprocess.run(
         ['npx', 'tsx', '../scripts/audio-list.ts'],  # tsx: the game's files import each other without .ts
-        cwd=os.path.join(ROOT, 'client'), capture_output=True, text=True, check=True,
+        cwd=os.path.join(ROOT, 'client'), capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL,
     ).stdout
     items = [i for i in json.loads(out) if i['lang'] == 'th' and i['g'] == VOICE]
+    story = subprocess.run(
+        ['npx', 'tsx', '../scripts/call-list.ts'],
+        cwd=os.path.join(ROOT, 'client'), capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL, env=dict(os.environ, STUDIO_VOICE=VOICE),
+    ).stdout
     with lock:
         lines[:] = items
+        calls[:] = json.loads(story)
+
+
+calls: list = []  # the story as phone calls (scripts/call-list.ts)
+
+
+def call_take(key: str) -> str:
+    return os.path.join(DRAFTS, f'{key}.call.webm')
 
 
 def status(key: str) -> str:
@@ -335,6 +352,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                          keys=[l['key'] for l in items if helps(p, l['text'])]) for i, p in enumerate(PRACTICE)]
             return self._json({'practice': prac, 'lines': items, 'work': w, 'sample': os.path.exists(REF), 'refText': ref_text(),
                                'article': arts, 'refSecs': duration(REF) if os.path.exists(REF) else 0})
+        if u.path == '/api/calls':
+            with lock:
+                out = [dict(c, turns=[dict(t, file=current_file(t['key']), status=status(t['key']),
+                                           take=f"{t['key']}.call.wav" if os.path.exists(os.path.join(DRAFTS, f"{t['key']}.call.wav")) else None)
+                                      if 'key' in t else t for t in c['turns']]) for c in calls]
+            return self._json({'calls': out, 'voice': VOICE})
         return super().do_GET()
 
     def do_POST(self):
@@ -409,6 +432,24 @@ class H(http.server.SimpleHTTPRequestHandler):
                 to_m4a(raw, os.path.join(AUDIO, f'{key}.me.m4a'), clean)
                 os.remove(raw)
                 write_manifest()
+            elif u.path == '/api/calltake' and key:
+                # one answer from a call: kept as a draft (and a cleaned copy to listen to) until you keep it
+                raw = call_take(key)
+                open(raw, 'wb').write(body)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-ac', '1', '-ar', '24000', '-af', DENOISE.get(clean, '') + CLEAN,
+                                os.path.join(DRAFTS, f'{key}.call.wav')], check=True)
+                return self._json({'ok': True, 'take': f'{key}.call.wav', 'secs': duration(os.path.join(DRAFTS, f'{key}.call.wav'))})
+            elif u.path == '/api/callkeep' and key:
+                raw = call_take(key)
+                to_m4a(raw, os.path.join(AUDIO, f'{key}.me.m4a'), clean)
+                for f in (raw, os.path.join(DRAFTS, f'{key}.call.wav')):
+                    if os.path.exists(f):
+                        os.remove(f)
+                write_manifest()
+            elif u.path == '/api/calldrop' and key:
+                for f in (call_take(key), os.path.join(DRAFTS, f'{key}.call.wav')):
+                    if os.path.exists(f):
+                        os.remove(f)
             elif u.path == '/api/clone':
                 keys = json.loads(body or b'[]')
                 first = q.get('first') == '1' or (isinstance(keys, list) and len(keys) <= 20)  # a few lines: do them next
