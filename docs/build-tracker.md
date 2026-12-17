@@ -101,6 +101,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-326 | Lanterns in Chapter 1: one 🆕 lantern with a light trail, 🔁 errands from 1.5, 🤝 when someone's online; icon + word, never colour alone. Places not open yet are grey with an "opens in Chapter …" sign | ⬜ | | — | `docs/chapter-1-outline.md` "How Chapter 1 runs", decided 2026-12-17. Vision §3.1. Two 🆕 to choose from start in Chapter 2 |
 | B-327 | Story checker: every lesson's place must be open in its chapter (no lesson behind a locked place) | ⬜ | | B-111 | `docs/chapter-1-outline.md` "How Chapter 1 runs", decided 2026-12-17 |
 | B-328 | Save the step you're on inside a lesson, so closing the game resumes mid-lesson | ⬜ | | — | `docs/chapter-1-outline.md` "How Chapter 1 runs", decided 2026-12-17 (quest skill) |
+| B-329 | The song page: the Song Book opens on the train at the song (your verse in words, the other verse in ♪, the last verse as empty lines). It is the main quest: each song word you learn turns its note into a word there, with a small ♪ counter on the Song Book button | ⬜ | | B-306 | `docs/chapter-1-outline.md` "The song on the train", from the skills check 2026-12-17. Lines: `docs/chapter-1-script.md` E/T-C1P14–22 |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 

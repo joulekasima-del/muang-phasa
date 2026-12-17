@@ -53,7 +53,7 @@ stay, but they arrive **after** your first word, not before it.
 | O2 | A small round gecko pops out of your bag: **Tukkae**. *"Here, words you don't know sound like music. Learn one, and it turns into words. Try this one: sà-wàt-dii."* | **Hear it, then say it** (🎤, or tap if you'd rather not) | How the game teaches |
 | O3 | Her bubble changes: ♪ ♫ ♪ → ***sà-wàt-dii khâ!*** สวัสดีค่ะ · *Hello!* A chime: **your first Thai word.** | Watch it happen | The magic moment: learning changes the world |
 | O4 | She points at herself: *"Kwan."* Then, slowly, in wobbly English: *"I… learn… English. You… learn Thai?"* Tukkae: *"Everyone from the Thai side is learning English. Help them, and they'll help you."* | Answer: ***châi!*** (yes) or *"Yes!"* | The heart of the game: a two-way exchange |
-| O5 | The train radio plays a song. A man sings in English, and you understand him. A woman answers in Thai: all ♪. Kwan hums along: *"Everybody here knows this song. Nobody knows all the words."* Tukkae: *"Learn enough Thai and you'll understand her half."* | **Tap to hum along** | The long goal: one day you'll understand the whole song |
+| O5 | The train radio plays a song: his English verse you understand, her Thai verse is ♪. **You ask what it is.** Your **Song Book opens on the song's page**: his verse in words, hers in ♪, and a last verse of empty lines that nobody wrote. Kwan shows her book: the same page, the other way round. *(rewritten, see "The song on the train" below)* | **Tap to hum along**, then ask | The long goal, seen on one page; and why you need each other |
 | O6 | **Check-in** (B-305), as Tukkae's questions: *How much Thai do you know? Why are you learning? How do you like to learn?* | Answer 3 questions | The game fits *you* |
 | O7 | Muang Phasa Station. Grey, quiet, everyone talking in ♪. A poster on the wall: *ONE VOICE. ONE WAY.* Kwan waves: *"See you at the big tree!"* | Step off the train | Your first place to explore, and a friend to find again |
 
@@ -73,6 +73,28 @@ hello you already know.
 | O7 | The station. Lily: *"See you at the big tree!"* | Step off | A friend to find again |
 
 **New words: 3** (*Hello*, *Yes*, *I'm …*).
+
+### The song on the train, judged with the skills (2026-12-17)
+
+**The question (owner):** is there a better way to show, from the train, the game's long goal: the
+song with the half you can't understand and the last verse nobody wrote?
+
+**What the first draft did:** the radio played, Kwan said *"Nobody knows all the words"*, and Tukkae
+said *"Learn enough Thai and you'll understand her half."* Told, not shown, and the missing last
+verse wasn't there at all.
+
+| Skill | What it says | What we change |
+|---|---|---|
+| Level design: *teach, then develop* | Show a new idea right after the one it grows from, in a safe place | The song comes **right after** your first word turned from ♪ into words, so the player sees it's **the same trick, bigger**: every word you learn turns one of the singer's notes into a word |
+| Level design: *show the goal from afar* (framing) | Let the player see where they're going before they go | The **Song Book opens on the song's page**: his verse in words, her verse in ♪, and **a third verse with only empty lines**. The whole journey on one page |
+| Quests: *a visible goal with progress you can count* | The long goal needs a quest-log entry and progress the player can see | The song page **is** the main quest. Each song word you learn lights up on it, and the ★ Duet shows the first five. Build: B-329 |
+| Dialogue: *no info dumps; let the player ask* | Short lines, and give the player a question to ask | **You ask** *"What is this song?"* (or *"Who's singing?"*). Tukkae answers in one box: nobody remembers who wrote it, and the land grew around it. **No names** yet (Fon and Tom come in Chapter 2) |
+| UI: *one thing at a time* | One idea per screen, no pile-ups | The song moment is its own beat (4 short boxes and one picture) before check-in, never in the same box as the rules |
+| The game's heart (§66, §93) | Harmony: both halves are needed | **Kwan holds up her Song Book: the same page the other way round.** Your half is ♪ to her. Tukkae: *"Together, you have the whole song."* That's why you help each other, shown in one picture |
+| Story (§69) | The town is grey because people stopped listening | At the grey station, Tukkae links the song, the grey and the ONE VOICE poster in one line: *"When people stop listening to each other, the song goes quiet, and so does the town."* |
+
+**Not said yet, on purpose:** who wrote the song, Maestro Mono, and that *you* will write the last
+verse. Tukkae only says *"Nobody ever wrote it, so keep that in mind."* The finale pays it off (§95 scene 13).
 
 ### What this changes later
 

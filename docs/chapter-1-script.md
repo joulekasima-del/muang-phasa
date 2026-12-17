@@ -64,7 +64,7 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 ### E-C1.P · The night train
 
 **1. Place, time:** the night train to Muang Phasa · about 4 minutes · the very start.
-**2. Goal:** hear your first Thai word turn from music into words; meet Kwan; feel why you'll keep going.
+**2. Goal:** hear your first Thai word turn from music into words; meet Kwan; see the song you'll understand by the end, and its last verse that nobody wrote.
 **3. Words:**
 
 | Karaoke | Thai | Meaning |
@@ -119,35 +119,55 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 **E-C1P12 · Kwan** *(clapping)*
 > Châi, yes! We… help… each other!
 
-**E-C1P13 · Stage** *(the train radio crackles into a song. A man sings in English, and you understand every word. A woman answers him in Thai: all ♪.)*
+**E-C1P13 · Stage** *(the train radio crackles into a song. A man sings in English, and you understand every word. A woman answers him in Thai: all ♪. Tap to hum along.)*
 
-**E-C1P14 · Kwan**
+**E-C1P14 · Kwan** *(humming along, eyes closed)*
 > Everybody… knows this song. Nobody… knows all the words.
 
-**E-C1P15 · Tukkae** *(tap to hum along)*
-> Learn enough Thai, and one day you'll understand her half too.
+**E-C1P15 · You** *(What is this song? · Who's singing?)*
+> What is this song?
 
-**E-C1P16 · Tukkae** *(check-in, B-305: How much Thai do you know? · None yet · A few words · I can chat a bit)*
+**E-C1P16 · Tukkae**
+> Nobody remembers who wrote it. But this whole land grew around that song.
+
+**E-C1P17 · Stage** *(your Song Book falls open on your lap, at the song's page. His verse is in words. Her verse is all ♪. Under them, a third verse has no notes at all: only empty lines.)*
+
+**E-C1P18 · Tukkae**
+> You understand his half. Hers is Thai, and every Thai word you learn turns one of her notes into a word.
+
+**E-C1P19 · Tukkae** *(tapping the empty lines)*
+> And this last verse? Nobody ever wrote it, so keep that in mind.
+
+**E-C1P20 · Kwan** *(holds up her own Song Book: the same page, the other way round)*
+> My book… same song. Your half… is ♪ for me.
+
+**E-C1P21 · Tukkae**
+> She hears the half you can't, and you hear the half she can't. Together, you have the whole song.
+
+**E-C1P22 · Tukkae** *(check-in, B-305: How much Thai do you know? · None yet · A few words · I can chat a bit)*
 > Before we arrive, four quick questions. How much Thai do you know?
 
-**E-C1P17 · Tukkae** *(Living here · Travel · Family or a partner · Work · Just for fun)*
+**E-C1P23 · Tukkae** *(Living here · Travel · Family or a partner · Work · Just for fun)*
 > Why are you learning?
 
-**E-C1P18 · Tukkae** *(Story · Songs · Speaking first · Listening first)*
+**E-C1P24 · Tukkae** *(Story · Songs · Speaking first · Listening first)*
 > How do you like to learn?
 
-**E-C1P19 · Tukkae** *(khráp · khâ; you can change it any time)*
+**E-C1P25 · Tukkae** *(khráp · khâ; you can change it any time)*
 > Last one: men end with khráp, women with khâ. Which one is you?
 
-**E-C1P20 · Khun Thong** *(the conductor, a myna bird in a cap, calls the stop in both languages)*
+**E-C1P26 · Khun Thong** *(the conductor, a myna bird in a cap, calls the stop in both languages)*
 > Muang Phasa, สถานีเมืองภาษา! Mind the gap, and your bags!
 
-**E-C1P21 · Stage** *(the station is grey and quiet. Everyone talks in ♪. A poster on the wall says: ONE VOICE. ONE WAY.)*
+**E-C1P27 · Stage** *(the station is grey and quiet. Everyone talks in ♪. A poster on the wall says: ONE VOICE. ONE WAY.)*
 
-**E-C1P22 · Kwan** *(waving from the train door)*
+**E-C1P28 · Tukkae** *(looking at the poster, then at the grey platform)*
+> See? When people stop listening to each other, the song goes quiet, and so does the town.
+
+**E-C1P29 · Kwan** *(waving from the train door)*
 > See you… at the big tree!
 
-**E-C1P23 · Tukkae**
+**E-C1P30 · Tukkae**
 > Come on. Let's go and turn some music into words.
 
 ### E-C1.1 · Hello, politely
@@ -955,7 +975,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 ### T-C1.P · รถไฟกลางคืน · The night train
 
 **1. ที่ไหน เมื่อไร:** รถไฟกลางคืนไปเมืองภาษา · ราว 4 นาที · เริ่มเกม
-**2. เป้าหมาย:** ได้ยินคำอังกฤษคำแรกเปลี่ยนจากเสียงเพลงเป็นคำพูด ได้รู้จักลิลลี่ และรู้ว่าจะเล่นไปเพื่ออะไร
+**2. เป้าหมาย:** ได้ยินคำอังกฤษคำแรกเปลี่ยนจากเสียงเพลงเป็นคำพูด ได้รู้จักลิลลี่ และเห็นเพลงที่จะฟังออกทั้งเพลงในตอนจบ กับท่อนสุดท้ายที่ยังไม่มีใครแต่ง
 **3. คำใหม่:**
 
 | English | ความหมาย | Table piece |
@@ -1010,35 +1030,55 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 **T-C1P13 · ลิลลี่** *(ปรบมือ)*
 > ใช่! Yes! เรา… ช่วย… กัน!
 
-**T-C1P14 · ฉาก** *(วิทยุบนรถไฟเปิดเพลง ผู้หญิงคนหนึ่งร้องเป็นภาษาไทย คุณฟังออกทุกคำ ผู้ชายร้องตอบเป็นภาษาอังกฤษ มีแต่ ♪)*
+**T-C1P14 · ฉาก** *(วิทยุบนรถไฟเปิดเพลง ผู้หญิงคนหนึ่งร้องเป็นภาษาไทย คุณฟังออกทุกคำ ผู้ชายร้องตอบเป็นภาษาอังกฤษ มีแต่ ♪ แตะเพื่อฮัมตาม)*
 
-**T-C1P15 · ลิลลี่**
+**T-C1P15 · ลิลลี่** *(ฮัมตาม หลับตา)*
 > ทุกคน… รู้จัก… เพลงนี้ ไม่มีใคร… รู้… ทุกคำ
 
-**T-C1P16 · ตุ๊กแก** *(แตะเพื่อฮัมตาม)*
-> เรียนอังกฤษไปเรื่อย ๆ สักวันจะฟังท่อนของผู้ชายออกเหมือนกัน
+**T-C1P16 · คุณ** *(เพลงอะไรเหรอ · ใครร้อง)*
+> เพลงอะไรเหรอ
 
-**T-C1P17 · ตุ๊กแก** *(ยังไม่รู้เลย · รู้นิดหน่อย · พอคุยได้)*
+**T-C1P17 · ตุ๊กแก**
+> ไม่มีใครจำได้ว่าใครแต่ง แต่ทั้งแผ่นดินนี้เกิดขึ้นมาจากเพลงนี้แหละ
+
+**T-C1P18 · ฉาก** *(สมุดเพลงเปิดออกบนตักคุณ ตรงหน้าเพลงนี้ ท่อนของผู้หญิงเป็นตัวหนังสือ ท่อนของผู้ชายเป็น ♪ ทั้งท่อน ข้างล่างมีท่อนที่สามที่ไม่มีโน้ตสักตัว มีแต่บรรทัดว่าง)*
+
+**T-C1P19 · ตุ๊กแก**
+> ท่อนผู้หญิงเราฟังออก ท่อนผู้ชายเป็นภาษาอังกฤษ เรียนได้คำไหน โน้ตของเขาก็กลายเป็นคำทีละคำ
+
+**T-C1P20 · ตุ๊กแก** *(แตะบรรทัดว่าง)*
+> ส่วนท่อนสุดท้ายนี่ ยังไม่มีใครเคยแต่งเลย จำไว้ก่อนนะ
+
+**T-C1P21 · ลิลลี่** *(ชูสมุดเพลงของตัวเอง หน้าเดียวกัน แต่กลับด้าน)*
+> สมุด… ฉัน… เพลงเดียวกัน ท่อน… ของคุณ… เป็น ♪
+
+**T-C1P22 · ตุ๊กแก**
+> เธอฟังท่อนที่เราฟังไม่ออก เราฟังท่อนที่เธอฟังไม่ออก รวมกันก็ได้ทั้งเพลง
+
+**T-C1P23 · ตุ๊กแก** *(ยังไม่รู้เลย · รู้นิดหน่อย · พอคุยได้)*
 > ก่อนถึงสถานี ขอถามสี่ข้อ ตอนนี้รู้ภาษาอังกฤษแค่ไหน
 
-**T-C1P18 · ตุ๊กแก** *(ทำงาน · เที่ยว · คุยกับเพื่อนต่างชาติ · สอบ · สนุก ๆ)*
+**T-C1P24 · ตุ๊กแก** *(ทำงาน · เที่ยว · คุยกับเพื่อนต่างชาติ · สอบ · สนุก ๆ)*
 > อยากเก่งอังกฤษไว้ทำอะไร
 
-**T-C1P19 · ตุ๊กแก** *(เลือกวิธีเรียน §118.4: เรียนกับตาราง (แนะนำ) · เรียนจากเพลง · เน้นพูด · เน้นฟัง · ลงมือทำเลย)*
+**T-C1P25 · ตุ๊กแก** *(เลือกวิธีเรียน §118.4: เรียนกับตาราง (แนะนำ) · เรียนจากเพลง · เน้นพูด · เน้นฟัง · ลงมือทำเลย)*
 > ชอบเรียนแบบไหน
 
-**T-C1P20 · ตุ๊กแก** *(ครับ · ค่ะ เปลี่ยนทีหลังได้)*
+**T-C1P26 · ตุ๊กแก** *(ครับ · ค่ะ เปลี่ยนทีหลังได้)*
 > ข้อสุดท้าย เวลาพูดไทยในเกม ให้ลงท้ายครับหรือค่ะ
 
-**T-C1P21 · ขุนทอง** *(พนักงานตรวจตั๋ว นกขุนทองสวมหมวก ประกาศสองภาษา)*
+**T-C1P27 · ขุนทอง** *(พนักงานตรวจตั๋ว นกขุนทองสวมหมวก ประกาศสองภาษา)*
 > สถานีเมืองภาษา! Muang Phasa! ระวังก้าวพลาด แล้วก็อย่าลืมกระเป๋า!
 
-**T-C1P22 · ฉาก** *(สถานีเป็นสีเทา เงียบ ๆ ใคร ๆ ก็พูดกันเป็นโน้ตเพลง โปสเตอร์บนผนังเขียนว่า ONE VOICE. ONE WAY.)*
+**T-C1P28 · ฉาก** *(สถานีเป็นสีเทา เงียบ ๆ ใคร ๆ ก็พูดกันเป็นโน้ตเพลง โปสเตอร์บนผนังเขียนว่า ONE VOICE. ONE WAY.)*
 
-**T-C1P23 · ลิลลี่** *(โบกมือจากประตูรถไฟ)*
+**T-C1P29 · ตุ๊กแก** *(มองโปสเตอร์ แล้วมองชานชาลาสีเทา)*
+> เห็นไหม พอคนเลิกฟังกัน เพลงก็เงียบ เมืองก็เงียบตาม
+
+**T-C1P30 · ลิลลี่** *(โบกมือจากประตูรถไฟ)*
 > เจอกัน… ที่ต้นไม้… ใหญ่!
 
-**T-C1P24 · ตุ๊กแก**
+**T-C1P31 · ตุ๊กแก**
 > ไปกัน ไปเปลี่ยนเพลงให้เป็นคำพูดกัน
 
 ### T-C1.1 · ทักทายให้ถูก · Hello, properly
