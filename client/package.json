@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "check-story": "tsx ../scripts/check-story.ts",
-    "check-english": "tsx ../scripts/check-english-table.ts"
+    "check-english": "tsx ../scripts/check-english-table.ts",
+    "check-chapters": "tsx ../scripts/check-chapter-script.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
