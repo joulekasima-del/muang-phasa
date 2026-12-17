@@ -46,3 +46,10 @@ Never commit `.env.local` or print keys.
   lessons. The 3D Muay Thai game stays a separate project.
 - **The owner is Thai and reviews every Thai line.** Mark new Thai text as a draft.
 - Read Part 18 of `docs/open-town-vision.md` first. Log changes in `docs/storyboard/changes.md`.
+
+## 5. How Claude replies: ADHD-friendly (owner, 2026-12-16)
+
+Every reply follows `.claude/skills/i-have-adhd/SKILL.md` (from github.com/ayghri/i-have-adhd, MIT):
+lead with the next action, number steps, one next action at the end, no tangents, restate where we
+are, give real time estimates, show what now works. The owner can say "stop adhd mode" for one
+session. Skills chosen for this build are listed in `docs/skills.md`.

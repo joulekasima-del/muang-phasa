@@ -25,6 +25,10 @@ import type { PlayerInfo } from '../../shared/protocol';
 import { EMOTES, ZONE_NAMES } from './content';
 import { bi } from './i18n';
 
+/** The story camera's ease, passed as a function. Phaser only sets a pan's ease from a name it can
+ * look up; given the function, it always has one (B-004: "this.ease is not a function"). */
+const STORY_EASE = Phaser.Math.Easing.Sine.InOut;
+
 const SPEED = 75; // px per second
 export const HEAR_ON = 80; // start hearing someone within 5 tiles
 const HEAR_OFF = 104; // stop hearing them beyond 6.5 tiles
@@ -1246,7 +1250,9 @@ export class WorldScene extends Phaser.Scene {
     if (!who) {
       if (this.storyCam) {
         this.storyCam = false;
-        cam.pan(i.x, i.y, 400, 'Sine.easeInOut', false, (_c: unknown, p: number) => p === 1 && cam.startFollow(this.me.sprite, true, 0.09, 0.09));
+        // force: if the camera is still turning to a speaker, this move must replace it, or the
+        // camera never comes back to follow you
+        cam.pan(i.x, i.y, 400, STORY_EASE, true, (_c: unknown, p: number) => p === 1 && cam.startFollow(this.me.sprite, true, 0.09, 0.09));
       }
       return;
     }
@@ -1259,7 +1265,7 @@ export class WorldScene extends Phaser.Scene {
     // the speaker sits in the open part of the screen: above the story box, or (when a picture
     // is up top) between the picture and the box
     const viewH = cam.height / cam.zoom;
-    cam.pan(mid.x, mid.y + (vision ? -0.12 : 0.1) * viewH, 450, 'Sine.easeInOut', true);
+    cam.pan(mid.x, mid.y + (vision ? -0.12 : 0.1) * viewH, 450, STORY_EASE, true);
     if (at) {
       this.talkMark = this.add.text(at.x, at.y, '💬', { fontSize: '10px', resolution: 6 }).setOrigin(0.5, 1).setDepth(100001);
       this.tweens.add({ targets: this.talkMark, y: at.y - 3, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.inOut' });

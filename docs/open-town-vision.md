@@ -3678,7 +3678,7 @@ own evening, the town still says *"The town is going to sleep. You can too."*
 
 ## 153. Adults first
 
-- **At launch, the game is for adults (18+).** Sign-up asks for age and says so plainly.
+- **At launch, the game is for adults (18+).** Sign-up asks for age and says so plainly. (Decided 2026-12-16: no under-18s at all, not even as guests.)
 - Everything about teen modes in this document (§36, §111.5, §121, §134) waits for a later upgrade.
 - **Why:** teens online need extra legal care (terms, privacy rules for young people, consent), which
   the owner wants to do properly, later.
@@ -3840,10 +3840,12 @@ other way round. Saves already follow your account (`client/src/account.ts`).
 (Store rules and fees change. Check each one at the time.)
 
 **itch.io** (owner, 2026-12-16): the home of indie web games. The free part plays right on the
-itch.io page, with devlogs and a link to buy the pass on our website; later the pass can be sold there
-too. itch.io lets the creator set its share (10% by default). See `docs/promotion-plan.md` §4.
+itch.io page, with devlogs and a link to buy the pass on our website. (itch.io can't sell a game
+played on its page, only a downloadable one: that could come later, with Steam.) See `docs/promotion-plan.md` §4.
 
-**Suggested order:** the website **and itch.io** at launch, then phones, then Steam.
+**Decided 2026-12-16 (owner):** not itch.io at launch: too many rules for now. Maybe after launch.
+
+**Suggested order:** the website at launch, then phones, then Steam.
 
 ## 163. What has to change in how it's built
 
@@ -3905,7 +3907,7 @@ The world grows one chapter at a time (§11), so it can be sold **while it's bei
 
 ### 166.1 Decided (owner, 2026-12-16)
 
-- **Our website first, with an itch.io page at launch.** The phone apps come after launch, then Steam.
+- **Our website only at launch.** itch.io has too many rules for now; maybe after launch. The phone apps come after launch, then Steam.
 - **The whole game is ready before launch** (owner, 2026-12-16): every chapter (1–5), the full
   living town and the Muay Thai Village (its own game, still apart from the story). The Prologue and Chapter 1 are still the free part; the pass opens Chapters 2–5.
 - **Promotion comes before launch:** TikTok, Instagram, Facebook, LINE, YouTube and itch.io

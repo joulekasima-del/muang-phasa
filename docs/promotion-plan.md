@@ -29,16 +29,21 @@ Adults first (§153 of the vision): ads and targeting are 18+ only.
 | **2. Brave, not perfect** | A real duet: a Thai player and an English player teaching each other, mistakes and laughs (only with both players' written OK) | TikTok, Reels |
 | **3. A living Thailand** | Sunrise at Sunrise Point at the real time; the full moon tonight; the town dressing up for Songkran or Loy Krathong on the real day | Instagram, TikTok, Facebook |
 | **4. The world, one word at a time** | "Every object is a word": tap a mango, hear *má-mûang*; pixel-art carousels with Thai and English | Instagram carousels, LINE |
-| **5. Building it in public** | The owner, a Thai creator, showing how the game is made: new art, the song, voices, "what should we add next?" | TikTok, YouTube, itch.io devlogs, X |
+| **5. Building it in public** | The owner, a Thai creator, showing how the game is made: new art, the song, voices, "what should we add next?" | TikTok, YouTube, X |
 
 **Every clip:**
 - **The first two seconds show the joke or the beauty**, not the logo.
 - **Two languages on screen:** the English line and the Thai line, so both sides understand.
 - **Our own sound:** the game's music, the wai kru loop, the voices. Never copyrighted songs, so
   clips are never muted or taken down.
-- **Ends with:** "Play free at sanuklands.com" (and the link in the bio).
+- **Ends with:** "Join the waiting list at sanuklands.com" until launch, then "Play free at
+  sanuklands.com" (and the link in the bio). (Plugin review, 2026-12-16.)
 
 ## 3. Where we post
+
+**Changed by the plugin review (2026-12-16):** until launch, **two lead platforms**: TikTok, and
+Facebook for Thai players. Post the same clip to Reels and Shorts as well (about 10 minutes per clip).
+About **4 hours a week** in all. The table below is the full picture for after launch.
 
 One name everywhere: **@sanuklands**. One account per platform, with both languages in every post at
 first; split into a Thai account and an English account later only if one side clearly needs it.
@@ -50,7 +55,6 @@ first; split into a Thai account and an English account later only if one side c
 | **Facebook** (the biggest in Thailand) | A Page for news and clips, and a **Group** for players (ชุมชน) | Page 3 a week; the Group every day, lightly |
 | **LINE Official Account** | Thai players: news, festival events, a word a day, and links back into the game | 1–2 a week |
 | **YouTube** | The trailer, Shorts (the same clips), a monthly devlog | Shorts 3 a week, 1 long video a month |
-| **itch.io** | The game's page and devlogs (§4) | A devlog every 1–2 weeks |
 | **Reddit** | r/learnthai, r/Thailand, r/languagelearning, r/indiegames, r/WebGames, r/PixelArt: share as a creator, follow each group's rules, never spam | At big moments only |
 | **Expat Facebook groups** | Join, help, and share only when the group allows promotion | At big moments only |
 | **X** | The indie-game crowd: #pixelart, #indiedev, #screenshotsaturday | When there's something to show |
@@ -58,9 +62,13 @@ first; split into a Thai account and an English account later only if one side c
 **Tools (free):** CapCut for editing (already used), Canva's free plan for carousels, and each
 platform's own scheduler (Meta Business Suite for Facebook and Instagram, TikTok's scheduler).
 
-## 4. itch.io: yes
+## 4. itch.io: not at launch (maybe later)
 
-itch.io is the home of indie web games, and it suits us:
+**Decided 2026-12-16 (owner):** itch.io has too many rules for us right now (1,000 files at most, no selling
+on the page, an AI disclosure). We launch on our own website only. If it becomes easy after launch, the
+plan below still works (tracker B-456, B-457, B-464, all 💤).
+
+What we looked at:
 
 - **The free part plays right on the itch.io page**, in the browser: an "HTML5" game.
 - **Devlogs** bring followers, and itch.io's front page features new web games.
@@ -70,8 +78,11 @@ itch.io is the home of indie web games, and it suits us:
 **How it fits our plan:**
 1. **At launch:** an itch.io page with the free Prologue and Chapter 1, the trailer, screenshots,
    devlogs and a "Get the Full Journey Pass" link to our website.
-2. **Later:** sell the pass on itch.io too, so itch.io buyers unlock the same account. itch.io has its
-   own login and a way for a game to check a purchase, so this can be linked.
+2. **Selling stays on our website.** itch.io can't take payment for a game played on its page
+   (only donations), so the itch.io page is the free part plus the link. A downloadable version could
+   be sold on itch.io later, with Steam (tracker B-1102).
+3. **Two rules from itch.io:** the game played on the page may have at most 1,000 files, so the
+   voices load from our own storage (B-464). The page must say the voices are AI-made.
 
 **Things to check when building it:** Google sign-in inside itch.io's frame (it may need to open in a
 new window), and the game connecting to our server from itch.io's address.

@@ -14,8 +14,8 @@ Sanuk Lands, one step at a time, each small enough to play and ship).
 
 **The order, in one line:** keep what's built safe → decide the last few things → rewire the town
 → build **every chapter (1–5), the full living town and the Muay Thai Village** → get ready to sell on our website, **while
-telling the world** (social media, itch.io, from now on) → play the whole game through → launch on our
-website and itch.io → life after the story → **the apps, after launch**.
+telling the world** (social media, from now on) → play the whole game through → launch on our
+website → life after the story → **the apps, after launch**.
 
 **Decided 2026-12-16:** the full town, every chapter and the Muay Thai Village are ready before launch. Step IDs keep their
 numbers when a phase moves (so Chapter 2's steps are still B-6xx).
@@ -27,9 +27,9 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
 | B-001 | Commit the work that isn't saved in git yet (the My Journey town, wayfinding, the boards, sign-in, lesson notes, the vision docs) | ✅ | | — | Committed 2026-12-16 (`183621f`). Still uncommitted on purpose: the voice audio, `voice-lab/`, `sound.ts`, the audio and call lists, `.claude/launch.json`. |
-| B-002 | Decide what the public website shows until Chapter 1 of the new story is ready | 🔒 | 👤 | — | Choices: leave the site as it is now, or push the improved town without the old Levels 3–4 story. Suggested: don't release old-story content that's being replaced. |
+| B-002 | Decide what the public website shows until Chapter 1 of the new story is ready | ✅ | | — | **Decided 2026-12-16: leave it as is** (the old story, Levels 0–3). Don't push until the repository is private (B-403): pushing would also publish the plans. A "coming soon" page can come with the waiting list (B-453). |
 | B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | 🔒 | 👤 | — | The lesson notes carry over to the new story |
-| B-004 | Fix a game error seen in the browser: the story camera's pan stops with "this.ease is not a function" (`scene.ts`, `cam.pan`) | ⬜ | | — | Found 2026-12-16 while testing the tracker page |
+| B-004 | Fix a game error seen in the browser: the story camera's pan stops with "this.ease is not a function" (`scene.ts`, `cam.pan`) | ✅ | | — | Fixed 2026-12-16: the pan gets its ease as a function (always set), and the "back to you" move is forced, so the camera follows you again even when a story box closes quickly (that was a second bug, found while testing). Checked in the browser. The first error could not be made to happen again on purpose. |
 
 ## Phase 1 · The last decisions and the new story on paper
 
@@ -39,19 +39,22 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | 🔒 | 👤 | — | Suggested answers are in §155 |
 | B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | 🔒 | 👤 | — | §151. Suggested: the island |
 | B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | 🔒 | 👤 | — | `docs/coin-table.md` §4 |
-| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first |
+| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking |
 | B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | |
 | B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | ⬜ | 👤 | — | You and the Thai professor. §93, Part 19 |
 | B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
 | B-109 | New characters through the Asset Library: Tukkae, Grandma Fon, Old Tom, Maestro Mono | ⬜ | 👤 | — | The 4-step pixel process, reviewed at `assets.html` |
-| B-110 | Server budget: estimate messages per day for the town, events and fight nights against the free limits | ⬜ | | — | CLAUDE.md rule 3 |
+| B-110 | Server budget: estimate messages per day for the town, events and fight nights against the free limits | ⬜ | | — | CLAUDE.md rule 3. Measured from the code: one 30-minute visit ≈ 300 requests; the free day lasts about 330 visits, and only one busy room. Trims while building: send position 5× a second (not 10×), save every 2 minutes and on leaving, save in one row (plugin review) |
+| B-111 | A story checker that runs on every change: every line has a speaker, both languages, the length limits; no dead ends; every scene can be reached and finished | ⬜ | | — | From the skills review (`docs/plan-review-skills-2026-12-16.md` §2). Before B-105 |
+| B-112 | An asset record: where each picture came from (hand-drawn, from an old picture, AI), and a check for "fake pixel art" in the automatic ones | ⬜ | | — | From the game review §5. Needed for itch.io and Steam AI questions |
+| B-113 | Server privacy and allowance fixes: speech-to-text only for players in the game, with a limit; a secret in the connection code; voice through a relay so players never see each other's address | ⬜ | | — | From the plugin review (`docs/plan-review-plugins-2026-12-16.md`) |
 
 ## Phase 2 · Rewire the town for the new story
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
 | B-201 | Chapters numbered from 1 everywhere players see (lessons 1.1, 2.1 …); code ids stay | ⬜ | | B-101 | §150 |
-| B-202 | The Spirit Tree becomes the Chorus Tree (names in both languages) | ⬜ | | — | §151 |
+| B-202 | The Spirit Tree becomes the Chorus Tree (names in both languages) | ⬜ | | — | §151. Make it seen from far away (glowing, lanterns at night): on a phone you see a sixth of the town (game review §3) |
 | B-203 | The Map House becomes Postie Mo's Letter House | ⬜ | | — | §151 |
 | B-204 | The title page: Sanuk Lands with the mirrored subtitle (*Learn Thai. Make Thai friends. · เรียนอังกฤษ ได้เพื่อนต่างชาติ*) | ⬜ | | — | `docs/name-candidates.md` |
 | B-205 | Take Phaya Naga, Ada and the Two Gates story out of play; keep every lesson line | ⬜ | | B-105 | His art is retired; Khun Thong's art stays |
@@ -60,27 +63,33 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-208 | The real seasons (hot, rainy, cool) dressing the town | ⬜ | | B-206 | §110.2 |
 | B-209 | The festival calendar (a yearly list) and the first festival's decorations | 🔒 | 👤 | B-208 | §112 Q3: Songkran or Loy Krathong first? |
 | B-210 | Streak → visit diary and a "welcome back" gift | 🔒 | 👤 | B-104 | §17, coin table |
-| B-211 | Adults only: an 18+ check at the start | ⬜ | | — | §153 |
+| B-211 | Adults only: an 18+ check at the start | ⬜ | | — | §153. Decided 2026-12-16: players must be 18+. No under-18s, not even as guests. (Thai adulthood is 20: the lawyer hour, B-416, checks 18 is fine) |
+| B-212 | A screen stack: a new screen opens on top, Back closes the top one (today one switch, `modalOpen`, is used in 50 places) | ⬜ | | — | From the skills review §4. Before the check-in, Song Book, ticket booth |
+| B-213 | One meaning for "level": chapters replace Levels 0–4, the XP number on your name tag gets its own name, "level" stays for talking and reading | ⬜ | 👤 | B-101 | From the game review §2. You pick the name |
+| B-214 | Shops you can tell apart: each of the five east-road shops gets its own shape, not only a colour | ⬜ | | B-109 | From the game review §3 |
+| B-215 | A calmer top of the phone screen: one menu button plus the button you need now; a one-line mission card until tapped; a solid story box | ⬜ | | B-212 | From the game review §4 |
 
 ## Phase 3 · Chapter 1 · First Notes (the free part)
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
 | B-301 | Teach before test: every lesson opens with a lesson card and a quick check | ✅ | | — | §11 step 1, built 2026-12-15 |
-| B-302 | The Prologue: the song through your wall, the gecko, the night train | ⬜ | | B-105, B-109 | New art: your room, the platform, the carriage |
+| B-302 | The Prologue: the song through your wall, the gecko, the night train | ⬜ | | B-105, B-109 | New art: your room, the platform, the carriage. The player does something within the first 3 boxes (today's opening is 15 boxes with nothing to do) |
 | B-303 | Tukkae is your guide; Khun Thong becomes the train's conductor | ⬜ | | B-302 | §151 |
 | B-304 | Arriving at Muang Phasa Station (at Lek's stand, Market Street) | ⬜ | | B-302 | §53 |
 | B-305 | The check-in: two levels (talking, reading), the four script modes, your goal | ⬜ | | — | §142–144, §113. Builds on `placement.ts` |
 | B-306 | Notes that turn into words: speech bubbles and signs show ♪ for words you don't know yet | ⬜ | | — | §67 (was "fogged signs", §11 step 3) |
 | B-307 | Full sets in Chapter 1: numbers 0–10, greetings, I and you, yes and no, what is this | ⬜ | | — | §11 step 2 |
-| B-308 | The First Duet at the Chorus Tree: with a real player, or a townsperson when nobody's online | ⬜ | | B-102 | §72, §82 |
+| B-308 | The First Duet at the Chorus Tree: with a real player, or a townsperson when nobody's online | ⬜ | | B-102 | §72, §82. The biggest celebration in the game: the music swells, the town reacts (game review §6) |
 | B-309 | The music grows: a khim and a guitar join after the First Duet | ⬜ | | B-108 | §94 |
 | B-310 | The Song Book (first version): your words as notes, what's due, "How it works" | ⬜ | | — | §74, §11 step 7 |
-| B-311 | The Song Map (first version): notes → pencil → colour | ⬜ | | — | §103 |
+| B-311 | The Song Map (first version): notes → pencil → colour | ⬜ | | — | §103. Not colour alone: a shape or icon too (skills review §4) |
 | B-312 | Mo's invitation to the Letter House after lesson 1.1, and the first letter-track lessons | ⬜ | | B-203 | §144.3 |
 | B-313 | Rhyme games (first version): pairs that rhyme, clapping syllables | ⬜ | | — | Part 19 |
 | B-314 | Voices for the new Chapter 1 lines (ElevenLabs, sparingly) | ⬜ | 👤 | B-106 | Only new lines |
 | B-315 | Play-through of the Prologue and Chapter 1 on both sides, on a phone | ⬜ | 👤 | all above | |
+| B-316 | Recorded play routes the computer replays: one per chapter, both sides, fresh save, phone both ways round and a small laptop | ⬜ | | — | From the skills review §3. Playwright as a test tool only. Grows with each chapter; B-505 uses them |
+| B-317 | Lessons within the new-word limit: split or lighten the 14 lessons that teach too many (0.1 teaches 8–9, limit 5) | ⬜ | | — | From the game review §2. Same rhythm in every chapter: lessons → ★ → the chapter's duet |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 
@@ -99,10 +108,10 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
-| B-701 | Status badges over heads (on a journey, hanging out, happy to help, just looking) | ⬜ | | — | §29 |
+| B-701 | Status badges over heads (on a journey, hanging out, happy to help, just looking) | ⬜ | | — | §29. Not colour alone: an icon each |
 | B-702 | Café tables with topic signs and a "just listen" seat | ⬜ | | — | §33 |
 | B-703 | The noticeboard with an end: today's ten things | ⬜ | | — | §31 |
-| B-704 | Bring back the hidden hangouts one by one (Fun Lane, the Board Game Sala, the ramen corner) | ⬜ | | — | They're built, behind `SHOW_HANGOUTS` |
+| B-704 | Bring back the hidden hangouts one by one (Fun Lane, the Board Game Sala, the ramen corner) | ⬜ | | — | They're built, behind `SHOW_HANGOUTS`. YouTube from youtube-nocookie.com, only after a press, never behind the pass (plugin review) |
 | B-705 | The Event Board: anyone can host (club, watch party, open mic, jam, game night) | ⬜ | | — | §111 |
 | B-706 | The errand engine (fresh errands from your due words) | ⬜ | | — | §14 |
 | B-707 | Letters that arrive at your home | ⬜ | | — | §107.4 |
@@ -121,7 +130,8 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-804 | Chapter 5: Harmony, at Maestro Mono's stage | ⬜ | | B-103 | |
 | B-805 | The finale: write your line, with the poetry helper; the Great Song | ⬜ | | B-711 | |
 | B-806 | Text, Thai review and voices for each chapter | ⬜ | 👤 | — | |
-| B-807 | The voice budget: count every new line in all chapters against the ElevenLabs credits; Gemini for what doesn't fit | ⬜ | 👤 | B-105 | Do this early, before voicing Chapter 1 |
+| B-807 | The voice budget: count every new line in all chapters against the ElevenLabs credits; Gemini for what doesn't fit | ⬜ | 👤 | B-105 | Do this early, before voicing Chapter 1. Check every voice was made on a plan that allows selling (plugin review) |
+| B-808 | Even voice loudness (all at −18 LUFS; today −17 to −22) and volume sliders on a curve | ⬜ | 👤 | — | From the game review §7. No new voices, no credits. Re-saves the audio files: needs your OK |
 
 ## Phase 7 · The Muay Thai Village (its own game)
 
@@ -134,8 +144,8 @@ Ready before launch too (owner, 2026-12-16). Built alongside the chapters; it do
 | B-1003 | Registration and the 11 training modules | ⬜ | | — | §130 |
 | B-1004 | Graduation and your fighter card | ⬜ | | B-1003 | |
 | B-1005 | Real-time bouts: 5 × 1 minute, skill divisions, any gender | ⬜ | | B-110 | §131, §137 |
-| B-1006 | Fight nights on a schedule, tickets, purses | ⬜ | | B-1005 | §131–133 |
-| B-1007 | Cheers from real taps | ⬜ | | B-110 | §139 |
+| B-1006 | Fight nights on a schedule, tickets, purses | ⬜ | | B-1005 | §131–133. Cap a stadium at about 300 live watchers; overflow rooms get the same events (plugin review) |
+| B-1007 | Cheers from real taps | ⬜ | | B-110 | §139. Each device bundles its taps: at most one message every 2 seconds (plugin review) |
 | B-1009 | The village at launch: in the free part, in the Full Journey Pass, or its own add-on? | 🔒 | 👤 | — | §167 |
 | B-1010 | Sparring partners from the camp when no real fighter is online, so bouts work on a quiet launch day | ⬜ | | B-1005 | |
 | B-1008 | Uncle MC Lung Sak: the line library, worked through together | ⬜ | 👤 | B-1005 | §140 |
@@ -149,16 +159,20 @@ Can be built alongside the chapters; it has to be finished before launch.
 | B-401 | Sign in with Google | ✅ | | — | `account.ts`; saves follow your account |
 | B-402 | Sign-up offered in the free part (after the First Duet), plus sign-in by email link | ⬜ | | B-308 | §166.1 |
 | B-403 | Make the repository private and host the website on Cloudflare Pages (free) | 🔒 | 👤 | B-001 | §163 |
-| B-404 | Paid chapters in private storage (Cloudflare R2), opened by the server only for buyers | ⬜ | | B-403 | Free tier |
-| B-405 | Payments through a merchant of record (Paddle or Lemon Squeezy): the Full Journey Pass, regional prices, gifts | 🔒 | 👤 | B-407 | §160–162. You open the account |
-| B-406 | The purchase record on the server (the payment service tells the server who bought) | ⬜ | | B-405 | |
+| B-404 | Paid chapters in private storage (Cloudflare R2), opened by the server only for buyers | ⬜ | | B-403 | Free tier. Paid chapters as one pack per chapter, opened once by the server for buyers (plugin review) |
+| B-405 | Payments through a merchant of record (Paddle or Lemon Squeezy): the Full Journey Pass, regional prices, gifts | 🔒 | 👤 | B-407 | §160–162. You open the account. Check payouts to a Thai bank. Also depends on B-408 (legal pages) and B-411 (front page) (plugin review). 🧮 Tax, VAT, online-seller registration, a company or not (plugin review) |
+| B-406 | The purchase record on the server (the payment service tells the server who bought) | ⬜ | | B-405 |. Purchases, gift codes and refunds kept in D1 (Cloudflare's free database) (plugin review) |
 | B-407 | Your seller identity, a bank account for payouts, and an accountant's advice on tax | 🔒 | 👤 | — | §163 |
-| B-408 | Legal pages: terms of use, terms of sale, refunds, privacy (PDPA, UK/EU), deleting your account, reporting | ⬜ | 👤 | — | Drafts by Claude; you check them, ideally with a lawyer |
+| B-408 | Legal pages: terms of use, terms of sale, refunds, privacy (PDPA, UK/EU), deleting your account, reporting | ⬜ | 👤 | — | Drafts by Claude; you check them, ideally with a lawyer. Add: refunds (14 days), gift codes, "while we run the game", moderation rules, the UK online-safety risk check, a table of the data we keep, a 72-hour plan if data leaks, data leaving Thailand, voices and IP addresses (plugin review) |
 | B-409 | The ticket booth: an honest buy screen at the end of Chapter 1, with "Not now" | ⬜ | | B-405 | §160 |
 | B-410 | sanuklands.com and @sanuklands on Facebook, LINE OA, TikTok, Instagram, YouTube and X | 🔒 | 👤 | — | Buying the address is yours |
-| B-411 | The front page: what the game is, a short trailer, "Play free" | ⬜ | | B-204 | |
-| B-412 | Founder's Pass: yes or no, and its price | 🔒 | 👤 | — | §165 |
+| B-411 | The front page: what the game is, a short trailer, "Play free" | ⬜ | | B-204 | Start from the subject (lantern night, the duet), one memorable moment; avoid the machine-made look (skills review §6). Say the voices are AI-made |
+| B-412 | Founder's Pass: yes or no, and its price | 🔒 | 👤 | — | §165. Changed: the Founder's Pass is a launch-week price with founders thanked in the game. No pre-orders: don't take money before launch (plugin review) |
 | B-413 | Prices: ฿299 / US$14.99 / £12.99 / €14.99 to start? | 🔒 | 👤 | — | §161 |
+| B-414 | "Delete my account", "Download my data" and "Sign out everywhere" (PDPA, UK/EU law) | ⬜ | | B-401 | From the plugin review: today saves are kept forever |
+| B-415 | Launch-week server switch: Workers Paid (US$5 a month), usage alerts, logs. The free plan runs out at about 300 town visits a day | ⬜ | 👤 | B-110 | From the plugin review. Fits rule 3: paid when sales start |
+| B-416 | One paid hour with a Thai lawyer (Thai adulthood is 20; online-seller registration; EU/UK representative; UK online safety check for voice chat) | ⬜ | 👤 | — | From the plugin review §2.6. 🧑‍⚖️ |
+| B-417 | Trademark search and Thai registration for the name | ⬜ | 👤 | — | From the plugin review |
 
 ## Phase 8b · Tell the world
 
@@ -166,17 +180,18 @@ Starts now, keeps going while every chapter is built, and after launch. The plan
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
-| B-451 | Agree the promotion plan (who we talk to, five kinds of clips, platforms, timeline) | 🔒 | 👤 | — | `docs/promotion-plan.md` |
+| B-451 | Agree the promotion plan (who we talk to, five kinds of clips, platforms, timeline) | 🔒 | 👤 | — | `docs/promotion-plan.md`. Two lead platforms (TikTok; Facebook for Thai players), the same clip also to Reels and Shorts, about 4 hours a week, the waiting list as the call to action, target numbers, AI labels on clips (plugin review) |
 | B-452 | The Facebook Page and Group, LINE Official Account and LINE OpenChat, TikTok, Instagram, YouTube, X, all as @sanuklands | ⬜ | 👤 | B-410 | You open the accounts |
-| B-453 | A waiting list on the website ("tell me when it's ready"), with a privacy notice | ⬜ | | B-408 | |
-| B-454 | Building-in-public clips start: the art, the song, the gecko (3 a week) | ⬜ | 👤 | B-452 | You post; Claude can help script and cut |
+| B-453 | A waiting list on the website ("tell me when it's ready"), with a privacy notice | ⬜ | | B-408 |. A short privacy notice is enough; double opt-in (confirm by email); LINE as the Thai way in (plugin review) |
+| B-454 | Building-in-public clips start: the art, the song, the gecko (3 a week) | ⬜ | 👤 | B-452 | You post; Claude can help script and cut. Clips end with "Join the waiting list" until launch (plugin review) |
 | B-455 | The teaser trailer | ⬜ | 👤 | B-302 | Our own music only |
-| B-456 | The itch.io page: "coming soon", then the free part playable on the page, devlogs | ⬜ | 👤 | B-452 | §4 of the plan. You open the account |
-| B-457 | Make the game work inside itch.io's page (Google sign-in in a new window, the connection to our server) | ⬜ | | B-456 | |
-| B-458 | Creators: early access for a few Thai English-teacher, expat, travel and Muay Thai creators | ⬜ | 👤 | B-505 | Nothing paid |
+| B-456 | The itch.io page: a draft until launch week, then the free part playable on the page, devlogs, a link to buy the pass on our website | 💤 | 👤 | B-452 | Decided 2026-12-16: not at launch, too many rules for now (1,000 files, no selling on the page, AI disclosure). Maybe after launch, if it's easy. §4 of the plan. You open the account. Fill in the AI disclosure (the voices). It's listed under "Most Recent" only on its first public release |
+| B-464 | The itch.io build: voices load from our own storage (itch.io takes at most 1,000 files; we have 3,387), and paths work from a folder | 💤 | | B-404 | From the skills review §1. Free voices from a public R2 bucket on our own domain, with caching, so the server isn't used (plugin review). Only if B-456 comes back; the R2 voices still help the website (B-404) |
+| B-457 | Make the game work inside itch.io's page (Google sign-in in a new window, the connection to our server) | 💤 | | B-456 | Only if B-456 comes back |
+| B-458 | Creators: early access for a few Thai English-teacher, expat, travel and Muay Thai creators | ⬜ | 👤 | B-505 | Nothing paid. Creators say "#gifted" for early access (plugin review) |
 | B-459 | A share button with a Sanuk Lands frame, and a clip-friendly mode (menus hidden) | ⬜ | | — | §8 of the plan |
 | B-460 | A press kit page (logo, screenshots, trailer, a short description in Thai and English) | ⬜ | | B-455 | |
-| B-461 | Source tags on links, and simple counts of where players come from (no tracking of people) | ⬜ | | — | §7 of the plan |
+| B-461 | Source tags on links, and simple counts of where players come from (no tracking of people) | ⬜ | | — | §7 of the plan. The server keeps only totals per day by source: starts, First Duet, a week later, bought. Never a person; no cookie banner needed (plugin review) |
 | B-462 | The content calendar from the real Thai calendar (festivals, full moons, the first sunrise) | ⬜ | | B-209 | |
 | B-463 | Discord: a small one for testers and Founder's Pass holders, yes or no? | 🔒 | 👤 | — | Recommended: yes, small. Thai players: the Facebook Group and LINE OpenChat |
 
@@ -188,7 +203,7 @@ Starts now, keeps going while every chapter is built, and after launch. The plan
 | B-506 | Your final Thai read of the whole game | ⬜ | 👤 | B-505 | |
 | B-501 | A test with friends from both sides (Thai and English speakers): the whole game, a test fight night included | ⬜ | 👤 | B-505, Phase 8 | Small tests of each chapter can happen earlier, as each one is done |
 | B-502 | Fix what they find | ⬜ | | B-501 | |
-| B-503 | Launch on our website and itch.io: the free part open to everyone; the pass on sale (or the Founder's Pass) | ⬜ | 👤 | B-502, B-456 | Your "make it live" |
+| B-503 | Launch on our website: the free part open to everyone; the pass on sale (or the Founder's Pass) | ⬜ | 👤 | B-502 | Your "make it live" |
 | B-504 | The launch party in the game: a First Duet party at the Chorus Tree, at Thai evening time | ⬜ | 👤 | B-503 | Posted everywhere the week before |
 
 ## Phase 10 · After the story
@@ -206,7 +221,8 @@ Starts now, keeps going while every chapter is built, and after launch. The plan
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
 | B-1101 | iPhone and Android apps (the same game, wrapped), with store payments and Sign in with Apple | 💤 | 👤 | launch | §162 |
-| B-1102 | Steam (PC and Mac) | 💤 | 👤 | — | |
+| B-1102 | Steam (PC and Mac), and a downloadable version that can be sold on itch.io | 💤 | 👤 | — | itch.io can't sell a game played on its page |
+| B-1106 | Move to Phaser 4 | 💤 | | launch | Not before launch: it changes effects, masks and drawing (skills review §5) |
 | B-1103 | Teen mode, after the legal side is ready | 💤 | 👤 | — | §153 |
-| B-1104 | Live classes with real teachers; licences for schools and workplaces | 💤 | 👤 | — | §166 |
+| B-1104 | Live classes with real teachers; licences for schools and workplaces | 💤 | 👤 | — | §166. No paid teacher bookings before a lawyer's OK (plugin review) |
 | B-1105 | A new verse: a third language | 💤 | | — | §104.5 |
