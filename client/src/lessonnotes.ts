@@ -27,7 +27,7 @@ export const LESSON_NOTES: Record<string, LessonNote> = {
       ['sà-wàt-dii', 'hello, and goodbye too'],
       ['khòop-khun', 'thank you'],
       ['khǒr-thôot', 'sorry, excuse me'],
-      ['mâi bpen rai', 'never mind · you’re welcome · it’s OK'],
+      ['mâi bpen rai', 'no problem · no worries · never mind'],
       ['khráp / khâ', 'the polite ending: khráp in a man’s voice, khâ in a woman’s'],
     ],
     tip: 'Say hello with a wai: palms together at your chest, then a small bow.',

@@ -348,14 +348,15 @@ He laughs and asks again, slower).
 ### E-C1.2 · Thank you, sorry
 
 **1. Place, time:** the platform · 5 minutes · after 1.1.
-**2. Goal:** say thank you and sorry politely; understand *mâi bpen rai* in its two jobs.
+**2. Goal:** say thank you and sorry politely, and know their two answers: *yin-dii* (you're welcome) and *mâi bpen rai* (no problem, no worries).
 **3. Words:**
 
 | Karaoke | Thai | Meaning |
 |---|---|---|
 | khòop-khun | ขอบคุณ | thank you |
 | khǒr-thôot | ขอโทษ | sorry / excuse me |
-| mâi bpen rai | ไม่เป็นไร | it's OK · you're welcome · never mind |
+| yin-dii | ยินดี | you're welcome (the answer to thank you) |
+| mâi bpen rai | ไม่เป็นไร | no problem · no worries · never mind |
 
 **4. Scene:** The train is about to leave. Khun Thong leans out of the door with something in his wing.
 
@@ -380,12 +381,12 @@ He laughs and asks again, slower).
 > = Thank you!
 
 **E-C1B06 · Khun Thong** *(tips his cap; the train starts to roll)*
-> *mâi bpen rai khráp!*
-> ไม่เป็นไรครับ
+> *yin-dii khráp!*
+> ยินดีครับ
 > = You're welcome!
 
 **E-C1B07 · Tukkae**
-> mâi bpen rai: no problem, it's OK, never mind. Thais say it all day long.
+> yin-dii: you're welcome, my pleasure. It's the answer to khòop-khun.
 
 **E-C1B08 · Stage** *(you turn with your bag and bump the porter's trolley. Suitcases wobble.)*
 
@@ -400,10 +401,10 @@ He laughs and asks again, slower).
 **E-C1B11 · The porter** *(steadying a suitcase, smiling)*
 > *mâi bpen rai khráp*
 > ไม่เป็นไรครับ
-> = It's OK!
+> = No worries!
 
 **E-C1B12 · Tukkae**
-> Same words, new job: "you're welcome" a minute ago, "it's OK" now. Thai is thrifty.
+> Sorry gets a different answer: mâi bpen rai, no problem, no worries. Thais say it all day long.
 
 **E-C1B13 · Tukkae**
 > khǒr-thôot also means excuse me, to get past someone. Handy in a market.
@@ -411,11 +412,11 @@ He laughs and asks again, slower).
 **Reply choices (B10):** ✓ *khǒr-thôot khráp/khâ* · ✗ *khòop-khun khráp/khâ* (thank you… for the
 crash? The porter laughs: *"mâi bpen rai!"* and Tukkae hides his face).
 
-**6. You might hear back:** *mâi bpen rai khráp* · *yin-dii khâ* (my pleasure)
+**6. You might hear back:** *yin-dii khâ* (you're welcome) · *mâi bpen rai khráp* (no worries) · *mâi bpen rai jâ* (no worries, dear, from an elder)
 
 **9. Tukkae's recap**
-> Thank you: khòop-khun. Sorry, or excuse me: khǒr-thôot.
-> And the answer to both: mâi bpen rai. It's OK.
+> Thank you: khòop-khun, and the answer is yin-dii.
+> Sorry, or excuse me: khǒr-thôot, and the answer is mâi bpen rai.
 
 ### E-C1.3 · I'm practising
 
@@ -662,8 +663,8 @@ máa!"* Dog, not horse! The dog looks offended.) · ✗ *maa khráp/khâ* (come?
 > = Number three! Thank you, dear.
 
 **E-C1E10 · You**
-> *mâi bpen rai khráp/khâ*
-> ไม่เป็นไรครับ/ค่ะ
+> *yin-dii khráp/khâ*
+> ยินดีครับ/ค่ะ
 > = You're welcome.
 
 **E-C1E11 · Tukkae**
@@ -1006,7 +1007,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 **E-C1S13 · You**
 > *mâi bpen rai khráp/khâ!*
 > ไม่เป็นไรครับ/ค่ะ
-> = Never mind!
+> = No worries!
 
 **E-C1S14 · Stage** *(and it's enough. The ribbons of the Chorus Tree begin to glow. Red, gold and green flood the grey square. A khim and a guitar start to play.)*
 
@@ -1313,13 +1314,13 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 ### T-C1.2 · ขอบคุณ ขอโทษ · Thank you, sorry
 
 **1. ที่ไหน เมื่อไร:** ชานชาลา · 5 นาที · หลังบทที่ 1.1
-**2. เป้าหมาย:** ขอบคุณ ขอโทษ ขอทาง และตอบให้ถูกคำ (ภาษาอังกฤษไม่มีคำเดียวแบบ ไม่เป็นไร)
+**2. เป้าหมาย:** ขอบคุณ ขอโทษ ขอทาง และตอบให้ถูกคำ (ขอบคุณตอบว่า You're welcome ขอโทษตอบว่า That's OK)
 **3. คำใหม่:**
 
 | English | ความหมาย | Table piece |
 |---|---|---|
 | Thank you | ขอบคุณ | — |
-| You're welcome | ไม่เป็นไร (ตอบคำขอบคุณ) | — |
+| You're welcome | ยินดี (ตอบคำขอบคุณ) | — |
 | Sorry | ขอโทษ (เมื่อทำผิด) | — |
 | Excuse me | ขอโทษนะ (ขอทาง เรียกคน) | — |
 
@@ -1341,7 +1342,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **T-C1B05 · ขุนทอง** *(แตะหมวก รถไฟเริ่มเคลื่อน)*
 > You're welcome!
-> = ไม่เป็นไร ยินดีจ้า
+> = ยินดีครับ
 
 **T-C1B06 · ตุ๊กแก**
 > You're welcome ใช้ตอบคนที่ขอบคุณเรา แต่ถ้าเราไปชนใคร ห้ามใช้คำนี้นะ
@@ -1360,7 +1361,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > = ไม่เป็นไร
 
 **T-C1B11 · ตุ๊กแก**
-> ภาษาไทยใช้ ไม่เป็นไร ได้หมด ภาษาอังกฤษแยกคำ ขอบคุณ ตอบ You're welcome ขอโทษ ตอบ That's OK
+> เหมือนภาษาไทยเลย ขอบคุณ ตอบว่ายินดี คือ You're welcome ขอโทษ ตอบว่าไม่เป็นไร คือ That's OK
 
 **T-C1B12 · ฉาก** *(คนกลุ่มหนึ่งยืนคุยกันขวางทางออก คุณต้องเดินผ่าน)*
 
@@ -1618,7 +1619,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **T-C1E10 · คุณ**
 > You're welcome!
-> = ไม่เป็นไรครับ/ค่ะ
+> = ยินดีครับ/ค่ะ
 
 **T-C1E11 · ตุ๊กแก**
 > three ไม่ใช่ ทรี นะ แตะปลายลิ้นที่ฟันนิดหนึ่ง แล้วเป่าลมออก

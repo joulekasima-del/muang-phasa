@@ -37,7 +37,7 @@ export const PHRASES: Record<string, Phrase> = Object.fromEntries(
     p('howru', 'สบายดีไหมครับ / คะ', 'sà-baai-dii mǎi khráp / khá', 'How are you?', 'ฮาว อาร์ ยู'),
     p('fine', 'สบายดีครับ / ค่ะ', 'sà-baai-dii khráp / khâ', "I'm fine, thanks.", 'อาย{ม} ไฟ{น} แธง{ค}{ส}'),
     p('thanks', 'ขอบคุณครับ / ค่ะ', 'khòop-khun khráp / khâ', 'Thank you!', 'แธง{ค} ยู'),
-    p('welcome', 'ไม่เป็นไรครับ / ค่ะ', 'mâi bpen rai khráp / khâ', "You're welcome.", 'ยัวร์ เวล{ค}คัม'),
+    p('welcome', 'ยินดีครับ / ค่ะ', 'yin-dii khráp / khâ', "You're welcome.", 'ยัวร์ เวล{ค}คัม'),
     p('sorry', 'ขอโทษครับ / ค่ะ', 'khǒr-thôot khráp / khâ', "I'm sorry!", 'อาย{ม} ซอร์รี่'),
     p('itsok', 'ไม่เป็นไรครับ / ค่ะ', 'mâi bpen rai khráp / khâ', "That's OK.", 'แด{ท}{ส} โอเค'),
     p('drink', 'ดื่มน้ำก่อนนะ', 'dùem náam gòn ná', 'Have some water.', 'แฮ{ฟ} ซัม วอเทอร์'),
@@ -214,7 +214,7 @@ export const LESSONS: Lesson[] = [
     parts: {
       th: [
         ['khòop-khun', { en: 'thank you', th: '' }],
-        ['mâi bpen rai', { en: '“no problem”: you’re welcome / that’s OK / never mind', th: '' }],
+        ['mâi bpen rai', { en: '“no problem”: no worries / that’s OK / never mind', th: '' }],
         ['khǒr-thôot', { en: 'sorry, and also excuse me', th: '' }],
         ['náam', { en: 'water', th: '' }],
       ],

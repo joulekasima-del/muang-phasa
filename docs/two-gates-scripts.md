@@ -326,7 +326,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 | khòop-khun | ขอบคุณ | thank you |
 | khǒr-thôot | ขอโทษ | sorry / excuse me |
 | khráp / khâ | ครับ / ค่ะ | the polite ending (said by men / by women) |
-| mâi bpen rai | ไม่เป็นไร | it's OK / no problem / you're welcome |
+| mâi bpen rai | ไม่เป็นไร | it's OK / no problem / no worries |
 
 **4. Scene:** You cross the bridge into the Thai side of Gate Plaza. Pa Jit flips roti at her stall. Uncle Chai fans his moo ping cart. **Phlai Toon** the elephant stands right across the path, eyes closed.
 
@@ -370,7 +370,7 @@ words being learned: **karaoke first, then Thai, then the meaning.**
 **E-W10 · Pa Jit**
 > *mâi bpen rai jâa*
 > ไม่เป็นไรจ้า
-> = You're welcome!
+> = No worries, dear!
 
 **E-W11 · Stage** *(you step back with your roti and bump Uncle Chai's cart. A skewer of moo ping rolls off.)*
 
