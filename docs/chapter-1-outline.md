@@ -23,6 +23,14 @@ written in the storyboard style: short boxes, karaoke first, and the story check
 
 ## The opening (Prologue) · get the game in one minute (rewritten 2026-12-17)
 
+> **Changed again (owner, 2026-12-17): you are a travelling songwriter.** The game now opens with
+> Screen 0 (Hello · สวัสดี, pick your side), then an **ordinary evening at home** (E/T-C1.O): your stuck
+> song, a wall map, a playlist, a phrasebook (Thai side: your own half-done English grammar table), a
+> travel-review page, and the **train ticket form**, which is your character and replaces the check-in
+> (O6 below). The magic starts on the train after a tunnel: Kwan's ♪, then Tukkae talks. On the train
+> you notice the song isn't finished, and Tukkae asks you to help finish it (**I'll help!** · *What's in
+> it for me?*), which opens the main quest *The Unfinished Song*. Lines: `docs/chapter-1-script.md`.
+
 **Why it changed.** The first version spent four scenes on a wall, a gecko, "Listeners" and a
 conductor before you heard a single Thai word. A new player couldn't tell it was a language game.
 Words like *Listener*, *verse* and *out of tune* meant nothing yet.
@@ -54,7 +62,7 @@ stay, but they arrive **after** your first word, not before it.
 | O3 | Her bubble changes: ♪ ♫ ♪ → ***sà-wàt-dii khâ!*** สวัสดีค่ะ · *Hello!* A chime: **your first Thai word.** | Watch it happen | The magic moment: learning changes the world |
 | O4 | She points at herself: *"Kwan."* Then, slowly, in wobbly English: *"I… learn… English. You… learn Thai?"* Tukkae: *"Everyone from the Thai side is learning English. Help them, and they'll help you."* | Answer: ***châi!*** (yes) or *"Yes!"* | The heart of the game: a two-way exchange |
 | O5 | The train radio plays a song: his English verse you understand, her Thai verse is ♪. **You ask what it is.** Your **Song Book opens on the song's page**: his verse in words, hers in ♪, and a last verse of empty lines that nobody wrote. Kwan shows her book: the same page, the other way round. *(rewritten, see "The song on the train" below)* | **Tap to hum along**, then ask | The long goal, seen on one page; and why you need each other |
-| O6 | **Check-in** (B-305), as Tukkae's questions: *How much Thai do you know? Why are you learning? How do you like to learn?* | Answer 3 questions | The game fits *you* |
+| O6 | *(moved to the ticket form at home, 2026-12-17)* **Check-in** (B-305), as Tukkae's questions: *How much Thai do you know? Why are you learning? How do you like to learn?* | Answer 3 questions | The game fits *you* |
 | O7 | Muang Phasa Station. Grey, quiet, everyone talking in ♪. A poster on the wall: *ONE VOICE. ONE WAY.* Kwan waves: *"See you at the big tree!"* | Step off the train | Your first place to explore, and a friend to find again |
 
 **New words in the opening: 3** (*sà-wàt-dii*, *khráp / khâ*, *châi*). Lesson 1.1 then builds on the
@@ -69,7 +77,7 @@ hello you already know.
 | O3 | ♪ ♫ ♪ → ***Hello!*** · สวัสดี. A chime: **your first English word.** | Watch | The magic moment |
 | O4 | *"I'm Lily."* Then, slowly, in wobbly Thai: *"ฉัน… เรียน… ภาษาไทย"* Tukkae: *"ไม่ต้องอายนะ เขาก็พูดไทยผิด ๆ ถูก ๆ เหมือนกัน ช่วยเขา แล้วเขาจะช่วยเรา"* (draft) | Answer: ***Yes!*** or *"ใช่!"* | Two-way exchange, and **you don't need to be shy**: she makes mistakes too |
 | O5 | The radio song: you understand the woman's Thai; the man's English is ♪. | Hum along | The long goal |
-| O6 | Check-in, in Thai, with เลือกวิธีเรียน (§118.4) | Answer 3 questions | The game fits you |
+| O6 | *(moved to the ticket form)* Check-in, in Thai, with เลือกวิธีเรียน (§118.4) | Answer 3 questions | The game fits you |
 | O7 | The station. Lily: *"See you at the big tree!"* | Step off | A friend to find again |
 
 **New words: 3** (*Hello*, *Yes*, *I'm …*).

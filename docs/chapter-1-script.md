@@ -54,6 +54,16 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 
 # Part 1 · English side (English speakers learning Thai)
 
+## Screen 0 · Hello · สวัสดี (both sides)
+
+Before any story, a plain card in both languages, like the first screen of any app: **Hello · สวัสดี**,
+with two buttons: *I speak English, I'm learning Thai* · *พูดไทย อยากเรียนอังกฤษ*. It picks the side,
+because the game can't show a scene before it knows which language to show it in (UI skill).
+
+**The vibe (owner, 2026-12-17):** you are a travelling songwriter, stuck on a song. At home everything
+is ordinary: a normal trip to a normal tourist town. The magic starts on the night train, after the
+tunnel, when a gecko talks. Tukkae's mission is told on the train, never at home.
+
 ## The title card
 
 > **Sanuk Lands**
@@ -61,10 +71,71 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 > A town where Thai and English speakers meet. Every Thai word sounds like music, until you learn it.
 > **[ Start ]**
 
+### E-C1.O · Home, and a ticket
+
+**1. Place, time:** your own room, an ordinary evening · about 2 minutes · the very start, after Screen 0.
+**2. Goal:** know who you are (a travelling songwriter, stuck on a song) and where you're going; make your ticket, which is your character. Everything here is ordinary: no magic until the train.
+**3. Words:** none yet.
+
+**4. Scene:** Evening in your room, seen over your shoulder, so your face isn't shown until the ticket photo. A desk, a guitar in the corner, a map on the wall, a laptop.
+
+**5. Dialogue**
+
+**E-C1O01 · Stage** *(your notebook lies open on the desk. Tap it.)*
+
+**E-C1O02 · You** *(thinking: four lines of a song, crossed out again and again)*
+> Same four lines, a week now. The song isn't stuck… I am.
+
+**E-C1O03 · Stage** *(tap around the room if you like, in any order, or go straight to the laptop)*
+
+**E-C1O04 · You** *(the wall map: every pin holds a sticky note with a song title. Lisbon, Hanoi, Oaxaca…)*
+> Every song I like, I wrote somewhere new.
+
+**E-C1O05 · You** *(the laptop playlist: "Thai songs I can't understand but can't stop playing")*
+> I can't understand a word, and I still hum them all day.
+
+**E-C1O06 · You** *(the phrasebook on the shelf: Thai for Travellers, the bookmark on page 1)*
+> Bought it two years ago. Page one.
+
+**E-C1O07 · You** *(the phone buzzes. A friend: "How's the new song? 😬")*
+> Don't ask.
+
+**E-C1O08 · Stage** *(the laptop glows: a travel page, **Muang Phasa · Sanuk Lands ★ 4.9 · 2,431 reviews**. Scroll the reviews: "Ordered a roti, left with a friend." (D., Leeds) · "Best mango sticky rice of my life. Went back three times." (M.) · "The night market by the old square. Go hungry." (P.) · "Learn three Thai words. People's faces light up." (S.) · "Take the night train in. Waking up to the sunrise out the window was worth it." (J.))*
+
+**E-C1O09 · You** *(thinking, tapping the last review)*
+> A night train and a sunrise… When did I last do something like that?
+
+**E-C1O10 · You** *(thinking)*
+> I always write better somewhere new: new streets, new voices, air that isn't this room.
+
+**E-C1O11 · You** *(looking at the guitar in the corner)*
+> Fresh air, a town I don't know. Maybe that's what this song is waiting for.
+
+**E-C1O12 · Stage** *(a banner slides onto the page: 🚆 **Night train tonight · 1 seat left**. Button: **Book the night train**.)*
+
+**E-C1O13 · You** *(thinking, a small smile)*
+> One seat left? Of course there is.
+
+**E-C1O14 · Stage** *(a paper train ticket fills the screen and fills in one line at a time. Small print: everything can be changed later.)*
+
+**E-C1O15 · Stage** *(**Name:** type your name.)*
+
+**E-C1O16 · Stage** *(**Photo:** the photo booth flashes. Pick your look; it's the first time you see your face.)*
+
+**E-C1O17 · Stage** *(**Title:** Mr · Ms · Mx. The small print: "In Thailand, polite sentences end with khráp (men) or khâ (women)." Mr gives you khráp, Ms gives you khâ, Mx lets you pick.)*
+
+**E-C1O18 · Stage** *(**Reason for travel:** Living here · Travel · Family or a partner · Work · Just for fun)*
+
+**E-C1O19 · Stage** *(**Thai you're carrying:** None yet · A few words · I can chat a bit)*
+
+**E-C1O20 · Stage** *(**Travel style:** Follow the story · Songs · Speaking first · Listening first)*
+
+**E-C1O21 · Stage** *(STAMP! The ticket thumps and the screen holds for a heartbeat. Your bag, your guitar, the door.)*
+
 ### E-C1.P · The night train
 
-**1. Place, time:** the night train to Muang Phasa · about 4 minutes · the very start.
-**2. Goal:** hear your first Thai word turn from music into words; meet Kwan; see the song you'll understand by the end, and its last verse that nobody wrote.
+**1. Place, time:** the night train to Muang Phasa · about 4 minutes · right after your ticket.
+**2. Goal:** cross into Sanuk Lands, where the magic starts; hear your first Thai word turn from music into words; meet Kwan and Tukkae; hear the unfinished song, and say yes to the mission.
 **3. Words:**
 
 | Karaoke | Thai | Meaning |
@@ -73,101 +144,113 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 | châi | ใช่ | yes (that's right) |
 | khâ (heard) | ค่ะ | the polite ending (taught in 1.1) |
 
-**4. Scene:** Night. The train rocks gently. Lights from small towns slide past the window.
+**4. Scene:** Night. The train rocks gently. Lights from small towns slide past, until a long tunnel takes you into Sanuk Lands.
 
 **5. Dialogue**
 
-**E-C1P01 · Stage** *(across the aisle, a young Thai woman smiles and says something to you. Her speech bubble is all music: ♪ ♫ ♪. Tap it.)*
+**E-C1P01 · Stage** *(night. An ordinary inspector punches your ticket and wishes you a good trip. You lean on the window, guitar on your knees, and doze.)*
 
-**E-C1P02 · Tukkae** *(a small round gecko pops out of your bag)*
-> Hi, I'm Tukkae! Here, words you don't know sound like music.
+**E-C1P02 · Stage** *(the train dives into a long tunnel. When it comes out, the window is full of lanterns, and the stars look too close.)*
 
-**E-C1P03 · Tukkae**
-> Learn one, and it turns into words. Try this one.
+**E-C1P03 · You** *(thinking, sitting up)*
+> Huh. That wasn't on the map.
 
-**E-C1P04 · Tukkae** *(the phrase card)*
+**E-C1P04 · Stage** *(across the aisle, a young Thai woman smiles and says something to you. Her speech bubble is all music: ♪ ♫ ♪. Tap it.)*
+
+**E-C1P05 · Tukkae** *(a small round gecko climbs out of your bag)*
+> Hi, I'm Tukkae! Welcome to Sanuk Lands, where words you don't know sound like music.
+
+**E-C1P06 · You** *(thinking, staring)*
+> …The gecko is talking.
+
+**E-C1P07 · Tukkae**
+> Yes, the gecko talks. Now learn one word, and her music turns into words.
+
+**E-C1P08 · Tukkae** *(the phrase card)*
 > *sà-wàt-dii*
 > สวัสดี
 > = Hello
 
-**E-C1P05 · You** *(🎤 say it, or tap if you'd rather not)*
+**E-C1P09 · You** *(🎤 say it, or tap if you'd rather not)*
 > *sà-wàt-dii*
 > สวัสดี
 > = Hello!
 
-**E-C1P06 · Stage** *(her bubble shimmers. The ♪ ♫ ♪ turns into words. A chime: your first Thai word.)*
+**E-C1P10 · Stage** *(her bubble shimmers. The ♪ ♫ ♪ turns into words. A chime: your first Thai word.)*
 
-**E-C1P07 · Kwan**
+**E-C1P11 · Kwan**
 > *sà-wàt-dii khâ!*
 > สวัสดีค่ะ
 > = Hello!
 
-**E-C1P08 · Tukkae**
-> Hear the little khâ at the end? That's the polite part, and you'll learn it on the platform.
+**E-C1P12 · Tukkae**
+> Hear the little khâ at the end? That's the polite part, and you'll learn it as soon as we get off the train.
 
-**E-C1P09 · Kwan** *(points at herself, then speaks slowly, in wobbly English)*
+**E-C1P13 · Kwan** *(points at herself, then speaks slowly, in wobbly English)*
 > Kwan… I… learn… English. You… learn Thai?
 
-**E-C1P10 · Tukkae**
+**E-C1P14 · Tukkae**
 > Everyone from the Thai side is learning English: help them, and they'll help you. Tell her yes: châi!
 
-**E-C1P11 · You** *(or just say "Yes!": both work)*
+**E-C1P15 · You** *(or just say "Yes!": both work)*
 > *châi!*
 > ใช่
 > = Yes!
 
-**E-C1P12 · Kwan** *(clapping)*
+**E-C1P16 · Kwan** *(clapping)*
 > Châi, yes! We… help… each other!
 
-**E-C1P13 · Stage** *(the train radio crackles into a song. A man sings in English, and you understand every word. A woman answers him in Thai: all ♪. Tap to hum along.)*
+**E-C1P17 · Stage** *(the train radio crackles into a song. A man sings in English, and you understand every word. A woman answers him in Thai: all ♪. Tap to hum along.)*
 
-**E-C1P14 · Kwan** *(humming along, eyes closed)*
+**E-C1P18 · Kwan** *(humming along, eyes closed)*
 > Everybody… knows this song. Nobody… knows all the words.
 
-**E-C1P15 · You** *(What is this song? · Who's singing?)*
-> What is this song?
+**E-C1P19 · You** *(the songwriter in you sits up: That song isn't finished. · Who wrote that?)*
+> That song isn't finished.
 
-**E-C1P16 · Tukkae**
-> Nobody remembers who wrote it. But this whole land grew around that song.
+**E-C1P20 · Tukkae**
+> You can hear that? Nobody remembers who wrote it, but this whole land grew around that song.
 
-**E-C1P17 · Stage** *(your Song Book falls open on your lap, at the song's page. His verse is in words. Her verse is all ♪. Under them, a third verse has no notes at all: only empty lines.)*
+**E-C1P21 · Stage** *(your notebook falls open on your lap. On a fresh page, a song has written itself: his verse in words, her verse in ♪, and a last verse of only empty lines.)*
 
-**E-C1P18 · Tukkae**
+**E-C1P22 · Tukkae**
 > You understand his half. Hers is Thai, and every Thai word you learn turns one of her notes into a word.
 
-**E-C1P19 · Tukkae** *(tapping the empty lines)*
-> And this last verse? Nobody ever wrote it, so keep that in mind.
-
-**E-C1P20 · Kwan** *(holds up her own Song Book: the same page, the other way round)*
+**E-C1P23 · Kwan** *(holds up her own notebook: the same page, the other way round)*
 > My book… same song. Your half… is ♪ for me.
 
-**E-C1P21 · Tukkae**
+**E-C1P24 · Tukkae**
 > She hears the half you can't, and you hear the half she can't. Together, you have the whole song.
 
-**E-C1P22 · Tukkae** *(check-in, B-305: How much Thai do you know? · None yet · A few words · I can chat a bit)*
-> Before we arrive, four quick questions. How much Thai do you know?
+**E-C1P25 · Tukkae** *(tapping the empty lines, quieter now)*
+> This land is going quiet, and nobody can finish its song.
 
-**E-C1P23 · Tukkae** *(Living here · Travel · Family or a partner · Work · Just for fun)*
-> Why are you learning?
+**E-C1P26 · Tukkae** *(a little embarrassed)*
+> I've been in your bag since the station, and I read your notebook. Four lines, crossed out eleven times?
 
-**E-C1P24 · Tukkae** *(Story · Songs · Speaking first · Listening first)*
-> How do you like to learn?
+**E-C1P27 · Tukkae**
+> You write songs. Will you help us finish this one?
 
-**E-C1P25 · Tukkae** *(khráp · khâ; you can change it any time)*
-> Last one: men end with khráp, women with khâ. Which one is you?
+**E-C1P28 · You** *(I'll help! · What's in it for me?)*
+> I'll help!
 
-**E-C1P26 · Khun Thong** *(the conductor, a myna bird in a cap, calls the stop in both languages)*
+**E-C1P29 · Tukkae** *(only if you asked "What's in it for me?", then you say yes)*
+> Snacks. And maybe your own song comes unstuck on the way.
+
+**E-C1P30 · Stage** *(the notebook page glows, and a heading writes itself: **The Unfinished Song**. Your main quest.)*
+
+**E-C1P31 · Khun Thong** *(a different conductor now: a myna bird in a cap, calling the stop in both languages)*
 > Muang Phasa, สถานีเมืองภาษา! Mind the gap, and your bags!
 
-**E-C1P27 · Stage** *(the station is grey and quiet. Everyone talks in ♪. A poster on the wall says: ONE VOICE. ONE WAY.)*
+**E-C1P32 · Stage** *(the station is grey and quiet. Everyone talks in ♪. A poster on the wall says: ONE VOICE. ONE WAY.)*
 
-**E-C1P28 · Tukkae** *(looking at the poster, then at the grey platform)*
+**E-C1P33 · Tukkae** *(looking at the poster, then at the grey platform)*
 > See? When people stop listening to each other, the song goes quiet, and so does the town.
 
-**E-C1P29 · Kwan** *(waving from the train door)*
+**E-C1P34 · Kwan** *(waving from the train door)*
 > See you… at the big tree!
 
-**E-C1P30 · Tukkae**
+**E-C1P35 · Tukkae**
 > Come on. Let's go and turn some music into words.
 
 ### E-C1.1 · Hello, politely
@@ -972,10 +1055,71 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > เมืองที่คนไทยกับคนพูดอังกฤษมาเจอกัน คำอังกฤษที่ยังไม่รู้จะได้ยินเป็นเสียงเพลง เรียนคำไหน ก็เข้าใจคำนั้น
 > **[ เริ่มเลย ]**
 
+### T-C1.O · บ้าน กับตั๋วรถไฟ · Home, and a ticket
+
+**1. ที่ไหน เมื่อไร:** ห้องของคุณเอง เย็นวันธรรมดา · ราว 2 นาที · เริ่มเกม ต่อจากหน้าแรก
+**2. เป้าหมาย:** รู้ว่าตัวเองเป็นใคร (นักแต่งเพลงที่ชอบเดินทาง กำลังแต่งเพลงไม่ออก) และกำลังจะไปไหน กรอกตั๋วรถไฟ ซึ่งก็คือการสร้างตัวละคร ทุกอย่างในห้องธรรมดามาก ยังไม่มีเวทมนตร์จนกว่าจะขึ้นรถไฟ
+**3. คำใหม่:** ยังไม่มี
+
+**4. ฉาก:** ตอนเย็นในห้องคุณ มองจากข้างหลังไหล่ จึงยังไม่เห็นหน้า จนถึงตอนถ่ายรูปติดตั๋ว มีโต๊ะ กีตาร์ที่มุมห้อง แผนที่บนผนัง และแล็ปท็อป
+
+**5. บทพูด**
+
+**T-C1O01 · ฉาก** *(สมุดเพลงเปิดค้างอยู่บนโต๊ะ ลองแตะดู)*
+
+**T-C1O02 · คุณ** *(คิดในใจ เนื้อเพลงสี่บรรทัด ขีดฆ่าแล้วขีดฆ่าอีก)*
+> สี่บรรทัดเดิม เป็นอาทิตย์แล้ว เพลงไม่ได้ติดหรอก เราต่างหากที่ติด
+
+**T-C1O03 · ฉาก** *(จะแตะดูของในห้องก่อนก็ได้ ตามใจเลย หรือจะไปที่แล็ปท็อปเลยก็ได้)*
+
+**T-C1O04 · คุณ** *(แผนที่บนผนัง ทุกหมุดมีโพสต์อิทเขียนชื่อเพลง เชียงใหม่ น่าน หลวงพระบาง…)*
+> เพลงที่ชอบที่สุด แต่งตอนไปที่ใหม่ ๆ ทั้งนั้น
+
+**T-C1O05 · คุณ** *(เพลย์ลิสต์ในแล็ปท็อป: "เพลงสากลที่ฟังไม่ออก แต่หยุดฟังไม่ได้")*
+> ฟังไม่ออกสักคำ แต่ฮัมได้ทั้งวัน
+
+**T-C1O06 · คุณ** *(ตารางไวยากรณ์อังกฤษที่เขียนเองติดผนัง เขียนไว้ได้ครึ่งเดียว)*
+> ตั้งใจจะเรียนให้จบตั้งนานแล้ว
+
+**T-C1O07 · คุณ** *(โทรศัพท์สั่น เพื่อนทักมา: "เพลงใหม่ไปถึงไหนแล้ว 😬")*
+> อย่าถาม
+
+**T-C1O08 · ฉาก** *(จอแล็ปท็อปสว่าง เป็นหน้าเว็บรีวิวที่เที่ยว **Muang Phasa · Sanuk Lands ★ 4.9 · 2,431 รีวิว** เลื่อนดูรีวิว: "สั่งโรตีไปหนึ่ง ได้เพื่อนกลับมาหนึ่ง" (ก., เชียงใหม่) · "ข้าวเหนียวมะม่วงอร่อยที่สุดในชีวิต กลับไปซื้อซ้ำสามรอบ" (ม.) · "ตลาดกลางคืนแถวจัตุรัสเก่า ไปตอนหิว ๆ นะ" (ป.) · "จำคำอังกฤษไปสักสามคำ คนที่นั่นยิ้มกว้างเลย" (ส.) · "นั่งรถไฟกลางคืนเข้าไป ตื่นมาเจอพระอาทิตย์ขึ้นนอกหน้าต่าง คุ้มมาก" (จ.))*
+
+**T-C1O09 · คุณ** *(คิดในใจ แตะรีวิวอันสุดท้าย)*
+> รถไฟกลางคืนกับพระอาทิตย์ขึ้น… ครั้งสุดท้ายที่ทำอะไรแบบนี้คือเมื่อไหร่นะ
+
+**T-C1O10 · คุณ** *(คิดในใจ)*
+> ทุกทีเราแต่งเพลงออกตอนได้ไปที่ใหม่ ๆ ถนนใหม่ เสียงใหม่ อากาศที่ไม่ใช่ห้องนี้
+
+**T-C1O11 · คุณ** *(มองกีตาร์ที่มุมห้อง)*
+> ไปสูดอากาศใหม่ ๆ ไปเมืองที่ไม่รู้จัก บางทีเพลงนี้อาจรอแค่นั้นก็ได้
+
+**T-C1O12 · ฉาก** *(แถบประกาศเลื่อนขึ้นมาบนหน้าเว็บ: 🚆 **รถไฟกลางคืน คืนนี้ · เหลือ 1 ที่นั่ง** ปุ่ม: **จองตั๋วรถไฟกลางคืน**)*
+
+**T-C1O13 · คุณ** *(คิดในใจ ยิ้มนิด ๆ)*
+> เหลือที่เดียว ก็ต้องเป็นของเราแหละ
+
+**T-C1O14 · ฉาก** *(ตั๋วรถไฟกระดาษขึ้นเต็มจอ กรอกทีละบรรทัด ตัวเล็ก ๆ ข้างล่างเขียนว่า แก้ทีหลังได้ทุกอย่าง)*
+
+**T-C1O15 · ฉาก** *(**ชื่อ:** พิมพ์ชื่อของคุณ)*
+
+**T-C1O16 · ฉาก** *(**รูปถ่าย:** ตู้ถ่ายรูปแฟลชแวบ เลือกหน้าตาของคุณ ครั้งแรกที่ได้เห็นหน้าตัวเอง)*
+
+**T-C1O17 · ฉาก** *(**คำนำหน้า:** นาย · นาง · นางสาว · ไม่ระบุ ใช้ตอนคุณพูดไทยในเกม นายลงท้ายครับ นางกับนางสาวลงท้ายค่ะ ไม่ระบุก็เลือกเองได้)*
+
+**T-C1O18 · ฉาก** *(**เดินทางไปเพื่อ:** ทำงาน · เที่ยว · คุยกับเพื่อนต่างชาติ · สอบ · สนุก ๆ)*
+
+**T-C1O19 · ฉาก** *(**ภาษาอังกฤษที่พกไปด้วย:** ยังไม่รู้เลย · รู้นิดหน่อย · พอคุยได้)*
+
+**T-C1O20 · ฉาก** *(**สไตล์การเที่ยว:** เรียนกับตาราง (แนะนำ, §118.4) · เรียนจากเพลง · เน้นพูด · เน้นฟัง · ลงมือทำเลย)*
+
+**T-C1O21 · ฉาก** *(ปั๊ก! ตราประทับลงบนตั๋ว จอค้างไปจังหวะหนึ่ง กระเป๋า กีตาร์ ประตู ออกเดินทาง)*
+
 ### T-C1.P · รถไฟกลางคืน · The night train
 
-**1. ที่ไหน เมื่อไร:** รถไฟกลางคืนไปเมืองภาษา · ราว 4 นาที · เริ่มเกม
-**2. เป้าหมาย:** ได้ยินคำอังกฤษคำแรกเปลี่ยนจากเสียงเพลงเป็นคำพูด ได้รู้จักลิลลี่ และเห็นเพลงที่จะฟังออกทั้งเพลงในตอนจบ กับท่อนสุดท้ายที่ยังไม่มีใครแต่ง
+**1. ที่ไหน เมื่อไร:** รถไฟกลางคืนไปเมืองภาษา · ราว 4 นาที · ต่อจากกรอกตั๋ว
+**2. เป้าหมาย:** ข้ามเข้าสนุกแลนด์ ที่ที่เวทมนตร์เริ่มขึ้น ได้ยินคำอังกฤษคำแรกเปลี่ยนจากเสียงเพลงเป็นคำพูด ได้รู้จักลิลลี่กับตุ๊กแก ได้ยินเพลงที่ยังแต่งไม่จบ แล้วตอบรับภารกิจ
 **3. คำใหม่:**
 
 | English | ความหมาย | Table piece |
@@ -984,101 +1128,113 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 | Yes | ใช่ | — |
 | I'm … | ฉันชื่อ… / ฉันคือ… | (who-table, 1.1) |
 
-**4. ฉาก:** กลางคืน รถไฟโคลงเบา ๆ ไฟจากเมืองเล็ก ๆ วิ่งผ่านหน้าต่าง
+**4. ฉาก:** กลางคืน รถไฟโคลงเบา ๆ ไฟจากเมืองเล็ก ๆ วิ่งผ่านหน้าต่าง จนรถไฟวิ่งผ่านอุโมงค์ยาวเข้าสนุกแลนด์
 
 **5. บทพูด**
 
-**T-C1P01 · ฉาก** *(ผู้หญิงต่างชาติฝั่งตรงข้ามยิ้มแล้วพูดอะไรบางอย่าง ในกรอบคำพูดมีแต่โน้ตเพลง ♪ ♫ ♪ ลองแตะดู)*
+**T-C1P01 · ฉาก** *(กลางคืน พนักงานตรวจตั๋วธรรมดา ๆ เจาะตั๋วให้แล้วอวยพรให้เดินทางปลอดภัย คุณพิงหน้าต่าง กอดกีตาร์ไว้บนตัก แล้วเผลอหลับไป)*
 
-**T-C1P02 · ตุ๊กแก** *(ตุ๊กแกตัวกลม ๆ โผล่ออกมาจากกระเป๋าคุณ)*
-> หวัดดี! เราชื่อตุ๊กแก ที่นี่ คำที่ยังไม่รู้จะได้ยินเป็นเสียงเพลง
+**T-C1P02 · ฉาก** *(รถไฟวิ่งเข้าอุโมงค์ยาว พอออกมา นอกหน้าต่างเต็มไปด้วยโคมไฟ ดาวดูใกล้เกินจริง)*
 
-**T-C1P03 · ตุ๊กแก**
-> เรียนคำไหน คำนั้นก็กลายเป็นคำพูด ลองคำนี้ดู
+**T-C1P03 · คุณ** *(คิดในใจ ลุกขึ้นนั่งตรง)*
+> เอ๊ะ ตรงนี้ไม่มีในแผนที่นี่
 
-**T-C1P04 · ตุ๊กแก** *(การ์ดคำ)*
+**T-C1P04 · ฉาก** *(ผู้หญิงต่างชาติฝั่งตรงข้ามยิ้มแล้วพูดอะไรบางอย่าง ในกรอบคำพูดมีแต่โน้ตเพลง ♪ ♫ ♪ ลองแตะดู)*
+
+**T-C1P05 · ตุ๊กแก** *(ตุ๊กแกตัวกลม ๆ ปีนออกมาจากกระเป๋าคุณ)*
+> หวัดดี! เราชื่อตุ๊กแก ยินดีต้อนรับสู่สนุกแลนด์ ที่นี่ คำที่ยังไม่รู้จะได้ยินเป็นเสียงเพลง
+
+**T-C1P06 · คุณ** *(คิดในใจ จ้องตาค้าง)*
+> …ตุ๊กแกพูดได้
+
+**T-C1P07 · ตุ๊กแก**
+> ใช่ ๆ ตุ๊กแกพูดได้ เรียนสักคำสิ แล้วเสียงเพลงของเขาจะกลายเป็นคำพูด
+
+**T-C1P08 · ตุ๊กแก** *(การ์ดคำ)*
 > Hello
 > = สวัสดี
 
-**T-C1P05 · คุณ** *(🎤 พูดตาม หรือแตะก็ได้ถ้ายังไม่อยากพูด)*
+**T-C1P09 · คุณ** *(🎤 พูดตาม หรือแตะก็ได้ถ้ายังไม่อยากพูด)*
 > Hello!
 > = สวัสดี
 
-**T-C1P06 · ฉาก** *(กรอบคำพูดของเธอส่องแสงวิบวับ ♪ ♫ ♪ กลายเป็นตัวหนังสือ ติ๊ง! คำอังกฤษคำแรกของคุณ)*
+**T-C1P10 · ฉาก** *(กรอบคำพูดของเธอส่องแสงวิบวับ ♪ ♫ ♪ กลายเป็นตัวหนังสือ ติ๊ง! คำอังกฤษคำแรกของคุณ)*
 
-**T-C1P07 · ลิลลี่**
+**T-C1P11 · ลิลลี่**
 > Hello!
 > = สวัสดี
 
-**T-C1P08 · ลิลลี่** *(ชี้ที่ตัวเอง)*
+**T-C1P12 · ลิลลี่** *(ชี้ที่ตัวเอง)*
 > I'm Lily.
 > = ฉันชื่อลิลลี่
 
-**T-C1P09 · ลิลลี่** *(พูดช้า ๆ เป็นภาษาไทยแบบติด ๆ ขัด ๆ)*
+**T-C1P13 · ลิลลี่** *(พูดช้า ๆ เป็นภาษาไทยแบบติด ๆ ขัด ๆ)*
 > ฉัน… เรียน… ภาษาไทย คุณ… เรียน… อังกฤษ?
 
-**T-C1P10 · ตุ๊กแก**
+**T-C1P14 · ตุ๊กแก**
 > ไม่ต้องอายนะ เขาก็พูดไทยผิด ๆ ถูก ๆ เหมือนกัน ช่วยเขา แล้วเขาจะช่วยเรา
 
-**T-C1P11 · ตุ๊กแก**
+**T-C1P15 · ตุ๊กแก**
 > ตอบเขาสิ ว่าใช่ ภาษาอังกฤษพูดว่า Yes!
 
-**T-C1P12 · คุณ** *(หรือจะตอบว่า "ใช่!" ก็ได้)*
+**T-C1P16 · คุณ** *(หรือจะตอบว่า "ใช่!" ก็ได้)*
 > Yes!
 > = ใช่
 
-**T-C1P13 · ลิลลี่** *(ปรบมือ)*
+**T-C1P17 · ลิลลี่** *(ปรบมือ)*
 > ใช่! Yes! เรา… ช่วย… กัน!
 
-**T-C1P14 · ฉาก** *(วิทยุบนรถไฟเปิดเพลง ผู้หญิงคนหนึ่งร้องเป็นภาษาไทย คุณฟังออกทุกคำ ผู้ชายร้องตอบเป็นภาษาอังกฤษ มีแต่ ♪ แตะเพื่อฮัมตาม)*
+**T-C1P18 · ฉาก** *(วิทยุบนรถไฟเปิดเพลง ผู้หญิงคนหนึ่งร้องเป็นภาษาไทย คุณฟังออกทุกคำ ผู้ชายร้องตอบเป็นภาษาอังกฤษ มีแต่ ♪ แตะเพื่อฮัมตาม)*
 
-**T-C1P15 · ลิลลี่** *(ฮัมตาม หลับตา)*
+**T-C1P19 · ลิลลี่** *(ฮัมตาม หลับตา)*
 > ทุกคน… รู้จัก… เพลงนี้ ไม่มีใคร… รู้… ทุกคำ
 
-**T-C1P16 · คุณ** *(เพลงอะไรเหรอ · ใครร้อง)*
-> เพลงอะไรเหรอ
+**T-C1P20 · คุณ** *(หูนักแต่งเพลงกระดิกทันที: เพลงนี้ยังแต่งไม่จบ · ใครแต่งเนี่ย)*
+> เพลงนี้ยังแต่งไม่จบนี่
 
-**T-C1P17 · ตุ๊กแก**
-> ไม่มีใครจำได้ว่าใครแต่ง แต่ทั้งแผ่นดินนี้เกิดขึ้นมาจากเพลงนี้แหละ
+**T-C1P21 · ตุ๊กแก**
+> ได้ยินด้วยเหรอ ไม่มีใครจำได้ว่าใครแต่ง แต่ทั้งแผ่นดินนี้เกิดขึ้นมาจากเพลงนี้แหละ
 
-**T-C1P18 · ฉาก** *(สมุดเพลงเปิดออกบนตักคุณ ตรงหน้าเพลงนี้ ท่อนของผู้หญิงเป็นตัวหนังสือ ท่อนของผู้ชายเป็น ♪ ทั้งท่อน ข้างล่างมีท่อนที่สามที่ไม่มีโน้ตสักตัว มีแต่บรรทัดว่าง)*
+**T-C1P22 · ฉาก** *(สมุดเพลงของคุณเปิดออกบนตัก ในหน้าว่าง เพลงนี้เขียนตัวเองขึ้นมา ท่อนของผู้หญิงเป็นตัวหนังสือ ท่อนของผู้ชายเป็น ♪ ทั้งท่อน และท่อนสุดท้ายมีแต่บรรทัดว่าง)*
 
-**T-C1P19 · ตุ๊กแก**
+**T-C1P23 · ตุ๊กแก**
 > ท่อนผู้หญิงเราฟังออก ท่อนผู้ชายเป็นภาษาอังกฤษ เรียนได้คำไหน โน้ตของเขาก็กลายเป็นคำทีละคำ
 
-**T-C1P20 · ตุ๊กแก** *(แตะบรรทัดว่าง)*
-> ส่วนท่อนสุดท้ายนี่ ยังไม่มีใครเคยแต่งเลย จำไว้ก่อนนะ
-
-**T-C1P21 · ลิลลี่** *(ชูสมุดเพลงของตัวเอง หน้าเดียวกัน แต่กลับด้าน)*
+**T-C1P24 · ลิลลี่** *(ชูสมุดของตัวเอง หน้าเดียวกัน แต่กลับด้าน)*
 > สมุด… ฉัน… เพลงเดียวกัน ท่อน… ของคุณ… เป็น ♪
 
-**T-C1P22 · ตุ๊กแก**
+**T-C1P25 · ตุ๊กแก**
 > เธอฟังท่อนที่เราฟังไม่ออก เราฟังท่อนที่เธอฟังไม่ออก รวมกันก็ได้ทั้งเพลง
 
-**T-C1P23 · ตุ๊กแก** *(ยังไม่รู้เลย · รู้นิดหน่อย · พอคุยได้)*
-> ก่อนถึงสถานี ขอถามสี่ข้อ ตอนนี้รู้ภาษาอังกฤษแค่ไหน
+**T-C1P26 · ตุ๊กแก** *(แตะบรรทัดว่าง เสียงเบาลง)*
+> แผ่นดินนี้กำลังเงียบลง และไม่มีใครแต่งเพลงนี้ต่อได้เลย
 
-**T-C1P24 · ตุ๊กแก** *(ทำงาน · เที่ยว · คุยกับเพื่อนต่างชาติ · สอบ · สนุก ๆ)*
-> อยากเก่งอังกฤษไว้ทำอะไร
+**T-C1P27 · ตุ๊กแก** *(ทำหน้าเขิน ๆ)*
+> เราแอบอยู่ในกระเป๋าตั้งแต่สถานี เลยแอบอ่านสมุดไปแล้ว สี่บรรทัด ขีดฆ่าไปสิบเอ็ดรอบเลยนะ
 
-**T-C1P25 · ตุ๊กแก** *(เลือกวิธีเรียน §118.4: เรียนกับตาราง (แนะนำ) · เรียนจากเพลง · เน้นพูด · เน้นฟัง · ลงมือทำเลย)*
-> ชอบเรียนแบบไหน
+**T-C1P28 · ตุ๊กแก**
+> คุณแต่งเพลงเป็นนี่ ช่วยเราแต่งเพลงนี้ให้จบได้ไหม
 
-**T-C1P26 · ตุ๊กแก** *(ครับ · ค่ะ เปลี่ยนทีหลังได้)*
-> ข้อสุดท้าย เวลาพูดไทยในเกม ให้ลงท้ายครับหรือค่ะ
+**T-C1P29 · คุณ** *(ช่วยสิ! · แล้วฉันได้อะไร)*
+> ช่วยสิ!
 
-**T-C1P27 · ขุนทอง** *(พนักงานตรวจตั๋ว นกขุนทองสวมหมวก ประกาศสองภาษา)*
+**T-C1P30 · ตุ๊กแก** *(เฉพาะถ้าถามว่าได้อะไร แล้วคุณก็ตอบตกลง)*
+> ขนมไง แล้วระหว่างทาง เพลงของคุณเองอาจจะแต่งต่อได้ก็ได้นะ
+
+**T-C1P31 · ฉาก** *(หน้าสมุดเรืองแสง หัวข้อใหม่เขียนตัวเองขึ้นมา: **เพลงที่ยังแต่งไม่จบ** ภารกิจหลักของคุณ)*
+
+**T-C1P32 · ขุนทอง** *(พนักงานตรวจตั๋วเปลี่ยนคนแล้ว เป็นนกขุนทองสวมหมวก ประกาศสองภาษา)*
 > สถานีเมืองภาษา! Muang Phasa! ระวังก้าวพลาด แล้วก็อย่าลืมกระเป๋า!
 
-**T-C1P28 · ฉาก** *(สถานีเป็นสีเทา เงียบ ๆ ใคร ๆ ก็พูดกันเป็นโน้ตเพลง โปสเตอร์บนผนังเขียนว่า ONE VOICE. ONE WAY.)*
+**T-C1P33 · ฉาก** *(สถานีเป็นสีเทา เงียบ ๆ ใคร ๆ ก็พูดกันเป็นโน้ตเพลง โปสเตอร์บนผนังเขียนว่า ONE VOICE. ONE WAY.)*
 
-**T-C1P29 · ตุ๊กแก** *(มองโปสเตอร์ แล้วมองชานชาลาสีเทา)*
+**T-C1P34 · ตุ๊กแก** *(มองโปสเตอร์ แล้วมองชานชาลาสีเทา)*
 > เห็นไหม พอคนเลิกฟังกัน เพลงก็เงียบ เมืองก็เงียบตาม
 
-**T-C1P30 · ลิลลี่** *(โบกมือจากประตูรถไฟ)*
+**T-C1P35 · ลิลลี่** *(โบกมือจากประตูรถไฟ)*
 > เจอกัน… ที่ต้นไม้… ใหญ่!
 
-**T-C1P31 · ตุ๊กแก**
+**T-C1P36 · ตุ๊กแก**
 > ไปกัน ไปเปลี่ยนเพลงให้เป็นคำพูดกัน
 
 ### T-C1.1 · ทักทายให้ถูก · Hello, properly

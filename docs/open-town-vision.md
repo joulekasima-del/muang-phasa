@@ -1334,6 +1334,12 @@ from music to meaning.
 
 ## 68. Who you are, and why you came
 
+> **Changed (owner, 2026-12-17):** you are a **travelling songwriter**, stuck on a song, who books a
+> night train to Muang Phasa because it's a must-visit town (a travel page, ★ 4.9). Home is ordinary;
+> the magic starts after the train's tunnel. Your notebook becomes the Song Book, the radio song is the
+> one you notice is unfinished, and Tukkae asks you to help finish it. The "song through the wall"
+> below is replaced. Lines: `docs/chapter-1-script.md` (E/T-C1.O and C1.P).
+
 **You hear a song.** It's an ordinary evening in your own verse. Through your wall, or on a radio
 that wasn't on, comes a song in a language you don't speak. A woman's voice and a man's voice,
 singing different words to the same tune. You can't understand one word, and you can't stop
