@@ -39,7 +39,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | ✅ | 👤 | — | Decided 2026-12-17: keep the Muay Thai teaching goal (its Goal Day in the village, as an English lesson); the village is open from the start but not in the free part; every character has their own name (§155.1: Kwan, Fern, Khun Pang, Kru Khem, Grandpa Chuen, Uncle Thep, agreed); the Letter House invitation comes after lesson 1.1 |
 | B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | ✅ | 👤 | — | §151. Decided 2026-12-17: **the island**. Krung Sanuk opens after the story |
 | B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | ✅ | 👤 | — | `docs/coin-table.md` §4. Decided 2026-12-17: yes to all five suggestions |
-| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2). Check with `npm run check-story -w client -- --strict` |
+| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2). Check with `npm run check-story -w client -- --strict`. English side: see `docs/expat-thai-research-2026-12-17.md` §5 (all six decided 2026-12-17); Chapter 1 English order there |
 | B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | Includes the new Thai-side lesson cards in `lessonnotes.ts` (was B-003) |
 | B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | ⬜ | 👤 | — | You and the Thai professor. §93, Part 19 |
 | B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
@@ -79,7 +79,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-304 | Arriving at Muang Phasa Station (at Lek's stand, Market Street) | ⬜ | | B-302 | §53 |
 | B-305 | The check-in: two levels (talking, reading), the four script modes, your goal | ⬜ | | — | §142–144, §113. Builds on `placement.ts`. Also offers the way you learn (Thai side: §118.4) |
 | B-306 | Notes that turn into words: speech bubbles and signs show ♪ for words you don't know yet | ⬜ | | — | §67 (was "fogged signs", §11 step 3) |
-| B-307 | Full sets in Chapter 1: numbers 0–10, greetings, I and you, yes and no, what is this | ⬜ | | — | §11 step 2 |
+| B-307 | Full sets in Chapter 1: numbers 0–10, greetings, I and you, yes and no, what is this | ⬜ | | — | §11 step 2. English side, 2026-12-17: add "keep it in Thai" (I don't understand · again · slowly · can we speak Thai?), early in the chapter (§145.1.1) |
 | B-308 | The First Duet at the Chorus Tree: with a real player, or a townsperson when nobody's online | ⬜ | | B-102 | §72, §82. The biggest celebration in the game: the music swells, the town reacts (game review §6) |
 | B-309 | The music grows: a khim and a guitar join after the First Duet | ⬜ | | B-108 | §94 |
 | B-310 | The Song Book (first version): your words as notes, what's due, "How it works" | ⬜ | | — | §74, §11 step 7 |
@@ -92,6 +92,9 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-317 | Lessons within the new-word limit: split or lighten the 14 lessons that teach too many (0.1 teaches 8–9, limit 5) | ⬜ | | — | From the game review §2. Same rhythm in every chapter: lessons → ★ → the chapter's duet |
 | B-318 | Story + table, the main way for Thai players: the who-table, the verb book (50 verbs) and the tense grid as Song Book pages that colour in, and "build a sentence" with a buddy | ⬜ | | B-310 | §118. Decided 2026-12-17: the table is the main way, inside the story. Thai text is a draft for your review |
 | B-319 | Other ways for Thai players, picked at check-in under "เลือกวิธีเรียน": learn with songs, speaking first, listening first, doing first. All fill the same tables | ⬜ | | B-318 | §118.4. Decided 2026-12-17: keep all four |
+| B-320 | Ways to learn for English-side players, in plain words: Follow the story, Listen first, Speak first, Learn to read too, Just do it | ⬜ | | B-305 | §145.1.1, decided 2026-12-17 |
+| B-321 | "You might hear back" in every lesson: 2–3 real replies at real speed to understand (both sides) | ⬜ | | — | §145.1.1. Expats freeze when the answer comes fast |
+| B-322 | Tone ears: a 1-minute tone drill opens many lessons, with a hand tracing the tone | ⬜ | | — | §145.1.1, research report (HVPT). A native checks every drill sound |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 
@@ -105,6 +108,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-606 | Duet missions around town (one talks, one helps, swap) | ⬜ | | — | Part 8 |
 | B-607 | Market Day: run a stall together; a phin and a fiddle join the music | ⬜ | | B-606 | |
 | B-608 | Text, Thai review and voices for Chapter 2 | ⬜ | 👤 | — | |
+| B-609 | "Living here" lessons, part 1: the pharmacy and the doctor; Grab and food delivery (your address, "I'm at the gate") | ⬜ | | — | §145.1.1. No expat course teaches these well |
 
 ## Phase 5 · The living town
 
@@ -134,6 +138,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-806 | Text, Thai review and voices for each chapter | ⬜ | 👤 | — | |
 | B-807 | The voice budget: count every new line in all chapters against the ElevenLabs credits; Gemini for what doesn't fit | ⬜ | 👤 | B-105 | Do this early, before voicing Chapter 1. Check every voice was made on a plan that allows selling (plugin review) |
 | B-808 | Even voice loudness (all at −18 LUFS; today −17 to −22) and volume sliders on a curve | ⬜ | 👤 | — | From the game review §7. No new voices, no credits. Re-saves the audio files: needs your OK |
+| B-809 | "Living here" lessons, part 2: LINE messages, the landlord and the bills, the bank | ⬜ | | B-609 | §145.1.1. In Chapters 3–4 |
 
 ## Phase 7 · The Muay Thai Village (its own game)
 
@@ -216,7 +221,7 @@ Starts now, keeps going while every chapter is built, and after launch. The plan
 | B-902 | Songs of the land: a little story in every place | ⬜ | | — | §104.2 |
 | B-903 | Harmonisers: welcome newcomers, be a duet partner | ⬜ | | — | §104.4 |
 | B-904 | Goal Days for English learners (travel, friends, work…) | ⬜ | | — | Part 13 |
-| B-905 | Regional speech and accents | 💤 | | — | §104.3 |
+| B-905 | Regional speech and accents | ⬜ | | — | §104.3. 2026-12-17: start with optional Isan and Northern bonus words for players whose partner's family speaks them (§145.1.1) |
 
 ## Phase 11 · Apps and beyond (after launch)
 

@@ -3649,6 +3649,28 @@ extra alphabet lessons as a place in the world**, announced once they pass their
 - **reading:** signs, menus, forms
 - **exams:** Thai proficiency tests
 
+### 145.1.1 What expats want, and their ways to learn (owner, 2026-12-17)
+
+From `docs/expat-thai-research-2026-12-17.md`, all six changes decided:
+1. **"Keep it in Thai" phrases early in Chapter 1:** *I don't understand · again · slowly · can we
+   speak Thai? I'm practising* (พูดไทยได้ไหม กำลังฝึกอยู่, draft Thai), because Thais switching to
+   English is the biggest reason expats stall at "taxi Thai".
+2. **"You might hear back" in every lesson:** 2–3 real replies at real speed to understand.
+3. **"Living here" lessons** in Chapters 2–4: pharmacy and doctor, Grab and delivery, LINE messages,
+   the landlord and bills, the bank.
+4. **Tone ears every day:** a 1-minute tone drill opens many lessons.
+5. **Choose how you learn**, in plain words (the English side's version of §118.4):
+
+| Pick | What happens | Pick this if… |
+|---|---|---|
+| 📖 **Follow the story** (recommended) | Meet the people, learn the phrase, use it in town | You want a bit of everything |
+| 🎧 **Listen first** | Hear it many times before you say it | Thai sounds too fast to you |
+| 🗣️ **Speak first** | Say every new line out loud straight away | You want to talk to people now |
+| 🔤 **Learn to read too** | The letter track starts on day one; the karaoke fades sooner | You want to read signs, menus and messages |
+| 🎮 **Just do it** | The task in town first; the lesson opens if you get stuck | You learn by doing |
+
+6. **Bonus words from home** (optional, after the story): a few Isan and Northern words.
+
 ### 145.2 Thai players learning English
 
 The same ideas, mirrored. For Thai players, the script question is different: everyone can see
