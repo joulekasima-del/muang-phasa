@@ -153,3 +153,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # then check the story (tracker B-111): speakers, both sides, missions, names, box lengths
+    import subprocess
+    sys.exit(subprocess.run(["npm", "run", "--silent", "check-story", "-w", "client"], cwd=ROOT).returncode)

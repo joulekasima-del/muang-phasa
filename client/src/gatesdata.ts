@@ -598,7 +598,7 @@ export const TOWN_FX: Record<string, { kind: 'coconuts'; n: number }> = {
 /** Moments that start with a line. */
 export const LINE_FX: Record<string, string> = both({
   G05: 'bloom', M06: 'hat',
-  B01: 'thunder', B08: 'thunder', B15: 'span', S16: 'dragon', D12: 'dogup', D20: 'mat',
+  B01: 'thunder', B08: 'thunder', B15: 'span', D12: 'dogup', D20: 'mat',
   A14: 'duel', K01: 'two', Z01: 'rush', Z02: 'naga', Z08: 'span',
   // Level 3
   N06: 'moth', N19: 'lanterns', R16: 'steal', R18: 'together', V11: 'dive', V14: 'scores',
@@ -607,6 +607,8 @@ export const LINE_FX: Record<string, string> = both({
   ID10: 'dock', CB01: 'curtain', CB11: 'roar', CB15: 'laugh', CB19: 'giants', SN01: 'howl', SN14: 'eyes', SN16: 'sing',
   RD01: 'ahem', RD15: 'think', RD18: 'open', GO01: 'dark', GO08: 'blank', GO11: 'cry', GO14: 'span', EN01: 'colour', EN05: 'hug',
 });
+// the steam dragon is only on the English side (the Thai side's som tam scene has no such line)
+Object.assign(LINE_FX, { 'E-S16': 'dragon' });
 // moments whose line numbers differ between the gates
 Object.assign(LINE_FX, {
   'E-T16': 'clock', 'T-T09': 'clock', 'E-K03': 'clock2', 'E-K14': 'clock3', 'E-K16': 'clock4', 'T-K16': 'clock2', 'E-Y16': 'clap', 'E-U17': 'extra',

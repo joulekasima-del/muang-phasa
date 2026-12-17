@@ -4,15 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run check-story && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check-story": "tsx ../scripts/check-story.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
+    "tsx": "^4.23.16",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }
