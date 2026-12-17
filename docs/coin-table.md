@@ -1,4 +1,4 @@
-# The coin table (draft, 2026-12-16)
+# The coin table (draft 2026-12-16; §4 decided 2026-12-17)
 
 The owner decided there should be one table for every coin in the game (vision §149, A4). It
 starts from what the game already does (`client/src/rewards.ts`, `catalog.ts`, `gatesdata.ts`,
@@ -88,10 +88,14 @@ came, no count to lose) and a small **"welcome back"** gift of 10 coins on any v
 | **Food at the stadium** | 5–15 | |
 | **Fight gear** (shorts, *prajiad*, colours) | 40–200, looks only | |
 
-## 4. Still to decide
+## 4. Decided (owner, 2026-12-17, tracker B-104)
 
-1. Is **100 coins for a normal day** the right anchor?
-2. Replace the **streak** with the visit diary? (Recommended, to match §17.)
-3. **Being thanked pays 10 coins today.** Keep it small like this, or make thanks coin-free like hosting?
-4. **Moving home:** do you keep the old home (own several), or sell it back for half?
-5. After the story ends, mission coins stop. Are jobs and purses enough income for the living world?
+1. **100 coins for a normal 15-minute day** is the anchor for every price.
+2. **The streak goes.** In its place: the **visit diary** (a stamp for each day you came, no count to
+   lose) and a **10-coin "welcome back"** gift on any visit (B-210).
+3. **Being thanked keeps paying 10 coins** (at most 50 a day). Helping is the heart of the game; the
+   daily limit stops friends farming it. Hosting stays coin-free.
+4. **Moving home: you keep the old home.** You can own several and pick which one is "home". No
+   selling back for half.
+5. **After the story:** jobs (30–60 a shift), fight purses and daily learning (about 100 a day) are
+   enough for now. Checked again in the whole-game play-through (B-505).

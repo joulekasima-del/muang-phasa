@@ -28,7 +28,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 |---|---|---|---|---|---|
 | B-001 | Commit the work that isn't saved in git yet (the My Journey town, wayfinding, the boards, sign-in, lesson notes, the vision docs) | ✅ | | — | Committed 2026-12-16 (`183621f`). Still uncommitted on purpose: the voice audio, `voice-lab/`, `sound.ts`, the audio and call lists, `.claude/launch.json`. |
 | B-002 | Decide what the public website shows until Chapter 1 of the new story is ready | ✅ | | — | **Decided 2026-12-16: leave it as is** (the old story, Levels 0–3). Don't push until the repository is private (B-403): pushing would also publish the plans. A "coming soon" page can come with the waiting list (B-453). |
-| B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | 🟡 | 👤 | — | The lesson notes carry over to the new story. 2026-12-17: the Thai-side notes (T-…) are rewritten in the table order (§118), so you review them once, then. The four flagged lines are in the chat of 2026-12-16 |
+| B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | ✅ | 👤 | — | Folded into B-106 on 2026-12-17: the Thai-side lesson cards are rewritten in the table order (§118) with Chapter 1, so you review them once, there |
 | B-004 | Fix a game error seen in the browser: the story camera's pan stops with "this.ease is not a function" (`scene.ts`, `cam.pan`) | ✅ | | — | Fixed 2026-12-16: the pan gets its ease as a function (always set), and the "back to you" move is forced, so the camera follows you again even when a story box closes quickly (that was a second bug, found while testing). Checked in the browser. The first error could not be made to happen again on purpose. |
 
 ## Phase 1 · The last decisions and the new story on paper
@@ -37,10 +37,10 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 |---|---|---|---|---|---|
 | B-101 | The Thai word for "chapter": บท, ท่อน or ด่าน | ✅ | 👤 | — | §150. Decided 2026-12-17: **ตอน** (ตอนที่ 1), like a web novel or drama episode |
 | B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | ✅ | 👤 | — | Decided 2026-12-17: keep the Muay Thai teaching goal (its Goal Day in the village, as an English lesson); the village is open from the start but not in the free part; every character has their own name (§155.1: Kwan, Fern, Khun Pang, Kru Khem, Grandpa Chuen, Uncle Thep, agreed); the Letter House invitation comes after lesson 1.1 |
-| B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | 🔒 | 👤 | — | §151. Suggested: the island |
-| B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | 🔒 | 👤 | — | `docs/coin-table.md` §4 |
+| B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | ✅ | 👤 | — | §151. Decided 2026-12-17: **the island**. Krung Sanuk opens after the story |
+| B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | ✅ | 👤 | — | `docs/coin-table.md` §4. Decided 2026-12-17: yes to all five suggestions |
 | B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2) |
-| B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | |
+| B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | Includes the new Thai-side lesson cards in `lessonnotes.ts` (was B-003) |
 | B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | ⬜ | 👤 | — | You and the Thai professor. §93, Part 19 |
 | B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
 | B-109 | New characters through the Asset Library: Tukkae, Grandma Fon, Old Tom, Maestro Mono | ⬜ | 👤 | — | The 4-step pixel process, reviewed at `assets.html` |
@@ -62,7 +62,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-207 | The real sky: sunrise and sunset (Bangkok, Sunrise Point, Sunset Point), the moon's phase, the Thai lunar date, quiet วันพระ | ⬜ | | B-206 | §110.4. On the device, free |
 | B-208 | The real seasons (hot, rainy, cool) dressing the town | ⬜ | | B-206 | §110.2 |
 | B-209 | The festival calendar (a yearly list) and the first festival's decorations | 🔒 | 👤 | B-208 | §112 Q3: Songkran or Loy Krathong first? |
-| B-210 | Streak → visit diary and a "welcome back" gift | 🔒 | 👤 | B-104 | §17, coin table |
+| B-210 | Streak → visit diary and a "welcome back" gift | ⬜ | | B-104 | §17, coin table |
 | B-211 | Adults only: an 18+ check at the start | ⬜ | | — | §153. Decided 2026-12-16: players must be 18+. No under-18s, not even as guests. (Thai adulthood is 20: the lawyer hour, B-416, checks 18 is fine) |
 | B-212 | A screen stack: a new screen opens on top, Back closes the top one (today one switch, `modalOpen`, is used in 50 places) | ⬜ | | — | From the skills review §4. Before the check-in, Song Book, ticket booth |
 | B-213 | One meaning for "level": chapters replace Levels 0–4, the XP number on your name tag gets its own name, "level" stays for talking and reading | ⬜ | 👤 | B-101 | From the game review §2. You pick the name |
@@ -117,7 +117,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-705 | The Event Board: anyone can host (club, watch party, open mic, jam, game night) | ⬜ | | — | §111 |
 | B-706 | The errand engine (fresh errands from your due words) | ⬜ | | — | §14 |
 | B-707 | Letters that arrive at your home | ⬜ | | — | §107.4 |
-| B-708 | Homes: more kinds, shared doors with private rooms, lit windows | ⬜ | | coin table | §107 |
+| B-708 | Homes: more kinds, shared doors with private rooms, lit windows | ⬜ | | coin table | §107. You keep every home you buy and pick which is "home" (coin table §4) |
 | B-709 | Decorating with things from town; every item is a word | ⬜ | | B-708 | §107.6 |
 | B-710 | Jobs: postie, stall cook, boat driver, tour guide, radio host | ⬜ | | coin table | §20 |
 | B-711 | Poetry nights and the Rhyme Book | ⬜ | | B-313 | Part 19 |
@@ -190,7 +190,7 @@ Starts now, keeps going while every chapter is built, and after launch. The plan
 | B-456 | The itch.io page: a draft until launch week, then the free part playable on the page, devlogs, a link to buy the pass on our website | 💤 | 👤 | B-452 | Decided 2026-12-16: not at launch, too many rules for now (1,000 files, no selling on the page, AI disclosure). Maybe after launch, if it's easy. §4 of the plan. You open the account. Fill in the AI disclosure (the voices). It's listed under "Most Recent" only on its first public release |
 | B-464 | The itch.io build: voices load from our own storage (itch.io takes at most 1,000 files; we have 3,387), and paths work from a folder | 💤 | | B-404 | From the skills review §1. Free voices from a public R2 bucket on our own domain, with caching, so the server isn't used (plugin review). Only if B-456 comes back; the R2 voices still help the website (B-404) |
 | B-457 | Make the game work inside itch.io's page (Google sign-in in a new window, the connection to our server) | 💤 | | B-456 | Only if B-456 comes back |
-| B-458 | Creators: early access for a few Thai English-teacher, expat, travel and Muay Thai creators | ⬜ | 👤 | B-505 | Nothing paid. Creators say "#gifted" for early access (plugin review) |
+| B-458 | Creators: early access for a few Thai English-teacher, expat, travel and Muay Thai creators | ⬜ | 👤 | B-505 | Nothing paid. Creators say "#gifted" for early access (plugin review). Check coin income after the story is enough (coin table §4.5) |
 | B-459 | A share button with a Sanuk Lands frame, and a clip-friendly mode (menus hidden) | ⬜ | | — | §8 of the plan |
 | B-460 | A press kit page (logo, screenshots, trailer, a short description in Thai and English) | ⬜ | | B-455 | |
 | B-461 | Source tags on links, and simple counts of where players come from (no tracking of people) | ⬜ | | — | §7 of the plan. The server keeps only totals per day by source: starts, First Duet, a week later, bought. Never a person; no cookie banner needed (plugin review) |

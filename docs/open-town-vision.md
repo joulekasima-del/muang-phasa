@@ -1404,7 +1404,7 @@ language** and a **piece of the song's mystery**, and it ends with a **duet** th
 | **2 · The Everyday Song** | The Floating Market, the Beach, the farm | Food, shopping, family, daily life (Level 1) | Fon hums it. Tom whistles it. They've never met… or have they? | **Market Day**: run a stall together and tune the Floating Market |
 | **3 · Where the Song Came From** | Lantern North (by night train), the Mountain at dawn, the Old Capital | Directions, travel, time, the past (Level 2) | The history: how the verses met, how they drifted, Fon's letters that were never sent | **The Night Train**: a trip across the country together |
 | **4 · The Festival** | The Jungle | Feelings, opinions, telling stories, *if* (Level 3) | Fon and Tom both come to the festival, and almost meet | **The First Chorus**: the festival, live |
-| **5 · Harmony** | Krung Sanuk, the city, and Mono's tower | Idioms, humour, politeness, saying no nicely (Level 4) | The misunderstanding, and the blank last verse | **The Chord**: you, your partner, the crowd, Fon, Tom and Mono |
+| **5 · Harmony** | The Island of Idioms and Maestro Mono's opera house (§151) | Idioms, humour, politeness, saying no nicely (Level 4) | The misunderstanding, and the blank last verse | **The Chord**: you, your partner, the crowd, Fon, Tom and Mono |
 | **Finale · Your Verse** | Back at the Chorus Tree | Writing in the language you learned | — | You write the song's last line |
 
 ## 72. The acts, scene by scene
@@ -1494,20 +1494,24 @@ stage and play his one note forever.
    *(There's always a solo way to play every duet and the festival too, with the townsfolk
    singing, so nobody is ever stuck waiting for other players.)*
 
-### Act 5 · Harmony (Krung Sanuk, the city)
+### Act 5 · Harmony (the Island of Idioms and the opera house)
 
-Tom has gone to the city. So has Mono, to the top of his glass **Unison Tower**, where every
-announcement is made in one voice.
+(Decided by the owner, 2026-12-17: Chapter 5 is on the island, which is already built and voiced.
+It was first written for a tower in Krung Sanuk; the city now opens after the story.)
 
-1. **City slang.** The city talks in idioms and slang. Mono's tower announces everything
-   literally. Learn what people really mean. *(idioms)*
+Tom has gone to the island. So has Mono, to his **opera house**, where every song is sung in one
+voice.
+
+1. **The island talks in idioms.** Its people say *"it's raining cats and dogs"* and
+   *"น้ำขึ้นให้รีบตัก"*. Mono's posters say everything literally. Learn what people really mean.
+   *(idioms)*
 2. **The comedy club.** Jokes that only work in **two** languages: puns across the verses. Mono
    has never laughed in his life. *(humour)*
-3. **The tower's front desk.** To get in, you need very polite, formal language. *(politeness,
+3. **The opera house door.** To get in, you need very polite, formal language. *(politeness,
    register)*
 4. **Mono's offer.** He offers you a job: *"Be my voice. Help everyone sing one note."* You say no,
    nicely. *(saying no politely)*
-5. **★ The Chord.** At the top of the tower, Mono raises his baton for the last time. You don't
+5. **★ The Chord.** On the opera house stage, Mono raises his baton for the last time. You don't
    fight him. You and your duet partner start the song, the crowd from the festival joins, and you
    **ask Mono to sing his one note**. The chord *needs* it: his note becomes the low note that
    holds everyone else up. He hears his note inside a chord for the first time. Then someone tells
@@ -1699,7 +1703,7 @@ The lesson map from `docs/learning-paths.md` §4, spread across the world from P
 | **1 · Living here** | The Everyday Song | The Floating Market, the Beach, the farm | Ordering, numbers to 100 and money, bargaining, counting things, family, likes and dislikes, question words |
 | **2 · Finding your way** | Where the Song Came From | The station's rides, the night train, Lantern North, the Mountain, the Old Capital | Directions, north-south-east-west, where is it?, telling the time, days, the past, plans, can-may-must |
 | **3 · Feelings and stories** | The Festival | The Jungle | Feelings, opinions, agreeing and disagreeing, telling a story, *if* |
-| **4 · Like a local** | Harmony | Krung Sanuk | Idioms, humour, politeness and register, saying no nicely, slang |
+| **4 · Like a local** | Harmony | The Island of Idioms | Idioms, humour, politeness and register, saying no nicely, slang |
 
 You don't have to take them in a line. Two or three lessons are open at once, each a person with a
 glowing note over their head, waiting in their place. Walk to whichever you like.
@@ -1792,7 +1796,7 @@ The story **decides what opens**, the lessons **decide what you can do there**, 
 | **Level 1** | Market Day; Fon hums the song | The Floating Market, the Beach, the farm come into tune | The pier (fishing for two), the market stall plots, jobs (postie, stall helper) |
 | **Level 2** | The Night Train; Fon's letters | The night train, Lantern North, the Mountain, the Old Capital | Tours you can lead, the night train's shared carriages, clubs |
 | **Level 3** | The First Chorus, live | The Jungle festival ground | The festival, campfires, karaoke contests, typing in chat (adults) |
-| **Level 4** | The Chord; Fon and Tom | Krung Sanuk and the tower | Hosting events, becoming a Harmoniser, welcoming newcomers |
+| **Level 4** | The Chord; Fon and Tom | The island and the opera house | Hosting events, becoming a Harmoniser, welcoming newcomers |
 | **The story** | You write your verse | The Great Song | Composer: you make things for the world |
 
 **Places don't vanish when you're past them.** The Floating Market is where Level 1 is taught, and
@@ -2051,7 +2055,7 @@ Told for **Maya** (English Verse, learning Thai). A Thai-Verse player has the sa
 | **9** | **Where the song came from** | The night train, the Mountain at dawn, the Old Capital | On the night train north, you see both verses at once in the sea of mist at sunrise. In the Old Capital ruins, old stones tell the story: fifty years ago a Thai singer and an English sailor met here, wrote one song with no shared language, and the land grew around it. | — |
 | **10** | **The misunderstanding** | A café in Lantern North | The café owner gives you a box of letters Fon wrote to Tom and never sent. You read them (past tense, Level 2). The night Tom left, he said *"I have to go, but I'll be back."* Fon only knew the word *"go"*. She thought he'd left her forever, and moved away. When he came back, she was gone. | Fon's verse: *I can't speak your language* is now clear. You know why it hurts. |
 | **11** | **The First Chorus** | The Jungle festival, **live** | The festival: players from both verses sing the chorus together, each in their own language, wrong notes and all. Maestro Mono tries to drown it with his one flat note. It doesn't work. Across the crowd, Fon and Tom see each other. The lights go out. When they come back, Tom has gone: he's afraid his Thai is too bad. | The chorus: *sǒrng thôn, nùeng phleeng*: all clear |
-| **12** | **The Chord** | Krung Sanuk, Mono's tower | You find Tom in the city, at the top of Mono's tower. You and your duet partner start the song, the festival crowd joins, and you ask Mono to sing his one note. It becomes the low note that holds the chord, and he laughs for the first time. Then Tom, in broken Thai, says to Fon: *"chǎn glàp maa láew"* (I came back). Fon answers in broken English: *"I know. Welcome back."* Fifty years, fixed in a few words. (Part 10: the two players teach the elders these lines first.) | Both verses: every word clear |
+| **12** | **The Chord** | The island, Mono's opera house | You find Tom on the island, on the stage of Mono's opera house. You and your duet partner start the song, the festival crowd joins, and you ask Mono to sing his one note. It becomes the low note that holds the chord, and he laughs for the first time. Then Tom, in broken Thai, says to Fon: *"chǎn glàp maa láew"* (I came back). Fon answers in broken English: *"I know. Welcome back."* Fifty years, fixed in a few words. (Part 10: the two players teach the elders these lines first.) | Both verses: every word clear |
 | **13** | **Your verse** | The Chorus Tree, back home in town | Fon and Tom sing the whole song together, and you understand every word. It stops before the last verse, which was never written. Fon hands you the pencil: *"It was always for whoever came next."* You write one line in the language you learned. It joins **the Great Song**, and plays on the night train's radio for the next newcomer. | The last verse: **your line** |
 
 ## 96. In one paragraph
@@ -2191,7 +2195,7 @@ At about 15 minutes a day, the story takes around six months (about two at 45 mi
 | **Weeks 2–5** | **Act 2 · The Everyday Song** (Level 1) | Orders noodles from Fon and finds the woman's voice. Haggles in Thai, nervous about tones. | Finds Tom at the lighthouse. At Market Day he's the host, explaining Thai food in English. | The Floating Market, the Beach, the farm, Muay Thai Village; fishing, jobs |
 | **Months 2–3** | **Act 3 · Where the Song Came From** (Level 2) | Night train north. Reads Fon's letters in Thai: she only understood "go". | Reads Tom's ship's log in English: "I don't think she understood 'back'." | The Mountain, Lantern North, the Old Capital; tours, clubs |
 | **Month 4** | **Act 4 · The Festival** (Level 3) | Sings the chorus in Thai with a crowd, live. | Runs after Tom: *"Your Thai is OK. My English is OK. It's enough."* | The Jungle festival |
-| **Month 5** | **Act 5 · Harmony** (Level 4) | Teaches Fon *"I know. Welcome back."* | Teaches Tom *"chǎn glàp maa láew"*. | Krung Sanuk, the city |
+| **Month 5** | **Act 5 · Harmony** (Level 4) | Teaches Fon *"I know. Welcome back."* | Teaches Tom *"chǎn glàp maa láew"*. | The island and the opera house |
 | **Month 6** | **The finale** | Writes the song's last line in Thai. | Writes it in English. | The Great Song; the Harmoniser title |
 | **Forever** | **Life in the world** | Seasons, songs of the land, jobs, guiding newcomers, new words everywhere | The same, from his side | The islands, secret places, new verses (§104) |
 
@@ -3757,7 +3761,7 @@ Their **art and places stay**, and get new jobs:
 | **The Map House** (Ada's, in the code also "Khun Thong's") | **Postie Mo's Letter House**: where Mo sorts the mail, and where the **alphabet lessons** live (§144.3 moves here) | In English "letters" means both mail and the alphabet. Mo already brings the invitation. |
 | **The Floating Market** (shipped Level 1) | Chapter 2, Grandma Fon's noodle boat | Already the same place |
 | **The jungle and the old temple** (shipped Level 3) | Chapter 4, **the festival**: the temple clearing becomes the festival ground; the giants and ghosts are festival-goers | |
-| **The Island of Idioms and the opera house** (shipped Level 4) | **Suggestion:** Chapter 5 happens at **Maestro Mono's opera house** on the island, instead of a tower in a new city. A conductor in an opera house fits perfectly, and the island is already built and voiced. Krung Sanuk becomes a place for after the story. | Owner decides |
+| **The Island of Idioms and the opera house** (shipped Level 4) | **Chapter 5** happens at **Maestro Mono's opera house** on the island, not a tower in a new city. A conductor in an opera house fits, and the island is already built and voiced. Krung Sanuk becomes a place for after the story. | **Decided by the owner, 2026-12-17** (B-103) |
 | **The mountain** region | Chapter 3: the sea of mist at dawn | Lantern North and the Old Capital are new |
 | **The townsfolk** (Pa Jit, Uncle Som, Barry, the ghost aunties, Lord Percy, Postie Mo, Uncle Khiao, Lamai, Fah, Grandpa Chalawan, Yai Bua…) | Stay as townsfolk, each with a little story (§50, §104.2) | |
 | **The buddy system, Buddy Board, Water Jar** | Duet partners (§70), the noticeboard (§43), the Water Jar as the town's shared goal | |
