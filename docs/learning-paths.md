@@ -81,6 +81,9 @@ still covers hearing, saying, reading and using.
 
 ### 3.1 Your way (pick one, switch any time)
 
+> **Thai players (2026-12-17):** the main way is Story + table, and their other ways are in
+> `docs/open-town-vision.md` §118.
+
 All five ways teach the **same lesson and the same words**. Only the order and the weight change.
 
 | Way | Like | The order in a lesson |

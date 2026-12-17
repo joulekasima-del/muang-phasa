@@ -28,7 +28,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 |---|---|---|---|---|---|
 | B-001 | Commit the work that isn't saved in git yet (the My Journey town, wayfinding, the boards, sign-in, lesson notes, the vision docs) | ✅ | | — | Committed 2026-12-16 (`183621f`). Still uncommitted on purpose: the voice audio, `voice-lab/`, `sound.ts`, the audio and call lists, `.claude/launch.json`. |
 | B-002 | Decide what the public website shows until Chapter 1 of the new story is ready | ✅ | | — | **Decided 2026-12-16: leave it as is** (the old story, Levels 0–3). Don't push until the repository is private (B-403): pushing would also publish the plans. A "coming soon" page can come with the waiting list (B-453). |
-| B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | 🔒 | 👤 | — | The lesson notes carry over to the new story |
+| B-003 | Your Thai review of `lessonnotes.ts` (the "How it works" notes) | 🟡 | 👤 | — | The lesson notes carry over to the new story. 2026-12-17: the Thai-side notes (T-…) are rewritten in the table order (§118), so you review them once, then. The four flagged lines are in the chat of 2026-12-16 |
 | B-004 | Fix a game error seen in the browser: the story camera's pan stops with "this.ease is not a function" (`scene.ts`, `cam.pan`) | ✅ | | — | Fixed 2026-12-16: the pan gets its ease as a function (always set), and the "back to you" move is forced, so the camera follows you again even when a story box closes quickly (that was a second bug, found while testing). Checked in the browser. The first error could not be made to happen again on purpose. |
 
 ## Phase 1 · The last decisions and the new story on paper
@@ -39,7 +39,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-102 | The four small choices in §155 (Muay Thai goal day, village open from the start, a duet-partner townsperson, "first game" = lesson 1.1) | 🔒 | 👤 | — | Suggested answers are in §155 |
 | B-103 | Chapter 5's place: Maestro Mono's opera house on the island (reuse) or a tower in Krung Sanuk (new) | 🔒 | 👤 | — | §151. Suggested: the island |
 | B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | 🔒 | 👤 | — | `docs/coin-table.md` §4 |
-| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking |
+| B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | ⬜ | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2) |
 | B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | |
 | B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | ⬜ | 👤 | — | You and the Thai professor. §93, Part 19 |
 | B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
@@ -77,7 +77,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-302 | The Prologue: the song through your wall, the gecko, the night train | ⬜ | | B-105, B-109 | New art: your room, the platform, the carriage. The player does something within the first 3 boxes (today's opening is 15 boxes with nothing to do) |
 | B-303 | Tukkae is your guide; Khun Thong becomes the train's conductor | ⬜ | | B-302 | §151 |
 | B-304 | Arriving at Muang Phasa Station (at Lek's stand, Market Street) | ⬜ | | B-302 | §53 |
-| B-305 | The check-in: two levels (talking, reading), the four script modes, your goal | ⬜ | | — | §142–144, §113. Builds on `placement.ts` |
+| B-305 | The check-in: two levels (talking, reading), the four script modes, your goal | ⬜ | | — | §142–144, §113. Builds on `placement.ts`. Also offers the way you learn (Thai side: §118.4) |
 | B-306 | Notes that turn into words: speech bubbles and signs show ♪ for words you don't know yet | ⬜ | | — | §67 (was "fogged signs", §11 step 3) |
 | B-307 | Full sets in Chapter 1: numbers 0–10, greetings, I and you, yes and no, what is this | ⬜ | | — | §11 step 2 |
 | B-308 | The First Duet at the Chorus Tree: with a real player, or a townsperson when nobody's online | ⬜ | | B-102 | §72, §82. The biggest celebration in the game: the music swells, the town reacts (game review §6) |
@@ -90,6 +90,8 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-315 | Play-through of the Prologue and Chapter 1 on both sides, on a phone | ⬜ | 👤 | all above | |
 | B-316 | Recorded play routes the computer replays: one per chapter, both sides, fresh save, phone both ways round and a small laptop | ⬜ | | — | From the skills review §3. Playwright as a test tool only. Grows with each chapter; B-505 uses them |
 | B-317 | Lessons within the new-word limit: split or lighten the 14 lessons that teach too many (0.1 teaches 8–9, limit 5) | ⬜ | | — | From the game review §2. Same rhythm in every chapter: lessons → ★ → the chapter's duet |
+| B-318 | Story + table, the main way for Thai players: the who-table, the verb book (50 verbs) and the tense grid as Song Book pages that colour in, and "build a sentence" with a buddy | ⬜ | | B-310 | §118. Decided 2026-12-17: the table is the main way, inside the story. Thai text is a draft for your review |
+| B-319 | Other ways for Thai players, picked at check-in under "เลือกวิธีเรียน": learn with songs, speaking first, listening first, doing first. All fill the same tables | ⬜ | | B-318 | §118.4. Decided 2026-12-17: keep all four |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 

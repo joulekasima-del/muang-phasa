@@ -2772,6 +2772,99 @@ together: *"You're 140 hours along the road to B1. Next: present perfect."*
   in both languages.
 - **The 7-day memory check** from the research report: can you still say last week's phrases?
 
+## 118. Story + table: the main way for Thai players (owner, 2026-12-17)
+
+**The owner said:** *"For the Thai as English learners, can we have the lessons follow the order
+[of my table]? It's the table I made for my Thai friends, as I started learning English by knowing
+it, and the vocab by reading the dictionary. Once I know those, I can form the sentences in my
+head. We should have it differently for different goals or the learning style the player picks."*
+
+The owner's table is the Google Sheet *Basic English for communication*, which has four tabs:
+
+- the who-table (subject, *be*, *have/has*, object, *my*, *mine*)
+- the 12 tenses, as formulas with when to use each
+- a practice grid for building sentences
+- 50 everyday verbs with V1 / V2 / V3
+
+**Then the owner decided (2026-12-17):** *"Combine the table way into the story way and make it
+the main one. Then think of different options of learning styles for Thais."*
+
+So for Thai players, **the story's lessons follow the owner's table.** The table isn't a separate
+course: it's the map that every story lesson fills in.
+
+### 118.1 Three tables in your Song Book
+
+Your Song Book (§74) gets three pages, from the owner's sheet. All of them can be seen from day one,
+in pencil, and **each lesson colours in one piece**, so the table fills up as you play (like the
+Song Map, B-311):
+
+| Page | What's on it | How it fills in |
+|---|---|---|
+| **The who-table** (ใคร ทำอะไร ของใคร) | I / you / he, she, it / we / they across *be*, *have/has*, object, *my*, *mine* | Row by row, column by column |
+| **The verb book** (สมุดกริยา) | The owner's 50 everyday verbs, with Thai meaning, a voice and a picture | Five verbs a page. The V1 column first; **V2 opens in Chapter 3** (past simple), **V3 in Chapter 4** (present perfect) |
+| **The tense grid** (ตาราง 12 tenses) | The 12 cells: formula, when to use it in Thai, three lines from the story | One cell at a time, in the order below |
+
+### 118.2 Which piece each chapter colours in
+
+| Chapter | Who-table | Verb book | Tense grid | Story places (from curriculum §4) |
+|---|---|---|---|---|
+| **1** (Pre-A1) | Subjects + *am / is / are*, all five rows; *my / your* | Pages 1–2 (10 verbs, V1) | Present simple of *be* only (*I am…*) | Greetings, sounds, numbers, names |
+| **2** (A1) | *have / has*; objects (*me, him, her…*); *my, his, her…* in full | Pages 3–5 (V1) | **Present simple** (*I eat, she eats*), *do / does* | Ordering, buying, family, likes |
+| **3** (A2) | *mine, yours, hers…* (*Whose is this?*) | Pages 6–8; **the V2 column** for all verbs so far | **Present continuous**, **past simple**, **will** (+ *going to*) | Directions, time, yesterday, plans |
+| **4** (B1) | The whole table, used fast | Pages 9–10; **the V3 column** | **Present perfect**, **past continuous**, **present perfect continuous** | Stories, feelings, experiences |
+| **5** (B2) | | All 50 in all three forms | **Past perfect** (plus conditionals, passive from §114) | Arguing kindly, persuading |
+| After the story | | Verbs beyond the 50 | The last four cells: future continuous, future perfect, past perfect continuous, future perfect continuous | Your goal (§113) |
+
+The exact verbs on each page are chosen when each chapter is written (B-105 and on), from the
+owner's list, by what the scenes need. Goals still choose the examples (§113): a Muay Thai player
+gets *"He kicks."*, a traveller *"I went to the airport."*. The table stays the same for everyone.
+
+### 118.3 One lesson, the main way
+
+1. **Today's piece** (about 30 seconds): one row, five verbs or one cell, shown lit up inside the
+   whole table, so you always see where it fits.
+2. **The story scene uses it.** You hear it from the people in town, with Thai-letter karaoke if
+   you chose it.
+3. **Build a sentence (ลองแต่งประโยค):** tiles from the three tables make your own sentence.
+4. **Say it to your buddy.** An English-Verse player (or a townsperson if nobody's online) says if
+   they understood. This is the buddy trial.
+5. **The piece colours in** on your table, with the can-do line (§80).
+
+This replaces the old lesson card for Thai players. "How it works" becomes "where it sits in the
+table".
+
+### 118.4 เลือกวิธีเรียน · Choose how you learn (decided 2026-12-17)
+
+What Thai players see at check-in (B-305), in plain words. Thai is a draft for the owner.
+
+**เลือกวิธีเรียนที่คุณชอบ (เปลี่ยนได้ตลอด)** · *Pick the way you like to learn (change any time)*
+
+| Pick | What happens | Pick this if… |
+|---|---|---|
+| 📖 **เรียนตามเรื่อง + ตาราง (แนะนำ)** · Story + table (recommended) | เรียนทีละส่วนของตาราง แล้วใช้ในเรื่อง · Learn one piece of the table, then use it in the story | ชอบเห็นหลักก่อน ว่าประโยคสร้างยังไง · You like to see the rules first |
+| 🎤 **เรียนจากเพลง** · Learn with songs | ร้องตามก่อน แล้วค่อยดูว่าอยู่ตรงไหนในตาราง · Sing along first, then see where it fits in the table | ชอบร้องเพลง ร้องคาราโอเกะ · You love singing and karaoke |
+| 🗣️ **เน้นพูด** · Speaking first | พูดก่อน แล้วค่อยดูตาราง · Speak first, look at the table after | เคยเรียนไวยากรณ์มาแล้ว แต่ยังไม่กล้าพูด · You studied grammar before but are shy to speak |
+| 👂 **เน้นฟัง** · Listening first | ฟังเยอะๆ ก่อน แล้วค่อยพูด · Listen a lot first, then speak | อยากฟังฝรั่งให้รู้เรื่อง (งาน ลูกค้า แฟน) · You need to understand foreigners (work, customers, a partner) |
+| 🎮 **ลงมือทำเลย** · Doing first | ทำภารกิจก่อน ติดตรงไหนค่อยเปิดตาราง · Do the task first, open the table when you're stuck | เบื่อคำอธิบายยาวๆ · You get bored by long explanations |
+
+Every way fills **the same three tables**, with the same words and the same finish line. Only the
+order changes. (Matching lessons to a "learning style" doesn't make people learn more, but
+**choosing** helps them keep coming back: `docs/learning-paths.md` §3.)
+
+**Decided (owner, 2026-12-17): keep all five ways.** A quick table-only review for people coming
+back to English could be added later.
+
+### 118.5 Fixes for the owner's sheet (English points from Claude, for the owner to check)
+
+- The who-table needs **we** (are · have · us · our · ours) and **they** (are · have · them ·
+  their · theirs).
+- Past simple: **S + V2** (the sheet says S + V).
+- Past perfect continuous: **S + had been + V-ing** (the sheet says V3).
+- After *will*, always **have**: *will have + V3*, *will have been + V-ing* (not *has*).
+- Thai typo: ทีกำลัง → ที่กำลัง.
+- Verb meanings to check: **get** = ได้รับ / ได้มา (สามารถ is *can*); **let** = ปล่อยให้ / ยอมให้
+  (not ให้เริ่ม); **leave** = ออกจาก / ทิ้งไว้.
+
 ---
 
 # Part 14 · The Muay Thai Village as a real camp (day-dreaming, 2026-12-16)
