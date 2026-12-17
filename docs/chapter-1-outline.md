@@ -1,0 +1,198 @@
+# The Prologue and Chapter 1: scene outline (B-105, draft for the owner, 2026-12-17)
+
+The story is *Two Worlds, One Song · สองโลก หนึ่งเพลง*. In Thai, a chapter is ตอน: **ตอนที่ 1 ·
+โน้ตแรก (First Notes)**. This page is the plan, not the lines. Once the owner says OK, the lines get
+written in the storyboard style: short boxes, karaoke first, and the story checker (B-111) in
+`--strict` mode.
+
+**Rules every scene follows:**
+- **You do something within the first 3 boxes** (game review).
+- **The guide shares the talking:** Tukkae is funny and short, and townspeople talk too.
+- **A box** is at most 2 sentences, about 25 English words.
+- **A lesson** teaches at most **5 new words or phrases** (the ★ at most 7).
+- **Every lesson ends with "You might hear back":** 2–3 real replies at real speed to understand (B-321).
+- **A few small reply choices** in the language you learn, with funny wrong ones.
+- **Coins go on finishing a lesson**, never on a scene you can replay.
+- **Places are reused** (§151): the Spirit Tree is now the Chorus Tree, the Sky Ferry takes you to
+  Cloud Street, and Khun Thong is the train's conductor.
+
+---
+
+## The opening (Prologue) · get the game in one minute (rewritten 2026-12-17)
+
+**Why it changed.** The first version spent four scenes on a wall, a gecko, "Listeners" and a
+conductor before you heard a single Thai word. A new player couldn't tell it was a language game.
+Words like *Listener*, *verse* and *out of tune* meant nothing yet.
+
+**The new rule:** in the **first minute**, before any story, the player has to *feel* three things:
+
+1. 🎵 **Words you don't know sound like music. Learn one, and it turns into words.** (how you learn)
+2. 🤝 **The people here are learning *your* language. You help each other.** (what makes us different)
+3. 🗺️ **A whole land to understand, one word at a time,** and a song you'll understand at the end. (why you keep going)
+
+The wall, the gecko's portal and the word "Listener" are gone. Tukkae, the song and the grey town
+stay, but they arrive **after** your first word, not before it.
+
+### The title card (one screen, before anything else)
+
+| English side | Thai side (draft) |
+|---|---|
+| **Sanuk Lands** | **สนุกแลนด์** |
+| *Learn Thai. Make Thai friends.* | *เรียนอังกฤษ ได้เพื่อนต่างชาติ* |
+| A town where Thai and English speakers meet. Every Thai word sounds like music, until you learn it. | เมืองที่คนไทยกับคนพูดอังกฤษมาเจอกัน คำอังกฤษที่ยังไม่รู้จะได้ยินเป็นเสียงเพลง เรียนคำไหน ก็เข้าใจคำนั้น |
+| **[ Start ]** | **[ เริ่มเลย ]** |
+
+### English side (English speakers learning Thai)
+
+| # | What happens (on the night train) | What you do | What the player GETS |
+|---|---|---|---|
+| O1 | A Thai woman across the aisle smiles and says something. Her speech bubble is all music: ♪ ♫ ♪. | **Tap the bubble** to hear it (box 1) | "That's Thai. I don't understand it… yet." |
+| O2 | A small round gecko pops out of your bag: **Tukkae**. *"Here, words you don't know sound like music. Learn one, and it turns into words. Try this one: sà-wàt-dii."* | **Hear it, then say it** (🎤, or tap if you'd rather not) | How the game teaches |
+| O3 | Her bubble changes: ♪ ♫ ♪ → ***sà-wàt-dii khâ!*** สวัสดีค่ะ · *Hello!* A chime: **your first Thai word.** | Watch it happen | The magic moment: learning changes the world |
+| O4 | She points at herself: *"Kwan."* Then, slowly, in wobbly English: *"I… learn… English. You… learn Thai?"* Tukkae: *"Everyone from the Thai side is learning English. Help them, and they'll help you."* | Answer: ***châi!*** (yes) or *"Yes!"* | The heart of the game: a two-way exchange |
+| O5 | The train radio plays a song. A man sings in English, and you understand him. A woman answers in Thai: all ♪. Kwan hums along: *"Everybody here knows this song. Nobody knows all the words."* Tukkae: *"Learn enough Thai and you'll understand her half."* | **Tap to hum along** | The long goal: one day you'll understand the whole song |
+| O6 | **Check-in** (B-305), as Tukkae's questions: *How much Thai do you know? Why are you learning? How do you like to learn?* | Answer 3 questions | The game fits *you* |
+| O7 | Muang Phasa Station. Grey, quiet, everyone talking in ♪. A poster on the wall: *ONE VOICE. ONE WAY.* Kwan waves: *"See you at the big tree!"* | Step off the train | Your first place to explore, and a friend to find again |
+
+**New words in the opening: 3** (*sà-wàt-dii*, *khráp / khâ*, *châi*). Lesson 1.1 then builds on the
+hello you already know.
+
+### Thai side (Thai speakers learning English), mirrored
+
+| # | What happens | What you do | What the player GETS |
+|---|---|---|---|
+| O1 | A foreign woman across the aisle smiles and says something in English: ♪ ♫ ♪. | Tap the bubble | "That's English. I don't get it… yet." |
+| O2 | Tukkae pops out of your bag, speaking Thai: *"ที่นี่ คำที่ยังไม่รู้จะได้ยินเป็นเพลง เรียนคำไหน คำนั้นก็กลายเป็นคำพูด ลองคำนี้ดู: Hello"* (draft) | Hear it, then say it | How the game teaches |
+| O3 | ♪ ♫ ♪ → ***Hello!*** · สวัสดี. A chime: **your first English word.** | Watch | The magic moment |
+| O4 | *"I'm Lily."* Then, slowly, in wobbly Thai: *"ฉัน… เรียน… ภาษาไทย"* Tukkae: *"ไม่ต้องอายนะ เขาก็พูดไทยผิด ๆ ถูก ๆ เหมือนกัน ช่วยเขา แล้วเขาจะช่วยเรา"* (draft) | Answer: ***Yes!*** or *"ใช่!"* | Two-way exchange, and **you don't need to be shy**: she makes mistakes too |
+| O5 | The radio song: you understand the woman's Thai; the man's English is ♪. | Hum along | The long goal |
+| O6 | Check-in, in Thai, with เลือกวิธีเรียน (§118.4) | Answer 3 questions | The game fits you |
+| O7 | The station. Lily: *"See you at the big tree!"* | Step off | A friend to find again |
+
+**New words: 3** (*Hello*, *Yes*, *I'm …*).
+
+### What this changes later
+
+- **The First Duet (★):** Kwan / Lily is the woman from the train, so the ★ becomes *meeting her
+  again* and finally talking. With a real player online, the real player comes instead and Kwan / Lily cheers.
+- **Khun Thong the conductor** moves into O7 (he calls the station) or into lesson 1.2; no scene of his own.
+- **The song's mystery** (Fon and Tom) still starts in O5, without names. Names come in Chapter 2.
+
+## Chapter 1 · English side (English speakers learning Thai)
+
+Lesson order from the expat research (§145.1.1). Each lesson unlocks after the last.
+
+| Lesson | Scene (where) | You learn (new: max 5) | You might hear back |
+|---|---|---|---|
+| **1.1 Hello, properly** | On the platform, the porters greet you. You already know *sà-wàt-dii* from the train; now add the polite ending, and ask how they are. (Station platform) | *khráp / khâ* · *sà-baai-dii mǎi?* · *sà-baai-dii* (+ *sà-wàt-dii* reviewed) | *sà-wàt-dii khâ!* · *sà-baai-dii mǎi khá?* |
+| **1.2 Thank you, sorry** | Khun Thong hands down your bag; you bump into a porter's cart. (Platform) | *khòop-khun* · *khǒr-thôot* · *mâi bpen rai* | *mâi bpen rai khráp* · *yin-dii khâ* |
+| **1.3 Keep it in Thai** | **Lek** at his motorbike-taxi stand talks fast, then switches to English to "help". You ask him to slow down, and to keep it in Thai: you're practising. He's delighted. (Station exit, Market Street) | *mâi khâo-jai* · *phûut ìik thii dâi mǎi?* · *cháa-cháa nòi* · *phûut thai dâi mǎi? gam-lang fùek* | Lek, fast: *bpai nǎi khráp?* · slowly: *bpai… nǎi… khráp?* |
+| → **Postie Mo's invitation** | After your first win, Mo brings a note: a Letter Book waits at the Letter House (§144.3). Only for players at reading level 0, and never a gate. | — | — |
+| **1.4 Tunes (tones)** | The Chorus Tree's ribbons hum five notes. Uncle Som shows that the same sound on a different tune is a different word. Then **a 1-minute tone drill opens every later lesson** (B-322). (The Chorus Tree, in the square) | *maa* come · *máa* horse · *mǎa* dog · the 5 tone marks | Uncle Som: *mǎa, mâi châi máa!* (dog, not horse!) |
+| **1.5 Numbers 0–10** | At the songthaew stop by the square, count the songthaews before they leave, and find songthaew number 3 for a lost grandma. (Songthaew stop) | *sǔun*–*sìp* (a full set of 11: the one allowed exception, Thai Talk Breaks' "complete sets" rule) | *khan thîi sǎam* (number 3) · *sǎam khan* |
+| **1.6 I, you, my name** | Postie Mo needs your name for your mailbox at the Letter House. Thais use nicknames, so pick one. (The Letter House) | *phǒm / chǎn* · *khun* · *chûe* · *chûe-lên* | *khun chûe à-rai khá?* · *chûe-lên à-rai?* |
+| **1.7 Where from, nice to meet you** | Back in the square, a family sitting by the Chorus Tree asks where you're from. (The square) | *maa jàak…* · *khun maa jàak nǎi?* · *yin-dii thîi dâi rúu-jàk* | *maa jàak nǎi khá?* · *oh, angkrìt!* |
+| **1.8 What is this?** | Pa Jit's roti stall and Market Street: everything is ♪ until you ask what it is. (Market Street) | *nîi à-rai?* · *nîi khue…* · + 3 things (roti, water, dog) | *nîi rôh-dtii khâ* · *ao mǎi?* |
+| **★ The First Duet** | At the **Chorus Tree**, you find **Kwan** from the train again (or a real player from the Thai side, if one is online). You each say your ~20 words, badly, and it's enough. The square floods with colour; a **khim and a guitar** start playing (B-309); the departures board lights up. (The square) | Everything in Chapter 1, together | Your partner's real replies |
+
+Tukkae, at the end: *"You heard each other. That's all harmony is."* The song: in Fon's verse you
+now hear *chǎn* (I), *thoe* (you), *mâi* (not) and *sǒrng / nùeng* (two / one).
+
+---
+
+## Chapter 1 · Thai side (Thai speakers learning English), the table way
+
+The same story and places, mirrored. Ton's world is home; the **English half** is the adventure:
+a red post box, a bakery with scones, a busker with a guitar (§98). Each lesson colours in one piece
+of the Song Book tables (§118).
+
+| Lesson | Scene (where) | You learn (new: max 5) | Table piece | You might hear back |
+|---|---|---|---|---|
+| **1.1 Hello, properly** | On the platform, a porter from the English world greets you. You know *Hello* from the train; now *Good morning* and *How are you?* | *Hello / Hi · Good morning · How are you? · I'm fine, thanks* | Who-table: **I am** | *Hi there!* · *How are you doing?* |
+| **1.2 Thank you, sorry** | The conductor hands down your bag; you bump into a porter. | *Thank you · Sorry · Excuse me · You're welcome* | — | *No worries!* · *That's OK* |
+| **1.3 Again, slowly** | A busker chats fast. You ask him to slow down; you're practising your English. He's delighted and sings it slowly. | *Sorry, I don't understand · Can you say it again? · Slowly, please · I'm learning English* · *listen* | Verb book: **say, listen** | *No problem!* · *Where are you going?* (fast, then slow) |
+| **1.4 Sounds** | At the bakery, *ship* or *sheep*? *rice* or *rye*? Final sounds and long/short vowels. Then a 1-minute sound drill opens every later lesson. | *sheep / ship · sit / eat · rice* | Verb book: **sit, eat** | *Rice or bread?* |
+| **1.5 Numbers 0–10** | The departures board: platform numbers, counting buses. | *zero … ten* (a full set: the allowed exception) | — | *Platform three* · *Three buses* |
+| **1.6 I and you, my name** | The ticket booth: your name for your rail pass. | *My name is… · What's your name? · you are · See you!* | Who-table: **you are, my, your** · Verb book: **see** | *What's your name?* · *Nice name!* |
+| **1.7 He, she, we, they** | In the square, you introduce your new friends: *This is Tukkae. He is a gecko.* | *he is · she is · we are · they are · from* | Who-table: **he / she / it is, we / they are** (the whole *be* column) | *Where are you from?* · *They're from London* |
+| **1.8 What is this?** | The bakery with scones: everything is ♪ until you ask. | *What is this? · It's a… · a / an · Come in! · Let's go!* | Verb book: **come, go** | *It's a scone* · *Do you want one?* |
+| **★ The First Duet** | At the Chorus Tree, you find **Lily** from the train again (or a real player from the English side). Same moment, mirrored. | Everything in Chapter 1, + *know, drink, open* (★ max 7) | The whole **be** column and verb pages 1–2 colour in | Your partner's real replies |
+
+**Verb book pages 1–2 (draft, from the owner's 50):** say, listen, sit, eat, see, come, go, know,
+drink, open, one or two per lesson so no lesson goes over 5 new words. In Chapter 1 they're used
+as **commands, "let's" and set phrases** (*Come in! Let's go! Sit down! See you!*), so no tense is
+needed yet: the tense grid starts with the present simple in Chapter 2 (§118.2).
+
+---
+
+## How Chapter 1 runs (judged with the level design, UI and quest skills, 2026-12-17)
+
+**Decided by the owner, 2026-12-17: yes, this is the way.** Tracker: B-323 to B-328, B-316.
+
+### What the game does today
+You walk yourself (click to walk, Shift to run). Your mission sits top left, a **yellow arrow at
+your feet** points the way, and **"Walk there"** walks you there. The Journey map has **Go** on the
+next mission. So the game already works as *free to walk, one clear next step*. The plan below
+keeps that and fixes what the skills found.
+
+### What the skills found
+
+| Skill | Finding | Fix |
+|---|---|---|
+| Level design: *small safe space first* | The whole town is open from the first minute: too much for a beginner | **The station is the tutorial area.** The game leads there; the town opens after lesson 1.3 |
+| Level design: *no backtracking* | The route zig-zags: platform → square (1.4) → station hall (1.5) → booth (1.6) → square → market | **One forward loop:** station → square → songthaew stop → Letter House → Market Street → your room → the Chorus Tree → back to the station |
+| Level design: *rising sawtooth, rest before the climax* | 8 lessons at the same level in a row, then the Duet: flat | **Three small arcs, each ending in a mini-peak**, with a rest (the town walk, your room) between them and right before the Duet |
+| Level design: *teach → develop → twist → test* | Words are taught once and tested once | Lesson = teach; **"you might hear back"** = develop; an **Again errand** somewhere else = twist; the **Duet** = test |
+| Level design: *guide with light and landmarks, not walls* | Nothing says where you can't go yet | The **Chorus Tree** is visible from everywhere (B-202). Places not open yet are **grey with a sign** (*"opens in Chapter 2"*), never an invisible wall |
+| Story check | 1.1 repeats the opening (*hello* is already taught on the train); 1.4 says both "the Chorus Tree" and "the temple garden" | **1.1 builds on hello** (*khráp / khâ*, *sà-baai-dii mǎi?*); **1.4 is at the Chorus Tree** |
+| UI: *one screen at a time* | Lesson end, coins, Mo's note and "what's new" could pile up as four pop-ups | **One end-of-lesson card**: what you learned, coins, and *at most 3* new things, with the next step's button |
+| UI: *never colour alone* | Lanterns red / yellow / blue | Each also has an icon and a word: 🆕 New · 🔁 Again · 🤝 Together (B-311 rule) |
+| UI: *phones* | The mission card is top left | Keep it inside the safe area; the arrow at your feet works well on a phone |
+| Quests: *pace by minutes* | Chapter 1 is about 60 minutes: too long to reach the first good stopping point | **First session ≈ 20 minutes**, ending at a natural stop: your room, after the town walk |
+| Quests: *save progress inside a quest* | Only "done" is saved | Save the step you're on, so closing the game mid-lesson resumes there (B-402) |
+| Quests: *choice* | Three lanterns at once confuses a beginner | **Chapter 1: one 🆕 lantern only** (+ 🔁 from 1.5, 🤝 when someone's online). Two 🆕 lanterns to choose from start in Chapter 2 |
+
+### The best way to run it: *the game leads, then lets go*
+
+| Part | Where | Who leads | Minutes | Feels like |
+|---|---|---|---|---|
+| **The opening** (O1–O7) | The night train | The game (story) | 4 | Wonder: *"I just learned a word!"* |
+| **Arc 1:** 1.1 hello, 1.2 thank you, 1.3 keep it in Thai | The station only: platform, then the exit | The game: each lesson starts where the last ended, no walking needed | 15 | Small wins. **Mini-peak:** Lek talks fast, and you get him to slow down |
+| **The town walk** (rest) | Out of the station: the square, Market Street, the Letter House, your room on Cloud Street | **Tukkae walks ahead, you follow** (skippable). He shows the 🆕 lantern, the map and the grey places | 3 | *"So this is my town."* **First-session stop: your room** (save, *"come back tomorrow"*) |
+| **Arc 2:** 1.4 tones, 1.5 numbers, 1.6 my name | The Chorus Tree → the songthaew stop → Mo's Letter House (your name for your mailbox) | **You walk**, following the 🆕 lantern and its light trail | 20 | Finding your way. **Mini-peak:** count the songthaews before they leave |
+| **Arc 3:** 1.7 where from, 1.8 what is this | The square → Market Street | You walk; 🔁 errands appear for old words | 15 | Talking to strangers. **Mini-peak:** Pa Jit's roti, ordered with *nîi à-rai?* |
+| **Rest** | Your room | You | 2 | The Song Book shows *everything you can say now* |
+| **★ The First Duet** | The Chorus Tree | You and Kwan (or a real player) | 5 | The climax: colour floods in, the khim and guitar start |
+| **The reward** | Back at the station | The game | 1 | The **departures board** lights up: Chapter 2's places appear |
+
+**About 65 minutes in all, over two or three sittings.**
+
+**After every lesson, one card:**
+1. ✅ What you learned, and your coins
+2. ✨ What's new (at most 3): a place, a person, the bubbles you can now understand
+3. ➡️ **Next:** where the 🆕 lantern is, with a **Walk there** button
+
+**The Thai side runs the same route.** Its English-half places sit along it: the busker at the
+station exit (1.3), the bakery on Market Street, the red post box at the Letter House.
+
+### Checks to add (so this stays right)
+- **The story checker (B-111):** every lesson's place must be open in its chapter (the
+  level-design reachability check).
+- **The recorded play route (B-316):** play Chapter 1 cold on a phone and time it: the first
+  session should reach your room in about 20 minutes.
+- **Watch one new player** who knows nothing about the game, and note where they stop or ask
+  "where now?"
+
+## What's new to build for this (already on the tracker)
+
+- **New art:** your room, the platform, the carriage, Tukkae, the English half of the square (red post box, bakery, busker) (B-109, B-302).
+- **Check-in on the train** (B-305), **Mo's invitation** (B-312), **notes that turn into words** (B-306).
+- **The First Duet** (B-308) and the music growing (B-309).
+- **Song Book tables** for the Thai side (B-318); **tone drills** (B-322); **you might hear back** (B-321).
+
+## Questions for the owner
+
+1. Is the **order** right on each side?
+2. **Lek keeps it in Thai (1.3):** fun, or too close to making fun of Thai people who want to practise English?
+3. **The verb book pages 1–2:** are these the right 10 verbs for Chapter 1?
+4. **All Thai here is a draft**, including พูดไทยได้ไหม กำลังฝึกอยู่ (*phûut thai dâi mǎi? gam-lang fùek*).

@@ -21,6 +21,7 @@ Skills are instruction files that make Claude better at one kind of work. Projec
 | `game-feel` | Celebrations, the feel of duets and fights | B-308, B-1005 | same |
 | `create-game-assets` | Consistent pixel art, asset records, AI disclosure | B-109, B-112 | same |
 | `audio-design` | Music, voices and sound together | B-108, B-808 | same |
+| `kien-thai` | Natural Thai writing: Thai-shaped sentences, the right register, no "AI Thai". Text files only (no scripts) plus a Sanuk Lands note: character speech keeps its own particles | B-105, all Thai text | github.com/chakrit/kien-thai (MIT), added 2026-12-17 |
 
 **Plugins in the Claude app** (the owner installs them; their skills work in every project):
 
@@ -35,6 +36,9 @@ Skills are instruction files that make Claude better at one kind of work. Projec
 
 ## Looked at, not chosen
 
+- **Thai skills (2026-12-17):** `thai-natural-writing` (good, but for social posts and marketing; 1 commit) and
+  `claude-thai-skills/thai-text-processing` (for code; its romanisation drops tones, so it can't do karaoke).
+  No skill does tone-marked karaoke; ours stays in `client/src/thai.ts`.
 - **Claude-Code-Game-Studios** (49 agents, 75 skills): too big; it would bury our own way of working.
 - Smaller Phaser skills (`phaser-gamedev`, `phaser-best-practices`): fewer users, or made for a
   different setup. `phaser-core` covers the same ground.
