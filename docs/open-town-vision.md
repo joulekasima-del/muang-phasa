@@ -477,6 +477,8 @@ the lanterns go out, you go to bed.
 
 ## 29. Two ways to be in town, no switch between them
 
+> *How a lesson looks in the shared town, to you and to others: §168 (2026-12-17).*
+
 There's no "lesson mode" and "social mode". There's one town, and you decide as you walk.
 
 - **On a journey 🏮**: your lantern glows, a gentle trail shows your next step, and people can
@@ -4085,3 +4087,79 @@ The world grows one chapter at a time (§11), so it can be sold **while it's bei
 6. **The Muay Thai Village:** included in the pass, or its own add-on (it's its own game)? (Not in
    the free part: owner, 2026-12-17.)
 7. **Make the repository private?** (Needed before paid chapters exist.)
+
+---
+
+# Part 21 · Lessons in a shared town (2026-12-17)
+
+**The owner asked:** *"How would players see one another? It's an open world and multiplayer, so how
+would a player having a lesson be in the town?"*
+
+## 168. Your lesson is private, the town is shared, the story is yours
+
+**In one line:** your lesson happens *in* the real town, in the real spot. The conversation is
+private, the town around you is shared, and the story's look (grey or in colour) is your own.
+
+### 168.1 What you see in a lesson: a focus view
+
+- You walk up to the place (Pa Jit's roti stall). The camera moves in a little and the street around
+  you **dims softly**. It's a focus view, not a new screen: you never leave the town.
+- Your conversation, your choices and your mistakes are **private**. Nobody watches you get it
+  wrong. This matters for nervous adult learners, and for *kreng jai* (the psychology research report).
+- Leaving is one tap. The game keeps the step you were on (B-328).
+
+### 168.2 What other players see
+
+- You, standing at the stall, with your **🏮 lantern glowing**: the "on a journey" sign (§29), so
+  they know you're busy.
+- Your speech bubbles follow the notes rule (§67): **words they know show as words, the rest as ♪.**
+  A Thai player walking past sees your *khòop-khun khráp* as words, and smiles.
+- The townsperson looks busy with customers. Five players can each have a lesson with Pa Jit at
+  once, and nobody sees five Pa Jits. (Each player's lesson runs on their own device.)
+
+### 168.3 Two layers: your story, everyone's town
+
+| Layer | Whose | What's in it |
+|---|---|---|
+| **The story layer** | Yours alone | The grey station and the poster, places in colour after *your* duets, story characters where *your* chapter puts them, your lantern trail |
+| **The town layer** | Everyone's | Other players, chat, stalls, homes, plaques, events, the real Thai clock and weather |
+
+So a Chapter 4 friend and a brand-new player can stand in the same square: the newcomer sees it
+grey, the friend sees it in colour, and they can still talk. (Like the notes rule, the world shows
+*your* progress.) Events in the town layer, like a chorus night, look the same for everyone.
+
+### 168.4 Stepping into someone's lesson: where the multiplayer happens
+
+- If you're set to **Happy to help 🙋** (§29) and walk near someone's lesson, a soft prompt appears:
+  *"Maya is practising 'how much?' at Pa Jit's. Want to be her customer?"*
+- Say yes, and **you take the townsperson's part** with a simple script card: a real person instead
+  of an NPC. They get a real reply; you practise too, and get a thank-you (no coins: `docs/coin-table.md`, hosts and helpers get thanks, not pay).
+- The learner can say no in one tap, or set lessons to **friends only** or **nobody**. The default
+  for Chapter 1 is *nobody*, until the First Duet, so the first steps stay safe.
+- When nobody is around, the townsperson plays the part. **No one ever waits for another player.**
+- This is also how a lesson's duet step finds a real partner (§145).
+
+### 168.5 Small rules that keep it calm
+
+- A message that arrives mid-lesson waits as a small 💬. You finish first.
+- You see the people near you, friends first; a crowd shows as *"+40 people around the station"*
+  (§107).
+- Nobody can stand on top of a lesson spot or block a townsperson: players pass through each other.
+
+### 168.6 Free to run (CLAUDE.md rule 3)
+
+Lessons run on the player's device. The server hears only your place and your lantern status, the
+same small messages the town already sends. Only *stepping in* and duets need live messages, and
+they're short. Estimate them against the free daily limits before building B-332.
+
+### 168.7 How the skills judged it
+
+| Skill | Rule | Here |
+|---|---|---|
+| UI | One thing at a time; never strand the player | The focus view keeps you in the town but quiet; one tap out |
+| Level design | Teach where failure is cheap | Lessons are private, so mistakes cost nothing |
+| Dialogue | Nobody waits on a dead end | The townsperson fills any part a player doesn't |
+| Quests | Progress is yours and saved | The story layer is per player; the step you're on is saved |
+
+Build steps: B-330 to B-333.
+

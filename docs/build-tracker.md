@@ -102,6 +102,10 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-327 | Story checker: every lesson's place must be open in its chapter (no lesson behind a locked place) | ⬜ | | B-111 | `docs/chapter-1-outline.md` "How Chapter 1 runs", decided 2026-12-17 |
 | B-328 | Save the step you're on inside a lesson, so closing the game resumes mid-lesson | ⬜ | | — | `docs/chapter-1-outline.md` "How Chapter 1 runs", decided 2026-12-17 (quest skill) |
 | B-329 | The song page: the Song Book opens on the train at the song (your verse in words, the other verse in ♪, the last verse as empty lines). It is the main quest: each song word you learn turns its note into a word there, with a small ♪ counter on the Song Book button | ⬜ | | B-306 | `docs/chapter-1-outline.md` "The song on the train", from the skills check 2026-12-17. Lines: `docs/chapter-1-script.md` E/T-C1P14–22 |
+| B-330 | Lessons in a focus view: the camera moves in, the street dims, the conversation is private; others see your 🏮 lantern and your bubbles as words or ♪ | ⬜ | | B-306 | `docs/open-town-vision.md` §168.1–168.2, 2026-12-17 |
+| B-331 | Two layers: the story layer is per player (grey or colour, story characters, your trail); the town layer is shared (players, chat, stalls, events) | ⬜ | | — | §168.3 |
+| B-332 | Step into a lesson: "Happy to help" players near a lesson can take the townsperson's part with a script card; the learner can say no; Chapter 1 default is nobody until the First Duet. Estimate messages first | ⬜ | | B-330 | §168.4, §168.6 |
+| B-333 | Messages wait during a lesson as a small 💬; players pass through each other at lesson spots | ⬜ | | B-330 | §168.5 |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 
