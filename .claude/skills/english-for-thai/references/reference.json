@@ -1,0 +1,696 @@
+{
+ "_about": "Reference for checking the owner's table. NOT the main source: the owner's table (docs/english-table/owner-table.json) is. Frequency order is approximate, from common-English frequency lists (COCA-style), written from general knowledge on 2026-12-17; 'everyday' is a judgment of what a beginner needs for daily talk. Use it to flag, never to overrule.",
+ "verbs": [
+  {
+   "v1": "be",
+   "v2": "was / were",
+   "v3": "been",
+   "rank": 1,
+   "everyday": true
+  },
+  {
+   "v1": "have",
+   "v2": "had",
+   "v3": "had",
+   "rank": 2,
+   "everyday": true
+  },
+  {
+   "v1": "do",
+   "v2": "did",
+   "v3": "done",
+   "rank": 3,
+   "everyday": true
+  },
+  {
+   "v1": "say",
+   "v2": "said",
+   "v3": "said",
+   "rank": 4,
+   "everyday": true
+  },
+  {
+   "v1": "go",
+   "v2": "went",
+   "v3": "gone",
+   "rank": 5,
+   "everyday": true
+  },
+  {
+   "v1": "get",
+   "v2": "got",
+   "v3": "got / gotten",
+   "rank": 6,
+   "everyday": true
+  },
+  {
+   "v1": "make",
+   "v2": "made",
+   "v3": "made",
+   "rank": 7,
+   "everyday": true
+  },
+  {
+   "v1": "know",
+   "v2": "knew",
+   "v3": "known",
+   "rank": 8,
+   "everyday": true
+  },
+  {
+   "v1": "think",
+   "v2": "thought",
+   "v3": "thought",
+   "rank": 9,
+   "everyday": true
+  },
+  {
+   "v1": "take",
+   "v2": "took",
+   "v3": "taken",
+   "rank": 10,
+   "everyday": true
+  },
+  {
+   "v1": "see",
+   "v2": "saw",
+   "v3": "seen",
+   "rank": 11,
+   "everyday": true
+  },
+  {
+   "v1": "come",
+   "v2": "came",
+   "v3": "come",
+   "rank": 12,
+   "everyday": true
+  },
+  {
+   "v1": "want",
+   "v2": "wanted",
+   "v3": "wanted",
+   "rank": 13,
+   "everyday": true
+  },
+  {
+   "v1": "look",
+   "v2": "looked",
+   "v3": "looked",
+   "rank": 14,
+   "everyday": true
+  },
+  {
+   "v1": "use",
+   "v2": "used",
+   "v3": "used",
+   "rank": 15,
+   "everyday": true
+  },
+  {
+   "v1": "find",
+   "v2": "found",
+   "v3": "found",
+   "rank": 16,
+   "everyday": true
+  },
+  {
+   "v1": "give",
+   "v2": "gave",
+   "v3": "given",
+   "rank": 17,
+   "everyday": true
+  },
+  {
+   "v1": "tell",
+   "v2": "told",
+   "v3": "told",
+   "rank": 18,
+   "everyday": true
+  },
+  {
+   "v1": "work",
+   "v2": "worked",
+   "v3": "worked",
+   "rank": 19,
+   "everyday": true
+  },
+  {
+   "v1": "call",
+   "v2": "called",
+   "v3": "called",
+   "rank": 20,
+   "everyday": true
+  },
+  {
+   "v1": "try",
+   "v2": "tried",
+   "v3": "tried",
+   "rank": 21,
+   "everyday": true
+  },
+  {
+   "v1": "ask",
+   "v2": "asked",
+   "v3": "asked",
+   "rank": 22,
+   "everyday": true
+  },
+  {
+   "v1": "need",
+   "v2": "needed",
+   "v3": "needed",
+   "rank": 23,
+   "everyday": true
+  },
+  {
+   "v1": "feel",
+   "v2": "felt",
+   "v3": "felt",
+   "rank": 24,
+   "everyday": true
+  },
+  {
+   "v1": "become",
+   "v2": "became",
+   "v3": "become",
+   "rank": 25,
+   "everyday": false
+  },
+  {
+   "v1": "leave",
+   "v2": "left",
+   "v3": "left",
+   "rank": 26,
+   "everyday": true
+  },
+  {
+   "v1": "put",
+   "v2": "put",
+   "v3": "put",
+   "rank": 27,
+   "everyday": true
+  },
+  {
+   "v1": "mean",
+   "v2": "meant",
+   "v3": "meant",
+   "rank": 28,
+   "everyday": true
+  },
+  {
+   "v1": "keep",
+   "v2": "kept",
+   "v3": "kept",
+   "rank": 29,
+   "everyday": true
+  },
+  {
+   "v1": "let",
+   "v2": "let",
+   "v3": "let",
+   "rank": 30,
+   "everyday": true
+  },
+  {
+   "v1": "begin",
+   "v2": "began",
+   "v3": "begun",
+   "rank": 31,
+   "everyday": true
+  },
+  {
+   "v1": "seem",
+   "v2": "seemed",
+   "v3": "seemed",
+   "rank": 32,
+   "everyday": false
+  },
+  {
+   "v1": "help",
+   "v2": "helped",
+   "v3": "helped",
+   "rank": 33,
+   "everyday": true
+  },
+  {
+   "v1": "talk",
+   "v2": "talked",
+   "v3": "talked",
+   "rank": 34,
+   "everyday": true
+  },
+  {
+   "v1": "turn",
+   "v2": "turned",
+   "v3": "turned",
+   "rank": 35,
+   "everyday": false
+  },
+  {
+   "v1": "start",
+   "v2": "started",
+   "v3": "started",
+   "rank": 36,
+   "everyday": true
+  },
+  {
+   "v1": "show",
+   "v2": "showed",
+   "v3": "shown",
+   "rank": 37,
+   "everyday": true
+  },
+  {
+   "v1": "hear",
+   "v2": "heard",
+   "v3": "heard",
+   "rank": 38,
+   "everyday": true
+  },
+  {
+   "v1": "play",
+   "v2": "played",
+   "v3": "played",
+   "rank": 39,
+   "everyday": true
+  },
+  {
+   "v1": "run",
+   "v2": "ran",
+   "v3": "run",
+   "rank": 40,
+   "everyday": false
+  },
+  {
+   "v1": "move",
+   "v2": "moved",
+   "v3": "moved",
+   "rank": 41,
+   "everyday": false
+  },
+  {
+   "v1": "like",
+   "v2": "liked",
+   "v3": "liked",
+   "rank": 42,
+   "everyday": true
+  },
+  {
+   "v1": "live",
+   "v2": "lived",
+   "v3": "lived",
+   "rank": 43,
+   "everyday": true
+  },
+  {
+   "v1": "believe",
+   "v2": "believed",
+   "v3": "believed",
+   "rank": 44,
+   "everyday": false
+  },
+  {
+   "v1": "hold",
+   "v2": "held",
+   "v3": "held",
+   "rank": 45,
+   "everyday": false
+  },
+  {
+   "v1": "bring",
+   "v2": "brought",
+   "v3": "brought",
+   "rank": 46,
+   "everyday": true
+  },
+  {
+   "v1": "happen",
+   "v2": "happened",
+   "v3": "happened",
+   "rank": 47,
+   "everyday": false
+  },
+  {
+   "v1": "write",
+   "v2": "wrote",
+   "v3": "written",
+   "rank": 48,
+   "everyday": true
+  },
+  {
+   "v1": "sit",
+   "v2": "sat",
+   "v3": "sat",
+   "rank": 49,
+   "everyday": true
+  },
+  {
+   "v1": "stand",
+   "v2": "stood",
+   "v3": "stood",
+   "rank": 50,
+   "everyday": true
+  },
+  {
+   "v1": "lose",
+   "v2": "lost",
+   "v3": "lost",
+   "rank": 51,
+   "everyday": false
+  },
+  {
+   "v1": "pay",
+   "v2": "paid",
+   "v3": "paid",
+   "rank": 52,
+   "everyday": true
+  },
+  {
+   "v1": "meet",
+   "v2": "met",
+   "v3": "met",
+   "rank": 53,
+   "everyday": true
+  },
+  {
+   "v1": "learn",
+   "v2": "learned / learnt",
+   "v3": "learned / learnt",
+   "rank": 54,
+   "everyday": true
+  },
+  {
+   "v1": "change",
+   "v2": "changed",
+   "v3": "changed",
+   "rank": 55,
+   "everyday": false
+  },
+  {
+   "v1": "watch",
+   "v2": "watched",
+   "v3": "watched",
+   "rank": 56,
+   "everyday": true
+  },
+  {
+   "v1": "follow",
+   "v2": "followed",
+   "v3": "followed",
+   "rank": 57,
+   "everyday": false
+  },
+  {
+   "v1": "stop",
+   "v2": "stopped",
+   "v3": "stopped",
+   "rank": 58,
+   "everyday": true
+  },
+  {
+   "v1": "speak",
+   "v2": "spoke",
+   "v3": "spoken",
+   "rank": 59,
+   "everyday": true
+  },
+  {
+   "v1": "read",
+   "v2": "read",
+   "v3": "read",
+   "rank": 60,
+   "everyday": true
+  },
+  {
+   "v1": "open",
+   "v2": "opened",
+   "v3": "opened",
+   "rank": 61,
+   "everyday": true
+  },
+  {
+   "v1": "walk",
+   "v2": "walked",
+   "v3": "walked",
+   "rank": 62,
+   "everyday": true
+  },
+  {
+   "v1": "win",
+   "v2": "won",
+   "v3": "won",
+   "rank": 63,
+   "everyday": false
+  },
+  {
+   "v1": "remember",
+   "v2": "remembered",
+   "v3": "remembered",
+   "rank": 64,
+   "everyday": true
+  },
+  {
+   "v1": "love",
+   "v2": "loved",
+   "v3": "loved",
+   "rank": 65,
+   "everyday": true
+  },
+  {
+   "v1": "buy",
+   "v2": "bought",
+   "v3": "bought",
+   "rank": 66,
+   "everyday": true
+  },
+  {
+   "v1": "wait",
+   "v2": "waited",
+   "v3": "waited",
+   "rank": 67,
+   "everyday": true
+  },
+  {
+   "v1": "stay",
+   "v2": "stayed",
+   "v3": "stayed",
+   "rank": 68,
+   "everyday": true
+  },
+  {
+   "v1": "understand",
+   "v2": "understood",
+   "v3": "understood",
+   "rank": 69,
+   "everyday": true
+  },
+  {
+   "v1": "send",
+   "v2": "sent",
+   "v3": "sent",
+   "rank": 70,
+   "everyday": true
+  },
+  {
+   "v1": "build",
+   "v2": "built",
+   "v3": "built",
+   "rank": 71,
+   "everyday": false
+  },
+  {
+   "v1": "eat",
+   "v2": "ate",
+   "v3": "eaten",
+   "rank": 72,
+   "everyday": true
+  },
+  {
+   "v1": "drink",
+   "v2": "drank",
+   "v3": "drunk",
+   "rank": 73,
+   "everyday": true
+  },
+  {
+   "v1": "sleep",
+   "v2": "slept",
+   "v3": "slept",
+   "rank": 74,
+   "everyday": true
+  },
+  {
+   "v1": "drive",
+   "v2": "drove",
+   "v3": "driven",
+   "rank": 75,
+   "everyday": true
+  },
+  {
+   "v1": "sell",
+   "v2": "sold",
+   "v3": "sold",
+   "rank": 76,
+   "everyday": true
+  },
+  {
+   "v1": "teach",
+   "v2": "taught",
+   "v3": "taught",
+   "rank": 77,
+   "everyday": true
+  },
+  {
+   "v1": "close",
+   "v2": "closed",
+   "v3": "closed",
+   "rank": 78,
+   "everyday": true
+  },
+  {
+   "v1": "wash",
+   "v2": "washed",
+   "v3": "washed",
+   "rank": 79,
+   "everyday": true
+  },
+  {
+   "v1": "cook",
+   "v2": "cooked",
+   "v3": "cooked",
+   "rank": 80,
+   "everyday": true
+  },
+  {
+   "v1": "study",
+   "v2": "studied",
+   "v3": "studied",
+   "rank": 81,
+   "everyday": true
+  },
+  {
+   "v1": "clean",
+   "v2": "cleaned",
+   "v3": "cleaned",
+   "rank": 82,
+   "everyday": true
+  },
+  {
+   "v1": "travel",
+   "v2": "travelled / traveled",
+   "v3": "travelled / traveled",
+   "rank": 83,
+   "everyday": true
+  },
+  {
+   "v1": "swim",
+   "v2": "swam",
+   "v3": "swum",
+   "rank": 84,
+   "everyday": true
+  },
+  {
+   "v1": "dance",
+   "v2": "danced",
+   "v3": "danced",
+   "rank": 85,
+   "everyday": true
+  },
+  {
+   "v1": "sing",
+   "v2": "sang",
+   "v3": "sung",
+   "rank": 86,
+   "everyday": true
+  },
+  {
+   "v1": "listen",
+   "v2": "listened",
+   "v3": "listened",
+   "rank": 87,
+   "everyday": true
+  }
+ ],
+ "who_rows": [
+  "I",
+  "You",
+  "He, She, It",
+  "We",
+  "They"
+ ],
+ "who_expected": {
+  "We": [
+   "We",
+   "are",
+   "have",
+   "us",
+   "our",
+   "ours"
+  ],
+  "They": [
+   "They",
+   "are",
+   "have",
+   "them",
+   "their",
+   "theirs"
+  ]
+ },
+ "formulas": {
+  "past simple": "S + V2",
+  "present simple": "S + V1 (he / she / it: V1 + s / es)",
+  "future simple": "S + will + V1",
+  "past continuous": "S + was/were + V.ing",
+  "present continuous": "S + is/am/are + V.ing",
+  "future continuous": "S + will + be + V.ing",
+  "past perfect": "S + had + V3",
+  "present perfect": "S + have/has + V3",
+  "future perfect": "S + will have + V3",
+  "past perfect continuous": "S + had been + V.ing",
+  "present perfect continuous": "S + have/has + been + V.ing",
+  "future perfect continuous": "S + will have been + V.ing"
+ },
+ "meaning_notes": {
+  "get": {
+   "suggest": "ได้ / ได้รับ / ไปถึง",
+   "why": "สามารถ is 'can', not 'get'. 'I got a letter' = ได้รับจดหมาย"
+  },
+  "let": {
+   "suggest": "ให้ / ปล่อยให้ / อนุญาตให้ (Let's = มา…กันเถอะ)",
+   "why": "ให้เริ่ม is closer to 'let … start'. 'Let me go' = ปล่อยฉันไป"
+  },
+  "leave": {
+   "suggest": "ออกจาก / ทิ้งไว้ / จากไป",
+   "why": "ปล่อย is closer to 'let go / release'. 'I leave home at 8' = ออกจากบ้าน"
+  },
+  "want": {
+   "suggest": "อยาก / อยากได้ / ต้องการ",
+   "why": "want and need both say ต้องการ, so Thai learners mix them"
+  },
+  "need": {
+   "suggest": "จำเป็นต้อง / ต้องการ (จำเป็น)",
+   "why": "Keep need = จำเป็น to tell it apart from want"
+  },
+  "keep": {
+   "suggest": "เก็บ / เก็บไว้ / ยัง…ต่อไป (keep going)",
+   "why": "รักษา fits 'keep a promise', less often in daily talk"
+  },
+  "make": {
+   "suggest": "ทำ (ของ) / สร้าง",
+   "why": "do and make both ทำ: do = ทำกิจกรรม (do homework), make = ทำให้เกิดของ (make coffee)"
+  }
+ },
+ "set_phrases_outside_table": {
+  "understand": "I don't understand / Do you understand?",
+  "meet": "Nice to meet you",
+  "speak": "Can you speak Thai? / I speak a little English",
+  "excuse": "Excuse me",
+  "like": "I like … / Do you like …?",
+  "help": "Can you help me?",
+  "look": "Look! / Look at this",
+  "wait": "Wait a moment, please",
+  "live": "I live in …",
+  "love": "I love it!",
+  "can": "Can I …? / Can you …? (a modal, not in the 50 verbs)"
+ }
+}

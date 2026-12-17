@@ -52,7 +52,7 @@ has the stronger evidence on tones and speaking practice.
 B-609, B-809 and B-905.
 
 1. **"Keep it in Thai" phrases in Chapter 1.** Move *"I don't understand · again, please · slowly,
-   please"* earlier, and add *"Can we speak Thai? I'm practising"* (พูดไทยได้ไหม กำลังฝึกอยู่). It answers
+   please"* earlier, and add the question and answer *"Can you speak Thai?" / "I'm practising"* (พูดไทยได้ไหม / กำลังฝึกอยู่, owner-checked). It answers
    the biggest reason expats stall.
 2. **"You might hear back" in every lesson.** Each lesson ends with 2–3 real replies at real speed
    (a vendor's answer, a driver's question) to understand, not just phrases to say.

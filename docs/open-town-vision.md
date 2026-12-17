@@ -3652,9 +3652,9 @@ extra alphabet lessons as a place in the world**, announced once they pass their
 ### 145.1.1 What expats want, and their ways to learn (owner, 2026-12-17)
 
 From `docs/expat-thai-research-2026-12-17.md`, all six changes decided:
-1. **"Keep it in Thai" phrases early in Chapter 1:** *I don't understand · again · slowly · can we
-   speak Thai? I'm practising* (พูดไทยได้ไหม กำลังฝึกอยู่, draft Thai), because Thais switching to
-   English is the biggest reason expats stall at "taxi Thai".
+1. **"Keep it in Thai" phrases early in Chapter 1:** *I don't understand · again · slowly*, and the
+   question and answer *พูดไทยได้ไหม* (Can you speak Thai?) / *กำลังฝึกอยู่* (I'm practising), checked
+   by the owner, because Thais switching to English is the biggest reason expats stall at "taxi Thai".
 2. **"You might hear back" in every lesson:** 2–3 real replies at real speed to understand.
 3. **"Living here" lessons** in Chapters 2–4: pharmacy and doctor, Grab and delivery, LINE messages,
    the landlord and bills, the bank.
@@ -3670,6 +3670,10 @@ From `docs/expat-thai-research-2026-12-17.md`, all six changes decided:
 | 🎮 **Just do it** | The task in town first; the lesson opens if you get stuck | You learn by doing |
 
 6. **Bonus words from home** (optional, after the story): a few Isan and Northern words.
+7. **Politeness in every lesson (owner, 2026-12-17):** *khráp / khâ* and respectful words, especially
+   with elders and people you've just met. Lesson 1.1 teaches it (with the wai); every line the player
+   says to an elder or a new person ends with *khráp / khâ*; respectful titles (*khun, phîi, lung,
+   bpâa, yaai, dtaa*) come with the lessons; casual Thai with friends comes later as its own lesson.
 
 ### 145.2 Thai players learning English
 

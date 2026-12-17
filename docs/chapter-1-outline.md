@@ -82,11 +82,23 @@ hello you already know.
 
 Lesson order from the expat research (§145.1.1). Each lesson unlocks after the last.
 
+**Politeness runs through every lesson (owner, 2026-12-17).** In Thai you end what you say with
+*khráp* (men) or *khâ* (women) and keep it respectful, especially with **elders and people you've
+just met**. So:
+- **1.1 teaches it first**: *khráp / khâ*, the wai, and when to use them. You pick your ending at
+  check-in (O6), by how you want to speak, and can change it any time.
+- **Every line you say to an elder or a new person ends with *khráp / khâ*** in all lessons. If you
+  leave it off when speaking, Tukkae gives a gentle nudge (*"khráp!"*), never a fail.
+- **Respectful words come with each lesson:** *khun* (you) in 1.6; *phîi / nóong*, *lung* (uncle),
+  *bpâa* (auntie), *yaai / dtaa* (grandma, grandpa) as titles in Chapter 2.
+- **Casual Thai** (dropping *khráp / khâ* with close friends your own age) comes later, as its own
+  lesson, so players know when it's OK.
+
 | Lesson | Scene (where) | You learn (new: max 5) | You might hear back |
 |---|---|---|---|
-| **1.1 Hello, properly** | On the platform, the porters greet you. You already know *sà-wàt-dii* from the train; now add the polite ending, and ask how they are. (Station platform) | *khráp / khâ* · *sà-baai-dii mǎi?* · *sà-baai-dii* (+ *sà-wàt-dii* reviewed) | *sà-wàt-dii khâ!* · *sà-baai-dii mǎi khá?* |
+| **1.1 Hello, politely** | On the platform, an old porter greets you. You already know *sà-wàt-dii* from the train; now learn to say it **politely**, with *khráp* (if you speak as a man) or *khâ* (as a woman), and a small **wai**. Tukkae: *"To elders and people you've just met, always end with khráp or khâ. It's how Thais show respect."* (Station platform) | *khráp / khâ* · the wai · *sà-baai-dii mǎi khráp / khá?* · *sà-baai-dii khráp / khâ* (+ *sà-wàt-dii* reviewed) | *sà-wàt-dii khâ!* · *sà-baai-dii mǎi khá?* |
 | **1.2 Thank you, sorry** | Khun Thong hands down your bag; you bump into a porter's cart. (Platform) | *khòop-khun* · *khǒr-thôot* · *mâi bpen rai* | *mâi bpen rai khráp* · *yin-dii khâ* |
-| **1.3 Keep it in Thai** | **Lek** at his motorbike-taxi stand talks fast, then switches to English to "help". You ask him to slow down, and to keep it in Thai: you're practising. He's delighted. (Station exit, Market Street) | *mâi khâo-jai* · *phûut ìik thii dâi mǎi?* · *cháa-cháa nòi* · *phûut thai dâi mǎi? gam-lang fùek* | Lek, fast: *bpai nǎi khráp?* · slowly: *bpai… nǎi… khráp?* |
+| **1.3 I'm practising** | **Lek** at his motorbike-taxi stand talks fast. You don't understand, so you ask him to say it again, slowly. He asks: *phûut thai dâi mǎi?* (Can you speak Thai?). You answer: *gam-lang fùek yùu!* (I'm practising!). He's delighted and keeps talking to you in Thai, slowly. (Station exit) | *mâi khâo-jai* · *phûut ìik thii dâi mǎi?* · *cháa-cháa nòi* · *gam-lang fùek yùu* (+ understand the question *phûut thai dâi mǎi?*) | Lek, fast: *bpai nǎi khráp?* · slowly: *bpai… nǎi… khráp?* |
 | → **Postie Mo's invitation** | After your first win, Mo brings a note: a Letter Book waits at the Letter House (§144.3). Only for players at reading level 0, and never a gate. | — | — |
 | **1.4 Tunes (tones)** | The Chorus Tree's ribbons hum five notes. Uncle Som shows that the same sound on a different tune is a different word. Then **a 1-minute tone drill opens every later lesson** (B-322). (The Chorus Tree, in the square) | *maa* come · *máa* horse · *mǎa* dog · the 5 tone marks | Uncle Som: *mǎa, mâi châi máa!* (dog, not horse!) |
 | **1.5 Numbers 0–10** | At the songthaew stop by the square, count the songthaews before they leave, and find songthaew number 3 for a lost grandma. (Songthaew stop) | *sǔun*–*sìp* (a full set of 11: the one allowed exception, Thai Talk Breaks' "complete sets" rule) | *khan thîi sǎam* (number 3) · *sǎam khan* |
@@ -110,16 +122,16 @@ of the Song Book tables (§118).
 |---|---|---|---|---|
 | **1.1 Hello, properly** | On the platform, a porter from the English world greets you. You know *Hello* from the train; now *Good morning* and *How are you?* | *Hello / Hi · Good morning · How are you? · I'm fine, thanks* | Who-table: **I am** | *Hi there!* · *How are you doing?* |
 | **1.2 Thank you, sorry** | The conductor hands down your bag; you bump into a porter. | *Thank you · Sorry · Excuse me · You're welcome* | — | *No worries!* · *That's OK* |
-| **1.3 Again, slowly** | A busker chats fast. You ask him to slow down; you're practising your English. He's delighted and sings it slowly. | *Sorry, I don't understand · Can you say it again? · Slowly, please · I'm learning English* · *listen* | Verb book: **say, listen** | *No problem!* · *Where are you going?* (fast, then slow) |
+| **1.3 Again, slowly** | A busker chats fast. You ask him to slow down; you're practising your English. He's delighted and sings it slowly. | *Sorry, I don't understand · Can you say it again? · Slowly, please · I'm learning English* · *listen* | Verb book: **say, listen, learn** | *No problem!* · *Where are you going?* (fast, then slow) |
 | **1.4 Sounds** | At the bakery, *ship* or *sheep*? *rice* or *rye*? Final sounds and long/short vowels. Then a 1-minute sound drill opens every later lesson. | *sheep / ship · sit / eat · rice* | Verb book: **sit, eat** | *Rice or bread?* |
 | **1.5 Numbers 0–10** | The departures board: platform numbers, counting buses. | *zero … ten* (a full set: the allowed exception) | — | *Platform three* · *Three buses* |
 | **1.6 I and you, my name** | The ticket booth: your name for your rail pass. | *My name is… · What's your name? · you are · See you!* | Who-table: **you are, my, your** · Verb book: **see** | *What's your name?* · *Nice name!* |
 | **1.7 He, she, we, they** | In the square, you introduce your new friends: *This is Tukkae. He is a gecko.* | *he is · she is · we are · they are · from* | Who-table: **he / she / it is, we / they are** (the whole *be* column) | *Where are you from?* · *They're from London* |
-| **1.8 What is this?** | The bakery with scones: everything is ♪ until you ask. | *What is this? · It's a… · a / an · Come in! · Let's go!* | Verb book: **come, go** | *It's a scone* · *Do you want one?* |
-| **★ The First Duet** | At the Chorus Tree, you find **Lily** from the train again (or a real player from the English side). Same moment, mirrored. | Everything in Chapter 1, + *know, drink, open* (★ max 7) | The whole **be** column and verb pages 1–2 colour in | Your partner's real replies |
+| **1.8 What is this?** | The bakery with scones: everything is ♪ until you ask. | *What is this? · It's a… · a / an · Come in! · Let's go!* | Verb book: **come, go, let** (*Let's*) | *It's a scone* · *Do you want one?* |
+| **★ The First Duet** | At the Chorus Tree, you find **Lily** from the train again (or a real player from the English side). Same moment, mirrored. | Everything in Chapter 1, + *I don't know* (verb book: **know**) | The whole **be** column and verb pages 1–2 colour in | Your partner's real replies |
 
-**Verb book pages 1–2 (draft, from the owner's 50):** say, listen, sit, eat, see, come, go, know,
-drink, open, one or two per lesson so no lesson goes over 5 new words. In Chapter 1 they're used
+**Verb book pages 1–2 (from the owner's 50, chosen with the English table check, 2026-12-17):**
+say, listen, learn, sit, eat, see, come, go, let, know, one to three per lesson so no lesson goes over 5 new words. In Chapter 1 they're used
 as **commands, "let's" and set phrases** (*Come in! Let's go! Sit down! See you!*), so no tense is
 needed yet: the tense grid starts with the present simple in Chapter 2 (§118.2).
 
@@ -190,9 +202,12 @@ station exit (1.3), the bakery on Market Street, the red post box at the Letter 
 - **The First Duet** (B-308) and the music growing (B-309).
 - **Song Book tables** for the Thai side (B-318); **tone drills** (B-322); **you might hear back** (B-321).
 
-## Questions for the owner
+## The owner's answers (2026-12-17)
 
-1. Is the **order** right on each side?
-2. **Lek keeps it in Thai (1.3):** fun, or too close to making fun of Thai people who want to practise English?
-3. **The verb book pages 1–2:** are these the right 10 verbs for Chapter 1?
-4. **All Thai here is a draft**, including พูดไทยได้ไหม กำลังฝึกอยู่ (*phûut thai dâi mǎi? gam-lang fùek*).
+1. **The order:** yes, on both sides.
+2. **Lek switching to English:** unnecessary, so it's gone. 1.3 is now a simple question and answer:
+   Lek asks *พูดไทยได้ไหม* (Can you speak Thai?) and you answer *กำลังฝึกอยู่* (I'm practising).
+3. **The verbs:** a skill checks what Thai learners of English need, with **the owner's table as the
+   main source**. The skill tests the table and reports mismatches; Chapter 1's verbs are chosen
+   from the table after that check.
+4. **The Thai:** OK. พูดไทยได้ไหม is the question and กำลังฝึกอยู่ the answer.

@@ -1,0 +1,453 @@
+{
+ "_source": "The owner's Google Sheet 'Basic English for communication' (https://docs.google.com/spreadsheets/d/12p0TMfgtHYFbGxdH-15OeMutRwCaRjy-rf8i02yLyWU), copied exactly on 2026-12-17. This is the MAIN source for Thai players' English (vision §118). Don't edit it to fix mistakes: the checker reports them and the owner decides. Re-copy when the sheet changes.",
+ "who_table": {
+  "columns": [
+   "subject",
+   "be",
+   "have/has",
+   "object",
+   "possessive adjective",
+   "possessive pronoun"
+  ],
+  "rows": [
+   [
+    "I",
+    "am",
+    "have",
+    "me",
+    "my",
+    "mine"
+   ],
+   [
+    "You",
+    "are",
+    "have",
+    "you",
+    "your",
+    "yours"
+   ],
+   [
+    "He, She, It",
+    "is",
+    "has",
+    "him, her, it",
+    "his, her, its",
+    "his, hers, its"
+   ]
+  ]
+ },
+ "tenses": [
+  {
+   "name": "past simple",
+   "formula": "S + V",
+   "use": "ใช้กับเหตุการณ์ที่เกิดขึ้นและจบไปแล้ว"
+  },
+  {
+   "name": "present simple",
+   "formula": "S + V1",
+   "use": "ใช้กับเหตุการณ์ปัจจุบันที่ทำเป็นประจำ"
+  },
+  {
+   "name": "future simple",
+   "formula": "S + will + V1",
+   "use": "ใช้กับเหตุการณ์ที่จะเกิดขึ้นในอนาคต"
+  },
+  {
+   "name": "past continuous",
+   "formula": "S + was/were + V.ing",
+   "use": "ใช้กับเหตุการณ์ทีกำลังเกิดขึ้นในอดีต แล้วมีอีกเหตุการณ์เข้ามาแทรก"
+  },
+  {
+   "name": "present continuous",
+   "formula": "S + is/am/are + V.ing",
+   "use": "ใช้กับเหตุการณ์ที่กำลังทำอยู่"
+  },
+  {
+   "name": "future continuous",
+   "formula": "S + will + be + V.ing",
+   "use": "ใช้กับเหตุการณ์ที่คาดว่าจะกำลังเกิดขึ้นในอนาคต ในช่วงเวลาใดเวลาหนึ่ง"
+  },
+  {
+   "name": "past perfect",
+   "formula": "S + had + V3",
+   "use": "ใช้กับเหตุการณ์ที่เกิดขึ้นในอดีต ก่อนเกิดอีกเหตุการณ์หนึ่ง (อดีตซ้อนอดีต)"
+  },
+  {
+   "name": "present perfect",
+   "formula": "S + have/has + V3",
+   "use": "ใช้กับเหตุการณ์ที่ทำในอดีต แล้วส่งผลกับปัจจุบัน"
+  },
+  {
+   "name": "future perfect",
+   "formula": "S + will have/has + V3",
+   "use": "ใช้กับเหตุการณ์ที่จะเกิดขึ้นและจะจบลงในอนาคตแน่นอน"
+  },
+  {
+   "name": "past perfect continuous",
+   "formula": "S + had been + V3",
+   "use": "ใช้กับเหตุการณ์ที่ทำอย่าง \"ต่อเนื่อง\" ในอดีต ก่อนอีกเหตุการณ์หนึ่งจะเกิดขึ้น"
+  },
+  {
+   "name": "present perfect continuous",
+   "formula": "S + have/has + been + V.ing",
+   "use": "ใช้กับเหตุการณ์ที่เกิดขึ้นในอดีตและกำลังทำอยู่ ต่อเนื่องจนถึงปัจจุบัน"
+  },
+  {
+   "name": "future perfect continuous",
+   "formula": "S + will + have/has + been + V.ing",
+   "use": "ใช้กับเหตุการณ์ที่จะเกิดขึ้น \"ต่อเนื่อง\" จนถึงเวลาหนึ่งในอนาคต"
+  }
+ ],
+ "verbs": [
+  {
+   "no": 1,
+   "th": "เป็น / อยู่ / คือ",
+   "v1": "be",
+   "v2": "was / were",
+   "v3": "been"
+  },
+  {
+   "no": 2,
+   "th": "มี",
+   "v1": "have",
+   "v2": "had",
+   "v3": "had"
+  },
+  {
+   "no": 3,
+   "th": "ทำ",
+   "v1": "do",
+   "v2": "did",
+   "v3": "done"
+  },
+  {
+   "no": 4,
+   "th": "พูด",
+   "v1": "say",
+   "v2": "said",
+   "v3": "said"
+  },
+  {
+   "no": 5,
+   "th": "ไป",
+   "v1": "go",
+   "v2": "went",
+   "v3": "gone"
+  },
+  {
+   "no": 6,
+   "th": "ได้ / สามารถ",
+   "v1": "get",
+   "v2": "got",
+   "v3": "got / gotten"
+  },
+  {
+   "no": 7,
+   "th": "ทำ / สร้าง",
+   "v1": "make",
+   "v2": "made",
+   "v3": "made"
+  },
+  {
+   "no": 8,
+   "th": "รู้",
+   "v1": "know",
+   "v2": "knew",
+   "v3": "known"
+  },
+  {
+   "no": 9,
+   "th": "คิด",
+   "v1": "think",
+   "v2": "thought",
+   "v3": "thought"
+  },
+  {
+   "no": 10,
+   "th": "เอา / รับ",
+   "v1": "take",
+   "v2": "took",
+   "v3": "taken"
+  },
+  {
+   "no": 11,
+   "th": "เห็น",
+   "v1": "see",
+   "v2": "saw",
+   "v3": "seen"
+  },
+  {
+   "no": 12,
+   "th": "มา",
+   "v1": "come",
+   "v2": "came",
+   "v3": "come"
+  },
+  {
+   "no": 13,
+   "th": "ต้องการ",
+   "v1": "want",
+   "v2": "wanted",
+   "v3": "wanted"
+  },
+  {
+   "no": 14,
+   "th": "ใช้",
+   "v1": "use",
+   "v2": "used",
+   "v3": "used"
+  },
+  {
+   "no": 15,
+   "th": "หา / พบ",
+   "v1": "find",
+   "v2": "found",
+   "v3": "found"
+  },
+  {
+   "no": 16,
+   "th": "ให้",
+   "v1": "give",
+   "v2": "gave",
+   "v3": "given"
+  },
+  {
+   "no": 17,
+   "th": "บอก",
+   "v1": "tell",
+   "v2": "told",
+   "v3": "told"
+  },
+  {
+   "no": 18,
+   "th": "ทำงาน",
+   "v1": "work",
+   "v2": "worked",
+   "v3": "worked"
+  },
+  {
+   "no": 19,
+   "th": "โทร / เรียก",
+   "v1": "call",
+   "v2": "called",
+   "v3": "called"
+  },
+  {
+   "no": 20,
+   "th": "พยายาม",
+   "v1": "try",
+   "v2": "tried",
+   "v3": "tried"
+  },
+  {
+   "no": 21,
+   "th": "ถาม",
+   "v1": "ask",
+   "v2": "asked",
+   "v3": "asked"
+  },
+  {
+   "no": 22,
+   "th": "ต้องการ / จำเป็น",
+   "v1": "need",
+   "v2": "needed",
+   "v3": "needed"
+  },
+  {
+   "no": 23,
+   "th": "รู้สึก",
+   "v1": "feel",
+   "v2": "felt",
+   "v3": "felt"
+  },
+  {
+   "no": 24,
+   "th": "กลายเป็น",
+   "v1": "become",
+   "v2": "became",
+   "v3": "become"
+  },
+  {
+   "no": 25,
+   "th": "ปล่อย",
+   "v1": "leave",
+   "v2": "left",
+   "v3": "left"
+  },
+  {
+   "no": 26,
+   "th": "ใส่ / วาง",
+   "v1": "put",
+   "v2": "put",
+   "v3": "put"
+  },
+  {
+   "no": 27,
+   "th": "หมายถึง",
+   "v1": "mean",
+   "v2": "meant",
+   "v3": "meant"
+  },
+  {
+   "no": 28,
+   "th": "เก็บ / รักษา",
+   "v1": "keep",
+   "v2": "kept",
+   "v3": "kept"
+  },
+  {
+   "no": 29,
+   "th": "ให้เริ่ม",
+   "v1": "let",
+   "v2": "let",
+   "v3": "let"
+  },
+  {
+   "no": 30,
+   "th": "เริ่ม",
+   "v1": "begin",
+   "v2": "began",
+   "v3": "begun"
+  },
+  {
+   "no": 31,
+   "th": "กิน",
+   "v1": "eat",
+   "v2": "ate",
+   "v3": "eaten"
+  },
+  {
+   "no": 32,
+   "th": "ดื่ม",
+   "v1": "drink",
+   "v2": "drank",
+   "v3": "drunk"
+  },
+  {
+   "no": 33,
+   "th": "เขียน",
+   "v1": "write",
+   "v2": "wrote",
+   "v3": "written"
+  },
+  {
+   "no": 34,
+   "th": "อ่าน",
+   "v1": "read",
+   "v2": "read",
+   "v3": "read"
+  },
+  {
+   "no": 35,
+   "th": "ฟัง",
+   "v1": "listen",
+   "v2": "listened",
+   "v3": "listened"
+  },
+  {
+   "no": 36,
+   "th": "พูดคุย",
+   "v1": "talk",
+   "v2": "talked",
+   "v3": "talked"
+  },
+  {
+   "no": 37,
+   "th": "เปิด",
+   "v1": "open",
+   "v2": "opened",
+   "v3": "opened"
+  },
+  {
+   "no": 38,
+   "th": "ปิด",
+   "v1": "close",
+   "v2": "closed",
+   "v3": "closed"
+  },
+  {
+   "no": 39,
+   "th": "นั่ง",
+   "v1": "sit",
+   "v2": "sat",
+   "v3": "sat"
+  },
+  {
+   "no": 40,
+   "th": "ยืน",
+   "v1": "stand",
+   "v2": "stood",
+   "v3": "stood"
+  },
+  {
+   "no": 41,
+   "th": "นอน",
+   "v1": "sleep",
+   "v2": "slept",
+   "v3": "slept"
+  },
+  {
+   "no": 42,
+   "th": "ขับรถ",
+   "v1": "drive",
+   "v2": "drove",
+   "v3": "driven"
+  },
+  {
+   "no": 43,
+   "th": "ซื้อ",
+   "v1": "buy",
+   "v2": "bought",
+   "v3": "bought"
+  },
+  {
+   "no": 44,
+   "th": "ขาย",
+   "v1": "sell",
+   "v2": "sold",
+   "v3": "sold"
+  },
+  {
+   "no": 45,
+   "th": "ส่ง",
+   "v1": "send",
+   "v2": "sent",
+   "v3": "sent"
+  },
+  {
+   "no": 46,
+   "th": "นำมา / พา",
+   "v1": "bring",
+   "v2": "brought",
+   "v3": "brought"
+  },
+  {
+   "no": 47,
+   "th": "สอน",
+   "v1": "teach",
+   "v2": "taught",
+   "v3": "taught"
+  },
+  {
+   "no": 48,
+   "th": "เรียน",
+   "v1": "learn",
+   "v2": "learned / learnt",
+   "v3": "learned / learnt"
+  },
+  {
+   "no": 49,
+   "th": "แสดง",
+   "v1": "show",
+   "v2": "showed",
+   "v3": "shown"
+  },
+  {
+   "no": 50,
+   "th": "ชนะ",
+   "v1": "win",
+   "v2": "won",
+   "v3": "won"
+  }
+ ]
+}

@@ -21,6 +21,7 @@ Skills are instruction files that make Claude better at one kind of work. Projec
 | `game-feel` | Celebrations, the feel of duets and fights | B-308, B-1005 | same |
 | `create-game-assets` | Consistent pixel art, asset records, AI disclosure | B-109, B-112 | same |
 | `audio-design` | Music, voices and sound together | B-108, B-808 | same |
+| `english-for-thai` | Made for us: checks Thai players' English against **your table first** (`docs/english-table/owner-table.json`); a reference only flags mismatches (forms, formulas, missing rows, Thai meanings, everyday verbs outside the 50, chapter picks). Run `npm run check-english -w client` | B-318, B-105, all Thai-side lessons | our own, 2026-12-17 |
 | `kien-thai` | Natural Thai writing: Thai-shaped sentences, the right register, no "AI Thai". Text files only (no scripts) plus a Sanuk Lands note: character speech keeps its own particles | B-105, all Thai text | github.com/chakrit/kien-thai (MIT), added 2026-12-17 |
 
 **Plugins in the Claude app** (the owner installs them; their skills work in every project):

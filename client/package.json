@@ -7,7 +7,8 @@
     "build": "npm run check-story && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check-story": "tsx ../scripts/check-story.ts"
+    "check-story": "tsx ../scripts/check-story.ts",
+    "check-english": "tsx ../scripts/check-english-table.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

@@ -79,6 +79,12 @@ for (const [id, l] of Object.entries(lines)) {
     if (gate === 'th' && THAI.test(l.learn.replace(/\[[^\]]*\]/g, ''))) err(`Line ${id}: a Thai-side phrase to learn should be English`);
     if (l.who !== 'you' && l.who !== 'stage' && !(l.who in VOICES)) err(`Line ${id}: "${l.who}" says a phrase but has no voice (VOICES)`);
   }
+  // politeness (owner, 2026-12-17): the player's Thai to elders and new people ends with ครับ / ค่ะ.
+  // One-word answers (a number, a name) are fine; casual lines to friends get a `casual` mark later.
+  if (gate === 'en' && l.who === 'you' && l.learn && l.learn.replace(/[\s!?.…]/g, '').length > 8 &&
+      !/ครับ|ค่ะ|คะ|นะคะ|khráp|khâ|khá/.test(l.learn + ' ' + (l.rom ?? ''))) {
+    warn(`Line ${id}: the player's Thai "${l.learn}" has no ครับ / ค่ะ. Speaking to an elder or someone new? Add it`);
+  }
   // the player's own language: English on the English side, Thai on the Thai side
   for (const [k, text] of [['say', l.say], ['mean', l.mean], ['stage', l.stage]] as const) {
     if (!text) continue;
