@@ -1,5 +1,5 @@
 {
- "_source": "The owner's Google Sheet 'Basic English for communication' (https://docs.google.com/spreadsheets/d/12p0TMfgtHYFbGxdH-15OeMutRwCaRjy-rf8i02yLyWU), copied exactly on 2026-12-17. This is the MAIN source for Thai players' English (vision §118). Don't edit it to fix mistakes: the checker reports them and the owner decides. Re-copy when the sheet changes.",
+ "_source": "The owner's Google Sheet 'Basic English for communication' (https://docs.google.com/spreadsheets/d/12p0TMfgtHYFbGxdH-15OeMutRwCaRjy-rf8i02yLyWU), copied exactly on 2026-12-17 (re-copied the same day after the owner's fixes: We/They rows, 4 formulas, one typo, 7 meanings, bonus verbs 51-60). This is the MAIN source for Thai players' English (vision §118). Don't edit it to fix mistakes: the checker reports them and the owner decides. Re-copy when the sheet changes.",
  "who_table": {
   "columns": [
    "subject",
@@ -33,13 +33,29 @@
     "him, her, it",
     "his, her, its",
     "his, hers, its"
+   ],
+   [
+    "We",
+    "are",
+    "have",
+    "us",
+    "our",
+    "ours"
+   ],
+   [
+    "They",
+    "are",
+    "have",
+    "them",
+    "their",
+    "theirs"
    ]
   ]
  },
  "tenses": [
   {
    "name": "past simple",
-   "formula": "S + V",
+   "formula": "S + V2",
    "use": "ใช้กับเหตุการณ์ที่เกิดขึ้นและจบไปแล้ว"
   },
   {
@@ -55,7 +71,7 @@
   {
    "name": "past continuous",
    "formula": "S + was/were + V.ing",
-   "use": "ใช้กับเหตุการณ์ทีกำลังเกิดขึ้นในอดีต แล้วมีอีกเหตุการณ์เข้ามาแทรก"
+   "use": "ใช้กับเหตุการณ์ที่กำลังเกิดขึ้นในอดีต แล้วมีอีกเหตุการณ์เข้ามาแทรก"
   },
   {
    "name": "present continuous",
@@ -79,12 +95,12 @@
   },
   {
    "name": "future perfect",
-   "formula": "S + will have/has + V3",
+   "formula": "S + will have + V3",
    "use": "ใช้กับเหตุการณ์ที่จะเกิดขึ้นและจะจบลงในอนาคตแน่นอน"
   },
   {
    "name": "past perfect continuous",
-   "formula": "S + had been + V3",
+   "formula": "S + had been + V.ing",
    "use": "ใช้กับเหตุการณ์ที่ทำอย่าง \"ต่อเนื่อง\" ในอดีต ก่อนอีกเหตุการณ์หนึ่งจะเกิดขึ้น"
   },
   {
@@ -94,7 +110,7 @@
   },
   {
    "name": "future perfect continuous",
-   "formula": "S + will + have/has + been + V.ing",
+   "formula": "S + will + have + been + V.ing",
    "use": "ใช้กับเหตุการณ์ที่จะเกิดขึ้น \"ต่อเนื่อง\" จนถึงเวลาหนึ่งในอนาคต"
   }
  ],
@@ -136,14 +152,14 @@
   },
   {
    "no": 6,
-   "th": "ได้ / สามารถ",
+   "th": "ได้ / ได้รับ",
    "v1": "get",
    "v2": "got",
    "v3": "got / gotten"
   },
   {
    "no": 7,
-   "th": "ทำ / สร้าง",
+   "th": "ทำ (ของ) / สร้าง",
    "v1": "make",
    "v2": "made",
    "v3": "made"
@@ -185,7 +201,7 @@
   },
   {
    "no": 13,
-   "th": "ต้องการ",
+   "th": "อยาก / อยากได้",
    "v1": "want",
    "v2": "wanted",
    "v3": "wanted"
@@ -248,7 +264,7 @@
   },
   {
    "no": 22,
-   "th": "ต้องการ / จำเป็น",
+   "th": "จำเป็นต้อง",
    "v1": "need",
    "v2": "needed",
    "v3": "needed"
@@ -269,7 +285,7 @@
   },
   {
    "no": 25,
-   "th": "ปล่อย",
+   "th": "ออกจาก / ทิ้งไว้",
    "v1": "leave",
    "v2": "left",
    "v3": "left"
@@ -290,14 +306,14 @@
   },
   {
    "no": 28,
-   "th": "เก็บ / รักษา",
+   "th": "เก็บ / เก็บไว้",
    "v1": "keep",
    "v2": "kept",
    "v3": "kept"
   },
   {
    "no": 29,
-   "th": "ให้เริ่ม",
+   "th": "ให้ / ปล่อยให้",
    "v1": "let",
    "v2": "let",
    "v3": "let"
@@ -448,6 +464,76 @@
    "v1": "win",
    "v2": "won",
    "v3": "won"
+  },
+  {
+   "no": 51,
+   "th": "ชอบ",
+   "v1": "like",
+   "v2": "liked",
+   "v3": "liked"
+  },
+  {
+   "no": 52,
+   "th": "ช่วย",
+   "v1": "help",
+   "v2": "helped",
+   "v3": "helped"
+  },
+  {
+   "no": 53,
+   "th": "ดู / มอง",
+   "v1": "look",
+   "v2": "looked",
+   "v3": "looked"
+  },
+  {
+   "no": 54,
+   "th": "อาศัยอยู่",
+   "v1": "live",
+   "v2": "lived",
+   "v3": "lived"
+  },
+  {
+   "no": 55,
+   "th": "เข้าใจ",
+   "v1": "understand",
+   "v2": "understood",
+   "v3": "understood"
+  },
+  {
+   "no": 56,
+   "th": "พบ / เจอ",
+   "v1": "meet",
+   "v2": "met",
+   "v3": "met"
+  },
+  {
+   "no": 57,
+   "th": "พูด (ภาษา)",
+   "v1": "speak",
+   "v2": "spoke",
+   "v3": "spoken"
+  },
+  {
+   "no": 58,
+   "th": "รอ",
+   "v1": "wait",
+   "v2": "waited",
+   "v3": "waited"
+  },
+  {
+   "no": 59,
+   "th": "เล่น",
+   "v1": "play",
+   "v2": "played",
+   "v3": "played"
+  },
+  {
+   "no": 60,
+   "th": "รัก",
+   "v1": "love",
+   "v2": "loved",
+   "v3": "loved"
   }
  ]
 }
