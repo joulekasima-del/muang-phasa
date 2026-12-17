@@ -141,7 +141,7 @@ Ready before launch too (owner, 2026-12-16). Built alongside the chapters; it do
 
 | ID | Step | Status | You | Depends on | Notes |
 |---|---|---|---|---|---|
-| B-1001 | The wai kru and round music: one slow part, looped at six speeds | ✅ | | — | §138.2. In `voice-lab/` (not committed); ask before adding the audio to the game |
+| B-1001 | The wai kru and round music: one slow part, looped at six speeds | ✅ | | — | §138.2. Added to the game on 2026-12-17 (owner's OK): `client/public/music/muay/` has five loops, 1.2 MB (round 5 uses the round 4 loop). The long samples are gone |
 | B-1002 | The village's own life: the street, the three camps, the stadium, the temple-fair ring | ⬜ | | — | §128–129 |
 | B-1003 | Registration and the 11 training modules | ⬜ | | — | §130 |
 | B-1004 | Graduation and your fighter card | ⬜ | | B-1003 | |

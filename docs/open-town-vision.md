@@ -3349,8 +3349,8 @@ can be made in advance, which gives better quality but a bigger download.
 - Re-encoded for the web at about 96 kbps, it's about 5–6 MB.
 - It downloads once and is kept on the device, which suits GitHub Pages and the free plan.
 
-**Listening samples** made from the recording (kept in `voice-lab/waikru-samples/`, never
-committed):
+**Listening samples** made from the recording (since removed: the owner kept only the fight
+loops, 2026-12-17):
 1. the slow start
 2. the middle
 3. the fast end
@@ -3366,21 +3366,21 @@ A recording session with a real band (§138, way 1) could add more pieces later 
 **The owner decided (2026-12-16):** keep only the slow part of the recording (the sample from
 0:30 to 0:50) and speed it up for the fight. This replaces the section plan in §138.1.
 
-**What was made** (in `voice-lab/waikru-samples/fight/`, not committed):
+**What was made** (in the game since 2026-12-17: `client/public/music/muay/`, 1.2 MB in all):
 - **A seamless loop:** 19.9 seconds from the slow part. It's cut on the beat at both ends, and the
   join is blended so it loops without a bump.
 - **The same loop at six speeds, all with the original pitch:**
 
-| In the fight | Speed | Loop length |
-|---|---|---|
-| **Wai kru** | 1.0× | 19.9 s |
-| **Round 1** | 1.2× | 16.6 s |
-| **Round 2** | 1.35× | 14.8 s |
-| **Round 3** | 1.5× | 13.3 s |
-| **Round 4** | 1.65× | 12.1 s |
-| **Round 5** | **1.65×** (owner, 2026-12-16; same as round 4, which suits a fifth round where the leader dances away) | 12.1 s |
+| In the fight | Speed | Loop length | File |
+|---|---|---|---|
+| **Wai kru** | 1.0× | 19.9 s | `wai-kru.mp3` |
+| **Round 1** | 1.2× | 16.6 s | `round-1.mp3` |
+| **Round 2** | 1.35× | 14.8 s | `round-2.mp3` |
+| **Round 3** | 1.5× | 13.3 s | `round-3.mp3` |
+| **Round 4** | 1.65× | 12.1 s | `round-4-5.mp3` |
+| **Round 5** | **1.65×** (owner, 2026-12-16; same as round 4, which suits a fifth round where the leader dances away) | 12.1 s | `round-4-5.mp3` (the same file) |
 
-- **A 2-minute demo:** the wai kru, then rounds 1 to 5, each one faster.
+- ~~A 2-minute demo~~ (removed 2026-12-17; only the loops are kept).
 
 **In the game:**
 - **Tiny download:** all six loops together are about 1.4 MB at listening quality, and less after
