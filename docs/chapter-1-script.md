@@ -1843,14 +1843,17 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 **T-C1H11 · ตุ๊กแก**
 > orange ขึ้นต้นด้วยเสียงสระ เลยใช้ an แทน a พูดง่ายกว่า a orange เยอะ
 
-**T-C1H12 · ตุ๊กแก** *(ปัดเศษขนมออกจากปาก)*
+**T-C1H12 · ตุ๊กแก** *(การ์ดสระ a · e · i · o · u)*
+> สระภาษาอังกฤษมีห้าตัว a e i o u คำไหนขึ้นต้นด้วยสระพวกนี้ ใช้ an เช่น an apple, an egg, an ice cream, an orange, an umbrella
+
+**T-C1H13 · ตุ๊กแก** *(ปัดเศษขนมออกจากปาก)*
 > อิ่มแล้ว ไปต่อกัน ชวนแบบฝรั่งเขาพูดว่า Let's go!
 
-**T-C1H13 · คุณ**
+**T-C1H14 · คุณ**
 > Let's go!
 > = ไปกันเถอะ
 
-**T-C1H14 · ตุ๊กแก**
+**T-C1H15 · ตุ๊กแก**
 > go แปลว่าไป Let's ก็คือ …กันเถอะ come go let อีกสามคำเข้าสมุดคำกริยาแล้ว
 
 **ตัวเลือกคำตอบ (H09 → H10):** ✓ *It's an orange.* · ✗ *It's a orange.* (คุณนายครัมบ์ยิ้ม แล้วพูดซ้ำช้า ๆ
@@ -1859,7 +1862,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 **6. อาจได้ยินตอบกลับ:** *It's a scone* · *Do you want one?* · *Lovely!*
 
 **9. สรุปจากตุ๊กแก**
-> ถามว่านี่อะไร What is this? ตอบ It's a… ถ้าขึ้นต้นด้วยเสียงสระ It's an…
+> ถามว่านี่อะไร What is this? ตอบ It's a… ถ้าขึ้นต้นด้วยสระ a e i o u ใช้ It's an…
 > เข้ามา Come in! ไปกัน Let's go!
 
 ### T-C1.R · ห้องของคุณ · Your room
