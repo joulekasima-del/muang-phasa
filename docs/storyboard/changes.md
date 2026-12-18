@@ -103,6 +103,7 @@ still need recording).
 | 2026-12-14 | A-06 | Khun Malee speaks the traveller's language, as a caring host | She speaks the gate you ticked (English or Thai), asks how the journey was and answers what you pick, explains the thunder, gives the garland, reads your ticket, asks where you're from and why you came, and promises help any time. Her lines are not voiced; the arrival no longer teaches a phrase | done, voice? |
 | 2026-12-14 | A-13 | Chiang Mai (Lanna) lanterns | New `lannaLantern()` in `pixelkit.ts`: the frilled, tasselled Lanna lantern. Used on the new **Lantern Inn** night scene (strings of lanterns, sky lanterns) and on every lantern post in town | done |
 | 2026-12-13 | — | Set up the Story Board and Gamify Board | `client/storyboard.html`, `client/src/storyboard.ts`, this folder | done |
+| 2026-12-18 | — | The Thai opening, rewritten the Thai way (owner) | แผ่นดินนี้ → เมืองนี้. The Thai home, ticket and train lines (T-C1O, T-C1P) redrafted as a Thai person would say them, not translated: ตัน, เปลี่ยนบรรยากาศ, ฟ้าส่งมา, Thai-style reviews, a real Thai train announcement from Khun Thong, a form that reads like a real Thai form | owner to review |
 
 ## Found while building the board
 
