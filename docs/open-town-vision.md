@@ -4175,3 +4175,119 @@ they're short. Estimate them against the free daily limits before building B-332
 
 Build steps: B-330 to B-333.
 
+
+---
+
+# Part 22 · Who hears whom: voice in the open town (2026-12-18)
+
+> **The owner asked:** players with the mic on can talk to people nearby; a bench is private, so only
+> the people sitting on it hear each other; and more rules like that, designed with the skills.
+
+## 169. Every place has its own voice rule, and you can always see it
+
+**The one idea:** voice follows the shape of the place, like real life. In the street you hear people
+near you. On a bench you whisper. Inside a room, everyone in it hears everyone. In the quiet garden
+nobody talks. **Each place shows its rule** when you step in, so nobody is ever surprised about who
+can hear them.
+
+### 169.1 What's already built (in the code today)
+
+| Rule | Where in the code |
+|---|---|
+| ✅ Nearby voice in the street: you start hearing someone at 5 tiles, they fade with distance, gone past 6.5 tiles | `scene.ts` `HEAR_ON` / `HEAR_OFF` / `FULL_VOL`, `updateVoice()` |
+| ✅ Strangers in the street only after you both 🙌 high-five (Khun Thong hints it) | same, `pals` |
+| ✅ Outdoor tables are private bubbles: only the same table hears | `map.ts` `private`, `me.table === o.table` |
+| ✅ Rooms: everyone inside hears everyone; walls block sound; halls have one bubble per table | `map.ts` `mode: 'room' \| 'hall'` |
+| ✅ Karaoke: while a song is on, only the singer is heard | `karaSinger()` |
+| ✅ Your own room at the inn: nobody sees or hears you | `private` rooms |
+| ✅ Block (never see or hear), mute (you don't hear them), push-to-talk, music ducks under voices | `voice.ts`, `safety` |
+
+So the bones are there. The new rules below add **benches, places with their own rule, the real
+clock, and clear signs**.
+
+### 169.2 The voice places
+
+| Place | Icon | Who hears you | Size | New? |
+|---|---|---|---|---|
+| **The street, the square, the beach** | 🌳 | People near you (5 tiles, fading) | the nearest **6** voices | built |
+| **A bench** (2–3 seats) | 🪑 | **Only the people on the bench.** Others see *"…"* over your heads, and hear nothing | 2–3 | **new** |
+| **A café table** (4 seats) | ☕ | Only that table. A **topic sign** (*"Food · slow speakers welcome"*) and a **👂 just-listen seat**: you hear, your mic stays off | 4 | table built; sign and seat new |
+| **A ride** (songthaew, long-tail boat, the night train's compartment) | 🛺 | Only the riders. *"A café table on wheels"* (§ songthaew) | 4–6 | **new** |
+| **A room** (café, Letter House, a shop) | 🏠 | Everyone inside | up to 8 | built |
+| **The cinema** | 🎬 | **Only the seat next to you**, as a whisper. Talking out loud isn't polite in a cinema | 2 | **new** |
+| **Karaoke and the open-mic stage** | 🎤 | The singer reaches the whole room; the audience only hears its neighbours, plus 👏 cheers for everyone | 1 to the room | karaoke built; stage later (see 169.6) |
+| **The quiet garden, the temple** | 🤫 | **Nobody.** Text and gestures only. Study side by side, like a library | 0 | **new** |
+| **Your lesson** (§168) | 🏮 | Nobody, unless someone **steps in to help**: then only the two of you | 1–2 | with B-332 |
+| **Your home** | 🏡 | Only who you let in. **Door open** = neighbours can drop by; **door closed** = private | up to 8 | home built; door rule new |
+| **The newcomer bench** | 🙋 | Like a bench, but a Harmoniser on duty can **wave you over** to sit | 2–3 | **new** |
+
+**How you know (UI skill: one clear signal, never colour alone):**
+1. **Stepping in**, a small chip appears at the top for 3 seconds: *"🪑 Bench · only the two of you can hear"*.
+2. **Sitting down**, a soft dome appears over your group, so you can see your bubble. People outside see
+   the dome with *"…"*: they know you're talking, and that it's private.
+3. **Walking in the street**, the hearing ring around you (already in the game) shows your 5 tiles.
+4. **The 🎙️ button** always shows the place's icon, so a glance says where your voice goes right now.
+
+### 169.3 Rules that make the town feel alive
+
+1. **Voice follows the story.** In places still **out of tune** (grey), you can't hear other players:
+   they are the ghosts walking past (§ Chapter 1's ending, B-334). When a place comes **into tune**, you
+   hear them. So in Chapter 1, nobody can hear you until after the First Duet, which also protects
+   brand-new players.
+2. **The night hush (real Thai clock).** From 22:00 to 06:00 Thai time, outdoor voices only carry
+   **3 tiles**, like a sleeping street. Benches, tables and rooms are the same as always. Late-night
+   talk moves to the café, which feels right.
+3. **Rain softens voices.** In a real Thai downpour, voices in the open carry a little less, and
+   people gather under roofs: the sala, the market awning, the café. Weather that brings people
+   together.
+4. **Each table shows its language.** A table's sign says 🇹🇭 *Thai table*, 🇬🇧 *English table* or
+   🌏 *both*. No one is forced; it just helps you find the right people.
+5. **A wave opens a stranger's voice** (built as the 🙌 high-five). In the street you hear strangers
+   only after you both wave, or after you both sit at the same bench or table, which counts as a
+   yes. Players can change it in settings: **Strangers nearby: after a wave (default) · always ·
+   never.**
+6. **Sitting is choosing.** Sitting down means *"I want to talk with whoever is here"*; standing up
+   always leaves the bubble at once, with no goodbye needed.
+7. **The just-listen seat.** For shy players (§ the anxiety ladder: *phrase wheel first, voice
+   later*), every café table has one 👂 seat: you hear everything, you answer with the phrase wheel
+   and gestures, and the table sees a friendly 👂 instead of silence.
+
+### 169.4 Staying safe and calm (adults first)
+
+| Rule | Why |
+|---|---|
+| **Push-to-talk is on for new players** (hold a key, or tap and hold on a phone); you can switch to open mic in settings | Nobody broadcasts their room by accident; a ladder for anxious speakers |
+| **One tap on a player: 🔇 Mute · 🚫 Block · 🚩 Report**, from anywhere, including inside a bubble | Block also stops them seeing you (built) |
+| **Leaving is instant:** stand up, walk off, or press **Esc** | Nobody is ever stuck in a conversation |
+| **No recording of voices, ever** | Privacy and law; a report sends the time and place, not audio |
+| **Your status badge** (🏮 on a journey · ☕ hanging out · 🙋 happy to help · 🔇 not talking, §29) | People know whether you're open to talk before they come near |
+| **A bench is closed when full**, and you can **lock** a bench or table (🔒) so nobody new sits down | Two friends can talk without a third sitting down |
+
+### 169.5 Free to run (CLAUDE.md rule 3)
+
+- **Voice already goes player to player (WebRTC).** The server only passes the short "handshake"
+  messages, so voice itself costs nothing.
+- **Small bubbles keep it free:** each person sends one stream to each other person they hear. 2–4 on
+  a bench or table is light; **8 is the most** (rooms, `ROOM_CAPACITY`), and in the street you hear
+  **only the nearest 6**.
+- **Handshake estimate:** about 15 small messages each time two players connect. 1,000 connections a
+  day ≈ 15,000 WebSocket messages, which is small against the Durable Objects free plan (incoming
+  WebSocket messages are counted at about 20 to 1). Check the current limits before a big event.
+- **Some home networks need a relay (TURN).** Today the game uses free STUN servers only, so a few
+  players can't connect. Before adding a relay, check Cloudflare's current free TURN allowance.
+- **The stage that reaches a whole square (one to many)** needs a media server: **later**, after a
+  budget check, the same as fight nights.
+
+### 169.6 How the skills judged it
+
+| Skill | Rule | What we do |
+|---|---|---|
+| Level design: *the space tells you what to do* | Places should shape behaviour, not walls or pop-ups | Benches whisper, rooms gather, the garden is quiet. The furniture is the rule |
+| Level design: *signpost before an irreversible step* | Players should know before they're heard | The 3-second chip on stepping in, the dome when sitting, the icon on the 🎙️ button |
+| Game UI: *never colour alone; one signal at a time* | The rule needs an icon and words | 🪑 ☕ 🛺 🏠 🎬 🎤 🤫 🏮 🏡 🙋 each with a short line |
+| Audio design: *duck music under dialogue; fade in decibels* | Voices stay clear, distance feels natural | Music ducks when someone talks (built); the street fades over 1.5 tiles; the night hush and rain shrink the range |
+| Psychology (§ research): *anxiety, willingness to communicate* | A safe first step to speaking | The just-listen seat, push-to-talk first, the phrase wheel, the 🙋 helpers |
+| Multiplayer (§168): *private lessons, shared town* | Lessons never become a crowd | Lessons are silent unless someone steps in to help |
+| Story | The world's rules come from the song | Grey places are silent; in-tune places can hear each other |
+
+Build steps: B-337 to B-342.

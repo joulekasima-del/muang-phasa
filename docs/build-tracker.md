@@ -109,6 +109,12 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-334 | Ghosts become players: in places not yet in tune, other players show as soft grey shadows; when your square comes into tune (First Duet) they sharpen into people you can talk to | ⬜ | | B-331 | `docs/chapter-1-outline.md` "Chapter 1's ending", 2026-12-18 |
 | B-335 | Chapter 1 ending: Tukkae's questions (What can I do here? · What's next? · Let's just walk), the map opening by itself, and the end card with two buttons: Explore the town · To the station | ⬜ | | B-325 | same section |
 | B-336 | The map key that stays from Chapter 2: 🟢 open · 🆕 lesson waiting · ⬜ opens later (with the chapter), and one welcome card on arriving in a new chapter | ⬜ | | B-326 | same section |
+| B-337 | Benches as private voice bubbles (2–3 seats, "…" over heads for outsiders, lock 🔒 when wanted) | ⬜ | | | `docs/open-town-vision.md` §169 |
+| B-338 | The place chip and the dome: a 3-second chip on stepping into a voice place, a soft dome over a seated group, the place icon on the 🎙️ button | ⬜ | | B-337 | §169.2 |
+| B-339 | New voice places: rides (songthaew, boat, train compartment), cinema whisper to the next seat, the quiet garden and temple with no voice, home door open or closed | ⬜ | | B-337 | §169.2 |
+| B-340 | Café table extras: topic and language sign (🇹🇭 / 🇬🇧 / 🌏), the 👂 just-listen seat | ⬜ | | | §169.3 |
+| B-341 | Clock and weather: the night hush (22:00–06:00 Thai time, 3 tiles outdoors), rain softens far voices; grey places are silent (with B-334) | ⬜ | | B-334 | §169.3 |
+| B-342 | Voice settings and safety: Strangers nearby (after a wave · always · never), push-to-talk on for new players, hear only the nearest 6 in the street, Esc leaves at once | ⬜ | | | §169.4–169.5 |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 
