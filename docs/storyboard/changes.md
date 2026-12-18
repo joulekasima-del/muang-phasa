@@ -104,6 +104,7 @@ still need recording).
 | 2026-12-14 | A-13 | Chiang Mai (Lanna) lanterns | New `lannaLantern()` in `pixelkit.ts`: the frilled, tasselled Lanna lantern. Used on the new **Lantern Inn** night scene (strings of lanterns, sky lanterns) and on every lantern post in town | done |
 | 2026-12-13 | — | Set up the Story Board and Gamify Board | `client/storyboard.html`, `client/src/storyboard.ts`, this folder | done |
 | 2026-12-18 | — | The Thai opening, rewritten the Thai way (owner) | แผ่นดินนี้ → เมืองนี้. The Thai home, ticket and train lines (T-C1O, T-C1P) redrafted as a Thai person would say them, not translated: ตัน, เปลี่ยนบรรยากาศ, ฟ้าส่งมา, Thai-style reviews, a real Thai train announcement from Khun Thong, a form that reads like a real Thai form | owner to review |
+| 2026-12-18 | — | The Thai lessons, rewritten the Thai way (owner) | Lessons 1.1–1.8, the town walk, your room and the First Duet on the Thai side: about 75 lines and meanings redrafted as a Thai person would say them (ฝรั่งถือนะ, ขี้ลืมขนาดนี้ ระวังลืมหัว, วอร์มหูแทน, ตายจริง, มาจากเมืองไทย, สโคนจ้ะ, ไม่รู้เหมือนกัน), plus the recaps and two table rows | owner to review |
 
 ## Found while building the board
 
