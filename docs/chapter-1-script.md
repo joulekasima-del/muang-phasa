@@ -1622,7 +1622,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > = ยินดีครับ/ค่ะ
 
 **T-C1E11 · ตุ๊กแก**
-> three ไม่ใช่ ทรี นะ แตะปลายลิ้นที่ฟันนิดหนึ่ง แล้วเป่าลมออก
+> three ไม่ใช่ ทรี นะ ตรง th ให้แลบปลายลิ้นแตะฟันหน้านิดนึง แล้วเป่าลมออก
 
 **T-C1E12 · ฉาก** *(คุณตาโบกมือจากชั้นบนของรถเมล์)*
 
@@ -1636,7 +1636,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **9. สรุปจากตุ๊กแก**
 > zero, one, two, three, four, five, six, seven, eight, nine, ten
-> three ต้องมีลมออก ไม่ใช่ tree ต้นไม้
+> three ตรง th แลบลิ้นแตะฟันแล้วเป่าลม ไม่งั้นจะกลายเป็น tree ต้นไม้
 
 ### T-C1.6 · ฉันกับคุณ ชื่อของฉัน · I and you, my name
 
