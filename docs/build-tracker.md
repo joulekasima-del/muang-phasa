@@ -106,6 +106,9 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-331 | Two layers: the story layer is per player (grey or colour, story characters, your trail); the town layer is shared (players, chat, stalls, events) | ⬜ | | — | §168.3 |
 | B-332 | Step into a lesson: "Happy to help" players near a lesson can take the townsperson's part with a script card; the learner can say no; Chapter 1 default is nobody until the First Duet. Estimate messages first | ⬜ | | B-330 | §168.4, §168.6 |
 | B-333 | Messages wait during a lesson as a small 💬; players pass through each other at lesson spots | ⬜ | | B-330 | §168.5 |
+| B-334 | Ghosts become players: in places not yet in tune, other players show as soft grey shadows; when your square comes into tune (First Duet) they sharpen into people you can talk to | ⬜ | | B-331 | `docs/chapter-1-outline.md` "Chapter 1's ending", 2026-12-18 |
+| B-335 | Chapter 1 ending: Tukkae's questions (What can I do here? · What's next? · Let's just walk), the map opening by itself, and the end card with two buttons: Explore the town · To the station | ⬜ | | B-325 | same section |
+| B-336 | The map key that stays from Chapter 2: 🟢 open · 🆕 lesson waiting · ⬜ opens later (with the chapter), and one welcome card on arriving in a new chapter | ⬜ | | B-326 | same section |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 

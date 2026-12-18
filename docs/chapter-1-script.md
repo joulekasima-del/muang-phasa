@@ -1040,28 +1040,56 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 **E-C1S19 · Kwan** *(with a wai)*
 > See you… soon, friend!
 
-**E-C1S20 · Stage** *(back at the station, the departures board flickers on. A new line appears: Chapter 2 · The Floating Market.)*
+**E-C1S20 · Stage** *(the colour keeps spreading across the square. Grey shadows you walked past all day sharpen into people: other travellers on the benches, buying roti, laughing under the Chorus Tree.)*
 
-**E-C1S21 · Tukkae** *(Thai time 05:00–11:59, morning)*
-> Chapter 2 is on the board, and the whole day's ahead. Go now, or wander the town first.
+**E-C1S21 · You** *(thinking)*
+> Wait… they were here all along?
 
-**E-C1S22 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
-> Chapter 2 is on the board. Thai afternoons are hot, so grab something cold from Pa Jit first.
+**E-C1S22 · Tukkae**
+> When a place is out of tune, people walk past each other like ghosts. Now you can see them, and they can see you.
 
-**E-C1S23 · Tukkae** *(Thai time 17:00–20:59, evening)*
-> Chapter 2 is on the board. The lanterns are coming on: walk the town tonight, or start fresh tomorrow.
+**E-C1S23 · Tukkae**
+> They're travellers like you. Some learn Thai, some learn English, and everyone here helps someone.
 
-**E-C1S24 · Tukkae** *(Thai time 21:00–04:59, night)*
-> Chapter 2 is on the board. It's late in Thailand, so get some sleep: it'll still be there in the morning.
+**E-C1S24 · You** *(What can I do here? · What's next? · Let's just walk. Ask one or both; "Let's just walk" ends the talk.)*
+> What can I do here?
+
+**E-C1S25 · Tukkae** *(if you asked "What can I do here?")*
+> Anywhere in colour is yours: the square, Market Street, the Letter House, your room. No lesson needed.
+
+**E-C1S26 · Tukkae**
+> Chat under the tree, help someone with a 🙋 sign, or follow a 🔁 lantern for a small errand and a few coins.
+
+**E-C1S27 · Stage** *(the map opens by itself. The places in colour glow; grey places carry a small sign, "Chapter 2". Tap anywhere to close it.)*
+
+**E-C1S28 · Tukkae** *(if you asked "What's next?")*
+> This is only one square. Past the station there's a floating market, a beach, mountains… a whole country.
+
+**E-C1S29 · Stage** *(back at the station, the departures board flickers on. A new line appears: Chapter 2 · The Floating Market.)*
+
+**E-C1S30 · Tukkae**
+> The night train goes on from here. Whenever you want more of Sanuk Lands, the board will be waiting.
+
+**E-C1S31 · Tukkae** *(Thai time 05:00–11:59, morning)*
+> And the whole day's ahead. Walk the town, say hi to someone, or head for the board.
+
+**E-C1S32 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
+> Thai afternoons are hot, so grab something cold from Pa Jit first. The town's yours.
+
+**E-C1S33 · Tukkae** *(Thai time 17:00–20:59, evening)*
+> The lanterns are coming on. A good evening to walk the town and meet a few travellers.
+
+**E-C1S34 · Tukkae** *(Thai time 21:00–04:59, night)*
+> It's late in Thailand, so get some sleep. The town and the board will still be here in the morning.
 
 **6. You might hear back:** your partner's real replies.
 
 **9. Tukkae's recap**
 > Today you said hello, thanks, sorry, your name, where you're from, and what's this. All politely.
-> And you helped a friend with her English. That's the whole game, really.
+> And you helped a friend with her English. Not bad for a first day, and this is only one square.
 
-**Chapter 1 end card:** ✅ Chapter 1 done · the coins · ✨ the colour in the square, the khim and
-guitar, the departures board · ➡️ **Next:** Chapter 2 opens on the board.
+**Chapter 1 end card:** ✅ Chapter 1 done · the coins · ✨ (three things) the square in colour · other
+travellers you can meet · the departures board · ➡️ two buttons: **Explore the town** · **To the station (Chapter 2)**.
 
 ---
 
@@ -1986,25 +2014,53 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **T-C1S20 · ฉาก** *(สมุดเพลง: คอลัมน์ be ทั้งแถว กับสมุดคำกริยาหน้า 1–2 มีสีครบ)*
 
-**T-C1S21 · ฉาก** *(ที่สถานี ป้ายรถไฟออกสว่างขึ้น มีบรรทัดใหม่: ตอนที่ 2 · ตลาดน้ำ)*
+**T-C1S21 · ฉาก** *(สีไหลไปทั่วลาน เงาสีเทาที่เดินสวนมาทั้งวันค่อย ๆ ชัดขึ้นเป็นคน นักเดินทางคนอื่น ๆ นั่งเล่นบนม้านั่ง ซื้อขนม หัวเราะกันใต้ต้นไม้ร้องเพลง)*
 
-**T-C1S22 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
-> ตอนที่ 2 ขึ้นป้ายแล้ว นี่เพิ่งเช้าเอง วันยังอีกยาว จะไปต่อเลยหรือเดินเล่นในเมืองก่อนก็ได้
+**T-C1S22 · คุณ** *(คิดในใจ)*
+> เอ๊ะ… คนพวกนี้อยู่ตรงนี้มาตลอดเลยเหรอ
 
-**T-C1S23 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
-> ตอนที่ 2 ขึ้นป้ายแล้ว บ่ายนี้ร้อนนะ หาอะไรเย็น ๆ กินก่อนก็ดี แล้วค่อยไปต่อ
+**T-C1S23 · ตุ๊กแก**
+> ที่ไหนเสียงเพี้ยน คนก็เดินสวนกันเหมือนผี มองไม่เห็นกัน พอเสียงกลับมา ก็เห็นกันแล้ว
 
-**T-C1S24 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
-> ตอนที่ 2 ขึ้นป้ายแล้ว โคมเริ่มติดแล้ว เดินเล่นรับลมเย็น ๆ ก่อนก็ได้ พรุ่งนี้ค่อยไปต่อก็ไม่สาย
+**T-C1S24 · ตุ๊กแก**
+> นักเดินทางเหมือนเราแหละ บางคนเรียนไทย บางคนเรียนอังกฤษ ที่นี่ใคร ๆ ก็ช่วยกัน
 
-**T-C1S25 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
-> ตอนที่ 2 ขึ้นป้ายแล้ว ดึกแล้วนะ ไปนอนก่อนเถอะ พรุ่งนี้ตื่นมาค่อยไปต่อ
+**T-C1S25 · คุณ** *(ที่นี่ทำอะไรได้บ้าง · แล้วต่อไปล่ะ · เดินเล่นเลยดีกว่า ถามข้อเดียวหรือทั้งสองข้อก็ได้ "เดินเล่นเลยดีกว่า" คือจบคุย)*
+> ที่นี่ทำอะไรได้บ้าง
+
+**T-C1S26 · ตุ๊กแก** *(ถ้าถามว่าทำอะไรได้บ้าง)*
+> ที่ไหนมีสี ไปได้หมด ลาน ถนนตลาด บ้านจดหมาย ห้องของคุณ ไม่ต้องมีบทเรียนก็ไปได้
+
+**T-C1S27 · ตุ๊กแก**
+> นั่งคุยใต้ต้นไม้ก็ได้ ช่วยคนที่ขึ้นป้าย 🙋 ก็ได้ หรือตามโคม 🔁 ไปทำธุระเล็ก ๆ ได้เหรียญด้วย
+
+**T-C1S28 · ฉาก** *(แผนที่เปิดขึ้นเอง ที่ที่มีสีส่องแสง ที่ที่ยังเป็นสีเทามีป้ายเล็ก ๆ ว่า "ตอนที่ 2" แตะตรงไหนก็ได้เพื่อปิด)*
+
+**T-C1S29 · ตุ๊กแก** *(ถ้าถามว่าต่อไปล่ะ)*
+> นี่แค่ลานเดียวนะ พ้นสถานีไปยังมีตลาดน้ำ ทะเล ภูเขา… ทั้งประเทศเลย
+
+**T-C1S30 · ฉาก** *(ที่สถานี ป้ายรถไฟออกสว่างขึ้น มีบรรทัดใหม่: ตอนที่ 2 · ตลาดน้ำ)*
+
+**T-C1S31 · ตุ๊กแก**
+> รถไฟกลางคืนยังวิ่งต่อจากที่นี่ อยากเห็นสนุกแลนด์มากกว่านี้เมื่อไหร่ ป้ายรอคุณอยู่
+
+**T-C1S32 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
+> นี่เพิ่งเช้าเอง วันยังอีกยาว จะเดินเล่น ทักใครสักคน หรือไปที่ป้ายเลยก็ได้
+
+**T-C1S33 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
+> บ่ายนี้ร้อนนะ หาอะไรเย็น ๆ กินก่อนก็ดี เมืองนี้เป็นของคุณแล้ว
+
+**T-C1S34 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
+> โคมเริ่มติดแล้ว เย็นแบบนี้เดินเล่นรู้จักนักเดินทางคนอื่น ๆ บ้างก็ดีนะ
+
+**T-C1S35 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
+> ดึกแล้วนะ ไปนอนก่อนเถอะ ตื่นมาเมืองกับป้ายก็ยังรออยู่ตรงนี้
 
 **6. อาจได้ยินตอบกลับ:** คำตอบจริงจากเพื่อนที่เล่นด้วย
 
 **9. สรุปจากตุ๊กแก**
 > วันนี้ทั้งทักทาย ขอบคุณ ขอโทษ บอกชื่อ บอกว่ามาจากไหน ถามว่านี่อะไร ได้หมดแล้ว
-> แถมยังช่วยภาษาไทยให้เพื่อนอีก เกมนี้ก็มีแค่นี้แหละ จริง ๆ นะ
+> แถมยังช่วยภาษาไทยให้เพื่อนอีก วันแรกแค่นี้เก่งมากแล้ว แล้วนี่เพิ่งลานเดียวเองนะ
 
-**การ์ดจบตอนที่ 1:** ✅ จบตอนที่ 1 · เหรียญ · ✨ สีในลานกลางเมือง เสียงขิมกับกีตาร์ ป้ายรถไฟออก ·
-➡️ **ต่อไป:** ตอนที่ 2 เปิดบนป้ายแล้ว
+**การ์ดจบตอนที่ 1:** ✅ จบตอนที่ 1 · เหรียญ · ✨ (สามอย่าง) ลานกลางเมืองมีสี · เห็นนักเดินทางคนอื่น ·
+ป้ายรถไฟออก · ➡️ สองปุ่ม: **เดินเล่นในเมือง** · **ไปสถานี (ตอนที่ 2)**

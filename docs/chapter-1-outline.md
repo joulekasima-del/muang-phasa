@@ -228,6 +228,48 @@ station exit (1.3), the bakery on Market Street, the red post box at the Letter 
 - **Watch one new player** who knows nothing about the game, and note where they stop or ask
   "where now?"
 
+## Chapter 1's ending, and the welcome to Chapter 2 (judged with the skills, 2026-12-18)
+
+**The owner asked:** the old last line (*"That's the whole game, really"* · *"เกมนี้ก็มีแค่นี้แหละ"*) felt
+flat. Tukkae should show what Sanuk Lands has to offer: an open world, with other players, that you can
+explore without a lesson. Chapter 1 should invite you on to Chapter 2; in Chapter 2 you should know
+what you can reach and do.
+
+| Skill | Rule | What we do |
+|---|---|---|
+| Level design: *framing* (show the next goal from a high point) | Let players see where they're going | After the Duet, the **map opens by itself** (places in colour glow, grey ones say "Chapter 2"), and the **departures board** lights up with the next place |
+| Level design: *golden path plus branches* | A clear next step, and freedom around it | Two buttons on the end card: **Explore the town** · **To the station (Chapter 2)**. Neither is wrong |
+| Story (§69) and multiplayer (§168) | Out-of-tune places make people walk past each other like ghosts | **The multiplayer reveal is a story moment:** when the square comes into tune, the grey shadows you passed all day **sharpen into real players**. *"Wait… they were here all along?"* |
+| Dialogue: *let the player ask; no info dumps; branches meet again* | Short answers to the player's own questions | You choose **What can I do here?** · **What's next?** · **Let's just walk**. Ask one or both; every branch ends at the board |
+| UI: *one card, at most three new things* | No pile of pop-ups | The end card lists three things: the square in colour · travellers you can meet · the departures board |
+| Quests: *a visible next goal, with rewards that aren't only the main quest* | Side activities keep players around | 🔁 errands (coins), 🙋 helping, chatting, your room. The main quest waits on the board |
+| Selling honestly (§160) | Chapter 1 is free; the pass is a plain choice | Tukkae never sells. He says the board will be waiting; the ticket booth shows the pass plainly, with **Not now** |
+
+### What's open after Chapter 1, and what Chapter 2 adds
+
+| | After Chapter 1 (free) | In Chapter 2 |
+|---|---|---|
+| **Places** | Station, square, Market Street, Letter House, your room, the Chorus Tree | **+** the Floating Market, the beach, the farm (by songthaew and train) |
+| **Things to do** | Chat, help (🙋), 🔁 errands, sit and hang out, replay Chapter 1 lessons | **+** jobs (postie, stall helper), the pier (fishing for two), market stall plots, **two 🆕 lanterns to choose from** |
+| **People** | Other players (now visible), Kwan / Lily, the townsfolk | **+** Grandma Fon's noodle boat, Old Tom's lighthouse |
+
+### The welcome to Chapter 2 (draft lines, for the Chapter 2 script)
+
+When you step off at the Floating Market, **one card** opens (UI rule), and Tukkae says three short
+things. The map gets a simple key that stays: **🟢 open** · **🆕 a lesson waiting** · **⬜ opens later (the
+sign says which chapter)**.
+
+| Beat | English side | Thai side (draft, written in Thai, not translated) |
+|---|---|---|
+| Where you can go | *"Everything green on the map is open now: the market, the beach, the farm. Grey still says when."* | *"บนแผนที่ ที่ไหนเป็นสีเขียว ไปได้หมดแล้ว ตลาดน้ำ ทะเล ไร่ ส่วนที่ยังเทาก็มีป้ายบอกว่าเปิดเมื่อไหร่"* |
+| What's new to do | *"Need coins? Mo's hiring posties. Or share a fishing rod on the pier: it's a two-person job."* | *"อยากได้เหรียญ โมกำลังหาคนช่วยส่งจดหมายอยู่ หรือไปตกปลาที่ท่าเรือก็ได้ อันนั้นต้องสองคนนะ"* |
+| Your choice | *"And two lanterns this time. Pick whichever you like: there's no wrong order."* | *"รอบนี้มีโคมสองดวง เลือกดวงไหนก่อนก็ได้ ไม่มีผิด"* |
+
+The **departures board** is always the answer to *"what can I reach?"*: every chapter's places are on it,
+lit if open, grey with the chapter number if not.
+
+Lines in the script: `docs/chapter-1-script.md`, E-C1S20–S34 and T-C1S21–S35. Build: B-334 to B-336.
+
 ## What's new to build for this (already on the tracker)
 
 - **New art:** your room, the platform, the carriage, Tukkae, the English half of the square (red post box, bakery, busker) (B-109, B-302).
