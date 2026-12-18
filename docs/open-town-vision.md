@@ -2853,15 +2853,17 @@ What Thai players see at check-in (B-305), in plain words. Thai is a draft for t
 
 | Pick | What happens | Pick this if… |
 |---|---|---|
-| 📖 **เรียนตามเรื่อง + ตาราง (แนะนำ)** · Story + table (recommended) | เรียนทีละส่วนของตาราง แล้วใช้ในเรื่อง · Learn one piece of the table, then use it in the story | ชอบเห็นหลักก่อน ว่าประโยคสร้างยังไง · You like to see the rules first |
-| 🎤 **เรียนจากเพลง** · Learn with songs | ร้องตามก่อน แล้วค่อยดูว่าอยู่ตรงไหนในตาราง · Sing along first, then see where it fits in the table | ชอบร้องเพลง ร้องคาราโอเกะ · You love singing and karaoke |
-| 🗣️ **เน้นพูด** · Speaking first | พูดก่อน แล้วค่อยดูตาราง · Speak first, look at the table after | เคยเรียนไวยากรณ์มาแล้ว แต่ยังไม่กล้าพูด · You studied grammar before but are shy to speak |
+| 📖 **เรียนตามเรื่อง + สูตรไวยากรณ์ (แนะนำ)** · Story + table (recommended) | เรียนไวยากรณ์ทีละสูตร แล้วเอาไปใช้ในเรื่อง · Learn one piece of the table, then use it in the story | ชอบเห็นหลักก่อน ว่าประโยคสร้างยังไง · You like to see the rules first |
+| 🎤 **เรียนจากเพลง** · Learn with songs | ร้องตามก่อน แล้วค่อยดูสูตร · Sing along first, then see where it fits in the table | ชอบร้องเพลง ร้องคาราโอเกะ · You love singing and karaoke |
+| 🗣️ **เน้นพูด** · Speaking first | พูดก่อน แล้วค่อยดูสูตร · Speak first, look at the table after | เคยเรียนไวยากรณ์มาแล้ว แต่ยังไม่กล้าพูด · You studied grammar before but are shy to speak |
 | 👂 **เน้นฟัง** · Listening first | ฟังเยอะๆ ก่อน แล้วค่อยพูด · Listen a lot first, then speak | อยากฟังฝรั่งให้รู้เรื่อง (งาน ลูกค้า แฟน) · You need to understand foreigners (work, customers, a partner) |
-| 🎮 **ลงมือทำเลย** · Doing first | ทำภารกิจก่อน ติดตรงไหนค่อยเปิดตาราง · Do the task first, open the table when you're stuck | เบื่อคำอธิบายยาวๆ · You get bored by long explanations |
+| 🎮 **ลงมือทำเลย** · Doing first | ทำภารกิจก่อน ติดตรงไหนค่อยเปิดดูสูตร · Do the task first, open the table when you're stuck | เบื่อคำอธิบายยาวๆ · You get bored by long explanations |
 
 Every way fills **the same three tables**, with the same words and the same finish line. Only the
 order changes. (Matching lessons to a "learning style" doesn't make people learn more, but
 **choosing** helps them keep coming back: `docs/learning-paths.md` §3.)
+
+**Wording (owner, 2026-12-18):** new players don't know what "the table" is yet, so the Thai labels say **สูตรไวยากรณ์** (grammar formulas), which every Thai learner knows from school (S + V2). The tables themselves first appear in lesson 1.1, when the first cell colours in.
 
 **Decided (owner, 2026-12-17): keep all five ways.** A quick table-only review for people coming
 back to English could be added later.
