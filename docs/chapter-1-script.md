@@ -10,6 +10,10 @@ owner). Check them with `npm run check-chapters -w client -- --strict`.
 
 ## How to read this file
 
+**Time of day:** the town follows the real Thai clock (UTC+7). Lines marked *(Thai time …)* are
+variants of one line: the game shows the one that fits the time now. Never tell a player to sleep in
+the morning.
+
 - The format is the old script's (`docs/two-gates-scripts.md`), so `scripts/gates_script.py` can
   turn it into game data when Chapter 1 is built.
 - **IDs:** missions are `E-C1.1` … (English side) and `T-C1.1` … (Thai side). Lines are
@@ -539,8 +543,17 @@ dâi… mǎi?"*, even slower) · ✗ *châi!* (Yes? Lek bursts into fast Thai ag
 **E-C1W09 · Tukkae** *(the ferry to Cloud Street, then your room)*
 > And this is your room. Small, but the view is free.
 
-**E-C1W10 · Tukkae**
-> A good place to stop for today. The town keeps real Thai time, so come back tomorrow and see what's changed.
+**E-C1W10 · Tukkae** *(Thai time 05:00–11:59, morning)*
+> Rest here if you like. The town keeps real Thai time, and the market's only just waking up.
+
+**E-C1W11 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
+> Rest here if you like. Come back this evening, and the whole town will have its lanterns on.
+
+**E-C1W12 · Tukkae** *(Thai time 17:00–20:59, evening)*
+> A good place to stop for today. Come back tomorrow and see the town by daylight: it's a different place.
+
+**E-C1W13 · Tukkae** *(Thai time 21:00–04:59, night)*
+> It's late, so this is a good place to stop. The town keeps real Thai time: come back tomorrow and see what's changed.
 
 ### E-C1.4 · Tunes
 
@@ -942,7 +955,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 
 ### E-C1.★ · The First Duet
 
-**1. Place, time:** the Chorus Tree, evening · 5 minutes · after your room.
+**1. Place, time:** the Chorus Tree, at whatever time it really is in Thailand · 5 minutes · after your room.
 **2. Goal:** talk with Kwan using everything from Chapter 1, help her English, and hear the song open up.
 **With a real player online:** a real player from the Thai side comes instead, and Kwan cheers from the bench (B-308).
 **3. Words:** everything in Chapter 1, and one word from the song:
@@ -951,7 +964,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 |---|---|---|
 | thoe | เธอ | you (in songs, and between close friends) |
 
-**4. Scene:** Evening. Kwan sits on the roots of the Chorus Tree with a notebook full of English words, crossed out and written again.
+**4. Scene:** Kwan sits on the roots of the Chorus Tree with a notebook full of English words, crossed out and written again.
 
 **5. Dialogue**
 
@@ -1029,8 +1042,17 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 
 **E-C1S20 · Stage** *(back at the station, the departures board flickers on. A new line appears: Chapter 2 · The Floating Market.)*
 
-**E-C1S21 · Tukkae**
-> Chapter 2 is on the board. Get some sleep first: the real Thai night is good for that.
+**E-C1S21 · Tukkae** *(Thai time 05:00–11:59, morning)*
+> Chapter 2 is on the board, and the whole day's ahead. Go now, or wander the town first.
+
+**E-C1S22 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
+> Chapter 2 is on the board. Thai afternoons are hot, so grab something cold from Pa Jit first.
+
+**E-C1S23 · Tukkae** *(Thai time 17:00–20:59, evening)*
+> Chapter 2 is on the board. The lanterns are coming on: walk the town tonight, or start fresh tomorrow.
+
+**E-C1S24 · Tukkae** *(Thai time 21:00–04:59, night)*
+> Chapter 2 is on the board. It's late in Thailand, so get some sleep: it'll still be there in the morning.
 
 **6. You might hear back:** your partner's real replies.
 
@@ -1495,8 +1517,17 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 **T-C1W09 · ตุ๊กแก** *(เรือข้ามไปถนนเมฆ แล้วเข้าห้อง)*
 > ห้องของคุณ เล็กไปหน่อย แต่วิวฟรีนะ
 
-**T-C1W10 · ตุ๊กแก**
-> วันนี้พักตรงนี้ก่อนก็ได้ เมืองนี้เดินตามเวลาไทยจริง พรุ่งนี้มาดูกันว่ามีอะไรเปลี่ยนไปบ้าง
+**T-C1W10 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
+> จะพักตรงนี้ก่อนก็ได้ เมืองนี้เดินตามเวลาไทยจริง ตอนนี้ตลาดเพิ่งเริ่มเปิดเลย
+
+**T-C1W11 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
+> จะพักตรงนี้ก่อนก็ได้ ตกเย็นกลับมาดูนะ โคมจะติดทั้งเมือง
+
+**T-C1W12 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
+> วันนี้พักตรงนี้ก่อนก็ได้ พรุ่งนี้กลับมาดูเมืองตอนกลางวันบ้าง หน้าตาไม่เหมือนกันเลยนะ
+
+**T-C1W13 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
+> ดึกแล้ว พักตรงนี้ก่อนเถอะ เมืองนี้เดินตามเวลาไทยจริง พรุ่งนี้มาดูกันว่ามีอะไรเปลี่ยนไปบ้าง
 
 ### T-C1.4 · เสียงสั้น เสียงยาว · Sounds
 
@@ -1879,7 +1910,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 ### T-C1.★ · เพลงคู่เพลงแรก · The First Duet
 
-**1. ที่ไหน เมื่อไร:** ต้นไม้ร้องเพลง ตอนเย็น · 5 นาที · หลังพักที่ห้อง
+**1. ที่ไหน เมื่อไร:** ต้นไม้ร้องเพลง ตามเวลาจริงที่เมืองไทย · 5 นาที · หลังพักที่ห้อง
 **2. เป้าหมาย:** คุยกับลิลลี่ด้วยทุกอย่างในตอนที่ 1 ช่วยภาษาไทยของเธอ แล้วฟังเพลงที่เริ่มเปิดออก
 **ถ้ามีผู้เล่นจริงออนไลน์:** ผู้เล่นจริงจากฝั่งอังกฤษมาแทน ลิลลี่นั่งเชียร์อยู่ที่ม้านั่ง (B-308)
 **3. คำใหม่:** ทุกอย่างในตอนที่ 1 บวกอีกหนึ่งประโยค
@@ -1888,7 +1919,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 |---|---|---|
 | I don't know. | ไม่รู้ | Verb book: **know** · the whole **be** column and verb pages 1–2 colour in |
 
-**4. ฉาก:** ตอนเย็น ลิลลี่นั่งบนรากต้นไม้ร้องเพลง มือถือสมุดจดคำไทยที่เขียนผิดแล้วขีดฆ่าเต็มหน้า
+**4. ฉาก:** ลิลลี่นั่งบนรากต้นไม้ร้องเพลง มือถือสมุดจดคำไทยที่เขียนผิดแล้วขีดฆ่าเต็มหน้า
 
 **5. บทพูด**
 
@@ -1957,8 +1988,17 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **T-C1S21 · ฉาก** *(ที่สถานี ป้ายรถไฟออกสว่างขึ้น มีบรรทัดใหม่: ตอนที่ 2 · ตลาดน้ำ)*
 
-**T-C1S22 · ตุ๊กแก**
-> ตอนที่ 2 ขึ้นป้ายแล้ว ไปนอนก่อนดีกว่า กลางคืนเมืองไทยจริง ๆ นอนสบายที่สุด
+**T-C1S22 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
+> ตอนที่ 2 ขึ้นป้ายแล้ว นี่เพิ่งเช้าเอง วันยังอีกยาว จะไปต่อเลยหรือเดินเล่นในเมืองก่อนก็ได้
+
+**T-C1S23 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
+> ตอนที่ 2 ขึ้นป้ายแล้ว บ่ายนี้ร้อนนะ หาอะไรเย็น ๆ กินก่อนก็ดี แล้วค่อยไปต่อ
+
+**T-C1S24 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
+> ตอนที่ 2 ขึ้นป้ายแล้ว โคมเริ่มติดแล้ว เดินเล่นรับลมเย็น ๆ ก่อนก็ได้ พรุ่งนี้ค่อยไปต่อก็ไม่สาย
+
+**T-C1S25 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
+> ตอนที่ 2 ขึ้นป้ายแล้ว ดึกแล้วนะ ไปนอนก่อนเถอะ พรุ่งนี้ตื่นมาค่อยไปต่อ
 
 **6. อาจได้ยินตอบกลับ:** คำตอบจริงจากเพื่อนที่เล่นด้วย
 
