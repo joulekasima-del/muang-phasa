@@ -68,7 +68,7 @@ tunnel, when a gecko talks. Tukkae's mission is told on the train, never at home
 
 > **Sanuk Lands**
 > *Learn Thai. Make Thai friends.*
-> A town where Thai and English speakers meet. Every Thai word sounds like music, until you learn it.
+> A town where Thai and English speakers meet. Every Thai word you don't know is a little tune, until you learn it.
 > **[ Start ]**
 
 ### E-C1.O · Home, and a ticket
@@ -135,7 +135,7 @@ tunnel, when a gecko talks. Tukkae's mission is told on the train, never at home
 ### E-C1.P · The night train
 
 **1. Place, time:** the night train to Muang Phasa · about 4 minutes · right after your ticket.
-**2. Goal:** cross into Sanuk Lands, where the magic starts; hear your first Thai word turn from music into words; meet Kwan and Tukkae; hear the unfinished song, and say yes to the mission.
+**2. Goal:** cross into Sanuk Lands, where the magic starts; hear your first Thai word turn from a tune into words; meet Kwan and Tukkae; hear the unfinished song, and say yes to the mission.
 **3. Words:**
 
 | Karaoke | Thai | Meaning |
@@ -155,16 +155,16 @@ tunnel, when a gecko talks. Tukkae's mission is told on the train, never at home
 **E-C1P03 · You** *(thinking, sitting up)*
 > Huh. That wasn't on the map.
 
-**E-C1P04 · Stage** *(across the aisle, a young Thai woman smiles and says something to you. Her speech bubble is all music: ♪ ♫ ♪. Tap it.)*
+**E-C1P04 · Stage** *(across the aisle, a young Thai woman smiles and says something to you. Her speech bubble is a little piano tune: ♪ ♫ ♪. Tap it.)*
 
 **E-C1P05 · Tukkae** *(a small round gecko climbs out of your bag)*
-> Hi, I'm Tukkae! Welcome to Sanuk Lands, where words you don't know sound like music.
+> Hi, I'm Tukkae! Welcome to Sanuk Lands, where words you don't know come out as little tunes.
 
 **E-C1P06 · You** *(thinking, staring)*
 > …The gecko is talking.
 
 **E-C1P07 · Tukkae**
-> Yes, the gecko talks. Now learn one word, and her music turns into words.
+> Yes, the gecko talks. Now learn one word, and her tune turns into words.
 
 **E-C1P08 · Tukkae** *(the phrase card)*
 > *sà-wàt-dii*
@@ -251,7 +251,7 @@ tunnel, when a gecko talks. Tukkae's mission is told on the train, never at home
 > See you… at the big tree!
 
 **E-C1P35 · Tukkae**
-> Come on. Let's go and turn some music into words.
+> Come on. Let's go and turn some tunes into words.
 
 ### E-C1.1 · Hello, politely
 
@@ -932,10 +932,10 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 
 **A rest before the Duet, about 2 minutes.**
 
-**E-C1R01 · Stage** *(your room. The Song Book lies open on the bed. Its first pages are full of words that were music this morning.)*
+**E-C1R01 · Stage** *(your room. The Song Book lies open on the bed. Its first pages are full of words that were tunes this morning.)*
 
 **E-C1R02 · Tukkae**
-> Look: every word in here is something you can say now. This morning it was all music.
+> Look: every word in here is something you can say now. This morning they were all tunes.
 
 **E-C1R03 · Tukkae**
 > Kwan said the big tree. Ready when you are.

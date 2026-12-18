@@ -37,7 +37,7 @@ Words like *Listener*, *verse* and *out of tune* meant nothing yet.
 
 **The new rule:** in the **first minute**, before any story, the player has to *feel* three things:
 
-1. 🎵 **Words you don't know sound like music. Learn one, and it turns into words.** (how you learn)
+1. 🎵 **Words you don't know are little tunes. Learn one, and it turns into words.** (how you learn)
 2. 🤝 **The people here are learning *your* language. You help each other.** (what makes us different)
 3. 🗺️ **A whole land to understand, one word at a time,** and a song you'll understand at the end. (why you keep going)
 
@@ -58,7 +58,7 @@ stay, but they arrive **after** your first word, not before it.
 | # | What happens (on the night train) | What you do | What the player GETS |
 |---|---|---|---|
 | O1 | A Thai woman across the aisle smiles and says something. Her speech bubble is all music: ♪ ♫ ♪. | **Tap the bubble** to hear it (box 1) | "That's Thai. I don't understand it… yet." |
-| O2 | A small round gecko pops out of your bag: **Tukkae**. *"Here, words you don't know sound like music. Learn one, and it turns into words. Try this one: sà-wàt-dii."* | **Hear it, then say it** (🎤, or tap if you'd rather not) | How the game teaches |
+| O2 | A small round gecko pops out of your bag: **Tukkae**. *"Here, words you don't know come out as little tunes. Learn one, and it turns into words. Try this one: sà-wàt-dii."* | **Hear it, then say it** (🎤, or tap if you'd rather not) | How the game teaches |
 | O3 | Her bubble changes: ♪ ♫ ♪ → ***sà-wàt-dii khâ!*** สวัสดีค่ะ · *Hello!* A chime: **your first Thai word.** | Watch it happen | The magic moment: learning changes the world |
 | O4 | She points at herself: *"Kwan."* Then, slowly, in wobbly English: *"I… learn… English. You… learn Thai?"* Tukkae: *"Everyone from the Thai side is learning English. Help them, and they'll help you."* | Answer: ***châi!*** (yes) or *"Yes!"* | The heart of the game: a two-way exchange |
 | O5 | The train radio plays a song: his English verse you understand, her Thai verse is ♪. **You ask what it is.** Your **Song Book opens on the song's page**: his verse in words, hers in ♪, and a last verse of empty lines that nobody wrote. Kwan shows her book: the same page, the other way round. *(rewritten, see "The song on the train" below)* | **Tap to hum along**, then ask | The long goal, seen on one page; and why you need each other |

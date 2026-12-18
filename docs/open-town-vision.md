@@ -1316,6 +1316,10 @@ picture: many different voices, equal, making one song.
 
 ## 67. How the other verse sounds: notes that turn into words
 
+> **Naming (owner, 2026-12-18):** in English, a word you don't know is **a little tune** (played on a
+> piano), never "a song": a song has words already, and *the song* is Fon and Tom's. So: *"words you
+> don't know come out as little tunes"*, *"turn tunes into words"*. In Thai it stays **เสียงเพลง**.
+
 This is the idea that makes the story *visible* in the game, everywhere, all the time.
 
 **Words you don't know yet appear as musical notes.** When someone from the other verse speaks,
@@ -2735,6 +2739,12 @@ You can change your goal any time; what you've learned carries over.
 | **3 · The Festival** | B1 | Stories, feelings, opinions, experiences | **Present perfect** (*have you ever…?*, *already*, *yet*), **past continuous** (*I was walking when…*), comparatives, **first conditional** (*if it rains, we'll…*), *should* | Act 4 |
 | **4 · Harmony** | B2 | Argue kindly, explain, persuade, change register | **Second and third conditional**, **past perfect**, **passive**, **reported speech**, *used to*, modals of guessing (*must have*, *might have*) | Act 5 |
 | **After the story** | B2 → C1 | Real-world English | Idioms, phrasal verbs, accents, writing well | Seasons, jobs, your goal |
+
+> **More and less (owner, 2026-12-18):** not taught yet. Plan: in **Chapter 2** (the market), *more /
+> less / a little* as everyday phrases with no table (*more rice*, *less sugar, please*: Thai players
+> already say หวานน้อย). In **Chapter 4**, comparatives with a new **compare table** the owner will add
+> to the sheet: adjective → *-er / -est*, *more / most*, *less / least*, and the odd ones (*good, better,
+> best*; *bad, worse, worst*; *many/much, more, most*; *little, less, least*).
 
 **The tenses come from the story**, so each one has a reason:
 - Tom's ship's log teaches the **past simple**: *"I left. I said I would come back."*
