@@ -261,7 +261,7 @@ sign says which chapter)**.
 
 | Beat | English side | Thai side (draft, written in Thai, not translated) |
 |---|---|---|
-| Where you can go | *"Everything green on the map is open now: the market, the beach, the farm. Grey still says when."* | *"บนแผนที่ ที่ไหนเป็นสีเขียว ไปได้หมดแล้ว ตลาดน้ำ ทะเล ไร่ ส่วนที่ยังเทาก็มีป้ายบอกว่าเปิดเมื่อไหร่"* |
+| Where you can go | *"Everything green on the map is open now: the market, the beach, the farm. Grey still says when."* | *"บนแผนที่ ที่ไหนเป็นสีเขียว ไปได้หมดแล้ว ตลาดน้ำ ทะเล ไร่ ส่วนที่ยังเทา ก็มีป้ายบอกว่าเปิดเมื่อไหร่"* |
 | What's new to do | *"Need coins? Mo's hiring posties. Or share a fishing rod on the pier: it's a two-person job."* | *"อยากได้เหรียญ โมกำลังหาคนช่วยส่งจดหมายอยู่ หรือไปตกปลาที่ท่าเรือก็ได้ อันนั้นต้องสองคนนะ"* |
 | Your choice | *"And two lanterns this time. Pick whichever you like: there's no wrong order."* | *"รอบนี้มีโคมสองดวง เลือกดวงไหนก่อนก็ได้ ไม่มีผิด"* |
 
