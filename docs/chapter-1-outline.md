@@ -268,7 +268,7 @@ sign says which chapter)**.
 The **departures board** is always the answer to *"what can I reach?"*: every chapter's places are on it,
 lit if open, grey with the chapter number if not.
 
-Lines in the script: `docs/chapter-1-script.md`, E-C1S20–S34 and T-C1S21–S35. Build: B-334 to B-336.
+Lines in the script: `docs/chapter-1-script.md`, E-C1S20–S35 and T-C1S21–S36. Build: B-334 to B-336.
 
 ## What's new to build for this (already on the tracker)
 

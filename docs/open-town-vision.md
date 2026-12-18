@@ -4195,7 +4195,7 @@ can hear them.
 | Rule | Where in the code |
 |---|---|
 | ✅ Nearby voice in the street: you start hearing someone at 5 tiles, they fade with distance, gone past 6.5 tiles | `scene.ts` `HEAR_ON` / `HEAR_OFF` / `FULL_VOL`, `updateVoice()` |
-| ✅ Strangers in the street only after you both 🙌 high-five (Khun Thong hints it) | same, `pals` |
+| ✅ Strangers in the street only after you both 🙌 high-five (Khun Thong hints it). **Changes in B-342:** strangers are heard straight away, with a one-time sign | same, `pals` |
 | ✅ Outdoor tables are private bubbles: only the same table hears | `map.ts` `private`, `me.table === o.table` |
 | ✅ Rooms: everyone inside hears everyone; walls block sound; halls have one bubble per table | `map.ts` `mode: 'room' \| 'hall'` |
 | ✅ Karaoke: while a song is on, only the singer is heard | `karaSinger()` |
@@ -4242,10 +4242,19 @@ clock, and clear signs**.
    together.
 4. **Each table shows its language.** A table's sign says 🇹🇭 *Thai table*, 🇬🇧 *English table* or
    🌏 *both*. No one is forced; it just helps you find the right people.
-5. **A wave opens a stranger's voice** (built as the 🙌 high-five). In the street you hear strangers
-   only after you both wave, or after you both sit at the same bench or table, which counts as a
-   yes. Players can change it in settings: **Strangers nearby: after a wave (default) · always ·
-   never.**
+5. **Strangers nearby are heard straight away** (owner, 2026-12-18). With your mic on, anyone near
+   you in the street can hear you, and you hear them. **The first time** someone talks as they walk
+   past you, a small sign appears once (draft wording, the owner reviews the Thai):
+
+   | English side | Thai side |
+   |---|---|
+   | 🔊 *You can hear people nearby, and they can hear you.* | 🔊 *ตอนนี้ได้ยินเสียงคนที่อยู่ใกล้ ๆ แล้ว เขาก็ได้ยินเราเหมือนกัน* |
+   | **[ Keep it on ]** · **[ Mute everyone nearby ]** | **[ เปิดไว้แบบนี้ ]** · **[ ปิดเสียงทุกคน ]** |
+   | *You can change this any time: Settings → Voice.* | *เปลี่ยนได้ตลอดนะ ที่ ตั้งค่า → เสียง* |
+
+   **Settings → Voice → Strangers nearby:** **hear them (default) · mute everyone · never connect**.
+   It can be changed any time. Friends, benches, tables and rooms aren't affected: sitting down
+   together always counts as a yes. The 🙌 high-five stays as a friendly "let's be friends", not a lock.
 6. **Sitting is choosing.** Sitting down means *"I want to talk with whoever is here"*; standing up
    always leaves the bubble at once, with no goodbye needed.
 7. **The just-listen seat.** For shy players (§ the anxiety ladder: *phrase wheel first, voice
@@ -4287,6 +4296,7 @@ clock, and clear signs**.
 | Game UI: *never colour alone; one signal at a time* | The rule needs an icon and words | 🪑 ☕ 🛺 🏠 🎬 🎤 🤫 🏮 🏡 🙋 each with a short line |
 | Audio design: *duck music under dialogue; fade in decibels* | Voices stay clear, distance feels natural | Music ducks when someone talks (built); the street fades over 1.5 tiles; the night hush and rain shrink the range |
 | Psychology (§ research): *anxiety, willingness to communicate* | A safe first step to speaking | The just-listen seat, push-to-talk first, the phrase wheel, the 🙋 helpers |
+| Game UI: *ask once, at the moment it matters, and let them change it later* | No consent screen up front; no surprise either | The one-time sign the first time a stranger's voice reaches you, with **Keep it on** · **Mute everyone nearby**, and the setting always there |
 | Multiplayer (§168): *private lessons, shared town* | Lessons never become a crowd | Lessons are silent unless someone steps in to help |
 | Story | The world's rules come from the song | Grey places are silent; in-tune places can hear each other |
 

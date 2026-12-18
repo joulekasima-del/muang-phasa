@@ -114,7 +114,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-339 | New voice places: rides (songthaew, boat, train compartment), cinema whisper to the next seat, the quiet garden and temple with no voice, home door open or closed | ⬜ | | B-337 | §169.2 |
 | B-340 | Café table extras: topic and language sign (🇹🇭 / 🇬🇧 / 🌏), the 👂 just-listen seat | ⬜ | | | §169.3 |
 | B-341 | Clock and weather: the night hush (22:00–06:00 Thai time, 3 tiles outdoors), rain softens far voices; grey places are silent (with B-334) | ⬜ | | B-334 | §169.3 |
-| B-342 | Voice settings and safety: Strangers nearby (after a wave · always · never), push-to-talk on for new players, hear only the nearest 6 in the street, Esc leaves at once | ⬜ | | | §169.4–169.5 |
+| B-342 | Voice settings and safety: strangers nearby are heard straight away (owner); a one-time sign the first time someone talks as they pass (Keep it on · Mute everyone nearby); Settings → Voice → Strangers nearby (hear them · mute everyone · never connect), changeable any time; push-to-talk on for new players; hear only the nearest 6 in the street; Esc leaves at once | ⬜ | | | §169.4–169.5 |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 

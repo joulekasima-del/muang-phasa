@@ -1060,26 +1060,29 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 **E-C1S26 · Tukkae**
 > Chat under the tree, help someone with a 🙋 sign, or follow a 🔁 lantern for a small errand and a few coins.
 
-**E-C1S27 · Stage** *(the map opens by itself. The places in colour glow; grey places carry a small sign, "Chapter 2". Tap anywhere to close it.)*
+**E-C1S27 · Tukkae** *(a traveller walks past, chatting. A small sign appears once: 🔊 You can hear people nearby, and they can hear you · [Keep it on] · [Mute everyone nearby] · You can change this any time: Settings → Voice.)*
+> The town can hear now: with your mic on, people nearby hear you and you hear them. Settings can mute everyone, any time.
 
-**E-C1S28 · Tukkae** *(if you asked "What's next?")*
+**E-C1S28 · Stage** *(the map opens by itself. The places in colour glow; grey places carry a small sign, "Chapter 2". Tap anywhere to close it.)*
+
+**E-C1S29 · Tukkae** *(if you asked "What's next?")*
 > This is only one square. Past the station there's a floating market, a beach, mountains… a whole country.
 
-**E-C1S29 · Stage** *(back at the station, the departures board flickers on. A new line appears: Chapter 2 · The Floating Market.)*
+**E-C1S30 · Stage** *(back at the station, the departures board flickers on. A new line appears: Chapter 2 · The Floating Market.)*
 
-**E-C1S30 · Tukkae**
+**E-C1S31 · Tukkae**
 > The night train goes on from here. Whenever you want more of Sanuk Lands, the board will be waiting.
 
-**E-C1S31 · Tukkae** *(Thai time 05:00–11:59, morning)*
+**E-C1S32 · Tukkae** *(Thai time 05:00–11:59, morning)*
 > And the whole day's ahead. Walk the town, say hi to someone, or head for the board.
 
-**E-C1S32 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
+**E-C1S33 · Tukkae** *(Thai time 12:00–16:59, afternoon)*
 > Thai afternoons are hot, so grab something cold from Pa Jit first. The town's yours.
 
-**E-C1S33 · Tukkae** *(Thai time 17:00–20:59, evening)*
+**E-C1S34 · Tukkae** *(Thai time 17:00–20:59, evening)*
 > The lanterns are coming on. A good evening to walk the town and meet a few travellers.
 
-**E-C1S34 · Tukkae** *(Thai time 21:00–04:59, night)*
+**E-C1S35 · Tukkae** *(Thai time 21:00–04:59, night)*
 > It's late in Thailand, so get some sleep. The town and the board will still be here in the morning.
 
 **6. You might hear back:** your partner's real replies.
@@ -2034,26 +2037,29 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 **T-C1S27 · ตุ๊กแก**
 > นั่งคุยใต้ต้นไม้ก็ได้ ช่วยคนที่ขึ้นป้าย 🙋 ก็ได้ หรือตามโคม 🔁 ไปทำธุระเล็ก ๆ ได้เหรียญด้วย
 
-**T-C1S28 · ฉาก** *(แผนที่เปิดขึ้นเอง ที่ที่มีสีส่องแสง ที่ที่ยังเป็นสีเทามีป้ายเล็ก ๆ ว่า "ตอนที่ 2" แตะตรงไหนก็ได้เพื่อปิด)*
+**T-C1S28 · ตุ๊กแก** *(นักเดินทางคนหนึ่งเดินคุยผ่านไป ป้ายเล็ก ๆ ขึ้นมาครั้งเดียว: 🔊 ตอนนี้ได้ยินเสียงคนที่อยู่ใกล้ ๆ แล้ว เขาก็ได้ยินเราเหมือนกัน · [เปิดไว้แบบนี้] · [ปิดเสียงทุกคน] · เปลี่ยนได้ตลอดนะ ที่ ตั้งค่า → เสียง)*
+> ได้ยินกันแล้วนะ เปิดไมค์ไว้ คนแถวนี้ก็ได้ยินเรา เราก็ได้ยินเขา ไม่อยากได้ยินใครก็ไปปิดเสียงในตั้งค่าได้ตลอด
 
-**T-C1S29 · ตุ๊กแก** *(ถ้าถามว่าต่อไปล่ะ)*
+**T-C1S29 · ฉาก** *(แผนที่เปิดขึ้นเอง ที่ที่มีสีส่องแสง ที่ที่ยังเป็นสีเทามีป้ายเล็ก ๆ ว่า "ตอนที่ 2" แตะตรงไหนก็ได้เพื่อปิด)*
+
+**T-C1S30 · ตุ๊กแก** *(ถ้าถามว่าต่อไปล่ะ)*
 > นี่แค่ลานเดียวนะ พ้นสถานีไปยังมีตลาดน้ำ ทะเล ภูเขา… ทั้งประเทศเลย
 
-**T-C1S30 · ฉาก** *(ที่สถานี ป้ายรถไฟออกสว่างขึ้น มีบรรทัดใหม่: ตอนที่ 2 · ตลาดน้ำ)*
+**T-C1S31 · ฉาก** *(ที่สถานี ป้ายรถไฟออกสว่างขึ้น มีบรรทัดใหม่: ตอนที่ 2 · ตลาดน้ำ)*
 
-**T-C1S31 · ตุ๊กแก**
+**T-C1S32 · ตุ๊กแก**
 > รถไฟกลางคืนยังวิ่งต่อจากที่นี่ อยากเห็นสนุกแลนด์มากกว่านี้เมื่อไหร่ ป้ายรอคุณอยู่
 
-**T-C1S32 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
+**T-C1S33 · ตุ๊กแก** *(เวลาไทย 05:00–11:59 เช้า)*
 > นี่เพิ่งเช้าเอง วันยังอีกยาว จะเดินเล่น ทักใครสักคน หรือไปที่ป้ายเลยก็ได้
 
-**T-C1S33 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
+**T-C1S34 · ตุ๊กแก** *(เวลาไทย 12:00–16:59 บ่าย)*
 > บ่ายนี้ร้อนนะ หาอะไรเย็น ๆ กินก่อนก็ดี เมืองนี้เป็นของคุณแล้ว
 
-**T-C1S34 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
+**T-C1S35 · ตุ๊กแก** *(เวลาไทย 17:00–20:59 เย็น)*
 > โคมเริ่มติดแล้ว เย็นแบบนี้เดินเล่นรู้จักนักเดินทางคนอื่น ๆ บ้างก็ดีนะ
 
-**T-C1S35 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
+**T-C1S36 · ตุ๊กแก** *(เวลาไทย 21:00–04:59 ดึก)*
 > ดึกแล้วนะ ไปนอนก่อนเถอะ ตื่นมาเมืองกับป้ายก็ยังรออยู่ตรงนี้
 
 **6. อาจได้ยินตอบกลับ:** คำตอบจริงจากเพื่อนที่เล่นด้วย
