@@ -90,6 +90,7 @@ chapters, so the whole song turns from tunes into words by the end.
 | **English side** (Fon's Thai) | ฉัน, เธอ, ไม่, สอง, หนึ่ง, พูด, ไม่เข้าใจ, ไม่เป็นไร | ภาษา, เป็น, แต่, จะ, ร้อง, เพลง, ให้, ฟัง, ทุก, คำ, เหมือน, เสียง, ใจ, ยัง, อยาก, โลก, สอน, ต้อง, เป๊ะ, แค่, กล้า, ค่อย ๆ, โต, บาน, วัน, ละ, จำ, ผิด, ถูก, บ้าง, ฝัง, เมล็ด, เล็ก, ไว้, ด้วยกัน, แดด, อุ่น, นั้น, ดอกไม้, หายใจ, เข้า, ออก, ใจเย็น, ทาง, อีก, ไกล |
 | **Thai side** (Tom's English) | I, you, not (don't), two, one, three, say, see | know, words, hum, along, anyway, every, little, tune, keep, listen, till, day, then, wrong, right, fine, plant, seed, today, sun, find, way, world, song, teach, perfect, just, brave, slowly, grow, bloom, breathe, in, out, easy, now, road, long |
 
-**Melody:** draft 1 is in `music/two-worlds-one-song/melody.md` (notes for every line, both languages;
-all 14 Thai lines pass `tone_fit.py`), with MIDI, FL Studio scripts and a rough preview.
+**Melody:** draft 2 (Botanica, D major, owner's notes on draft 1) is in `music/two-worlds-one-song/melody.md`
+(notes for every line, both languages; all 14 Thai lines pass `tone_fit.py`), with a backing track, an
+instrumental and a sung-melody guide, MIDI and FL Studio scripts.
 **Next:** the owner sings it through and changes what feels wrong → the instrumental in FL Studio (Sanuk Botanica).

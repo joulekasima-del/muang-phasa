@@ -1,7 +1,7 @@
-"""Two Worlds, One Song · สองโลก หนึ่งเพลง: the melody (draft 1, 2026-12-19). Writes spec.json + melody.md.
+"""Two Worlds, One Song · สองโลก หนึ่งเพลง: the melody (draft 2, Botanica, 2026-12-19). Writes spec.json + melody.md.
 
 Thai set first (every Thai line passes tone_fit.py), English fitted after with stress on strong beats.
-80 BPM, 4/4, C major pentatonic, Fon (Thai) and Tom (English, an octave lower) sing the same tune.
+76 BPM, 4/4, D major (bright major-7th chords), Fon (Thai) and Tom (English, an octave lower) sing the same tune.
 Each line is 2 bars. A syllable is (word, start beat in the line, length in beats, 'NOTE-NOTE');
 a slur's notes share the length. Negative start = a pickup from the bar before.
 """
@@ -18,49 +18,49 @@ def L(s):  # "chǎn 0 .5 C-D | phûut .5 .5 A-G" -> list
 
 # ---------- Thai (Fon) ----------
 V1_TH = [
- ('ฉันพูดภาษาเธอไม่เป็น', L('chǎn 0 .5 C-D | phûut .5 .5 A-G | phaa 1 .5 E | sǎa 1.5 1.5 D-E | thoe 3 .5 G | mâi 3.5 .5 A-G | bpen 4 3 E')),
- ('แต่จะร้องเพลงให้เธอฟัง', L('dtàe 0 .5 D | jà .5 .5 D | rórng 1 1 A | phleeng 2 1.5 G | hâi 3.5 .5 A-G | thoe 4 1 E | fang 5 2.5 D')),
- ('ทุกคำที่เธอพูดเหมือนเสียงเพลง', L('thúk 0 .5 A | kham .5 .5 G | thîi 1 1 A-G | thoe 2 .5 G | phûut 2.5 .5 C5-A | mǔean 3 1 E-G | sǐang 4 1 G-A | phleeng 5 2.5 A')),
- ('ไม่เข้าใจ แต่ใจยังอยากฟัง', L('mâi 0 .5 A-G | khâo .5 .5 G-E | jai 1 1.5 E | dtàe 3 .5 D | jai 3.5 .5 E | yang 4 1 G | yàak 5 .5 D | fang 5.5 2 C')),
+ ('ฉันพูดภาษาเธอไม่เป็น', L('chǎn 0 1 D-E | phûut 1 .5 A-F# | phaa 1.5 .5 E | sǎa 2 1.5 E-F# | thoe 3.5 .5 A | mâi 4 1 B-A | bpen 5 2 F#')),
+ ('แต่จะร้องเพลงให้เธอฟัง', L('dtàe 0 .5 E | jà .5 .5 E | rórng 1 1 A | phleeng 2 2 A | hâi 4 .5 B-A | thoe 4.5 .5 F# | fang 5 2.5 E')),
+ ('ทุกคำที่เธอพูดเหมือนเสียงเพลง', L('thúk 0 .5 B | kham .5 .5 A | thîi 1 1 B-A | thoe 2 .5 A | phûut 2.5 .5 D5-B | mǔean 3 1 A-B | sǐang 4 1 B-D5 | phleeng 5 2.5 D5')),
+ ('ไม่เข้าใจ แต่ใจยังอยากฟัง', L('mâi 0 .5 B-A | khâo .5 .5 A-F# | jai 1 1.5 F# | dtàe 3 .5 D | jai 3.5 .5 E | yang 4 1 F# | yàak 5 .5 D | fang 5.5 2 E')),
 ]
 CH_TH = [
- ('สองโลก หนึ่งเพลง', L('sǒrng 0 1 D-E | lôok 1 1 A-G | nùeng 2 1 D | phleeng 3 4 E')),
- ('เธอสอนฉัน ฉันสอนเธอ', L('thoe 0 .5 E | sǒrn .5 .5 E-G | chǎn 1 1.5 G-A | chǎn 3 .5 A-C5 | sǒrn 3.5 .5 C5-D5 | thoe 4 2.5 C5')),
- ('ไม่ต้องเป๊ะ แค่กล้าร้อง', L('mâi 0 .5 E5-D5 | dtôrng .5 .5 D5-C5 | bpé 1 .5 D5 | khâe 2 .5 C5-A | glâa 2.5 .5 A-G | rórng 3 3 A')),
- ('ค่อย ๆ โต ค่อย ๆ บาน', L('khôy 0 .5 A-G | khôy .5 .5 G-E | dtoo 1 2 E | khôy 4 .5 E-D | khôy 4.5 .5 D-C | baan 5 3 C')),
+ ('สองโลก หนึ่งเพลง', L('sǒrng 0 1 A-B | lôok 1 1 D5-B | nùeng 2 1 A | phleeng 3 3.5 B')),
+ ('เธอสอนฉัน ฉันสอนเธอ', L('thoe 0 .5 F# | sǒrn .5 .5 F#-A | chǎn 1 1.5 A-B | chǎn 3 .5 B-D5 | sǒrn 3.5 .5 D5-E5 | thoe 4 2.5 D5')),
+ ('ไม่ต้องเป๊ะ แค่กล้าร้อง', L('mâi 0 .5 F#5-E5 | dtôrng .5 .5 E5-D5 | bpé 1 .5 E5 | khâe 2 .5 D5-B | glâa 2.5 .5 B-A | rórng 3 3 B')),
+ ('ค่อย ๆ โต ค่อย ๆ บาน', L('khôy 0 .5 B-A | khôy .5 .5 A-F# | dtoo 1 2 F# | khôy 4 .5 A-F# | khôy 4.5 .5 F#-E | baan 5 3 F#')),
 ]
 V2_TH = [
- ('วันละคำ ค่อย ๆ จำ', L('wan 0 .5 E | lá .5 .5 G | kham 1 1.5 E | khôy 3 .5 A-G | khôy 3.5 .5 G-E | jam 4 3 E')),
- ('ผิดบ้างถูกบ้าง ไม่เป็นไร', L('phìt 0 .5 D | bâang .5 .5 A-G | thùuk 1 .5 D | bâang 1.5 1 A-G | mâi 3 .5 G-E | bpen 3.5 .5 E | rai 4 3.5 D')),
- ('ฝังเมล็ดเล็ก ๆ ไว้ด้วยกัน', L('fǎng 0 1 E-G | má 1 .5 A | lét 1.5 .5 A | lék 2 .5 C5 | lék 2.5 .5 C5 | wái 3 1 D5 | dûay 4 1 D5-C5 | gan 5 2.5 A')),
- ('แดดอุ่นวันนั้น ดอกไม้ก็บาน', L('dàet 0 .5 E | ùn .5 .5 D | wan 1 .5 E | nán 1.5 1 G | dòrk 3 .5 D | mái 3.5 .5 E | gôr 4 .5 E-D | baan 4.5 3 C')),
+ ('วันละคำ ค่อย ๆ จำ', L('wan 0 1 D | lá 1 .5 E | kham 1.5 1.5 E | khôy 3.5 .5 B-A | khôy 4 .5 A-F# | jam 4.5 2.5 F#')),
+ ('ผิดบ้างถูกบ้าง ไม่เป็นไร', L('phìt 0 .5 E | bâang .5 .5 A-F# | thùuk 1 .5 E | bâang 1.5 1 A-F# | mâi 3 .5 A-F# | bpen 3.5 .5 F# | rai 4 3 E')),
+ ('ฝังเมล็ดเล็ก ๆ ไว้ด้วยกัน', L('fǎng 0 1 E-F# | má 1 .5 A | lét 1.5 .5 A | lék 2 .5 B | lék 2.5 .5 B | wái 3 1 D5 | dûay 4 1 D5-B | gan 5 2.5 A')),
+ ('แดดอุ่นวันนั้น ดอกไม้ก็บาน', L('dàet 0 .5 F# | ùn .5 .5 E | wan 1 .5 F# | nán 1.5 1 A | dòrk 3 .5 E | mái 3.5 .5 F# | gôr 4 .5 F#-E | baan 4.5 3 E')),
 ]
 BR_TH = [
- ('หายใจเข้า หายใจออก', L('hǎai 0 1 A3-C | jai 1 1 D | khâo 2 2 E-D | hǎai 4 1 C-D | jai 5 1 D | òrk 6 .5 A3')),
- ('ใจเย็น ๆ ทางยังอีกไกล', L('jai 0 .5 E | yen .5 .5 E | yen 1 2 G | thaang 4 .5 E | yang 4.5 .5 E | ìik 5 .5 D | glai 5.5 2.5 G')),
+ ('หายใจเข้า หายใจออก', L('hǎai 0 1 D-E | jai 1 1 F# | khâo 2 2 A-F# | hǎai 4 1 E-F# | jai 5 1 F# | òrk 6 .5 D')),
+ ('ใจเย็น ๆ ทางยังอีกไกล', L('jai 0 .5 E | yen .5 .5 E | yen 1 2 G | thaang 4 .5 F# | yang 4.5 .5 F# | ìik 5 .5 E | glai 5.5 2.5 F#')),
 ]
 # ---------- English (Tom), stress in CAPS ----------
 V1_EN = [
- ("I don't know the words you say", L("i -.5 .5 C | DON'T 0 1 A-G | know 1 .5 E | the 1.5 .5 D | WORDS 2 1.5 D-E | you 3.5 .5 G | SAY 4 3 E")),
- ("but I'll hum along anyway", L("but -.5 .5 D | I'LL 0 .5 E | hum .5 .5 G | a 1 1 G | LONG 2 1.5 A-G | AN 4 .5 E | y 4.5 .5 D | WAY 5 2.5 D")),
- ("every word's a little tune to me", L("EV 0 .5 A | ery .5 .5 G | WORD'S 1 .5 A | a 1.5 .5 G | LIT 2 .5 C5 | tle 2.5 .5 A | TUNE 3 .75 E-G | to 3.75 .25 G | ME 4 3.5 A")),
- ("and I'll keep on listening till I see", L("and -.5 .25 G | i'll -.25 .25 G | KEEP 0 1 A-G | on 1 .5 E | LIS 2 .5 E | ten 2.5 .5 D | ing 3 .5 E | TILL 4 1 G | i 5 .5 D | SEE 5.5 2 C")),
+ ("I don't know the words you say", L("i -.5 .5 D | DON'T 0 1 E | know 1 .5 A | the 1.5 .5 F# | WORDS 2 1.5 E-F# | you 3.5 .5 A | SAY 4 3 A-F#")),
+ ("but I'll hum along anyway", L("but -.5 .5 E | I'LL 0 .5 E | hum .5 .5 F# | a 1 1 A | LONG 2 1.5 A | AN 4 .5 B | y 4.5 .5 F# | WAY 5 2.5 E")),
+ ("every word's a little tune to me", L("EV 0 .5 B | ery .5 .5 A | WORD'S 1 .5 B | a 1.5 .5 A | LIT 2 .5 D5 | tle 2.5 .5 B | TUNE 3 .75 A-B | to 3.75 .25 B | ME 4 3.5 D5")),
+ ("and I'll keep on listening till I see", L("and -.5 .25 A | i'll -.25 .25 A | KEEP 0 1 B-A | on 1 .5 F# | LIS 2 .5 F# | ten 2.5 .5 E | ing 3 .5 D | TILL 4 1 F# | i 5 .5 D | SEE 5.5 2 E")),
 ]
 CH_EN = [
- ("Two worlds, one song", L("TWO 0 1 D-E | WORLDS 1 1 A-G | ONE 2 1 D | SONG 3 4 E")),
- ("You teach me, I teach you", L("YOU 0 .5 E | teach .5 .5 E-G | ME 1 1.5 G-A | I 3 .5 A-C5 | teach 3.5 .5 C5-D5 | YOU 4 2.5 C5")),
- ("Not perfect, just be brave", L("not -.5 .5 E5 | PER 0 .5 D5 | fect .5 1 C5 | JUST 2 .5 C5 | be 2.5 .5 A | BRAVE 3 3 A")),
- ("Slowly grow, slowly bloom", L("SLOW 0 .5 A-G | ly .5 .5 G-E | GROW 1 2 E | SLOW 4 .5 E-D | ly 4.5 .5 D-C | BLOOM 5 3 C")),
+ ("Two worlds, one song", L("TWO 0 1 A-B | WORLDS 1 1 D5-B | ONE 2 1 A | SONG 3 3.5 B")),
+ ("You teach me, I teach you", L("YOU 0 .5 F# | teach .5 .5 F#-A | ME 1 1.5 A-B | I 3 .5 B-D5 | teach 3.5 .5 D5-E5 | YOU 4 2.5 D5")),
+ ("Not perfect, just be brave", L("not -.5 .5 F#5 | PER 0 .5 E5 | fect .5 1 D5 | JUST 2 .5 D5 | be 2.5 .5 A | BRAVE 3 3 B")),
+ ("Slowly grow, slowly bloom", L("SLOW 0 .5 B-A | ly .5 .5 A-F# | GROW 1 2 F# | SLOW 4 .5 A-F# | ly 4.5 .5 F#-E | BLOOM 5 3 F#")),
 ]
 V2_EN = [
- ("One word a day, then two, then three", L("ONE 0 1 E | word 1 .5 G | a 1.5 .5 E | DAY 2 1 E | then 3.5 .5 A | TWO 4 1 G | then 5 1 E | THREE 6 1.5 E")),
- ("some wrong, some right, that's fine with me", L("some -.5 .5 D | WRONG 0 1 A-G | some 1 1 D | RIGHT 2 1 A-G | that's 3 .5 G | FINE 4 1 E | with 5 .5 E | ME 5.5 2 D")),
- ("we plant a little seed today", L("we -.5 .5 E | PLANT 0 1 G | a 1 1 A | LIT 2 .5 C5 | tle 2.5 .5 C5 | SEED 4 1 D5-C5 | to 5 .5 A | DAY 5.5 2 A")),
- ("and in the sun it finds its way", L("and -.5 .5 E | IN 0 1 D | the 1 .5 E | SUN 2 1 G | it 3 1 D | FINDS 4 .5 E | its 4.5 .5 D | WAY 5 2.5 C")),
+ ("One word a day, then two, then three", L("ONE 0 1 D | word 1 .5 E | a 1.5 .5 E | DAY 2 1 E | then 3.5 .5 B | TWO 4 1 A | then 5 1 F# | THREE 6 1 F#")),
+ ("some wrong, some right, that's fine with me", L("some -.5 .5 E | WRONG 0 1 A-F# | some 1 1 E | RIGHT 2 1 A-F# | that's 3 .5 A | FINE 4 1 F# | with 5 .5 F# | ME 5.5 2 E")),
+ ("we plant a little seed today", L("we -.5 .5 E | PLANT 0 1 F# | a 1 1 A | LIT 2 .5 B | tle 2.5 .5 B | SEED 4 1 D5-B | to 5 .5 A | DAY 5.5 2 A")),
+ ("and in the sun it finds its way", L("and -.5 .5 E | IN 0 1 F# | the 1 .5 F# | SUN 2 1 A | it 3 1 E | FINDS 4 .5 F# | its 4.5 .5 E | WAY 5 2.5 E")),
 ]
 BR_EN = [
- ("Breathe in, breathe out", L("BREATHE 0 2 C-D | IN 2 2 E | BREATHE 4 2 D | OUT 6 1.5 A3")),
- ("Easy now, the road is long", L("EA 0 .5 E | sy .5 .5 E | NOW 1 2 G | the 3.5 .5 E | ROAD 4 1 E | is 5 .5 D | LONG 5.5 2.5 G")),
+ ("Breathe in, breathe out", L("BREATHE 0 2 D-E | IN 2 2 A | BREATHE 4 2 F# | OUT 6 1.5 D")),
+ ("Easy now, the road is long", L("EA 0 .5 E | sy .5 .5 E | NOW 1 2 G | the 3.5 .5 E | ROAD 4 1 F# | is 5 .5 E | LONG 5.5 2.5 F#")),
 ]
 
 # ---------- check the Thai ----------
@@ -74,12 +74,13 @@ for name, sec in [('Verse 1', V1_TH), ('Chorus', CH_TH), ('Verse 2', V2_TH), ('B
         print(('⚠️ ' if flags else '✅ ') + name + ': ' + th + ('  ' + '; '.join(flags) if flags else ''))
         problems += len(flags)
 
-# ---------- arrangement ----------
-CH_V = ['C', 'Am', 'Dm', 'G', 'Am', 'F', 'C', 'G']
-CH_C = ['C', 'Am', 'F', 'C', 'Dm', 'F', 'G', 'C']
-CH_B = ['Am', 'F', 'Am', 'F', 'Em', 'G', 'Em', 'G']
-# (section, who, lines, chords)
-FORM = [('Intro', None, None, ['C', 'Am', 'F', 'G']),
+# ---------- arrangement (Sanuk Botanica: bright, calm, a little unusual) ----------
+# D major. Major 7ths and add-9s everywhere; E/D (the Lydian "wonder" chord) in the verse;
+# the chorus opens on G (IV) so it lifts instead of landing; the bridge borrows Cmaj7 (bVII) for a dreamy turn.
+CH_V = ['Dmaj9', 'E/D', 'Gmaj9', 'Dmaj9', 'Gmaj9', 'D/F#', 'Gmaj9', 'Asus4']
+CH_C = ['Gmaj9', 'Asus2', 'D/F#', 'Gmaj9', 'Gmaj9', 'A6', 'Dmaj9', 'Dmaj9']
+CH_B = ['Gmaj7', 'Dmaj7', 'Gmaj7', 'Dmaj7', 'Cmaj7', 'Gmaj7', 'Cmaj7', 'Asus4']
+FORM = [('Intro', None, None, ['Dmaj9', 'E/D', 'Gmaj9', 'Dmaj9']),
         ('Verse 1 · Fon', 'fon', V1_TH, CH_V), ('Verse 1 · Tom', 'tom', V1_EN, CH_V),
         ('Chorus', 'both', (CH_TH, CH_EN), CH_C),
         ('Verse 2 · Fon', 'fon', V2_TH, CH_V), ('Verse 2 · Tom', 'tom', V2_EN, CH_V),
@@ -87,20 +88,42 @@ FORM = [('Intro', None, None, ['C', 'Am', 'F', 'G']),
         ('Bridge', 'alt', (BR_TH, BR_EN), CH_B),
         ('Chorus', 'both', (CH_TH, CH_EN), CH_C),
         ("Your verse (the player's melody goes here)", 'guide', V1_TH, CH_V),
-        ('Last line, together', 'last', (CH_TH[:1], CH_EN[:1]), ['C', 'Am', 'F', 'C'])]
+        ('Last line, together', 'last', (CH_TH[:1], CH_EN[:1]), ['Gmaj9', 'A6', 'Dmaj9', 'Dmaj9'])]
 
-VOICE = {'C': [48, 55, 60, 64], 'G': [47, 50, 55, 59], 'Am': [45, 52, 57, 60], 'F': [45, 48, 53, 57],
-         'Dm': [50, 53, 57, 62], 'Em': [47, 52, 55, 59]}
-ROOT = {'C': 36, 'G': 43, 'Am': 45, 'F': 41, 'Dm': 38, 'Em': 40}
+VOICE = {'Dmaj9': [50, 57, 61, 64, 66], 'E/D': [50, 56, 59, 64], 'Gmaj9': [55, 59, 62, 66, 69],
+         'Asus4': [57, 62, 64, 69], 'Asus2': [57, 59, 64, 69], 'A6': [57, 61, 64, 66], 'D/F#': [54, 57, 62, 66],
+         'Dmaj7': [50, 57, 61, 66], 'Gmaj7': [55, 59, 62, 66], 'Cmaj7': [48, 55, 59, 64]}
+ROOT = {'Dmaj9': 38, 'E/D': 38, 'Gmaj9': 43, 'Asus4': 45, 'Asus2': 45, 'A6': 45, 'D/F#': 42,
+        'Dmaj7': 38, 'Gmaj7': 43, 'Cmaj7': 36}
 midi = lambda n: pitch(n) + 12
 
-fon, tom, khim, guitar, bass, pad, ching = [], [], [], [], [], [], []
+fon, tom, khim, kalimba, guitar, felt, bass, pad = [], [], [], [], [], [], [], []
+lead = {'flute': [], 'felt': [], 'kalimba': []}   # the instrumental version's tune
+
+def loose(line, t0, shift=0):
+    """The tune for instruments: not every word. Slurs become one note unless long, repeated short notes
+    blend into the note before, pickups drop, and each note rings on to the next (legato)."""
+    out = []
+    for w, st, ln, n in line:
+        if st < 0: continue
+        ns = n.split('-')
+        keep = ns if ln >= 1.5 and len(ns) > 1 else ns[:1]
+        for k, nn in enumerate(keep):
+            p, at = midi(nn) + shift, st + k * ln / len(keep)
+            if out and ln <= .5 and out[-1][0] == p: continue
+            out.append([p, at])
+    notes = []
+    for i, (p, at) in enumerate(out):
+        nxt = out[i + 1][1] if i + 1 < len(out) else min(8, at + 3)
+        notes.append((p, t0 + at, max(.5, nxt - at) * .98, .62 + .12 * (i == 0)))
+    return notes
+
 def sing(dest, line, t0, shift=0, vel=.8):
     for w, st, ln, n in line:
         ns = n.split('-')
         for k, nn in enumerate(ns):
             d = ln / len(ns)
-            dest.append((midi(nn) + shift, t0 + st + k * d, d * .95, vel if w[:1].isupper() or k else vel * .9))
+            dest.append((midi(nn) + shift, t0 + st + k * d, d * .97, vel if w[:1].isupper() or k else vel * .9))
 
 bar = 0
 sections = []
@@ -108,55 +131,82 @@ for title, who, lines, chords in FORM:
     t = bar * 4
     sections.append((title, bar))
     if who == 'fon':
-        for i, (_, ln) in enumerate(lines): sing(fon, ln, t + i * 8)
+        for i, (_, ln) in enumerate(lines):
+            sing(fon, ln, t + i * 8)
+            lead['flute'] += loose(ln, t + i * 8)
     elif who == 'tom':
+        for i, (_, ln) in enumerate(lines): lead['felt'] += loose(ln, t + i * 8, 12)
+    if who == 'tom':
         for i, (_, ln) in enumerate(lines): sing(tom, ln, t + i * 8, -12)
     elif who in ('both', 'last'):
         th, en = lines
         for i in range(len(th)):
             sing(fon, th[i][1], t + i * 8)
-            sing(tom, en[i][1], t + i * 8, -12, .7)
-    elif who == 'alt':   # Fon line, Tom answers, Fon, Tom
+            sing(tom, en[i][1], t + i * 8, -12, .65)
+            lead['flute'] += loose(th[i][1], t + i * 8)
+            if title.startswith('Last') or (i % 2 == 1):   # kalimba blends in on the long notes, an octave up
+                lead['kalimba'] += [(p + 12, at, l, v * .7) for p, at, l, v in loose(th[i][1], t + i * 8) if l >= 1.5]
+    elif who == 'alt':
         th, en = lines
         for i in range(2):
             sing(fon, th[i][1], t + i * 16)
             sing(tom, en[i][1], t + i * 16 + 8, -12)
-    elif who == 'guide':
-        for i, (_, ln) in enumerate(lines): sing(khim, ln, t + i * 8, 12, .45)
-    if title == 'Intro':
-        sing(khim, CH_TH[0][1], t, 12, .7)
+            lead['flute'] += loose(th[i][1], t + i * 16)
+            lead['felt'] += loose(en[i][1], t + i * 16 + 8, 12)
+    elif who == 'guide':   # the player's verse: the tune as dew drops, quiet, so a new melody can replace it
+        for i, (_, ln) in enumerate(lines): lead['felt'] += loose(ln, t + i * 8, 12)   # instrumental only: piano takes a turn
+    if title == 'Intro':   # the khim's only moment: the hook once, quietly
+        sing(khim, CH_TH[0][1], t + 8, 12, .4)
     for k, ch in enumerate(chords):
         v, r, tb = VOICE[ch], ROOT[ch], (bar + k) * 4
-        soft = who in ('alt', None) or (who == 'last' and k == 3)
-        if soft:
-            guitar.extend((n, tb + i * .12, 4, .4) for i, n in enumerate(v))
-            bass.append((r, tb, 4, .6))
-        else:
-            guitar.extend((v[i], tb + j * .5, .5, .55 if j % 2 == 0 else .45) for j, i in enumerate([0, 1, 2, 3, 1, 2, 3, 2]))
-            bass.extend([(r, tb, 1.5, .7), (r + 7, tb + 2, 1, .55), (r, tb + 3, 1, .5)])
-        pad.extend((n + 12, tb, 4, .5) for n in v[1:])
-        if who == 'both':
-            ching.extend([(80, tb, .25, .4), (81, tb + 1, .25, .55), (80, tb + 2, .25, .4), (81, tb + 3, .25, .55)])
-        elif who not in ('alt', None, 'last'):
-            ching.extend([(81, tb + 1, .25, .45), (81, tb + 3, .25, .5)])
+        calm = who in (None, 'alt', 'last', 'fon') or (who == 'guide')
+        pad.extend((n, tb, 4, .45 if calm else .35) for n in v[1:])
+        if who in (None, 'alt', 'last'):          # open, airy: felt piano rolls the chord, kalimba dew drops
+            felt.extend((n + 12, tb + i * .15, 3.5, .38) for i, n in enumerate(v))
+            kalimba.extend([(v[-1] + 24, tb + 1.5, .5, .3), (v[-2] + 24, tb + 2.5, .5, .25)])
+            bass.append((r, tb, 4, .45))
+        elif who == 'fon':                        # verse 1 voice alone: piano in halves, bass long
+            felt.extend([(v[0] + 12, tb, 2, .4), (v[2] + 12, tb + .5, 1.5, .3), (v[-1] + 12, tb + 1, 1, .3),
+                         (v[1] + 12, tb + 2, 2, .35), (v[-1] + 12, tb + 2.5, 1.5, .28)])
+            bass.append((r, tb, 4, .5))
+        else:                                     # Tom's verse, chorus, your verse: fingerpicked guitar joins
+            g = .5 if who == 'both' else .42
+            guitar.extend((v[i % len(v)], tb + j * .5, .5, g if j % 2 == 0 else g - .08)
+                          for j, i in enumerate([0, 2, 1, 3, 2, 4, 1, 3]))
+            felt.extend([(v[-1] + 12, tb, 1.5, .3), (v[-2] + 12, tb + 2, 1.5, .28)])
+            bass.extend([(r, tb, 2.5, .6), (r + 7, tb + 2.5, 1.5, .45)] if who == 'both' else [(r, tb, 4, .55)])
+            if who == 'both' and k % 2 == 1:      # dew drops in the chorus too: air on top, every other bar
+                kalimba.extend([(v[-1] + 24, tb + 1.5, .5, .24), (v[-3] + 24, tb + 3.5, .5, .2)])
     bar += len(chords)
+# the last chord rings: a slow roll and a high dew drop
+end = bar * 4
+felt.extend((n + 12, end - 4 + i * .25, 4, .35) for i, n in enumerate(VOICE['Dmaj9']))
+kalimba.append((78, end - 2, 2, .3))
 
-spec = {'name': 'two-worlds-one-song', 'title': 'Two Worlds, One Song (melody draft 1)', 'fl_name': 'Two Worlds',
-        'bpm': 80, 'bars': bar, 'beats_per_bar': 4, 'key': 'C major pentatonic', 'loop': False,
-        'parts': [{'name': 'Fon Thai', 'sound': 'khim', 'program': 73, 'notes': fon},
-                  {'name': 'Tom English', 'sound': 'piano', 'program': 71, 'notes': tom},
-                  {'name': 'Khim', 'sound': 'khim', 'program': 15, 'notes': khim},
-                  {'name': 'Guitar', 'sound': 'guitar', 'program': 24, 'notes': guitar, 'gain': .8},
-                  {'name': 'Bass', 'sound': 'bass', 'program': 32, 'notes': bass},
-                  {'name': 'Pad', 'sound': 'pad', 'program': 89, 'notes': pad},
-                  {'name': 'Ching', 'sound': 'ching', 'drums': True, 'notes': ching}]}
-json.dump(spec, open('spec.json', 'w'), indent=1)
+BACKING = [{'name': 'Felt Piano', 'sound': 'felt', 'program': 0, 'notes': felt},
+           {'name': 'Guitar', 'sound': 'guitar', 'program': 24, 'notes': guitar, 'gain': .75},
+           {'name': 'Bass', 'sound': 'bass', 'program': 32, 'notes': bass, 'gain': .68},
+           {'name': 'Pad', 'sound': 'pad', 'program': 89, 'notes': pad},
+           {'name': 'Kalimba', 'sound': 'kalimba', 'program': 108, 'notes': kalimba},
+           {'name': 'Khim', 'sound': 'khim', 'program': 15, 'notes': khim}]
+LEADS = [{'name': 'Lead Flute', 'sound': 'flute', 'program': 73, 'notes': lead['flute'], 'gain': 1.1},
+         {'name': 'Lead Piano', 'sound': 'felt', 'program': 0, 'notes': lead['felt'], 'gain': 1.3},
+         {'name': 'Lead Kalimba', 'sound': 'kalimba', 'program': 108, 'notes': lead['kalimba']}]
+VOICES = [{'name': 'Fon Thai', 'sound': 'flute', 'program': 73, 'notes': fon},
+          {'name': 'Tom English', 'sound': 'reed', 'program': 71, 'notes': tom}]
+base = {'bpm': 76, 'bars': bar, 'beats_per_bar': 4, 'key': 'D major', 'loop': False, 'fl_name': 'Two Worlds'}
+for name, title, parts in [('backing', 'Two Worlds, One Song: backing track', BACKING),
+                           ('instrumental', 'Two Worlds, One Song: instrumental', BACKING + LEADS),
+                           ('guide', 'Two Worlds, One Song: sung-melody guide', VOICES + BACKING)]:
+    json.dump(dict(base, name='two-worlds-one-song-' + name, preview=name, title=title, parts=parts),
+              open(f'spec-{name}.json', 'w'), indent=1)
 
 # ---------- melody.md: the sheet for the owner ----------
 def sheet(line):
     return ' '.join(f"{w}({n})" for w, st, ln, n in line)
-md = ['# Two Worlds, One Song: the melody (draft 1, 2026-12-19)', '',
-      'Made by `compose.py`. 80 BPM, 4/4, C major pentatonic (C D E G A). Every line is 2 bars.',
+md = ['# Two Worlds, One Song: the melody (draft 2, Botanica, 2026-12-19)', '',
+      'Made by `compose.py`. 76 BPM, 4/4, D major: the tune uses D E F# A B (one G in the bridge). Every line is 2 bars.',
+      'Sound: flute (Fon), soft reed (Tom), felt piano, fingerpicked guitar, warm pad, kalimba dew drops; the khim plays the hook once in the intro; no ching.',
       'Fon sings the Thai; Tom sings the English **to the same tune**, an octave lower. Notes are',
       'written word(NOTE): a dash is a slur (two notes on one syllable). **All Thai is a draft.**', '',
       '| Section | Starts at bar | Chords (one per bar) |', '|---|---|---|']

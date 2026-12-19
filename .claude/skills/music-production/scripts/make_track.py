@@ -176,6 +176,14 @@ def render(spec, beat_sec):
                 tone(out, st, freq(m), dur + 0.1, v * 0.5, partials=((1, 1.0), (2, 0.35), (3, 0.1)), decay=1.2)
             elif snd == 'pad':
                 tone(out, st, freq(m), dur + 0.4, v * 0.12, partials=((1, 1.0), (2, 0.2), (3, 0.1)), attack=0.4, decay=0.15)
+            elif snd == 'flute':   # a soft guide voice (breathy, slow attack)
+                tone(out, st, freq(m), dur + 0.15, v * 0.3, partials=((1, 1.0), (2, 0.18), (3, 0.06)), attack=0.08, decay=0.25)
+            elif snd == 'reed':    # a warm low guide voice (clarinet-like, odd harmonics)
+                tone(out, st, freq(m), dur + 0.15, v * 0.26, partials=((1, 1.0), (3, 0.35), (5, 0.15), (7, 0.05)), attack=0.05, decay=0.3)
+            elif snd == 'kalimba': # dew drops: short, bright, a bell-like overtone
+                tone(out, st, freq(m), min(1.8, dur + 1.2), v * 0.28, partials=((1, 1.0), (5.4, 0.22)), attack=0.002, decay=3.5)
+            elif snd == 'felt':    # felt piano: soft hammer, short sustain
+                tone(out, st, freq(m), dur + 0.6, v * 0.3, partials=((1, 1.0), (2, 0.22), (3, 0.07)), attack=0.015, decay=1.6)
             elif snd == 'ching':
                 ching(out, st, v, open_=(m != 80))
             else:  # piano
@@ -220,9 +228,9 @@ def main():
         write_fl(spec)
     write_midi(spec, os.path.join(folder, spec['name'] + '.mid'))
     if '--no-preview' not in sys.argv:
-        wav = os.path.join(folder, 'preview.wav')
+        wav = os.path.join(folder, spec.get('preview', 'preview') + '.wav')
         write_wav(render(spec, 60 / spec['bpm']), wav)
-        ogg = os.path.join(folder, 'preview.ogg')
+        ogg = os.path.join(folder, spec.get('preview', 'preview') + '.ogg')
         enc = subprocess.run(['ffmpeg', '-hide_banner', '-encoders'], capture_output=True, text=True).stdout
         codec = ['-c:a', 'libvorbis', '-q:a', '4'] if 'libvorbis' in enc else ['-c:a', 'libopus', '-b:a', '96k']
         r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav] + codec + [ogg])
