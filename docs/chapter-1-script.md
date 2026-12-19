@@ -339,7 +339,7 @@ He laughs and asks again, slower).
 > Hello is sà-wàt-dii. How are you is sà-baai-dii mǎi, and I'm fine is sà-baai-dii.
 > To elders and new people: always khráp or khâ, and a small wai.
 
-**♪ Song line** *(Fon's verse 1, line 1: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *sà-wàt-dii khâ, sà-baai-dii mǎi* · สวัสดีค่ะ สบายดีไหม
 > = Hello, how are you?
 
@@ -426,7 +426,7 @@ crash? The porter laughs: *"mâi bpen rai!"* and Tukkae hides his face).
 > Thank you: khòop-khun, and the answer is yin-dii.
 > Sorry, or excuse me: khǒr-thôot, and the answer is mâi bpen rai.
 
-**♪ Song line** *(Fon's verse 1, line 2: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *khòop-khun, khǒr-thôot, mâi bpen rai* · ขอบคุณ ขอโทษ ไม่เป็นไร
 > = Thank you, sorry, no worries
 
@@ -518,7 +518,7 @@ dâi… mǎi?"*, even slower) · ✗ *châi!* (Yes? Lek bursts into fast Thai ag
 > Lost? mâi khâo-jai. Again? phûut ìik thii dâi mǎi. Slower? cháa-cháa nòi.
 > And when they ask if you speak Thai: gam-lang fùek yùu. I'm practising.
 
-**♪ Song line** *(Fon's verse 1, line 3: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *mâi khâo-jai, gôr phûut ìik thii* · ไม่เข้าใจ ก็พูดอีกที
 > = Don't understand? Then say it again
 
@@ -639,7 +639,7 @@ máa!"* Dog, not horse! The dog looks offended.) · ✗ *maa khráp/khâ* (come?
 > Five tunes: mid, low, falling, high, rising. maa is come, máa is horse, mǎa is dog.
 > Get the tune wrong and you call a dog a horse. People will laugh, kindly.
 
-**♪ Song line** *(Fon's verse 1, line 4: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *maa, máa, mǎa, rórng dtaam gan* · มา ม้า หมา ร้องตามกัน
 > = maa, máa, mǎa: let's sing them along
 
@@ -712,7 +712,7 @@ máa!"* Dog, not horse! The dog looks offended.) · ✗ *maa khráp/khâ* (come?
 > Zero to ten: sǔun, nùeng, sǒrng, sǎam, sìi, hâa, hòk, jèt, bpàet, gâo, sìp.
 > Number three, for a bus: khan thîi sǎam.
 
-**♪ Song line** *(Fon's verse 1, line 5: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *nùeng, sǒrng, sǎam, gâao bpai dûay gan* · หนึ่ง สอง สาม ก้าวไปด้วยกัน
 > = One, two, three, we step on together
 
@@ -787,7 +787,7 @@ máa!"* Dog, not horse! The dog looks offended.) · ✗ *maa khráp/khâ* (come?
 > I is phǒm or chǎn. You is khun. My name is: phǒm/chǎn chûe…
 > And everyone here has a chûe-lên. Now so do you.
 
-**♪ Song line** *(Fon's verse 1, line 6: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *chǎn chûe Fǒn, láew khun lâ* · ฉันชื่อฝน แล้วคุณล่ะ
 > = My name is Fon, and you?
 
@@ -868,7 +868,7 @@ giggles and gives you two balls, just in case).
 > Where are you from: khun maa jàak nǎi? I'm from: phǒm/chǎn maa jàak…
 > And for every new friend: yin-dii thîi dâi rúu-jàk.
 
-**♪ Song line** *(Fon's verse 1, line 7: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *maa jàak glai, yin-dii thîi dâi rúu-jàk* · มาจากไกล ยินดีที่ได้รู้จัก
 > = From far away, nice to meet you
 
@@ -969,7 +969,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 > What is this: nîi à-rai? This is: nîi khue…
 > Want it? Answer with the verb: ao khráp, ao khâ.
 
-**♪ Song line** *(Fon's verse 1, line 8: this lesson's line of the town's song; sung in "Learn with songs")*
+**♪ Lesson song line** *(sung in "Learn with songs"; its words go into your Song Book, for writing your own song)*
 > *nîi à-rai? nîi khue dòrk-mái* · นี่อะไร นี่คือดอกไม้
 > = What's this? This is a flower
 
@@ -1056,7 +1056,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 
 **E-C1S14 · Stage** *(and it's enough. The ribbons of the Chorus Tree begin to glow. Red, gold and green flood the grey square. A khim and a guitar start to play.)*
 
-**E-C1S15 · Stage** *(the song from the train. Fon's first verse comes out almost all in words: each lesson gave you one line. In the chorus, the first notes turn into words: chǎn… thoe… mâi… sǒrng… nùeng…)*
+**E-C1S15 · Stage** *(the song from the train. In the woman's Thai half, some notes turn into words: chǎn… thoe… mâi… sǒrng… nùeng…)*
 
 **E-C1S16 · Tukkae** *(the phrase card)*
 > *thoe*
@@ -1064,7 +1064,7 @@ laughing) · ✗ *nîi khue rôh-dtii* (the dog agrees. It would like the roti, 
 > = you (in songs, and between close friends)
 
 **E-C1S17 · Tukkae**
-> Every lesson gave you a line, and now the chorus: I, you, not, two, one. Only a few thousand to go.
+> I, you, not, two, one: five words of the song. Only a few thousand to go.
 
 **E-C1S18 · Tukkae**
 > You heard each other. That's all harmony is.
@@ -1396,7 +1396,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > เช้า ๆ ทัก Good morning ถามสบายดีไหม How are you? ตอบ I'm fine, thanks
 > แล้วอย่าลืมถามกลับ ส่วน I ต้องคู่กับ am นะ
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 1: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > Hello, good morning, how are you?
 > = สวัสดี (ทักตอนเช้า) สบายดีไหม
 
@@ -1472,7 +1472,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > ขอบคุณ Thank you ตอบ You're welcome ขอโทษ Sorry ตอบ That's OK
 > ส่วนขอทางหรือเรียกคน ใช้ Excuse me
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 2: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > Thank you, sorry, that's OK
 > = ขอบคุณ ขอโทษ ไม่เป็นไร
 
@@ -1555,7 +1555,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > ฟังไม่ทัน Sorry, I don't understand ให้พูดใหม่ Can you say it again? ให้ช้าลง Slowly, please
 > แล้วบอกเขาว่า I'm learning English เดี๋ยวเขาช่วยเอง
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 3: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > Say it again, slowly, please
 > = พูดอีกทีได้ไหม ช้า ๆ หน่อยนะ
 
@@ -1679,7 +1679,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > ship สั้น sheep ยาว sit สั้น eat ยาว
 > และเสียงท้ายคำก็สำคัญ rice ไม่ใช่ ไร
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 4: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > A ship, a sheep, come sit and eat
 > = เรือ แกะ มานั่งกินด้วยกัน
 
@@ -1754,7 +1754,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > zero, one, two, three, four, five, six, seven, eight, nine, ten
 > three ตรง th แลบลิ้นแตะฟันแล้วเป่าลม ไม่งั้นจะกลายเป็น tree ต้นไม้ th คำอื่นก็ทำแบบเดียวกัน
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 5: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > One, two, three, we're on our way
 > = หนึ่ง สอง สาม ออกเดินทางกัน
 
@@ -1825,7 +1825,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > ถามชื่อ What's your name? ตอบ My name is…
 > my ของฉัน your ของคุณ I am, you are
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 6: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > My name is Tom, and what's your name?
 > = ฉันชื่อทอม แล้วเธอชื่ออะไร
 
@@ -1905,7 +1905,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > มาจาก from ผู้ชาย he ผู้หญิง she พวกเรา we พวกเขา they
 > he she มากับ is ส่วน we they มากับ are
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 7: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > You're from there and I'm from here
 > = เธอมาจากที่นั่น ฉันมาจากที่นี่
 
@@ -1987,7 +1987,7 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 > ถามว่านี่อะไร What is this? ตอบ It's a… ถ้าขึ้นต้นด้วยสระ a e i o u ใช้ It's an…
 > เข้ามา Come in! ไปกัน Let's go!
 
-**♪ บรรทัดในเพลง** *(ท่อนแรกของทอม บรรทัดที่ 8: บรรทัดของบทนี้ในเพลงประจำเมือง ร้องในแบบ "เรียนจากเพลง")*
+**♪ เพลงประจำบท** *(ร้องในแบบ "เรียนจากเพลง" คำในบรรทัดนี้เก็บไว้ในสมุดเพลง เอาไว้แต่งเพลงของคุณเอง)*
 > What is this? It's a flower
 > = นี่คืออะไร ดอกไม้ไง
 
@@ -2067,10 +2067,10 @@ of the Song Book tables (§118). Verbs come from the owner's table (`docs/englis
 
 **T-C1S15 · ฉาก** *(แค่นั้นก็พอแล้ว ริบบิ้นบนต้นไม้เริ่มเรืองแสง สีแดง ทอง เขียว ไหลท่วมลานสีเทา ขิมกับกีตาร์เริ่มบรรเลง)*
 
-**T-C1S16 · ฉาก** *(เพลงจากรถไฟดังขึ้นอีกครั้ง ท่อนแรกของทอมฟังออกเกือบทุกคำ เพราะทุกบทเรียนให้มาบทละบรรทัด ส่วนท่อนร้องรับ โน้ตบางตัวกลายเป็นคำ: I… you… not… two… one…)*
+**T-C1S16 · ฉาก** *(เพลงจากรถไฟดังขึ้นอีกครั้ง ท่อนภาษาอังกฤษของผู้ชาย โน้ตบางตัวกลายเป็นคำ: I… you… not… two… one…)*
 
 **T-C1S17 · ตุ๊กแก**
-> ทุกบทเรียนให้มาบรรทัดหนึ่ง ทีนี้ท่อนร้องรับก็มี I, you, not, two, one แล้ว เหลืออีกไม่กี่พันคำเอง
+> I, you, not, two, one ห้าคำในเพลงแล้ว เหลืออีกไม่กี่พันคำเอง
 
 **T-C1S18 · ตุ๊กแก**
 > แค่ฟังกันรู้เรื่อง ก็เป็นเพลงคู่แล้ว

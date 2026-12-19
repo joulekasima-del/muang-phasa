@@ -115,6 +115,14 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-340 | Café table extras: topic and language sign (🇹🇭 / 🇬🇧 / 🌏), the 👂 just-listen seat | ⬜ | | | §169.3 |
 | B-341 | Clock and weather: the night hush (22:00–06:00 Thai time, 3 tiles outdoors), rain softens far voices; grey places are silent (with B-334) | ⬜ | | B-334 | §169.3 |
 | B-342 | Voice settings and safety: strangers nearby are heard straight away (owner); a one-time sign the first time someone talks as they pass (Keep it on · Mute everyone nearby); Settings → Voice → Strangers nearby (hear them · mute everyone · never connect), changeable any time; push-to-talk on for new players; hear only the nearest 6 in the street; Esc leaves at once | ⬜ | | | §169.4–169.5 |
+| B-343 | Song format (`shared/song.ts`) and saving songs in Saves | ⬜ | | | song-studio.md §4 |
+| B-344 | Sampler: khim, piano, guitar, ching samples played at any pitch | ⬜ | | | song-studio.md §4 |
+| B-345 | Word-tune engine: speech-bubble tunes from Thai tones and English stress | ⬜ | | | song-studio.md §4–5 |
+| B-346 | Vibe engine: 6 vibes × 4–5 stems, layers that bloom | ⬜ | | | song-studio.md §4, §170.1 |
+| B-347 | Melody helper: 3 tone-safe melodies for a player's line | ⬜ | | | song-studio.md §4 |
+| B-348 | Song Studio panel: frames, word tiles, melody and vibe pickers, progress ribbon, do it later | ⬜ | | | song-studio.md §3 |
+| B-349 | Writing places: room desk, café table ✍️ status, Chorus Tree, Sala porch | ⬜ | | | song-studio.md §3 |
+| B-350 | Radio Sanuk: Radio Durable Object, play queue, debut, 🌸 blooms, report button | ⬜ | | | song-studio.md §3 |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 
