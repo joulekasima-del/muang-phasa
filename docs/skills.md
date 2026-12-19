@@ -23,6 +23,7 @@ Skills are instruction files that make Claude better at one kind of work. Projec
 | `audio-design` | Music, voices and sound together | B-108, B-808 | same |
 | `english-for-thai` | Made for us: checks Thai players' English against **your table first** (`docs/english-table/owner-table.json`); a reference only flags mismatches (forms, formulas, missing rows, Thai meanings, everyday verbs outside the 50, chapter picks). Run `npm run check-english -w client` | B-318, B-105, all Thai-side lessons | our own, 2026-12-17 |
 | `kien-thai` | Natural Thai writing: Thai-shaped sentences, the right register, no "AI Thai". Text files only (no scripts) plus a Sanuk Lands note: character speech keeps its own particles | B-105, all Thai text | github.com/chakrit/kien-thai (MIT), added 2026-12-17 |
+| `songwriting` | Made for us: the song and game music. Thai lyrics follow the tones, English stress on strong beats, one tune for both verses, only taught words; music theory for play (word tunes, pentatonic Chorus Tree, duet harmony, layers by place and Thai time); ABC notation; your FL Studio + M-VAVE workflow. Check: `python3 .claude/skills/songwriting/scripts/tone_fit.py "sǒrng:D-E lôok:A-G nùeng:D phleeng:E"` | B-108, §93, §94, §118.4 | our own, 2026-12-19 |
 
 **Plugins in the Claude app** (the owner installs them; their skills work in every project):
 
