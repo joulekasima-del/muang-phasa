@@ -2008,6 +2008,10 @@ Part 6 had the right pieces but told them too fast. Here is the same story, slow
 
 ## 93. The song itself (a first draft)
 
+> **Newer lyrics (2026-12-19):** `docs/song-lyrics.md` replaces the draft below: Fon's verse, Tom's
+> verse, the chorus (สองโลก หนึ่งเพลง), a calm bridge, the empty last verse, and which chapter teaches
+> each word. The table below is kept for history.
+
 The song is a **duet**. One voice sings in Thai, the other in English, to the same tune. (Lyrics
 are a draft for the owner and the Thai professor to rework.)
 
@@ -4301,3 +4305,60 @@ clock, and clear signs**.
 | Story | The world's rules come from the song | Grey places are silent; in-tune places can hear each other |
 
 Build steps: B-337 to B-342.
+
+---
+
+# Part 23 · Sanuk Botanica: blooming, sunshine, a Thai future (owner, 2026-12-19)
+
+> **The owner asked:** music in the **Botanica** style, made our own: blooming, sunshine, plants,
+> growing, a journey, and fun, because it's *Sanuk* Lands. A **futuristic Thai** town that loves nature
+> and a supportive community, where new ideas grow from old knowledge, made for a new era. When there's
+> a problem, we use **Buddhist ways** (a **Samadhi Sala** for meditation). Along the journey players find
+> meaning and turn it into songs, and keep writing more. The town should feel like the owner's own
+> garden: green and alive, close to the city. **Lyrics first; the melody follows.**
+
+## 170. The feeling in one line
+
+**ค่อย ๆ โต ค่อย ๆ บาน · Slowly grow, slowly bloom.** Nature, people helping each other, and ideas
+from the past made new. Calm at heart, playful on the outside.
+
+## 170.1 The sound: Sanuk Botanica
+
+Botanica (also called "petalcore") is a new style: warm acoustic instruments (piano, strings, guitar,
+breath, voice) mixed with **chopped, pitched and shimmering** sounds and lots of reverb, moving between
+calm and playful. Ours is the **Thai** version:
+
+| Ingredient | Sanuk Botanica |
+|---|---|
+| Acoustic heart | **khim** (the song's instrument), phin, khaen, ranat, acoustic guitar, soft piano, breath |
+| The shimmer | granular "pollen" sparkles, reversed khim, glassy bells: sunlight through leaves |
+| **Chopped voices** | the **word tunes** (§67) become the vocal chops: syllables of Thai and English words, pitched to the tones, scattered like seeds. Learning a word makes its chop turn into the real word |
+| Field sounds | **the owner's own garden**: insects, birds, wind in bamboo, water from the hose, a far-off city hum. Free, original, and real (record a few minutes on a phone at dawn and at noon) |
+| Fun | bouncy plucks, claps and ching, light grooves at 90–110 BPM for busy daytime places |
+| Calm | slow drones and breath at 60–70 BPM for night, the temple and the Samadhi Sala |
+
+**Music that grows (with §94):** a place's music starts as a seed (one sound) and **blooms** in layers
+as the place comes into tune: roots (bass), stem (guitar or khim), leaves (chords), flowers (melody and
+voice chops), pollen (shimmer). The Thai clock decides the light: dawn bloom, midday sunshine groove,
+evening lanterns, night calm.
+
+## 170.2 The look: a garden town, close to the city
+
+From the owner's garden video: sun flaring through leaves, seedlings in mulch, bamboo against blue
+sky, flowering trees, pots and a garden hose. So Sanuk Lands is a **green town that people grow
+together**, not wild jungle: community gardens between houses, bamboo salas with solar roofs, water
+jars (โอ่ง, already the Water Jar) catching rain, a seed library at the Letter House, rooftop herbs,
+old wisdom (herbs, weaving, rice) next to new tools. Futuristic, but grown, not built.
+
+## 170.3 When things go wrong: the Buddhist way (to talk about later)
+
+Problems are met calmly: breathe, notice, be kind, let go, begin again (สติ · เมตตา · ปล่อยวาง).
+**The Samadhi Sala** (ศาลาสมาธิ) is a quiet place for meditation. Sitting on a cushion asks once:
+**"Would you like guidance, or are you here for your own practice?"** · *"อยากให้นำนั่งสมาธิไหม
+หรือมานั่งเงียบ ๆ เอง"* (draft). No voice there (§169: a 🤫 place). **The owner will design it later.**
+
+## 170.4 Meaning becomes songs
+
+Each chapter, what you learned and felt becomes **a line in your own song** (the empty last verse of
+the town's song, §93). Keep playing and your Song Book fills: more songs, from your own words, on
+your journey. Lyrics: `docs/song-lyrics.md`.
