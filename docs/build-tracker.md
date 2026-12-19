@@ -41,8 +41,8 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-104 | The coin table's open questions (100 coins a day, streak → visit diary, thanks pay, moving home, income after the story) | ✅ | 👤 | — | `docs/coin-table.md` §4. Decided 2026-12-17: yes to all five suggestions |
 | B-105 | Write the Prologue and Chapter 1 scene by scene, both sides (English and Thai learners) | 🟡 | | B-101 | In the storyboard style: short boxes, karaoke first. From the game review: something to do within the first 3 boxes; a few small reply choices in the language you learn; the guide shares the talking. Thai side: lessons follow the table order (§118.2). Check with `npm run check-story -w client -- --strict`. English side: see `docs/expat-thai-research-2026-12-17.md` §5 (all six decided 2026-12-17); Chapter 1 English order there. Scene outline: `docs/chapter-1-outline.md` (waiting for your OK). **2026-12-17: written** in `docs/chapter-1-script.md` (25 parts, 345 lines, both sides), passing `npm run check-chapters -w client -- --strict` (new checker for written scripts). Waiting for the owner: the Thai, two new names (Granny Maggie, Mrs Crumb), and the small changes marked *(script)* in the outline |
 | B-106 | Your Thai review of the Prologue and Chapter 1 | ⬜ | 👤 | B-105 | Includes the new Thai-side lesson cards in `lessonnotes.ts` (was B-003) |
-| B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | ⬜ | 👤 | — | You and the Thai professor. §93, Part 19 |
-| B-108 | The song's tune and who sings it (real voices or recorded) | 🔒 | 👤 | B-107 | §77 Q5 |
+| B-107 | The song: Fon's Thai verse as proper กลอน, Tom's English verse, the chorus | 🟡 | 👤 | — | Lyrics draft 3 in `docs/song-lyrics.md` (2026-12-19); waiting for your Thai review. §93, Part 19 |
+| B-108 | The song's tune and who sings it (real voices or recorded) | 🟡 | 👤 | B-107 | Tune done: melody draft 2, a calm and a Sanuk backing (`music/two-worlds-one-song/`). Singers: real voices (the robot demo was dropped). §77 Q5 |
 | B-109 | New characters through the Asset Library: Tukkae, Grandma Fon, Old Tom, Maestro Mono | ⬜ | 👤 | — | The 4-step pixel process, reviewed at `assets.html` |
 | B-110 | Server budget: estimate messages per day for the town, events and fight nights against the free limits | ⬜ | | — | CLAUDE.md rule 3. Measured from the code: one 30-minute visit ≈ 300 requests; the free day lasts about 330 visits, and only one busy room. Trims while building: send position 5× a second (not 10×), save every 2 minutes and on leaving, save in one row (plugin review) |
 | B-111 | A story checker that runs on every change: every line has a speaker, both languages, the length limits; no dead ends; every scene can be reached and finished | ✅ | | — | From the skills review (`docs/plan-review-skills-2026-12-16.md` §2). Before B-105. Also flags two characters with the same name (§155.1). Done 2026-12-17: `scripts/check-story.ts`, run before every build and after `gates_script.py`. Long boxes are warnings for now (136 in the old story); the new chapters use `--strict`. 2026-12-17: warns when the player's Thai has no ครับ / ค่ะ (politeness rule) |
@@ -81,7 +81,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-306 | Notes that turn into words: speech bubbles and signs show ♪ for words you don't know yet | ⬜ | | — | §67 (was "fogged signs", §11 step 3) |
 | B-307 | Full sets in Chapter 1: numbers 0–10, greetings, I and you, yes and no, what is this | ⬜ | | — | §11 step 2. English side, 2026-12-17: add "keep it in Thai" (I don't understand · again · slowly · can we speak Thai?), early in the chapter (§145.1.1) |
 | B-308 | The First Duet at the Chorus Tree: with a real player, or a townsperson when nobody's online | ⬜ | | B-102 | §72, §82. The biggest celebration in the game: the music swells, the town reacts (game review §6) |
-| B-309 | The music grows: a khim and a guitar join after the First Duet | ⬜ | | B-108 | §94 |
+| B-309 | The music grows: guitar and kalimba join after the First Duet (no khim: owner, 2026-12-19); before the Duet the town plays a thinner mix of the backing | ⬜ | | B-108, B-351 | §94 |
 | B-310 | The Song Book (first version): your words as notes, what's due, "How it works" | ⬜ | | — | §74, §11 step 7 |
 | B-311 | The Song Map (first version): notes → pencil → colour | ⬜ | | — | §103. Not colour alone: a shape or icon too (skills review §4) |
 | B-312 | Mo's invitation to the Letter House after lesson 1.1, and the first letter-track lessons | ⬜ | | B-203 | §144.3 |
@@ -123,6 +123,7 @@ numbers when a phase moves (so Chapter 2's steps are still B-6xx).
 | B-348 | Song Studio panel: frames, word tiles, melody and vibe pickers, progress ribbon, do it later | ⬜ | | | song-studio.md §3 |
 | B-349 | Writing places: room desk, café table ✍️ status, Chorus Tree, Sala porch | ⬜ | | | song-studio.md §3 |
 | B-350 | Radio Sanuk: Radio Durable Object, play queue, debut, 🌸 blooms, report button | ⬜ | | | song-studio.md §3 |
+| B-351 | Town music: the Sanuk backing in the daytime town, the calm version in calm places (Cloud Room, garden), the old synth at night outdoors; crossfades; music settings and voice ducking kept | ✅ | | B-108 | `client/src/sound.ts`, `music/two-worlds-one-song/` |
 
 ## Phase 4 · Chapter 2 · The Everyday Song
 

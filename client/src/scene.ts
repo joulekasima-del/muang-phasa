@@ -1601,6 +1601,7 @@ export class WorldScene extends Phaser.Scene {
     const sound = this.app.sound;
     this.atmo.update(time, !!this.area, dtMs);
     sound.setNight(this.atmo.night);
+    sound.setCalm(this.area === 'inn' || (!this.area && this.zone === 'garden')); // calm places: the calm version of the song
     if (this.atmo.icon !== this.skyIcon) {
       this.skyIcon = this.atmo.icon;
       bus.emit('sky', this.skyIcon);
