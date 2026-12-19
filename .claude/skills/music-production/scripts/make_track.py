@@ -114,7 +114,7 @@ def write_midi(spec, path):
             ev.append((off, 2, bytes([0x80 | c, m, 0])))
         chunks.append(track_chunk(ev))
     with open(path, 'wb') as f:
-        f.write(b'MThd' + struct.pack('>HHH', 1, len(chunks), PPQ) + b''.join(chunks))
+        f.write(b'MThd' + struct.pack('>IHHH', 6, 1, len(chunks), PPQ) + b''.join(chunks))
     print('  MIDI:', path)
 
 
