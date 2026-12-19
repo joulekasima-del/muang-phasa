@@ -1,8 +1,9 @@
-// All music and sound effects are synthesised live with the Web Audio API,
-// so there are no audio files to host or license.
+// Sound effects and the night music are synthesised live with the Web Audio API.
 //
-// Music: a gentle, endless pentatonic melody (the 5-note scale used in a lot of
-// Thai traditional music) on a soft xylophone-like "pluck", over a warm pad.
+// Daytime music: the town song "Two Worlds, One Song" (Sanuk version, backing track, no melody),
+// made for the game (music/two-worlds-one-song/sanuk.py), looped from public/music/sanuk-town.m4a.
+// Night music: a gentle, endless pentatonic melody on a soft "pluck" over a warm pad.
+// If the file can't load, the synthesised music plays all day as before.
 
 export type Surface = 'grass' | 'stone' | 'wood' | 'sand' | 'soft';
 
@@ -22,6 +23,9 @@ export class Sound {
   private deg = 6;
   private night = 0;
   private ducked = false;
+  private track?: AudioBuffer;
+  private trackSrc?: AudioBufferSourceNode;
+  private trackGain!: GainNode;
   musicOn = true;
   musicVol = 0.35;
   sfxOn = true;
@@ -87,6 +91,17 @@ export class Sound {
     this.waterGain.connect(this.amb);
     src.start();
     lfo.start();
+    this.trackGain = c.createGain();
+    this.trackGain.gain.value = 0;
+    this.trackGain.connect(this.music);
+    void fetch(`${import.meta.env.BASE_URL}music/sanuk-town.m4a`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => c.decodeAudioData(b))
+      .then((buf) => {
+        this.track = buf;
+        this.updateTrack();
+      })
+      .catch(() => {}); // no file: the synthesised music keeps playing
     this.applyLevels();
     this.nextTime = c.currentTime + 0.3;
     setInterval(() => this.schedule(), 150);
@@ -118,6 +133,30 @@ export class Sound {
   }
   setNight(n: number) {
     this.night = n;
+    this.updateTrack();
+  }
+  /** Daytime plays the town song; at night it fades out and the synthesised music fades in. */
+  private updateTrack() {
+    const c = this.ctx;
+    if (!c || !this.track) return;
+    const day = this.night < 0.5;
+    if (day && !this.trackSrc) {
+      const src = c.createBufferSource();
+      src.buffer = this.track;
+      src.loop = true;
+      src.connect(this.trackGain);
+      src.start();
+      this.trackSrc = src;
+      this.trackGain.gain.setTargetAtTime(0.55, c.currentTime, 1.5);
+    } else if (!day && this.trackSrc) {
+      const src = this.trackSrc;
+      this.trackSrc = undefined;
+      this.trackGain.gain.setTargetAtTime(0, c.currentTime, 1.5);
+      setTimeout(() => {
+        src.stop();
+        src.disconnect();
+      }, 8000);
+    }
   }
   /** 0..1, how close the canal is. */
   setWater(level: number) {
@@ -134,7 +173,7 @@ export class Sound {
     const eighth = 60 / (night ? 58 : 70) / 2;
     if (this.nextTime < c.currentTime) this.nextTime = c.currentTime + 0.05;
     while (this.nextTime < c.currentTime + 0.6) {
-      if (this.musicOn) this.playStep(this.nextTime, eighth, night);
+      if (this.musicOn && !this.trackSrc) this.playStep(this.nextTime, eighth, night);
       this.nextTime += eighth;
       this.step++;
     }

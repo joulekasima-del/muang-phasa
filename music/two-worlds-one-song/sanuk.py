@@ -84,9 +84,9 @@ VOICES = [{'name': 'Fon Thai', 'sound': 'flute', 'program': 73, 'notes': up(c.fo
 base = {'bpm': 96, 'bars': bar, 'beats_per_bar': 4, 'key': 'D major, last chorus E major', 'loop': False,
         'fl_name': 'Two Worlds Sanuk'}
 for name, title, parts in [('backing', 'Two Worlds, One Song (Sanuk): backing track', BACKING),
-                           ('instrumental', 'Two Worlds, One Song (Sanuk): instrumental', BACKING + LEADS),
                            ('guide', 'Two Worlds, One Song (Sanuk): sung-melody guide', VOICES + BACKING)]:
-    json.dump(dict(base, name='two-worlds-one-song-sanuk-' + name, preview='sanuk-' + name, title=title, parts=parts),
+    json.dump(dict(base, name='two-worlds-one-song-sanuk-' + name, preview='sanuk-' + name, title=title, parts=parts,
+                   **({'fl_name': 'Two Worlds Sanuk'} if name == 'backing' else {})),
               open(f'spec-sanuk-{name}.json', 'w'), indent=1)
 print(f'Sanuk: {bar} bars at 96 BPM = {bar * 4 * 60 / 96:.0f} s; key up a tone from bar {UP_FROM + 1}')
 
@@ -104,7 +104,7 @@ The calm Botanica version stays for home, the garden, night and the Sala.
 | Sounds | felt piano, fingerpicked guitar, pad, kalimba | soft fingerpicked guitar in the background, felt-piano off-beat stabs, skipping bass, soft claps (choruses), finger snaps (verses), a soft kick (choruses), kalimba skips at the end of each line |
 | Never | khim, ching | khim, ching, nothing metal or wooden |
 
-Files: `sanuk-backing.ogg` (no melody), `sanuk-instrumental.ogg`, `sanuk-guide.ogg`.
+Files: `sanuk-backing.ogg` (no melody: **in the game** as the town's daytime music), `sanuk-guide.ogg`,\n`sanuk-sung-demo.ogg` (robot voices singing verse 1 and the chorus, `demo/sing.py`: only to hear the song).\nNo Sanuk instrumental with a lead (owner: instruments copying the lyrics didn't feel right).
 **Singers:** from bar 61 everything is a tone higher (D → E, F# → G#, A → B, B → C#).
-FL Studio: piano-roll scripts **Two Worlds Sanuk 1–11** (Clap, Snap, Kick are drum parts: pick your own one-shots).
+FL Studio: piano-roll scripts **Two Worlds Sanuk 1–8** (Clap, Snap, Kick are drum parts: pick your own one-shots).
 ''')
