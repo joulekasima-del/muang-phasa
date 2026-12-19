@@ -74,7 +74,7 @@ The calm Botanica version stays for home, the garden, night and the Sala.
 |---|---|---|
 | Speed | 76 BPM, 4:12 | 96 BPM, 3:20 |
 | Key | D major | D major; **the last chorus steps up to E** (the bridge ends on B to lead there) |
-| Sounds | felt piano, fingerpicked guitar, pad, kalimba | ukulele-style strums, felt-piano off-beat stabs, skipping bass, soft claps (choruses), finger snaps (verses), a soft kick (choruses), kalimba skips at the end of each line |
+| Sounds | felt piano, fingerpicked guitar, pad, kalimba | soft fingerpicked guitar in the background, felt-piano off-beat stabs, skipping bass, soft claps (choruses), finger snaps (verses), a soft kick (choruses), kalimba skips at the end of each line |
 | Never | khim, ching | khim, ching, nothing metal or wooden |
 
 Files: `sanuk-backing.ogg` (no melody), `sanuk-instrumental.ogg`, `sanuk-guide.ogg`.
