@@ -155,8 +155,8 @@ for title, who, lines, chords in FORM:
             lead['felt'] += loose(en[i][1], t + i * 16 + 8, 12)
     elif who == 'guide':   # the player's verse: the tune as dew drops, quiet, so a new melody can replace it
         for i, (_, ln) in enumerate(lines): lead['felt'] += loose(ln, t + i * 8, 12)   # instrumental only: piano takes a turn
-    if title == 'Intro':   # the khim's only moment: the hook once, quietly
-        sing(khim, CH_TH[0][1], t + 8, 12, .4)
+    if title == 'Intro':   # the hook once, softly on the felt piano (owner: no khim, it sounded like tapping wood)
+        felt.extend((p, at, l, .42) for p, at, l, v in loose(CH_TH[0][1], t + 8, 12))
     for k, ch in enumerate(chords):
         v, r, tb = VOICE[ch], ROOT[ch], (bar + k) * 4
         calm = who in (None, 'alt', 'last', 'fon') or (who == 'guide')
@@ -187,8 +187,7 @@ BACKING = [{'name': 'Felt Piano', 'sound': 'felt', 'program': 0, 'notes': felt},
            {'name': 'Guitar', 'sound': 'guitar', 'program': 24, 'notes': guitar, 'gain': .75},
            {'name': 'Bass', 'sound': 'bass', 'program': 32, 'notes': bass, 'gain': .68},
            {'name': 'Pad', 'sound': 'pad', 'program': 89, 'notes': pad},
-           {'name': 'Kalimba', 'sound': 'kalimba', 'program': 108, 'notes': kalimba},
-           {'name': 'Khim', 'sound': 'khim', 'program': 15, 'notes': khim}]
+           {'name': 'Kalimba', 'sound': 'kalimba', 'program': 108, 'notes': kalimba}]
 LEADS = [{'name': 'Lead Flute', 'sound': 'flute', 'program': 73, 'notes': lead['flute'], 'gain': 1.1},
          {'name': 'Lead Piano', 'sound': 'felt', 'program': 0, 'notes': lead['felt'], 'gain': 1.3},
          {'name': 'Lead Kalimba', 'sound': 'kalimba', 'program': 108, 'notes': lead['kalimba']}]
@@ -206,9 +205,10 @@ def sheet(line):
     return ' '.join(f"{w}({n})" for w, st, ln, n in line)
 md = ['# Two Worlds, One Song: the melody (draft 2, Botanica, 2026-12-19)', '',
       'Made by `compose.py`. 76 BPM, 4/4, D major: the tune uses D E F# A B (one G in the bridge). Every line is 2 bars.',
-      'Sound: flute (Fon), soft reed (Tom), felt piano, fingerpicked guitar, warm pad, kalimba dew drops; the khim plays the hook once in the intro; no ching.',
+      'Sound: flute (Fon), soft reed (Tom), felt piano, fingerpicked guitar, warm pad, kalimba dew drops; the felt piano plays the hook once in the intro; no khim, no ching.',
       'Fon sings the Thai; Tom sings the English **to the same tune**, an octave lower. Notes are',
       'written word(NOTE): a dash is a slur (two notes on one syllable). **All Thai is a draft.**', '',
+      "**Three versions** (all 252 s, mastered to about −16 LUFS for listening):\n\n| File | What's in it | Use it for |\n|---|---|---|\n| `backing.ogg` | no melody: felt piano, fingerpicked guitar, bass, pad, kalimba dew drops, the hook once on felt piano in the intro | singing over it (karaoke, the owner's demo) |\n| `instrumental.ogg` | the backing + the tune played loosely: flute (Fon's lines), felt piano (Tom's lines and your verse), kalimba on the long chorus notes | the radio, the town, menus |\n| `guide.ogg` | the backing + every sung syllable (flute = Fon, reed = Tom) | learning the exact melody |\n\nIn the instrumental, the instruments **don't follow every word**: short repeated notes blend into the note\nbefore, slurs become one note, pickups drop and each note rings on to the next. In FL Studio, run the\npiano-roll scripts **Two Worlds 1–8** (backing parts, then Lead Flute, Lead Piano, Lead Kalimba).", '',
       '| Section | Starts at bar | Chords (one per bar) |', '|---|---|---|']
 for (title, b), (_, _, _, chords) in zip(sections, FORM):
     md.append(f'| {title} | {b + 1} | {" ".join(chords)} |')

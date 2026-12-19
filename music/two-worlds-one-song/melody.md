@@ -1,7 +1,7 @@
 # Two Worlds, One Song: the melody (draft 2, Botanica, 2026-12-19)
 
 Made by `compose.py`. 76 BPM, 4/4, D major: the tune uses D E F# A B (one G in the bridge). Every line is 2 bars.
-Sound: flute (Fon), soft reed (Tom), felt piano, fingerpicked guitar, warm pad, kalimba dew drops; the khim plays the hook once in the intro; no ching.
+Sound: flute (Fon), soft reed (Tom), felt piano, fingerpicked guitar, warm pad, kalimba dew drops; the felt piano plays the hook once in the intro; no khim, no ching.
 Fon sings the Thai; Tom sings the English **to the same tune**, an octave lower. Notes are
 written word(NOTE): a dash is a slur (two notes on one syllable). **All Thai is a draft.**
 
@@ -9,13 +9,13 @@ written word(NOTE): a dash is a slur (two notes on one syllable). **All Thai is 
 
 | File | What's in it | Use it for |
 |---|---|---|
-| `backing.ogg` | no melody: felt piano, fingerpicked guitar, bass, pad, kalimba dew drops, the khim hook once in the intro | singing over it (karaoke, the owner's demo) |
+| `backing.ogg` | no melody: felt piano, fingerpicked guitar, bass, pad, kalimba dew drops, the hook once on felt piano in the intro | singing over it (karaoke, the owner's demo) |
 | `instrumental.ogg` | the backing + the tune played loosely: flute (Fon's lines), felt piano (Tom's lines and your verse), kalimba on the long chorus notes | the radio, the town, menus |
 | `guide.ogg` | the backing + every sung syllable (flute = Fon, reed = Tom) | learning the exact melody |
 
 In the instrumental, the instruments **don't follow every word**: short repeated notes blend into the note
 before, slurs become one note, pickups drop and each note rings on to the next. In FL Studio, run the
-piano-roll scripts **Two Worlds 1–9** (backing parts, then Lead Flute, Lead Piano, Lead Kalimba).
+piano-roll scripts **Two Worlds 1–8** (backing parts, then Lead Flute, Lead Piano, Lead Kalimba).
 
 | Section | Starts at bar | Chords (one per bar) |
 |---|---|---|
