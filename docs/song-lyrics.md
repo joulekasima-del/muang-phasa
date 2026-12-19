@@ -34,11 +34,15 @@ The verse is the game's own idea: words you don't know are little tunes (§67).
 
 ## Chorus · both together
 
+**Line 3 (owner, 2026-12-19):** เพี้ยนก็ร้อง ผิดก็ลอง, *off-key? keep singing; wrong? try again.* It has the same
+3 + 3 shape as lines 2 and 4, and ร้อง / ลอง rhyme inside the line (สัมผัสใน). It replaces ไม่ต้องเป๊ะ แค่กล้าร้อง,
+which didn't sound like poetry. The game's tagline *ไม่ต้องเป๊ะ แค่กล้าพูด* stays as it is.
+
 | Fon (Thai) | Karaoke | Tones | Tom (English) |
 |---|---|---|---|
 | สองโลก หนึ่งเพลง | sǒrng lôok, nùeng phleeng | rising · falling · low · mid | TWO WORLDS, ONE SONG |
 | เธอสอนฉัน ฉันสอนเธอ | thoe sǒrn chǎn, chǎn sǒrn thoe | mid · rising · rising · rising · rising · mid | YOU teach ME, I teach YOU |
-| ไม่ต้องเป๊ะ แค่กล้าร้อง | mâi dtôrng bpé, khâe glâa rórng | falling · falling · high · falling · falling · high | not PERfect, JUST be BRAVE |
+| เพี้ยนก็ร้อง ผิดก็ลอง | phíian gôr rórng, phìt gôr lorng | high · falling · high · low · falling · mid | not PERfect, JUST be BRAVE |
 | ค่อย ๆ โต ค่อย ๆ บาน | khôy khôy dtoo, khôy khôy baan | falling · falling · mid · falling · falling · mid | SLOWly GROW, SLOWly BLOOM |
 
 ## Verse 2 · learning (seeds and sun)
@@ -87,10 +91,31 @@ chapters, so the whole song turns from tunes into words by the end.
 
 | Side | Chapter 1 (written) | Chapters 2–5 (to place in lesson lists) |
 |---|---|---|
-| **English side** (Fon's Thai) | ฉัน, เธอ, ไม่, สอง, หนึ่ง, พูด, ไม่เข้าใจ, ไม่เป็นไร | ภาษา, เป็น, แต่, จะ, ร้อง, เพลง, ให้, ฟัง, ทุก, คำ, เหมือน, เสียง, ใจ, ยัง, อยาก, โลก, สอน, ต้อง, เป๊ะ, แค่, กล้า, ค่อย ๆ, โต, บาน, วัน, ละ, จำ, ผิด, ถูก, บ้าง, ฝัง, เมล็ด, เล็ก, ไว้, ด้วยกัน, แดด, อุ่น, นั้น, ดอกไม้, หายใจ, เข้า, ออก, ใจเย็น, ทาง, อีก, ไกล |
+| **English side** (Fon's Thai) | ฉัน, เธอ, ไม่, สอง, หนึ่ง, พูด, ไม่เข้าใจ, ไม่เป็นไร | ภาษา, เป็น, แต่, จะ, ร้อง, เพลง, ให้, ฟัง, ทุก, คำ, เหมือน, เสียง, ใจ, ยัง, อยาก, โลก, สอน, เพี้ยน, ก็, ลอง, ค่อย ๆ, โต, บาน, วัน, ละ, จำ, ผิด, ถูก, บ้าง, ฝัง, เมล็ด, เล็ก, ไว้, ด้วยกัน, แดด, อุ่น, นั้น, ดอกไม้, หายใจ, เข้า, ออก, ใจเย็น, ทาง, อีก, ไกล |
 | **Thai side** (Tom's English) | I, you, not (don't), two, one, three, say, see | know, words, hum, along, anyway, every, little, tune, keep, listen, till, day, then, wrong, right, fine, plant, seed, today, sun, find, way, world, song, teach, perfect, just, brave, slowly, grow, bloom, breathe, in, out, easy, now, road, long |
 
 **Melody:** draft 2 (Botanica, D major, owner's notes on draft 1) is in `music/two-worlds-one-song/melody.md`
 (notes for every line, both languages; all 14 Thai lines pass `tone_fit.py`), with a backing track, an
 instrumental and a sung-melody guide, MIDI and FL Studio scripts.
 **Next:** the owner sings it through and changes what feels wrong → the instrumental in FL Studio (Sanuk Botanica).
+
+---
+
+## Recording the song (B-108, owner, 2026-12-19)
+
+**Who sings:** the owner sings Fon's Thai part. For Tom's English part, the owner sings it too, and
+ElevenLabs **Voice Changer** turns that recording into Tom's voice. It keeps the melody and timing from
+the recording and changes only the voice (the current model handles singing).
+
+1. **Learn the tune** with `music/two-worlds-one-song/guide.ogg` (calm) or `sanuk-guide.ogg`.
+2. **Record over the backing** in FL Studio, wearing headphones so the backing isn't in the vocal:
+   `backing.ogg` (76 BPM) or `sanuk-backing.ogg` (96 BPM; the last chorus is a tone higher). Key: D major.
+3. **For the English takes:** dry vocal only (no reverb, no backing), one section per file, each under
+   5 minutes. Sing in the range you want Tom to sound in (Voice Changer can also shift the key).
+4. **Voice Changer:** pick Tom's voice (to cast later: one English male voice, one name per character).
+   Make a take or two of each section and keep the best one (credits: spend sparingly).
+5. **Mix:** the owner's Thai vocal and Tom's converted vocal over the backing in FL Studio.
+
+**Before the game is sold:** voices from the free ElevenLabs plan are non-commercial only, so a paid plan
+is needed for the released song.
+

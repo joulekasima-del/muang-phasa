@@ -26,7 +26,7 @@ V1_TH = [
 CH_TH = [
  ('สองโลก หนึ่งเพลง', L('sǒrng 0 1 A-B | lôok 1 1 D5-B | nùeng 2 1 A | phleeng 3 3.5 B')),
  ('เธอสอนฉัน ฉันสอนเธอ', L('thoe 0 .5 F# | sǒrn .5 .5 F#-A | chǎn 1 1.5 A-B | chǎn 3 .5 B-D5 | sǒrn 3.5 .5 D5-E5 | thoe 4 2.5 D5')),
- ('ไม่ต้องเป๊ะ แค่กล้าร้อง', L('mâi 0 .5 F#5-E5 | dtôrng .5 .5 E5-D5 | bpé 1 .5 E5 | khâe 2 .5 D5-B | glâa 2.5 .5 B-A | rórng 3 3 B')),
+ ('เพี้ยนก็ร้อง ผิดก็ลอง', L('phíian 0 .5 E5 | gôr .5 .5 E5-D5 | rórng 1 1.5 E5 | phìt 3 .5 B | gôr 3.5 .5 D5-B | lorng 4 2.5 A')),  # owner: more poetic (was ไม่ต้องเป๊ะ แค่กล้าร้อง)
  ('ค่อย ๆ โต ค่อย ๆ บาน', L('khôy 0 .5 B-A | khôy .5 .5 A-F# | dtoo 1 2 F# | khôy 4 .5 A-F# | khôy 4.5 .5 F#-E | baan 5 3 F#')),
 ]
 V2_TH = [

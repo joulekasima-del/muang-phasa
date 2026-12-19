@@ -46,7 +46,7 @@ piano-roll scripts **Two Worlds 1–8** (backing parts, then Lead Flute, Lead Pi
 |---|---|---|---|
 | สองโลก หนึ่งเพลง | sǒrng(A-B) lôok(D5-B) nùeng(A) phleeng(B) | Two worlds, one song | TWO(A-B) WORLDS(D5-B) ONE(A) SONG(B) |
 | เธอสอนฉัน ฉันสอนเธอ | thoe(F#) sǒrn(F#-A) chǎn(A-B) chǎn(B-D5) sǒrn(D5-E5) thoe(D5) | You teach me, I teach you | YOU(F#) teach(F#-A) ME(A-B) I(B-D5) teach(D5-E5) YOU(D5) |
-| ไม่ต้องเป๊ะ แค่กล้าร้อง | mâi(F#5-E5) dtôrng(E5-D5) bpé(E5) khâe(D5-B) glâa(B-A) rórng(B) | Not perfect, just be brave | not(F#5) PER(E5) fect(D5) JUST(D5) be(A) BRAVE(B) |
+| เพี้ยนก็ร้อง ผิดก็ลอง | phíian(E5) gôr(E5-D5) rórng(E5) phìt(B) gôr(D5-B) lorng(A) | Not perfect, just be brave | not(F#5) PER(E5) fect(D5) JUST(D5) be(A) BRAVE(B) |
 | ค่อย ๆ โต ค่อย ๆ บาน | khôy(B-A) khôy(A-F#) dtoo(F#) khôy(A-F#) khôy(F#-E) baan(F#) | Slowly grow, slowly bloom | SLOW(B-A) ly(A-F#) GROW(F#) SLOW(A-F#) ly(F#-E) BLOOM(F#) |
 
 ## Verse 2
