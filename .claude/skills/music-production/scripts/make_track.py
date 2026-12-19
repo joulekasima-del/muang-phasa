@@ -149,6 +149,39 @@ def tone(out, start, f, dur, vel, partials=((1, 1.0), (2, 0.3)), attack=0.01, de
             out[idx] += s * env * vel
 
 
+def hit(out, start, dur, vel, diffs=1):
+    """A noise burst, high-passed by differencing (no metal ring, no wood knock)."""
+    prev = [0.0] * (diffs + 1)
+    total = int(dur * SR)
+    for i in range(total):
+        x = random.uniform(-1, 1)
+        for d in range(diffs):
+            x, prev[d] = x - prev[d], x
+        idx = start + i
+        if idx < len(out):
+            out[idx] += x * vel * math.exp(-5 * i / total)
+
+
+def clap(out, start, vel):      # three quick bursts and a short tail, like hands
+    for k in range(3):
+        hit(out, start + int(k * 0.009 * SR), 0.012, vel * 0.35)
+    hit(out, start + int(0.027 * SR), 0.09, vel * 0.28)
+
+
+def snap(out, start, vel):      # one short, bright burst
+    hit(out, start, 0.03, vel * 0.3, diffs=2)
+
+
+def kick(out, start, vel):      # a soft thump: a sine that drops from 110 Hz to 48 Hz
+    ph, total = 0.0, int(0.3 * SR)
+    for i in range(total):
+        t = i / SR
+        ph += 2 * math.pi * (48 + 62 * math.exp(-t * 28)) / SR
+        idx = start + i
+        if idx < len(out):
+            out[idx] += math.sin(ph) * math.exp(-t * 11) * min(1.0, t / 0.003) * vel * 0.55
+
+
 def ching(out, start, vel, open_=True):
     dur = 0.9 if open_ else 0.08
     tone(out, start, 1.0, dur, vel * 0.18,
@@ -184,6 +217,14 @@ def render(spec, beat_sec):
                 tone(out, st, freq(m), min(1.8, dur + 1.2), v * 0.28, partials=((1, 1.0), (5.4, 0.22)), attack=0.002, decay=3.5)
             elif snd == 'felt':    # felt piano: soft hammer, short sustain
                 tone(out, st, freq(m), dur + 0.6, v * 0.3, partials=((1, 1.0), (2, 0.22), (3, 0.07)), attack=0.015, decay=1.6)
+            elif snd == 'uke':     # ukulele-style strum string: bright, short
+                pluck(out, st, freq(m), min(1.0, dur + 0.35), v * 0.42, bright=1.0, decay=0.993)
+            elif snd == 'clap':
+                clap(out, st, v)
+            elif snd == 'snap':
+                snap(out, st, v)
+            elif snd == 'kick':
+                kick(out, st, v)
             elif snd == 'ching':
                 ching(out, st, v, open_=(m != 80))
             else:  # piano

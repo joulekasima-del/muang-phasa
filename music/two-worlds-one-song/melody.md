@@ -64,3 +64,19 @@ piano-roll scripts **Two Worlds 1–8** (backing parts, then Lead Flute, Lead Pi
 |---|---|---|---|
 | หายใจเข้า หายใจออก | hǎai(D-E) jai(F#) khâo(A-F#) hǎai(E-F#) jai(F#) òrk(D) | Breathe in, breathe out | BREATHE(D-E) IN(A) BREATHE(F#) OUT(D) |
 | ใจเย็น ๆ ทางยังอีกไกล | jai(E) yen(E) yen(G) thaang(F#) yang(F#) ìik(E) glai(F#) | Easy now, the road is long | EA(E) sy(E) NOW(G) the(E) ROAD(F#) is(E) LONG(F#) |
+
+## The Sanuk version (happy, bouncy) · `sanuk.py`
+
+Same melody and words, a second mood for the town: the daytime market, festivals, the radio debut.
+The calm Botanica version stays for home, the garden, night and the Sala.
+
+| | Calm Botanica | Sanuk |
+|---|---|---|
+| Speed | 76 BPM, 4:12 | 96 BPM, 3:20 |
+| Key | D major | D major; **the last chorus steps up to E** (the bridge ends on B to lead there) |
+| Sounds | felt piano, fingerpicked guitar, pad, kalimba | ukulele-style strums, felt-piano off-beat stabs, skipping bass, soft claps (choruses), finger snaps (verses), a soft kick (choruses), kalimba skips at the end of each line |
+| Never | khim, ching | khim, ching, nothing metal or wooden |
+
+Files: `sanuk-backing.ogg` (no melody), `sanuk-instrumental.ogg`, `sanuk-guide.ogg`.
+**Singers:** from bar 61 everything is a tone higher (D → E, F# → G#, A → B, B → C#).
+FL Studio: piano-roll scripts **Two Worlds Sanuk 1–11** (Clap, Snap, Kick are drum parts: pick your own one-shots).
