@@ -13,3 +13,6 @@ voice-lab/out/
 voice-lab/drafts/
 voice-lab/judge/
 voice-lab/.venv/
+music/**/*.wav
+music/**/*.spectrum.png
+music/**/*.flp

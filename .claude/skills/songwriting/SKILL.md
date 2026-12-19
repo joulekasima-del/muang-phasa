@@ -26,16 +26,16 @@ players learn, the ♪ notes turn into words (vision §93). A lyric word nobody 
      a lesson plan, and say which.
 3. **Fit the syllables.** Both verses use one tune, so count syllables per line. Thai syllables are
    short and many; English can stretch one syllable over two notes (a slur). Write the count per line.
-4. **Set the Thai to the tones** (`references/thai-tones.md`). Each syllable's tone decides whether its
+4. **Set the Thai to the tones** with the `thai-tone-songwriting` skill. Each syllable's tone decides whether its
    note goes up, down, or stays, compared with its neighbours. A tune that fights the tones changes the
    meaning (*mâi* "not" sung rising sounds like *mǎi*, the question word).
 5. **Set the English to the stress** (`references/english-prosody.md`). Stressed syllables on strong
    beats, long open vowels on long notes, no stress on *the / a / to*.
 6. **Write the notes in ABC** (below), with the karaoke line under the Thai.
 7. **Check the tones with the script:**
-   `python3 .claude/skills/songwriting/scripts/tone_fit.py "sǒrng:D-E lôok:A-G nùeng:D phleeng:E"`
+   `python3 .claude/skills/thai-tone-songwriting/scripts/tone_fit.py "sǒrng:D-E lôok:A-G nùeng:D phleeng:E"`
    It flags notes that fight a tone. A flag is a question, not a rule: the owner's ear decides.
-8. **Hand it to the owner for FL Studio** (`references/fl-studio.md`): the ABC, the tempo, the key, the
+8. **Hand it to the owner for FL Studio** (the `music-production` skill): the ABC, the tempo, the key, the
    chords, and what each knob or pad could do. When the owner exports MIDI, convert it back to the
    game's note list (B-108).
 
@@ -81,8 +81,7 @@ w:Two* worlds* one song
 
 ## References
 
-- `references/thai-tones.md`: tone-to-melody rules with examples. Read before setting any Thai lyric.
+- **Thai tones:** the `thai-tone-songwriting` skill (tone rules, contours, rhyme, `tone_fit.py`).
 - `references/english-prosody.md`: stress, vowels, rhyme for singable English.
 - `references/game-music.md`: scales, harmony, word tunes, adaptive layers, Thai instruments.
-- `references/fl-studio.md`: the owner's setup, the keyboard's controls, export and file names.
-- `scripts/tone_fit.py`: checks Thai syllables against their notes.
+- **Producing in FL Studio** (arranging, sounds, mixing, analysis): the `music-production` skill.

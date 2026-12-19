@@ -1,4 +1,4 @@
-# Setting Thai lyrics: the melody follows the tones
+# Melody moves: the melody follows the tones
 
 Thai has five tones. In Thai songs (luk thung, luk krung, pop, children's songs), composers usually move
 the melody **the same way** the tones move from one syllable to the next, so listeners hear the right
